@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { loadSettings } from "./lib/settings.mjs";
+import { publishedArticles, withoutHelperFields } from "./lib/articles.mjs";
 
 // Store name and website address come from the business settings.
 const SETTINGS = loadSettings();
@@ -41,15 +42,12 @@ function markdownToHtml(markdown = "") {
   }
   flush(); closeList(); return out.join("\n");
 }
+// Astawan articles come from scripts/lib/articles.mjs, which turns the topic and
+// author references (Pages CMS pickers) back into names.
 function readArticles() {
-  if (!fs.existsSync(SOURCE_DIR)) fs.mkdirSync(SOURCE_DIR,{recursive:true});
-  return fs.readdirSync(SOURCE_DIR).filter(name => name.endsWith(".json")).map(name => {
-    let item;
-    try { item = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR,name),"utf8")); }
-    catch (error) { throw new Error(path.join(SOURCE_DIR,name) + " is not valid JSON (" + error.message + ")."); }
-    return {...item, sourceFile:name};
-  }).filter(item => item.status === "Published" && item.slug && item.title)
-    .sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const { articles, problems } = publishedArticles("astawan");
+  if (problems.length) throw new Error("Astawan articles have problems that must be fixed in Pages CMS:\n  " + problems.join("\n  "));
+  return articles;
 }
 function buildArticlePage(post, header, footer) {
   const slug = safeSlug(post.slug);
@@ -82,7 +80,7 @@ ${post.source_url ? '<p class="astawan-editorial-note">Reference: <a href="'+esc
 }
 const articles = readArticles();
 fs.mkdirSync("content",{recursive:true});
-fs.writeFileSync(INDEX_FILE,JSON.stringify(articles,null,2)+"\n");
+fs.writeFileSync(INDEX_FILE,JSON.stringify(articles.map(withoutHelperFields),null,2)+"\n");
 if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html landing template");
 const landing = fs.readFileSync(LANDING_TEMPLATE,"utf8");
 const header = renderHeader("astawan");

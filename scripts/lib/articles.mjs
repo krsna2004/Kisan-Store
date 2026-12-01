@@ -1,0 +1,136 @@
+// Articles: Buying Guides (blog) and Astawan local information.
+//
+//   content/blogs/*.json              CMS "Buying Guides"
+//   content/astawan/*.json            CMS "Astawan Articles"
+//   content/blog-categories/*.json    CMS "Blog Categories"
+//   content/astawan-topics/*.json     CMS "Astawan Topics"
+//   content/authors/*.json            CMS "Authors"
+//
+// Articles refer to their category/topic and author by slug (Pages CMS reference
+// fields). resolveArticles() turns those back into names, so the indexes and pages
+// keep showing names exactly as before.
+import fs from "node:fs";
+import path from "node:path";
+import { readJsonFile, SLUG_PATTERN } from "./content.mjs";
+
+export const AUTHORS_DIR = "content/authors";
+export const SECTIONS = {
+  blog: { dir: "content/blogs", categoriesDir: "content/blog-categories", kind: "Blog article", categoryKind: "Blog category", urlPrefix: "/blog/" },
+  astawan: { dir: "content/astawan", categoriesDir: "content/astawan-topics", kind: "Astawan article", categoryKind: "Astawan topic", urlPrefix: "/astawan/" }
+};
+
+// Astawan content types. The two marked needsSource must name a source with a link.
+export const CONTENT_TYPES = [
+  { value: "Original report", needsSource: false, en: "Original report", hi: "मूल रिपोर्ट", schema: "NewsArticle" },
+  { value: "Interview or community update", needsSource: false, en: "Interview / community update", hi: "बातचीत / सामुदायिक जानकारी", schema: "NewsArticle" },
+  { value: "Information guide", needsSource: false, en: "Information guide", hi: "जानकारी", schema: "Article" },
+  { value: "Official announcement or government scheme", needsSource: true, en: "Official announcement", hi: "आधिकारिक सूचना", schema: "NewsArticle" },
+  { value: "Based on other sources", needsSource: true, en: "Based on other sources", hi: "अन्य स्रोतों पर आधारित", schema: "Article" }
+];
+export const contentType = value => CONTENT_TYPES.find(t => t.value === value);
+
+const blank = v => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
+
+function readFolder(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort()
+    .map(f => ({ ...readJsonFile(path.join(dir, f)), _file: path.join(dir, f) }));
+}
+
+export const readAuthors = () => readFolder(AUTHORS_DIR);
+export const readCategories = section => readFolder(SECTIONS[section].categoriesDir);
+
+/** True once the article lists exist (after `node scripts/migrate/articles.mjs --forward`). */
+export const articleListsExist = () => fs.existsSync(AUTHORS_DIR) || fs.existsSync(SECTIONS.blog.categoriesDir) || fs.existsSync(SECTIONS.astawan.categoriesDir);
+
+/** Tags may be stored as a list (CMS) or as comma-separated text (older entries). */
+export function tagList(tags) {
+  if (Array.isArray(tags)) return tags.map(t => String(t).trim()).filter(Boolean);
+  return String(tags || "").split(",").map(t => t.trim()).filter(Boolean);
+}
+
+function indexBy(list, kind, problems) {
+  const bySlug = new Map(), byName = new Map();
+  for (const item of list) {
+    const slug = String(item.slug || "").trim();
+    if (!String(item.name || "").trim()) problems.push(`${kind} file ${item._file} has no name.`);
+    if (!SLUG_PATTERN.test(slug)) problems.push(`${kind} "${item.name || item._file}" has an invalid short ID "${item.slug || ""}".`);
+    else if (bySlug.has(slug)) problems.push(`${kind} "${item.name}" has the same short ID "${slug}" as "${bySlug.get(slug).name}".`);
+    else bySlug.set(slug, item);
+    if (item.name) byName.set(String(item.name).trim(), item);
+  }
+  return { bySlug, byName };
+}
+
+/**
+ * All articles of a section (drafts included), with references resolved.
+ * Returns { articles, problems, categories, authors }. Each article keeps all its
+ * stored fields; these are replaced by display values:
+ *   category, category_hi  - names (from the category/topic)
+ *   author                 - name (from Authors), or absent
+ *   tags                   - list
+ * and these are added: category_slug, author_slug, author_info, sourceFile.
+ */
+export function resolveArticles(section) {
+  const conf = SECTIONS[section];
+  const problems = [];
+  const lists = articleListsExist();
+  const categories = readCategories(section);
+  const authors = readAuthors();
+  const cats = indexBy(categories, conf.categoryKind, problems);
+  const auths = indexBy(authors, "Author", problems);
+
+  const articles = [];
+  if (!fs.existsSync(conf.dir)) return { articles, problems, categories, authors };
+  for (const file of fs.readdirSync(conf.dir).filter(f => f.endsWith(".json")).sort()) {
+    const raw = readJsonFile(path.join(conf.dir, file));
+    const item = { ...raw, sourceFile: file };
+    const label = `${conf.kind} "${String(raw.title || file).trim()}"`;
+
+    if (!blank(raw.category)) {
+      const value = String(raw.category).trim();
+      const cat = cats.bySlug.get(value) || cats.byName.get(value);
+      if (cat) {
+        item.category = String(cat.name).trim();
+        if (!blank(cat.name_hi)) item.category_hi = String(cat.name_hi).trim();
+        item.category_slug = cat.slug;
+      } else if (lists) {
+        problems.push(`${label} uses the ${conf.categoryKind.toLowerCase()} "${value}", which does not exist. Choose another one in the article, or add it again.`);
+      }
+    }
+    if (!blank(raw.author)) {
+      const value = String(raw.author).trim();
+      const author = auths.bySlug.get(value) || auths.byName.get(value);
+      if (author) {
+        item.author = String(author.name).trim();
+        item.author_slug = author.slug;
+        item.author_info = { name: String(author.name).trim(), role: String(author.role || "").trim(), bio: String(author.bio || "").trim() };
+      } else if (lists) {
+        problems.push(`${label} uses the author "${value}", who is not in Authors. Choose an author in the article, or add the author again.`);
+      } else {
+        item.author = value; // before the migration: plain text
+      }
+    }
+    if (raw.tags !== undefined) item.tags = tagList(raw.tags);
+    articles.push(item);
+  }
+  return { articles, problems, categories, authors };
+}
+
+/**
+ * Published articles, newest first (same order as scripts/build-blog-index.mjs has always used).
+ * requirePage: only articles that can have a page (slug and title present).
+ */
+export function publishedArticles(section, { requirePage = true } = {}) {
+  const { articles, problems } = resolveArticles(section);
+  const published = articles
+    .filter(a => a.status === "Published" && (!requirePage || (String(a.slug || "").trim() && String(a.title || "").trim())))
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.title || "").localeCompare(a.title || ""));
+  return { articles: published, problems };
+}
+
+/** The resolved article without the fields added for page building (for the JSON indexes). */
+export function withoutHelperFields(article) {
+  const { category_slug, author_slug, author_info, ...rest } = article;
+  return rest;
+}
