@@ -53,7 +53,7 @@
 
 **Not testable here:** real devices and Safari/Firefox engines; the live Supabase, Cloudflare Worker, Turnstile and Google Apps Script endpoints; Lighthouse. See [§14](#14-testing-results).
 
-**Needs your decision:** see [§16](#16-remaining-issues) and [§17](#17-recommendations) (canonical for `/products/`, unused images, title/description rewrites, merge to `main`).
+**Owner decisions (approved 1 Dec 2026, applied):** `/products/` canonicalised to `products.html`, 11 unused images deleted, local-SEO titles and homepage description applied, privacy notice rewritten from what the site actually does. The branch was then merged into `main`.
 
 > **Push status:** pushing to GitHub was refused (HTTP 403 — Claude has no GitHub access to this repository in this session). All work is committed locally on `codebase-audit-refactoring`. Reconnect GitHub at https://claude.ai/connect-github (and install the Claude GitHub App on the repo), then push the branch. A git bundle with every commit was also delivered.
 
@@ -241,7 +241,14 @@ All nine original destinations are kept. None were removed.
   - `areaServed`: Astawan, Kumher, Nadbai, Bharatpur.
   - No new addresses, phone numbers, ratings or reviews were added.
 - Internal links are root-relative and consistent. The home link points to `/` (the canonical), not `/index.html`.
-- **Unchanged on purpose:** every URL, every title/description, and all indexed pages. Proposed rewrites are in §17 for your approval.
+- **Approved follow-up (applied):**
+  - `products.html` is the canonical catalogue URL. The generated `/products/` copy carries the same canonical, stays online for old links, and was removed from the sitemap. Product-page breadcrumbs and buttons now link to `/products.html`.
+  - New titles:
+    - Products: "Hardware, Sanitary & Pipes in Kumher, Bharatpur | The Kisan Store"
+    - Buying Guides: "Pipe, Plumbing & Hardware Buying Guides | The Kisan Store"
+    - Contact: "Contact & Directions | The Kisan Store, Astawan, Kumher"
+  - Homepage description shortened to 139 characters and now mentions Nadbai.
+  - No URL was removed or renamed.
 
 ## 13. Security improvements
 
@@ -297,7 +304,10 @@ Tooling: Playwright + Chromium (headless), against a local static server.
 - Images: `owner.webp`, `assets/images/1000089802.jpg`, `assets/images/1000090065.jpg`, `assets/images/1000090191.jpg`, `assets/images/1000088145.webp`
 - This report
 
-**Deleted:** `owner-hero.css` (merged into `home.css`), `scripts/scripts/build-brands-index.mjs` (unused duplicate)
+**Deleted:**
+- `owner-hero.css` (merged into `home.css`)
+- `scripts/scripts/build-brands-index.mjs` (unused duplicate)
+- 11 unreferenced images (after approval; zero references verified with `git grep`): `assets/images/1000090536.png`, `1000057271-1.jpg`, and nine `home-*.jpg` files
 
 **Modified:**
 - Pages: all 11 public pages (`index`, `products`, `trade-partners`, `blog`, `blog-post`, `astawan`, `media`, `updates`, `contact`, `reviews`, `privacy`) and `admin-reviews.html`
@@ -313,10 +323,13 @@ Tooling: Playwright + Chromium (headless), against a local static server.
 3. SEO and security: robots.txt, canonicals, social tags, schema, pinned CDN script
 4. Fix issues found by functional testing
 5. Add codebase audit report
+6. Apply owner-approved SEO, image cleanup and privacy notice changes
 
 ## 16. Remaining issues
 
-**Decisions that need your approval:**
+**Resolved after owner approval (1 Dec 2026):** items 1, 2 and 4 below were applied, and item 3 (merge) was done.
+
+**Decisions that needed your approval:**
 1. **Duplicate catalogue URLs.** `products.html` and `/products/` (generated copy) serve the same page and neither has a canonical. Recommendation: canonicalise to `/products.html`, since the main navigation links there; I can also point breadcrumbs there. This changes which URL Google indexes, so it was not done.
 2. **Unreferenced images (~3.6 MB of repository weight, no page-load impact).** They are in the CMS media library, so I left them:
    - `1000090536.png` (2.9 MB; original of `1000090537.webp`)
@@ -336,7 +349,13 @@ Tooling: Playwright + Chromium (headless), against a local static server.
 3. **Merging `codebase-audit-refactoring` into `main`.** Not done, as instructed. After the merge, the workflow will regenerate pages; the output is identical to what is committed.
 
 **Known limitations, not changed:**
-4. **Privacy notice content** covers only the enquiry form. The reviews (Supabase) and Trade Partner registration (Google Sheet + WhatsApp) are not mentioned. The owner needs to supply accurate wording; nothing was invented.
+4. **Privacy notice content** — rewritten after approval to cover all forms, using only facts from the code:
+   - the enquiry forms → Google Sheet;
+   - Trade Partner registration → Google Sheet + WhatsApp;
+   - reviews → Supabase, published after approval, protected by Cloudflare Turnstile;
+   - browser storage of the language choice and the pop-up flag; no analytics or tracking.
+
+   The owner should still read it once and confirm it matches how the store handles data.
 5. **Supabase Row-Level Security** cannot be verified from the code. Confirm that the anonymous key can only `select` approved reviews and cannot `update`/`delete`.
 6. **Blog articles are rendered client-side** at `blog-post.html?slug=…`. Google renders JavaScript, but static pages (like the product pages) would index faster and more reliably. This would change URLs, so it was not done.
 7. **Duplicated review logic.** `reviews.js` and `reviews-page.js` still duplicate the rating dropdown and submit logic (~150 lines). Kept separate because the live Worker/Turnstile flow could not be tested end-to-end.
@@ -350,8 +369,8 @@ Tooling: Playwright + Chromium (headless), against a local static server.
 
 ## 17. Recommendations for future improvements
 
-1. **Approve and apply the items in §16 (1–3).**
-2. **Proposed titles and descriptions (local SEO).** The current titles on several pages are generic. Suggested; not applied:
+1. ~~Approve and apply the items in §16 (1–3).~~ Done.
+2. **Titles and descriptions (local SEO)** — applied after approval:
    - Products: "Hardware, Sanitary & Pipe Products in Kumher, Bharatpur | The Kisan Store"
    - Buying Guides: "Pipe, Plumbing & Hardware Buying Guides | The Kisan Store, Kumher"
    - Contact: "Contact & Directions – The Kisan Store, Astawan (Kumher–Nadbai Road)"

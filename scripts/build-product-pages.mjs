@@ -600,7 +600,7 @@ ${siteLayout.header}
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="/">Home</a> /
-  <a href="/products/">Products</a> /
+  <a href="/products.html">Products</a> /
   <span>${escapeHtml(name)}</span>
 </nav>
 
@@ -646,7 +646,7 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
         rel="noopener noreferrer"
       >Ask for Price on WhatsApp</a>
 
-      <a class="button" href="/products/">Browse all products</a>
+      <a class="button" href="/products.html">Browse all products</a>
     </div>
   </div>
 
@@ -670,11 +670,11 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
         rel="noopener noreferrer"
       >WhatsApp पर कीमत पूछें</a>
 
-      <a class="button" href="/products/">सभी उत्पाद देखें</a>
+      <a class="button" href="/products.html">सभी उत्पाद देखें</a>
     </div>
   </div>
 
-  <a class="back-link" href="/products/" data-back-link>
+  <a class="back-link" href="/products.html" data-back-link>
     ← Back to product catalogue
   </a>
 
@@ -787,9 +787,9 @@ function updateSitemap(slugs) {
     );
   }
 
-  if (!urls.includes(`${SITE_URL}/products/`)) {
-    urls.push(`${SITE_URL}/products/`);
-  }
+  // /products/ is a generated copy of products.html, which is the canonical
+  // catalogue URL; keep only the canonical URL in the sitemap.
+  urls = urls.filter(url => url !== `${SITE_URL}/products/`);
 
   for (const slug of slugs) {
     const url = `${SITE_URL}/products/${slug}/`;
