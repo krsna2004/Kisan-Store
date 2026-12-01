@@ -2,8 +2,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = "https://thekisanstore.in";
-
 function readCollection(directory, options = {}) {
   const {
     requirePublished = true,
@@ -20,7 +18,12 @@ function readCollection(directory, options = {}) {
     .filter((file) => file.endsWith(".json"))
     .map((file) => {
       const fullPath = path.join(directory, file);
-      const item = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+      let item;
+      try {
+        item = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+      } catch (error) {
+        throw new Error(`${fullPath} is not valid JSON (${error.message}).`);
+      }
       return { ...item, sourceFile: file };
     })
     .filter((item) => !requirePublished || item.status === "Published")
@@ -40,55 +43,7 @@ function writeIndex(file, data) {
   console.log(`Generated ${file}: ${data.length} entries`);
 }
 
-function escapeXML(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-function generateSitemap(blogs) {
-  const staticPages = [
-    "/",
-    "/products.html",
-    "/trade-partners.html",
-    "/blog.html",
-    "/astawan/",
-    "/media.html",
-    "/updates.html",
-    "/contact.html",
-    "/reviews.html",
-  ];
-
-  const blogUrls = blogs
-    .filter((post) => post.slug)
-    .map((post) =>
-      `/blog-post.html?slug=${encodeURIComponent(post.slug)}`
-    );
-
-  const astawanUrls = readCollection("content/astawan")
-    .filter((post) => post.slug)
-    .map((post) => `/astawan/${post.slug}/`);
-
-  const urls = [...staticPages, ...blogUrls, ...astawanUrls];
-
-  const uniqueUrls = [...new Set(urls)];
-
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...uniqueUrls.map((url) =>
-      `  <url><loc>${escapeXML(SITE_URL + url)}</loc></url>`
-    ),
-    "</urlset>",
-    "",
-  ].join("\n");
-
-  fs.writeFileSync("sitemap.xml", xml, "utf8");
-  console.log(`Generated sitemap.xml: ${uniqueUrls.length} URLs`);
-}
+// sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
 const blogs = readCollection("content/blogs");
 
@@ -106,4 +61,3 @@ writeIndex(
   readCollection("content/media")
 );
 
-generateSitemap(blogs);

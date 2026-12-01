@@ -1,0 +1,794 @@
+{
+  "generatedAt": "2026-12-01T08:30:48.166Z",
+  "tool": "axe-core",
+  "rules": "WCAG 2.0/2.1 A+AA",
+  "viewport": "390x844",
+  "results": [
+    {
+      "path": "/",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".owner-name-location",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 4
+    },
+    {
+      "path": "/products.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 16,
+          "targets": [
+            ".catalog-product-card:nth-child(1) > .product-content > .product-kicker",
+            ".catalog-product-card:nth-child(2) > .product-content > .product-kicker",
+            ".catalog-product-card:nth-child(3) > .product-content > .product-kicker"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "path": "/products/boring-pipes/",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "path": "/trade-partners.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "label[for=\"tpMessage\"] > span:nth-child(2)",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 3
+    },
+    {
+      "path": "/blog.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 27,
+      "incomplete": 2
+    },
+    {
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        },
+        {
+          "id": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "nodes": 9,
+          "targets": [
+            "ul:nth-child(13)",
+            "ul:nth-child(22)",
+            "ul:nth-child(30)"
+          ]
+        }
+      ],
+      "passes": 22,
+      "incomplete": 2
+    },
+    {
+      "path": "/astawan/",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            "a[data-category-link=\"Local News & Updates\"] > small",
+            "a[data-category-link=\"Businesses & Shops\"] > small",
+            "a[data-category-link=\"Development & Infrastructure\"] > small"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 3
+    },
+    {
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 5,
+          "targets": [
+            ".astawan-breadcrumb",
+            "span > span[data-language-content=\"en\"]",
+            ".astawan-post-meta > span:nth-child(1)"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "help": "Links must be distinguishable without relying on color",
+          "nodes": 2,
+          "targets": [
+            ".astawan-breadcrumb > a[data-en=\"Home\"][data-hi=\"होम\"][href=\"/\"]",
+            ".astawan-breadcrumb > a[data-en=\"Astawan\"][data-hi=\"अस्तावन\"][href$=\"astawan/\"]"
+          ]
+        }
+      ],
+      "passes": 22,
+      "incomplete": 2
+    },
+    {
+      "path": "/media.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "path": "/updates.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "path": "/contact.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "path": "/reviews.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": 3
+    },
+    {
+      "path": "/privacy.html",
+      "language": "en",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": 2
+    },
+    {
+      "path": "/",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".owner-name-location",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 4
+    },
+    {
+      "path": "/products.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 16,
+          "targets": [
+            ".catalog-product-card:nth-child(1) > .product-content > .product-kicker",
+            ".catalog-product-card:nth-child(2) > .product-content > .product-kicker",
+            ".catalog-product-card:nth-child(3) > .product-content > .product-kicker"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "path": "/products/boring-pipes/",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "path": "/trade-partners.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "label[for=\"tpMessage\"] > span:nth-child(2)",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 3
+    },
+    {
+      "path": "/blog.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 27,
+      "incomplete": 2
+    },
+    {
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        },
+        {
+          "id": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "nodes": 8,
+          "targets": [
+            "ul:nth-child(14)",
+            "ul:nth-child(23)",
+            "ul:nth-child(31)"
+          ]
+        }
+      ],
+      "passes": 22,
+      "incomplete": 2
+    },
+    {
+      "path": "/astawan/",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            "a[data-category-link=\"Local News & Updates\"] > small",
+            "a[data-category-link=\"Businesses & Shops\"] > small",
+            "a[data-category-link=\"Development & Infrastructure\"] > small"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 28,
+      "incomplete": 3
+    },
+    {
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 5,
+          "targets": [
+            ".astawan-breadcrumb",
+            "span > span[data-language-content=\"hi\"]",
+            ".astawan-post-meta > span:nth-child(1)"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "help": "Links must be distinguishable without relying on color",
+          "nodes": 2,
+          "targets": [
+            ".astawan-breadcrumb > a[data-en=\"Home\"][data-hi=\"होम\"][href=\"/\"]",
+            ".astawan-breadcrumb > a[data-en=\"Astawan\"][data-hi=\"अस्तावन\"][href$=\"astawan/\"]"
+          ]
+        }
+      ],
+      "passes": 22,
+      "incomplete": 2
+    },
+    {
+      "path": "/media.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "path": "/updates.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "path": "/contact.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "path": "/reviews.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": 3
+    },
+    {
+      "path": "/privacy.html",
+      "language": "hi",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"] > .brand-name > .brand-tagline"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            ".header-inner > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]",
+            "#langBtn",
+            ".footer-brand > .brand[aria-label=\"The Kisan Store – home\"][href=\"/\"]"
+          ]
+        }
+      ],
+      "passes": 21,
+      "incomplete": 2
+    }
+  ]
+}

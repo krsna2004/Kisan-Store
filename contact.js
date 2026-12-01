@@ -48,8 +48,8 @@
     } catch (_) {
       showStatus(
         "error",
-        "We could not submit your enquiry. Please call or WhatsApp +91 9667540112.",
-        "आपकी पूछताछ नहीं भेजी जा सकी। कृपया +91 9667540112 पर कॉल या व्हाट्सऐप करें।"
+        "We could not submit your enquiry. Please call or WhatsApp +91 96675 40112.", // kisan:phone-display
+        "आपकी पूछताछ नहीं भेजी जा सकी। कृपया +91 96675 40112 पर कॉल या व्हाट्सऐप करें।" // kisan:phone-display
       );
     } finally {
       button.disabled = false;

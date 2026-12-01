@@ -1,0 +1,592 @@
+{
+  "generatedAt": "2026-12-01T08:50:54.739Z",
+  "site": "https://thekisanstore.in",
+  "count": 36,
+  "urls": [
+    {
+      "path": "/",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "The Kisan Store | Hardware, Sanitary & Pipes Shop in Kumher, Bharatpur",
+      "canonical": "https://thekisanstore.in/",
+      "robots": "index, follow, max-image-preview:large",
+      "description": "Hardware, sanitaryware, plumbing and boring pipes on Kumher–Nadbai Road, Astawan. Serving Kumher, Nadbai & Bharatpur. Open daily 7 AM–7 PM.",
+      "h1Count": 1
+    },
+    {
+      "path": "/admin-reviews.html",
+      "sources": [
+        "page"
+      ],
+      "foundOn": [],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/astawan.html",
+      "sources": [
+        "page"
+      ],
+      "foundOn": [],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/astawan/",
+      "sources": [
+        "generated",
+        "link",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Astawan Village News, Businesses & Local Information | The Kisan Store",
+      "canonical": "https://thekisanstore.in/astawan/",
+      "robots": "index, follow, max-image-preview:large",
+      "description": "Explore useful local information about Astawan, Kumher, Bharatpur: village news, local businesses, community events, development, agriculture and updates.",
+      "h1Count": 1
+    },
+    {
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/astawan/"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Heavy Rain Damages First Mustard Sowing in Astawan, Raising Farmers' Costs",
+      "canonical": "https://thekisanstore.in/astawan/mustard-sowing-delay-astawan-farmers/",
+      "robots": "index, follow, max-image-preview:large",
+      "description": "Heavy rainfall damaged the first mustard sowing in Astawan, forcing most farmers to re-sow in October. Read about rising farming costs, lower yield concerns, and farmers' hopes for the wheat crop.",
+      "h1Count": 1
+    },
+    {
+      "path": "/blog-post.html",
+      "sources": [
+        "page"
+      ],
+      "foundOn": [],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/blog-post.html?slug=choose-right-plumbing-path",
+      "sources": [
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+        "/blog.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "how to choose the right plumbing path | Kisan Hardware & Sanitary Store",
+      "canonical": "http://127.0.0.1:43015/blog-post.html?slug=choose-right-plumbing-path",
+      "robots": "",
+      "description": "Plan your layout early around main wet areas, keep pipe runs short and direct, and ensure easy access for future servicing to build a durable, efficient plumbing system.",
+      "h1Count": 1
+    },
+    {
+      "path": "/blog-post.html?slug=happy-diwali-wishes-the-kisan-store",
+      "sources": [
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/blog.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Happy Diwali 2026 – Warm Wishes from The Kisan Store | Kisan Hardware & Sanitary Store",
+      "canonical": "http://127.0.0.1:43015/blog-post.html?slug=happy-diwali-wishes-the-kisan-store",
+      "robots": "",
+      "description": "The Kisan Store wishes all customers a Happy Diwali 2026! May this festival of lights bring happiness, prosperity and success to you and your family.",
+      "h1Count": 1
+    },
+    {
+      "path": "/blog-post.html?slug=how-to-choose-the-right-pipes",
+      "sources": [
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/blog.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "How to Choose the Right Pipes for Agriculture, Borewell, Plumbing and Construction | Kisan Hardware & Sanitary Store",
+      "canonical": "http://127.0.0.1:43015/blog-post.html?slug=how-to-choose-the-right-pipes",
+      "robots": "",
+      "description": "Learn how to choose the right pipes for agricultural irrigation, borewell systems, plumbing and construction. Explore practical pipe selection tips from The Kisan Store.",
+      "h1Count": 1
+    },
+    {
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "sources": [
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/blog-post.html?slug=choose-right-plumbing-path",
+        "/blog.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "UPVC vs CPVC vs PVC Pipes: Differences, Uses and Which Is Best? | Kisan Hardware & Sanitary Store",
+      "canonical": "http://127.0.0.1:43015/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "robots": "",
+      "description": "Compare UPVC vs CPVC vs PVC pipes, including their differences, uses, advantages, temperature resistance and applications. Find the right pipe for your home.",
+      "h1Count": 1
+    },
+    {
+      "path": "/blog.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Pipe, Plumbing & Hardware Buying Guides | The Kisan Store",
+      "canonical": "https://thekisanstore.in/blog.html",
+      "robots": "",
+      "description": "Practical hardware and plumbing buying tips from Kisan Hardware & Sanitary Store.",
+      "h1Count": 1
+    },
+    {
+      "path": "/contact.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Contact & Directions | The Kisan Store, Astawan, Kumher",
+      "canonical": "https://thekisanstore.in/contact.html",
+      "robots": "",
+      "description": "Contact Kisan Hardware & Sanitary Store in Astawan, Kumher, Bharatpur.",
+      "h1Count": 1
+    },
+    {
+      "path": "/content/astawan-index.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/astawan.js",
+        "/website-search.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/blog-index.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/blog-post.js",
+        "/blog.js",
+        "/home.js",
+        "/website-search.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/brands.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/brands-carousel.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/homepage-promotions.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/homepage-carousel.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/media-index.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/media.js",
+        "/website-search.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/products-index.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/products-catalog.js",
+        "/website-search.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/products.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/home.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/content/updates-index.json",
+      "sources": [
+        "data"
+      ],
+      "foundOn": [
+        "/updates.js",
+        "/website-search.js"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/media.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Gallery | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/media.html",
+      "robots": "",
+      "description": "Photo gallery for Kisan Hardware & Sanitary Store in Astawan, Bharatpur.",
+      "h1Count": 1
+    },
+    {
+      "path": "/privacy.html",
+      "sources": [
+        "link",
+        "page"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/products.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Hardware, Sanitary & Pipes in Kumher, Bharatpur | The Kisan Store",
+      "canonical": "https://thekisanstore.in/products.html",
+      "robots": "",
+      "description": "Explore product categories at Kisan Hardware & Sanitary Store in Astawan, Bharatpur.",
+      "h1Count": 1
+    },
+    {
+      "path": "/products/",
+      "sources": [
+        "generated"
+      ],
+      "foundOn": [],
+      "local": "200",
+      "live": "200"
+    },
+    {
+      "path": "/products/apollo-biroja-rosin/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Apollo Biroja (Rosin) | The Kisan Store",
+      "canonical": "https://thekisanstore.in/products/apollo-biroja-rosin/",
+      "robots": "",
+      "description": "Buy Apollo Biroja (Rosin) 130g. Explore Apollo Biroja in convenient metal tin packaging at The Kisan Store.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/astral-vega-quick-instant-adhesive/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Astral Vega Quick Instant Adhesive | Fast Bonding Glue",
+      "canonical": "https://thekisanstore.in/products/astral-vega-quick-instant-adhesive/",
+      "robots": "",
+      "description": "Buy Astral Vega Quick Instant Adhesive for fast and convenient bonding. Ideal for compatible surfaces, household repairs and DIY applications.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/boring-pipes/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "PVC Boring Pipes | Borewell Pipes – The Kisan Store",
+      "canonical": "https://thekisanstore.in/products/boring-pipes/",
+      "robots": "",
+      "description": "Buy quality PVC boring pipes for borewell installation and underground water supply. Explore durable pipes at The Kisan Store.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/fasteners/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Hardware Fasteners – Nuts, Bolts & Screws | The Kisan Store",
+      "canonical": "https://thekisanstore.in/products/fasteners/",
+      "robots": "",
+      "description": "Quality hardware fasteners, including nuts, bolts, screws and washers for construction, furniture assembly, machinery installation and repairs at The Kisan Store.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/high-pressure-shower/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "High Pressure Shower | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/products/high-pressure-shower/",
+      "robots": "",
+      "description": "Upgrade your bathroom with our premium high-pressure rain shower head. Crafted from durable stainless steel for an luxurious spa-like experience at home.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Laal Ghoda Engine Oil 20W-40 – 1 Litre | Diesel Engine Oil",
+      "canonical": "https://thekisanstore.in/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/",
+      "robots": "",
+      "description": "Buy Laal Ghoda 20W-40 Engine Oil (1 Litre). Multigrade diesel and petrol engine oil offering engine wear protection, rust protection and smooth performance.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/valve/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Valve | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/products/valve/",
+      "robots": "",
+      "description": "High-quality bathroom plumbing valve designed for durability and reliable water flow control. Perfect for residential plumbing needs, ensuring a leak-free and long-lasting performance.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/water-hose-pipes/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Water Hose Pipe – Flexible Garden & Water Pipe | The Kisan Store",
+      "canonical": "https://thekisanstore.in/products/water-hose-pipes/",
+      "robots": "",
+      "description": "Buy flexible and durable water hose pipes at The Kisan Store. Ideal for gardening, agriculture, household cleaning and general water supply applications.",
+      "h1Count": 2
+    },
+    {
+      "path": "/products/water-tank/",
+      "sources": [
+        "generated",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/products.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Water Tank | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/products/water-tank/",
+      "robots": "",
+      "description": "Premium-quality, UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.",
+      "h1Count": 2
+    },
+    {
+      "path": "/reviews.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Customer Reviews | The Kisan Store",
+      "canonical": "https://thekisanstore.in/reviews.html",
+      "robots": "index, follow",
+      "description": "Read customer reviews and ratings for Kisan Hardware & Sanitary Store in Astawan, Kumher, Bharatpur, Rajasthan.",
+      "h1Count": 1
+    },
+    {
+      "path": "/trade-partners.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Trade Partner Programme in Bharatpur | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/trade-partners.html",
+      "robots": "",
+      "description": "Become a Kisan Hardware & Sanitary Store trade partner in Astawan, Bharatpur. Grow your business with trusted hardware, sanitaryware and building material supplies. | अस्तावन, भरतपुर में किसान हार्डवेयर एवं सैनिटरी स्टोर के ट्रेड पार्टनर बनें और भरोसेमंद हार्डवेयर, सैनिटरीवेयर व निर्माण सामग्री के साथ अपना व्यवसाय बढ़ाएं।",
+      "h1Count": 1
+    },
+    {
+      "path": "/updates.html",
+      "sources": [
+        "link",
+        "page",
+        "sitemap"
+      ],
+      "foundOn": [
+        "/",
+        "/astawan.html",
+        "/astawan/",
+        "/astawan/mustard-sowing-delay-astawan-farmers/",
+        "/blog-post.html"
+      ],
+      "local": "200",
+      "live": "200",
+      "title": "Updates | Kisan Hardware & Sanitary Store",
+      "canonical": "https://thekisanstore.in/updates.html",
+      "robots": "",
+      "description": "Opening hours and announcements from Kisan Hardware & Sanitary Store.",
+      "h1Count": 1
+    }
+  ]
+}

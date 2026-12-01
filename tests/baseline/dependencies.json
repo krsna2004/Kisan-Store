@@ -1,0 +1,1130 @@
+{
+  "generatedAt": "2026-12-01T08:50:58.811Z",
+  "files": [
+    {
+      "file": "assets/brands/astral-pipes.png",
+      "sizeKB": 23.5,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/castrol.png",
+      "sizeKB": 33,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/fevicol.png",
+      "sizeKB": 30.6,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/flowin.png",
+      "sizeKB": 19.7,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/hp.png",
+      "sizeKB": 23.5,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/pidilite.png",
+      "sizeKB": 14,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/tafe.png",
+      "sizeKB": 7.4,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/brands/tirupati.png",
+      "sizeKB": 46.2,
+      "status": "in use",
+      "referencedBy": [
+        "generated-data"
+      ],
+      "examples": [
+        "content/brands.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/homepage-promotions/slides/1000089544.webp",
+      "sizeKB": 59.3,
+      "status": "no references found",
+      "referencedBy": [],
+      "examples": [],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000057271.jpg",
+      "sizeKB": 23.6,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data"
+      ],
+      "examples": [
+        "content/blog-index.json",
+        "content/blogs/how-to-choose-the-right-plumbing-path.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000088145.png",
+      "sizeKB": 2075.3,
+      "status": "no references found",
+      "referencedBy": [],
+      "examples": [],
+      "siblings": [
+        "1000088145.webp"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000088145.webp",
+      "sizeKB": 107.4,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "documentation",
+        "generated-data"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "content/media/owner-with-scooty.json",
+        "content/media-index.json"
+      ],
+      "siblings": [
+        "1000088145.png"
+      ],
+      "added": "2026-12-01 Serve optimised images for the hero portrait, product photos and gallery"
+    },
+    {
+      "file": "assets/images/1000088404.jpg",
+      "sizeKB": 89,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/valve/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000088558.jpg",
+      "sizeKB": 68.8,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/high-pressure-shower/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000088830.webp",
+      "sizeKB": 222.3,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data"
+      ],
+      "examples": [
+        "content/blog-index.json",
+        "content/blogs/how-to-choose-the-right-pipes-for-agriculture-borewell-plumbing-and-construction.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000089544.webp",
+      "sizeKB": 59.3,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data"
+      ],
+      "examples": [
+        "content/blog-index.json",
+        "content/blogs/happy-diwali-2026-warm-wishes-from-the-kisan-store.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000089662.webp",
+      "sizeKB": 159.9,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data"
+      ],
+      "examples": [
+        "content/blog-index.json",
+        "content/blogs/upvc-vs-cpvc-vs-pvc-pipes-differences-uses-and-which-is-best.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000089802.jpg",
+      "sizeKB": 109.8,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "documentation",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json"
+      ],
+      "siblings": [
+        "1000089802.png"
+      ],
+      "added": "2026-12-01 Serve optimised images for the hero portrait, product photos and gallery"
+    },
+    {
+      "file": "assets/images/1000089802.png",
+      "sizeKB": 1683.2,
+      "status": "no references found",
+      "referencedBy": [],
+      "examples": [],
+      "siblings": [
+        "1000089802.jpg"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000090065.jpg",
+      "sizeKB": 174.6,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "documentation",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json"
+      ],
+      "siblings": [
+        "1000090065.png"
+      ],
+      "added": "2026-12-01 Serve optimised images for the hero portrait, product photos and gallery"
+    },
+    {
+      "file": "assets/images/1000090065.png",
+      "sizeKB": 2096.9,
+      "status": "no references found",
+      "referencedBy": [],
+      "examples": [],
+      "siblings": [
+        "1000090065.jpg"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000090118.webp",
+      "sizeKB": 26.9,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/astral-vega-quick-instant-adhesive/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000090191.jpg",
+      "sizeKB": 151.6,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "documentation",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json"
+      ],
+      "siblings": [
+        "1000090191.png"
+      ],
+      "added": "2026-12-01 Serve optimised images for the hero portrait, product photos and gallery"
+    },
+    {
+      "file": "assets/images/1000090191.png",
+      "sizeKB": 2080.3,
+      "status": "no references found",
+      "referencedBy": [],
+      "examples": [],
+      "siblings": [
+        "1000090191.jpg"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000090399.webp",
+      "sizeKB": 47.3,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/apollo-biroja-rosin/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/1000090537.webp",
+      "sizeKB": 226.8,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "documentation",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html",
+        "content/astawan/mustard-sowing-delayed-in-astawan-after-heavy-rain-farmers-face-higher-costs-and-lower-yield-concerns.json",
+        "content/astawan-index.json"
+      ],
+      "siblings": [],
+      "added": "2026-11-12 Create assets/images/1000090537.webp (via Pages CMS)"
+    },
+    {
+      "file": "assets/images/home-hardware-fasteners.jpg",
+      "sizeKB": 53.7,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/fasteners/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/home-water-tank.jpg",
+      "sizeKB": 175,
+      "status": "in use",
+      "referencedBy": [
+        "cms-content",
+        "generated-data",
+        "generated-page"
+      ],
+      "examples": [
+        "content/product-pages/page-1.json",
+        "content/products-index.json",
+        "content/products.json",
+        "products/water-tank/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/share-home.jpg",
+      "sizeKB": 194.8,
+      "status": "in use",
+      "referencedBy": [
+        "generated-page",
+        "page"
+      ],
+      "examples": [
+        "blog.html",
+        "contact.html",
+        "index.html",
+        "media.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "assets/images/share-partners.jpg",
+      "sizeKB": 227.8,
+      "status": "in use",
+      "referencedBy": [
+        "page"
+      ],
+      "examples": [
+        "trade-partners.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "astawan.css",
+      "sizeKB": 7,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "generated-page",
+        "page",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html"
+      ],
+      "siblings": [
+        "astawan.html",
+        "astawan.js"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "astawan.js",
+      "sizeKB": 6.2,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "generated-page",
+        "page",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan.html"
+      ],
+      "siblings": [
+        "astawan.css",
+        "astawan.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "blog-post.js",
+      "sizeKB": 5.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "blog-post.html"
+      ],
+      "siblings": [
+        "blog-post.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "blog.css",
+      "sizeKB": 2.4,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "blog-post.html",
+        "blog.html",
+        "style.css"
+      ],
+      "siblings": [
+        "blog.html",
+        "blog.js"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "blog.js",
+      "sizeKB": 6.5,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "blog.html"
+      ],
+      "siblings": [
+        "blog.css",
+        "blog.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "brands-carousel.js",
+      "sizeKB": 3.5,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "contact.css",
+      "sizeKB": 2.7,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "contact.html",
+        "style.css"
+      ],
+      "siblings": [
+        "contact.html",
+        "contact.js"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "contact.js",
+      "sizeKB": 2.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "contact.html"
+      ],
+      "siblings": [
+        "contact.css",
+        "contact.html"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "content/astawan-index.json",
+      "sizeKB": 20.5,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "astawan.js",
+        "scripts/build-astawan-pages.mjs",
+        "website-search.js"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Build content indexes and product pages"
+    },
+    {
+      "file": "content/blog-index.json",
+      "sizeKB": 93.1,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "CODEBASE_AUDIT_REPORT.md",
+        "blog-post.js",
+        "blog.js"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "content/brands.json",
+      "sizeKB": 0.5,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "brands-carousel.js",
+        "scripts/build-brands-index.mjs"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "content/media-index.json",
+      "sizeKB": 0.3,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "media.js",
+        "scripts/build-blog-index.mjs",
+        "website-search.js"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "content/product-pages/page-1.json",
+      "sizeKB": 37,
+      "status": "referenced only by documentation",
+      "referencedBy": [
+        "documentation"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "content/products-index.json",
+      "sizeKB": 36,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "products-catalog.js",
+        "scripts/build-product-catalog.mjs",
+        "website-search.js"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "content/updates-index.json",
+      "sizeKB": 0,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "site-code",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "scripts/build-blog-index.mjs",
+        "updates.js",
+        "website-search.js"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "customer-popup.css",
+      "sizeKB": 3.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "reviews.html"
+      ],
+      "siblings": [
+        "customer-popup.js"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "customer-popup.js",
+      "sizeKB": 6.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "customer-popup.css",
+        "index.html",
+        "reviews.html"
+      ],
+      "siblings": [
+        "customer-popup.css"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "favicon.png",
+      "sizeKB": 20.1,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "generated-page",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html",
+        "astawan.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "home.css",
+      "sizeKB": 12.2,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "style.css"
+      ],
+      "siblings": [
+        "home.js"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "home.js",
+      "sizeKB": 9.2,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html"
+      ],
+      "siblings": [
+        "home.css"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "homepage-carousel.js",
+      "sizeKB": 7.6,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "media.js",
+      "sizeKB": 11.5,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "media.html"
+      ],
+      "siblings": [
+        "media.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "owner.png",
+      "sizeKB": 741,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "trade-partners.html"
+      ],
+      "siblings": [
+        "owner.webp"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "owner.webp",
+      "sizeKB": 69.9,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "trade-partners.html"
+      ],
+      "siblings": [
+        "owner.png"
+      ],
+      "added": "2026-12-01 Serve optimised images for the hero portrait, product photos and gallery"
+    },
+    {
+      "file": "products-catalog.js",
+      "sizeKB": 11.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "generated-page",
+        "page",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "CODEBASE_AUDIT_REPORT.md",
+        "products/index.html",
+        "products.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "reviews-page.js",
+      "sizeKB": 16.5,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "reviews.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "reviews.css",
+      "sizeKB": 16.3,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "reviews.html",
+        "style.css"
+      ],
+      "siblings": [
+        "reviews.html",
+        "reviews.js"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "reviews.js",
+      "sizeKB": 7.6,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html"
+      ],
+      "siblings": [
+        "reviews.css",
+        "reviews.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "script.js",
+      "sizeKB": 10,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "generated-page",
+        "page",
+        "workflow"
+      ],
+      "examples": [
+        ".github/workflows/build-blog-index.yml",
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "style.css",
+      "sizeKB": 47.8,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "generated-page",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html",
+        "astawan.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "supabase-config.js",
+      "sizeKB": 0.1,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "admin-reviews.html",
+        "index.html",
+        "reviews.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "trade-partners.css",
+      "sizeKB": 13.2,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page",
+        "site-code"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "style.css",
+        "trade-partners.html"
+      ],
+      "siblings": [
+        "trade-partners.html",
+        "trade-partners.js"
+      ],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "trade-partners.js",
+      "sizeKB": 3.4,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "trade-partners.html"
+      ],
+      "siblings": [
+        "trade-partners.css",
+        "trade-partners.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "turnstile-loader.js",
+      "sizeKB": 2,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "index.html",
+        "reviews.html"
+      ],
+      "siblings": [],
+      "added": "2026-12-01 Rebuild responsive navigation and consolidate site CSS/JS"
+    },
+    {
+      "file": "updates.js",
+      "sizeKB": 3.9,
+      "status": "in use",
+      "referencedBy": [
+        "documentation",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "updates.html"
+      ],
+      "siblings": [
+        "updates.html"
+      ],
+      "added": "2026-11-11 Add Astawan local information hub"
+    },
+    {
+      "file": "website-search.js",
+      "sizeKB": 14,
+      "status": "in use",
+      "referencedBy": [
+        "build-script",
+        "documentation",
+        "generated-page",
+        "page"
+      ],
+      "examples": [
+        "CODEBASE_AUDIT_REPORT.md",
+        "astawan/index.html",
+        "astawan/mustard-sowing-delay-astawan-farmers/index.html",
+        "astawan.html"
+      ],
+      "siblings": [],
+      "added": "2026-11-11 Add Astawan local information hub"
+    }
+  ],
+  "missingReferences": [
+    {
+      "reference": "content/settings.json",
+      "in": ".pages.yml"
+    }
+  ],
+  "duplicates": [
+    [
+      "assets/homepage-promotions/slides/1000089544.webp",
+      "assets/images/1000089544.webp"
+    ]
+  ]
+}

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { readProducts } from "./lib/content.mjs";
 
 const ROOT = process.cwd();
 
@@ -42,14 +43,8 @@ function getSlug(product) {
 async function main() {
   console.log("Building product catalogue...");
 
-  const raw = await fs.readFile(SOURCE_FILE, "utf8");
-  const products = JSON.parse(raw);
-
-  if (!Array.isArray(products)) {
-    throw new Error(
-      "content/products.json must contain a JSON array."
-    );
-  }
+  // An empty file (Pages CMS writes one when every product is removed) means no products.
+  const products = readProducts(SOURCE_FILE);
 
   const validProducts = products.filter(
     product =>

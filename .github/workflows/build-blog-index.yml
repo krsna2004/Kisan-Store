@@ -1,83 +1,67 @@
 name: Build Content Indexes, Product Pages and Sitemap
 
+# Builds the generated pages and data files after every content or code change
+# and commits them back to the same branch. GitHub Pages deploys from "main"
+# only; runs on other branches never deploy anything.
+
 on:
   push:
     branches:
       - main
+      - cms-seo-restructure
     paths:
-      - "content/blogs/**"
-      - "content/astawan/**"
-      - "astawan.html"
-      - "astawan.js"
-      - "astawan.css"
-      - "scripts/build-astawan-pages.mjs"
-      - "script.js"
-      - "content/updates/**"
-      - "content/media/**"
-      - "content/products.json"
-      - "products.html"
-      - "products-catalog.js"
-      - "scripts/build-blog-index.mjs"
-      - "scripts/build-product-catalog.mjs"
-      - "scripts/build-product-pages.mjs"
-      - "scripts/site-layout.mjs"
-      - ".github/workflows/build-blog-index.yml"
-      - "assets/brands/**"
-      - "scripts/build-brands-index.mjs"
+      - "content/**"
+      - "assets/**"
+      - "scripts/**"
+      - "*.html"
+      - "*.js"
+      - "*.css"
+      - ".pages.yml"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
 
+  # Manual run (Actions tab, and later a "Rebuild website" button in Pages CMS).
   workflow_dispatch:
+
+  # Daily rebuild so expired store updates disappear even when nothing is edited.
+  # Scheduled runs only happen on the default branch (main). 00:41 UTC = 06:11 IST.
+  schedule:
+    - cron: "41 0 * * *"
 
 permissions:
   contents: write
 
+# One build per branch at a time. A build that starts while another is running
+# waits in the queue instead of cancelling it. If several builds are waiting,
+# GitHub keeps only the newest one; that is safe because every build rebuilds
+# from the latest commit on the branch (see scripts/ci/commit-generated.sh).
+concurrency:
+  group: build-content-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-content:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
+      # The default GITHUB_TOKEN is used for the push. Pushes made with it do not
+      # start new workflow runs, so the bot's own commit cannot cause a loop.
+      # Do not replace it with a personal access token or deploy key.
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Generate blog, update and media indexes
-        run: node scripts/build-blog-index.mjs
+      - name: Check workflow safety
+        run: node scripts/ci/check-workflow.mjs .github/workflows/build-blog-index.yml
 
-      - name: Generate paginated product catalogue data
-        run: node scripts/build-product-catalog.mjs
-
-      - name: Generate product pages and update sitemap
-        run: node scripts/build-product-pages.mjs
-
-      - name: Generate Astawan local pages
-        run: node scripts/build-astawan-pages.mjs
-
-      - name: Generate brand index
-        run: node scripts/build-brands-index.mjs
-
-      - name: Commit generated files
-        run: |
-          git add -f content/astawan-index.json
-          git add -f astawan/
-          git add -f content/blog-index.json
-          git add -f content/updates-index.json
-          git add -f content/media-index.json
-          git add -f content/products-index.json
-          git add -f content/brands.json
-          git add -f content/product-pages/
-          git add -f sitemap.xml
-          git add -f products/
-
-          if git diff --cached --quiet; then
-            echo "No generated changes to commit."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git commit -m "Build content indexes and product pages"
-          git push
+      - name: Build and commit generated files
+        run: bash scripts/ci/commit-generated.sh "${{ github.ref_name }}"

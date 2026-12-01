@@ -1,0 +1,325 @@
+// Content checks that run before every build.
+//
+// Messages are written for the person editing in Pages CMS, e.g.
+//   SEO WARNING: Product "Water Tank" is missing its SEO title.
+//
+// Levels:
+//   ERROR       - something will be missing or broken on the website
+//   WARNING     - works today, but likely to cause a problem later
+//   SEO WARNING - missing or weak search/social information
+//   STALE PAGE  - a generated page whose source entry is gone or unpublished.
+//                 Reported only; this script never deletes anything.
+//   NOTE        - information, no action needed
+//
+// Phase 1 runs in warn-only mode: the build continues whatever is found.
+// `--strict` makes ERRORs fail the run (planned for a later phase).
+//
+// Usage: node scripts/validate-content.mjs [--strict] [--json report.json]
+import fs from "node:fs";
+import path from "node:path";
+import {
+  SLUG_PATTERN, readJsonFile, readProducts, namedProducts, productSlug,
+  readCollection, publishedBlogs, publishedAstawan
+} from "./lib/content.mjs";
+import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
+import { PAGES, SCRIPTS } from "./apply-settings.mjs";
+import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
+
+const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
+const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
+const hasExtraSpaces = value => typeof value === "string" && value !== value.trim();
+
+export function validate() {
+  const issues = [];
+  const add = (level, message) => issues.push({ level, message });
+  const stale = [];
+
+  // ---------------------------------------------------------------- products
+  // Since Phase 3 products are edited one file each (content/products/), with
+  // categories and brands as separate lists. Before the migration they were one
+  // list in content/products.json.
+  let products = [];            // what will be published, in content/products.json shape
+  let productChecks = [];       // every product entry, drafts included
+  if (catalogueExists()) {
+    try {
+      const catalogue = resolveCatalogue();
+      for (const problem of catalogue.problems) add("ERROR", `${problem} The build stops until it is fixed.`);
+      products = catalogue.products;
+      productChecks = catalogue.entries.map(e => ({ ...e, _published: isPublished(e) }));
+      const drafts = productChecks.filter(e => !e._published).length;
+      if (drafts) add("NOTE", `${drafts} product(s) not published (draft).`);
+      const usedCategories = new Set(catalogue.entries.filter(isPublished).map(e => String(e.category || "").trim()));
+      for (const c of catalogue.categories) {
+        if (!usedCategories.has(String(c.slug || "").trim())) add("NOTE", `Category "${c.name}" has no published products, so it does not appear in the catalogue filter.`);
+      }
+      const usedLogos = new Set();
+      for (const b of catalogue.brands) {
+        if (b.logo) {
+          usedLogos.add(path.basename(String(b.logo)));
+          if (isLocalAsset(b.logo) && !assetExists(b.logo)) add("ERROR", `Brand "${b.name}" uses a logo that does not exist: ${b.logo}`);
+        } else if (b.show_in_carousel === true) {
+          add("WARNING", `Brand "${b.name}" is set to show in the homepage brand carousel but has no logo, so it is not shown.`);
+        }
+        if (hasExtraSpaces(b.name)) add("WARNING", `Brand "${b.name}" has extra spaces at the start or end of its name.`);
+      }
+      if (fs.existsSync("assets/brands")) {
+        for (const file of fs.readdirSync("assets/brands")) {
+          if (/\.(png|jpe?g|webp|svg)$/i.test(file) && !usedLogos.has(file)) add("WARNING", `The logo file assets/brands/${file} is not used by any brand, so it is not shown in the brand carousel. Add a brand in Pages CMS and choose this logo.`);
+        }
+      }
+    } catch (error) {
+      add("ERROR", error.message);
+    }
+  } else {
+    try {
+      const raw = fs.existsSync("content/products.json") ? fs.readFileSync("content/products.json", "utf8") : null;
+      if (raw !== null && !raw.trim()) add("NOTE", "content/products.json is empty, so the website shows no products.");
+      products = readProducts();
+      productChecks = products.map(p => ({ ...p, _published: true }));
+    } catch (error) {
+      add("ERROR", error.message);
+    }
+  }
+  const slugOwners = new Map();
+  productChecks.forEach((product, index) => {
+    const name = String(product?.name || "").trim();
+    const label = name ? `Product "${name}"` : `Product #${index + 1}`;
+    if (!name) {
+      add("ERROR", `${label} has no name, so no page is created for it.`);
+      return;
+    }
+    if (!product._published) return;
+    const slug = productSlug(product);
+    if (!String(product.slug || "").trim()) {
+      add("WARNING", `${label} has no URL slug. Its address (/products/${slug}/) comes from the name and would change if the name is edited.`);
+    } else if (!SLUG_PATTERN.test(String(product.slug).trim())) {
+      add("WARNING", `${label} has an invalid URL slug "${product.slug}". The address /products/${slug}/ is used instead.`);
+    }
+    if (!catalogueExists()) {
+      if (slugOwners.has(slug)) add("ERROR", `${label} has the same URL (/products/${slug}/) as product "${slugOwners.get(slug)}". The build stops until one of them is changed.`);
+      else slugOwners.set(slug, name);
+    }
+
+    if (!product.image) add("WARNING", `${label} has no image.`);
+    else if (isLocalAsset(product.image) && !assetExists(product.image)) add("ERROR", `${label} uses an image that does not exist: ${product.image}`);
+    if (product.image && !String(product.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
+    if (!String(product.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
+    if (!String(product.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
+    if (!String(product.category || "").trim()) add("WARNING", `${label} has no category, so it only appears under "All" in the catalogue.`);
+    for (const field of ["name", "brand", "category", "slug"]) {
+      if (hasExtraSpaces(product[field])) add("WARNING", `${label} has extra spaces at the start or end of its ${field} ("${product[field]}").`);
+    }
+  });
+
+  // ---------------------------------------------------------------- articles
+  const collections = [
+    { dir: "content/blogs", kind: "Blog article", strictSlug: false },
+    { dir: "content/astawan", kind: "Astawan article", strictSlug: true }
+  ];
+  for (const { dir, kind, strictSlug } of collections) {
+    let all = [];
+    try {
+      all = readCollection(dir, { requirePublished: false });
+    } catch (error) {
+      add("ERROR", error.message);
+      continue;
+    }
+    const drafts = all.filter(item => item.status !== "Published");
+    if (drafts.length) add("NOTE", `${drafts.length} ${kind.toLowerCase()}(s) not published (draft).`);
+    const seen = new Map();
+    for (const item of all) {
+      const label = `${kind} "${String(item.title || item.sourceFile).trim()}"`;
+      if (!["Published", "Draft"].includes(item.status)) add("WARNING", `${label} has no publication status, so it is treated as a draft.`);
+      if (item.status !== "Published") continue;
+      if (!String(item.title || "").trim()) add("ERROR", `${kind} file ${item.sourceFile} is published but has no title.`);
+      const slug = String(item.slug || "").trim();
+      if (!slug) add("ERROR", `${label} is published but has no URL slug, so it does not appear on the website.`);
+      else if (!SLUG_PATTERN.test(slug)) add(strictSlug ? "ERROR" : "WARNING", `${label} has an invalid URL slug "${item.slug}". Use lowercase letters, numbers and hyphens only.${strictSlug ? " The build stops until it is fixed." : ""}`);
+      if (slug && seen.has(slug)) add("ERROR", `${label} has the same URL slug "${slug}" as ${kind.toLowerCase()} "${seen.get(slug)}".`);
+      else if (slug) seen.set(slug, String(item.title || "").trim());
+      if (!item.date) add("WARNING", `${label} has no publication date.`);
+      if (!String(item.content || "").trim()) add("WARNING", `${label} has no article content.`);
+      if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses a cover image that does not exist: ${item.image}`);
+      if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its cover image description (alt text).`);
+      if (!String(item.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
+      if (!String(item.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
+      if (String(item.title_hi || "").trim() && !String(item.content_hi || "").trim()) add("WARNING", `${label} has a Hindi title but no Hindi article content.`);
+      if (hasExtraSpaces(item.author)) add("WARNING", `${label} has extra spaces in the author name ("${item.author}").`);
+    }
+  }
+
+  // ---------------------------------------------------------------- updates and gallery
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const item of readCollection("content/updates", { requirePublished: false })) {
+      if (item.status !== "Published") continue;
+      const label = `Store update "${String(item.title || item.sourceFile).trim()}"`;
+      if (item.expiry_date && item.date && item.expiry_date < item.date) add("WARNING", `${label} expires (${item.expiry_date}) before its publication date (${item.date}), so it is never shown.`);
+      else if (item.expiry_date && item.expiry_date < today) add("NOTE", `${label} expired on ${item.expiry_date} and is no longer shown.`);
+    }
+    for (const item of readCollection("content/media", { requirePublished: false })) {
+      if (item.status !== "Published") continue;
+      const label = `Gallery item "${String(item.title || item.sourceFile).trim()}"`;
+      if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses an image that does not exist: ${item.image}`);
+      if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
+    }
+  } catch (error) {
+    add("ERROR", error.message);
+  }
+
+  // ---------------------------------------------------------------- homepage carousel
+  try {
+    const slides = readJsonFile("content/homepage-promotions.json", { emptyValue: [] });
+    if (!Array.isArray(slides)) add("ERROR", "content/homepage-promotions.json must contain a list of slides.");
+    else if (!slides.length) add("NOTE", "The homepage carousel has no slides.");
+    else for (const slide of slides) {
+      for (const field of ["image", "video_file"]) {
+        if (slide?.[field] && isLocalAsset(slide[field]) && !assetExists(slide[field])) add("ERROR", `Homepage slide "${slide.title || "untitled"}" uses a file that does not exist: ${slide[field]}`);
+      }
+    }
+  } catch (error) {
+    add("ERROR", error.message);
+  }
+
+  // ---------------------------------------------------------------- business settings
+  let settings = null;
+  try {
+    const business = readJsonFile(BUSINESS_FILE), seo = readJsonFile(SEO_FILE);
+    const problems = settingsProblems(business, seo);
+    for (const p of problems) add("ERROR", `${p} The build stops until it is fixed.`);
+    if (!problems.length) settings = deriveSettings(business, seo);
+    if (!String(business.latitude || "").trim()) add("NOTE", "Business Information: map coordinates (latitude/longitude) are not set. Add them only from the verified Google Business Profile.");
+  } catch (error) {
+    add("ERROR", error.message);
+  }
+  if (settings) {
+    // Contact details written directly in page text do not follow the settings.
+    // Report any that no longer match, so they can be updated by hand.
+    const national = settings.phone.e164.replace(/^\+91/, "");
+    const waNational = settings.whatsapp.digits.replace(/^91/, "");
+    const sources = [...Object.keys(PAGES), ...SCRIPTS].filter(f => fs.existsSync(f));
+    for (const file of sources) {
+      const text = fs.readFileSync(file, "utf8").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+      const seen = new Set();
+      const report = (kind, value, expected) => {
+        const key = kind + value;
+        if (seen.has(key)) return;
+        seen.add(key);
+        add("WARNING", `${file} contains the ${kind} "${value}", which is not the ${kind} in Business Information (${expected}). Update the page text by hand.`);
+      };
+      for (const m of text.matchAll(/(?:\+?91[\s-]?)?\b([6-9]\d{4})\s?(\d{5})\b/g)) {
+        const number = m[1] + m[2];
+        if (number !== national && number !== waNational) report("phone number", m[0].trim(), settings.phone.display);
+      }
+      for (const m of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+        if (settings.email && m[0] !== settings.email && !/^(noreply|41898282)/.test(m[0])) report("email address", m[0], settings.email);
+      }
+      for (const m of text.matchAll(/https:\/\/maps\.app\.goo\.gl\/[\w-]+/g)) {
+        if (settings.mapUrl && m[0] !== settings.mapUrl) report("Google Maps link", m[0], settings.mapUrl);
+      }
+      for (const m of text.matchAll(/(?:Rajasthan|राजस्थान)\s+(\d{6})/g)) {
+        if (m[1] !== settings.postalCode) report("PIN code", m[1], settings.postalCode);
+      }
+      if (file.endsWith(".html")) {
+        // Contact links in the page body should be marked so the build keeps them up to date.
+        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>/g, "");
+        for (const tag of body.match(/<a\b[^>]*\shref="(?:tel:|https:\/\/wa\.me\/|mailto:|https:\/\/maps\.app\.goo\.gl\/)[^"]*"[^>]*>/g) || []) {
+          if (!/data-kisan-href=/.test(tag)) add("WARNING", `${file} has a contact link that is not connected to Business Information, so it will not change when the settings change: ${tag.slice(0, 120)}`);
+        }
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- CMS configuration
+  if (fs.existsSync(".pages.yml")) {
+    for (const [, p] of fs.readFileSync(".pages.yml", "utf8").matchAll(/^\s+path:\s*["']?([^"'\s#]+)["']?\s*$/gm)) {
+      // Only content entries use repository paths with a folder; image/media "path" options are bare names.
+      if (!p.includes("/")) continue;
+      if (!fs.existsSync(p)) add("WARNING", `The Pages CMS entry for "${p}" points to a file or folder that does not exist.`);
+    }
+    // Pages CMS reads an empty file as an empty object. A "list: true" file must
+    // contain a JSON list, or Pages CMS cannot open it ("Something went wrong").
+    for (const { label, path: file } of cmsListFiles(fs.readFileSync(".pages.yml", "utf8"))) {
+      if (!fs.existsSync(file)) continue;
+      const raw = fs.readFileSync(file, "utf8");
+      if (!raw.trim()) {
+        add("ERROR", `${file} is empty, so Pages CMS cannot open "${label}" (it shows "Something went wrong"). It must contain [] when there are no items. Fix it in GitHub: edit the file so it contains only [] and commit.`);
+        continue;
+      }
+      try {
+        if (!Array.isArray(JSON.parse(raw))) add("ERROR", `${file} must contain a list ([...]) for Pages CMS "${label}".`);
+      } catch { /* invalid JSON is reported where the file is read */ }
+    }
+  }
+
+  // ---------------------------------------------------------------- stale generated pages
+  const expected = {
+    products: new Set(namedProducts(products).map(productSlug)),
+    astawan: (() => { try { return new Set(publishedAstawan().map(p => p.slug)); } catch { return null; } })()
+  };
+  for (const [dir, slugs] of Object.entries(expected)) {
+    if (!slugs || !fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || slugs.has(entry.name)) continue;
+      const page = `/${dir}/${entry.name}/`;
+      stale.push(page);
+      add("STALE PAGE", `${page} is still on the website, but its ${dir === "products" ? "product" : "article"} no longer exists or is not published. It is not in the sitemap. Delete it only after approval.`);
+    }
+  }
+
+  return { issues, stale, counts: {
+    products: namedProducts(products).length,
+    blogsPublished: (() => { try { return publishedBlogs().length; } catch { return 0; } })(),
+    astawanPublished: expected.astawan ? expected.astawan.size : 0
+  } };
+}
+
+/** Pages CMS entries that are a single file holding a list (type: file, list: true). */
+export function cmsListFiles(yml) {
+  const blocks = yml.split(/\n(?=  - name: )/).filter(b => /^  - name: /.test(b));
+  return blocks
+    .filter(b => /^    type: file\s*$/m.test(b) && /^    list: true\s*$/m.test(b))
+    .map(b => ({
+      label: ((b.match(/^    label: (.+)$/m) || [])[1] || (b.match(/^  - name: (.+)$/m) || [])[1] || "").trim(),
+      path: ((b.match(/^    path: ["']?([^"'\s#]+)/m) || [])[1] || "").trim()
+    }))
+    .filter(x => x.path);
+}
+
+const ORDER = ["ERROR", "STALE PAGE", "WARNING", "SEO WARNING", "NOTE"];
+
+export function summaryMarkdown({ issues, counts }) {
+  const count = level => issues.filter(i => i.level === level).length;
+  const lines = [
+    "## Content check",
+    "",
+    `Products: **${counts.products}** · Published blog articles: **${counts.blogsPublished}** · Published Astawan articles: **${counts.astawanPublished}**`,
+    "",
+    "| Errors | Stale pages | Warnings | SEO warnings | Notes |",
+    "|---:|---:|---:|---:|---:|",
+    `| ${count("ERROR")} | ${count("STALE PAGE")} | ${count("WARNING")} | ${count("SEO WARNING")} | ${count("NOTE")} |`,
+    ""
+  ];
+  for (const level of ORDER) {
+    const list = issues.filter(i => i.level === level);
+    if (!list.length) continue;
+    lines.push(`<details${level === "ERROR" || level === "STALE PAGE" ? " open" : ""}><summary><strong>${level}</strong> (${list.length})</summary>`, "");
+    for (const i of list) lines.push(`- ${i.message.replace(/\|/g, "\\|")}`);
+    lines.push("", "</details>", "");
+  }
+  return lines.join("\n");
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const args = process.argv.slice(2);
+  const result = validate();
+  const sorted = [...result.issues].sort((a, b) => ORDER.indexOf(a.level) - ORDER.indexOf(b.level));
+  for (const i of sorted) console.log(`${i.level}: ${i.message}`);
+  const errors = result.issues.filter(i => i.level === "ERROR").length;
+  console.log(`\nContent check: ${errors} error(s), ${result.stale.length} stale page(s), ` +
+    `${result.issues.filter(i => i.level.endsWith("WARNING")).length} warning(s).` +
+    (args.includes("--strict") ? "" : " (warn-only mode: the build continues)"));
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(result) + "\n");
+  if (args.includes("--json")) fs.writeFileSync(args[args.indexOf("--json") + 1], JSON.stringify(result, null, 2) + "\n");
+  if (args.includes("--strict") && errors) process.exitCode = 1;
+}

@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
+import { loadSettings } from "./lib/settings.mjs";
 
-const SITE_URL = "https://thekisanstore.in";
+// Store name and website address come from the business settings.
+const SETTINGS = loadSettings();
+const SITE_URL = SETTINGS.siteUrl;
 const SOURCE_DIR = "content/astawan";
 const INDEX_FILE = "content/astawan-index.json";
 const LANDING_TEMPLATE = "astawan.html";
@@ -41,7 +44,9 @@ function markdownToHtml(markdown = "") {
 function readArticles() {
   if (!fs.existsSync(SOURCE_DIR)) fs.mkdirSync(SOURCE_DIR,{recursive:true});
   return fs.readdirSync(SOURCE_DIR).filter(name => name.endsWith(".json")).map(name => {
-    const item = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR,name),"utf8"));
+    let item;
+    try { item = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR,name),"utf8")); }
+    catch (error) { throw new Error(path.join(SOURCE_DIR,name) + " is not valid JSON (" + error.message + ")."); }
     return {...item, sourceFile:name};
   }).filter(item => item.status === "Published" && item.slug && item.title)
     .sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
@@ -57,13 +62,13 @@ function buildArticlePage(post, header, footer) {
   const descriptionHi = post.description_hi || post.description || "";
   const image = post.image ? '<img class="astawan-post-cover" src="/' + escapeHtml(String(post.image).replace(/^\//,"")) + '" alt="' + escapeHtml(post.image_alt || post.title) + '" loading="eager">' : "";
   const tags = Array.isArray(post.tags) ? post.tags : String(post.tags || "").split(",").map(x=>x.trim()).filter(Boolean);
-  const schema = {"@context":"https://schema.org","@type":"Article","headline":post.title,"description":description,"datePublished":post.date || undefined,"dateModified":post.updated_date || post.date || undefined,"author":{"@type":"Person","name":post.author || "The Kisan Store"},"publisher":{"@type":"Organization","name":"The Kisan Store","url":SITE_URL},"mainEntityOfPage":canonical,"image":post.image ? [SITE_URL + "/" + String(post.image).replace(/^\//,"")] : undefined,"keywords":tags.join(", ")};
+  const schema = {"@context":"https://schema.org","@type":"Article","headline":post.title,"description":description,"datePublished":post.date || undefined,"dateModified":post.updated_date || post.date || undefined,"author":{"@type":"Person","name":post.author || SETTINGS.name},"publisher":{"@type":"Organization","@id":SITE_URL + "/#store","name":SETTINGS.name,"url":SITE_URL + "/"},"mainEntityOfPage":canonical,"image":post.image ? [SITE_URL + "/" + String(post.image).replace(/^\//,"")] : undefined,"keywords":tags.join(", ")};
   Object.keys(schema).forEach(key=>schema[key]===undefined && delete schema[key]);
   const related = "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b91c1c">
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${canonical}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="The Kisan Store"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}">${post.image ? '<meta property="og:image" content="'+escapeHtml(SITE_URL+'/'+String(post.image).replace(/^\//,''))+'">' : ""}
+<meta property="og:type" content="article"><meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}">${post.image ? '<meta property="og:image" content="'+escapeHtml(SITE_URL+'/'+String(post.image).replace(/^\//,''))+'"><meta name="twitter:card" content="'+escapeHtml(SETTINGS.seo.twitterCard)+'">' : ""}
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/astawan.css"><link rel="icon" href="/favicon.png"><script src="/script.js" defer></script><script src="/website-search.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script></head><body>
 ${header}

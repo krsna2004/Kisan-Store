@@ -1,27 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
+import { readProducts } from "./lib/content.mjs";
+import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
 
-const SITE_URL = "https://thekisanstore.in";
+// Store name, website address and WhatsApp number come from the business settings.
+const SETTINGS = loadSettings();
+const SITE_URL = SETTINGS.siteUrl;
 const PRODUCT_DATA = "content/products.json";
 const CATALOGUE_HTML = "products.html";
 const OUTPUT_DIR = "products";
-const SITEMAP = "sitemap.xml";
-const WHATSAPP_NUMBER = "919667540112";
+const WHATSAPP_NUMBER = SETTINGS.whatsapp.digits;
 
 // The shared header/footer markup (see scripts/site-layout.mjs).
 const siteLayout = {
   header: renderHeader("products"),
   footer: renderFooter()
 };
-
-
-function readJson(file) {
-  if (!fs.existsSync(file)) {
-    throw new Error(`Required file not found: ${file}`);
-  }
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
 
 
 function escapeHtml(value = "") {
@@ -196,7 +191,7 @@ function makeProductPage(product, slug) {
 
   const description = String(
     product.description ||
-    `Ask Kisan Hardware & Sanitary Store about ${name}, current brands, sizes, stock and price.`
+    `Ask ${SETTINGS.name} about ${name}, current brands, sizes, stock and price.`
   ).trim();
 
   const descriptionHi = String(
@@ -204,7 +199,7 @@ function makeProductPage(product, slug) {
   ).trim();
 
   const seoTitle = String(
-    product.seo_title || `${name} | Kisan Hardware & Sanitary Store`
+    product.seo_title || `${name}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`
   ).trim();
 
   const plainDescription = markdownToPlainText(description);
@@ -218,6 +213,8 @@ function makeProductPage(product, slug) {
   const imageAlt = String(product.image_alt || name).trim();
 
   const canonical = `${SITE_URL}/products/${slug}/`;
+  // Social sharing image: the product photo, or the site default when there is none.
+  const shareImage = image ? SITE_URL + image : absoluteUrl(SETTINGS, SETTINGS.seo.defaultShareImage);
 
   const available =
     product.available === true ||
@@ -242,9 +239,10 @@ function makeProductPage(product, slug) {
 
   const validPrice = Number.isFinite(price) && price >= 0;
 
-  const availabilitySchema = available
-    ? "https://schema.org/InStock"
-    : "https://schema.org/OutOfStock";
+  // Specifications entered in Pages CMS (label/value, optional Hindi). Nothing is
+  // translated automatically: the Hindi column falls back to the English text.
+  const specifications = (Array.isArray(product.specifications) ? product.specifications : [])
+    .filter(row => row && String(row.label || "").trim() && String(row.value || "").trim());
 
   const schema = {
     "@context": "https://schema.org",
@@ -256,32 +254,58 @@ function makeProductPage(product, slug) {
       ? [`${SITE_URL}${image.startsWith("/") ? image : "/" + image}`]
       : undefined,
     category,
-    sku: String(product.sku || slug),
+    // Only a real SKU from the CMS; never made up from the URL.
+    sku: String(product.sku || "").trim() || undefined,
     brand: product.brand
       ? { "@type": "Brand", name: String(product.brand) }
       : undefined,
-    offers: {
+    additionalProperty: specifications.length
+      ? specifications.map(row => ({ "@type": "PropertyValue", name: String(row.label).trim(), value: String(row.value).trim() }))
+      : undefined,
+    // An Offer is only valid with a price. Without a price (the usual case here:
+    // prices are given on request) no Offer is published, and availability is
+    // never guessed.
+    offers: validPrice ? {
       "@type": "Offer",
       url: canonical,
       priceCurrency: "INR",
-      availability: availabilitySchema,
+      price: price.toFixed(2),
+      availability: available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: {
-        "@type": "LocalBusiness",
-        name: "Kisan Hardware & Sanitary Store",
-        url: SITE_URL
+        "@type": SETTINGS.businessType,
+        "@id": `${SITE_URL}/#store`,
+        name: SETTINGS.name,
+        url: `${SITE_URL}/`
       }
-    }
+    } : undefined
   };
-
-  if (validPrice) {
-    schema.offers.price = price.toFixed(2);
-  } else {
-    delete schema.offers.price;
-  }
 
   for (const key of Object.keys(schema)) {
     if (schema[key] === undefined) delete schema[key];
   }
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` },
+      { "@type": "ListItem", position: 3, name, item: canonical }
+    ]
+  };
+
+  const brandName = String(product.brand || "").trim();
+  const brandNameHi = String(product.brand_hi || brandName).trim();
+  const brandLine = (label, value) => value
+    ? `<p class="product-brand">${label}: <strong>${escapeHtml(value)}</strong></p>`
+    : "";
+  const specsTable = (caption, hindi) => specifications.length ? `
+    <table class="product-specs">
+      <caption>${caption}</caption>
+      <tbody>
+${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (row.label_hi || row.label) : row.label)}</th><td>${escapeHtml(hindi ? (row.value_hi || row.value) : row.value)}</td></tr>`).join("\n")}
+      </tbody>
+    </table>` : "";
 
   const imageMarkup = image
     ? `<img class="product-image"
@@ -319,13 +343,13 @@ function makeProductPage(product, slug) {
 <meta name="description" content="${escapeHtml(metaDescription)}">
 <link rel="canonical" href="${escapeHtml(canonical)}">
 
-<meta property="og:type" content="product">
-<meta property="og:site_name" content="Kisan Hardware &amp; Sanitary Store">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
 <meta property="og:title" content="${escapeHtml(seoTitle)}">
 <meta property="og:description" content="${escapeHtml(metaDescription)}">
 <meta property="og:url" content="${escapeHtml(canonical)}">
 
-${image ? `<meta property="og:image" content="${escapeHtml(SITE_URL + image)}">` : ""}
+${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
 ${keywordsMarkup}
 
 <link rel="stylesheet" href="/style.css">
@@ -334,6 +358,7 @@ ${keywordsMarkup}
 <script src="/website-search.js" defer></script>
 
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")}</script>
 
 <style>
 .product-detail {
@@ -458,6 +483,45 @@ ${keywordsMarkup}
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 14px;
+}
+
+.product-brand {
+  margin: 0 0 12px;
+  color: #4b5563;
+  font-size: .95rem;
+}
+
+.product-brand strong {
+  color: var(--ink, #1f2937);
+}
+
+.product-specs {
+  width: 100%;
+  max-width: 600px;
+  margin: 18px auto 0;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .95rem;
+}
+
+.product-specs caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink, #1f2937);
+  margin-bottom: 8px;
+}
+
+.product-specs th,
+.product-specs td {
+  padding: 9px 10px;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.product-specs th {
+  width: 40%;
+  color: #4b5563;
+  font-weight: 600;
 }
 
 .product-description {
@@ -626,9 +690,11 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
 <section>
 
+  <!-- One heading for both languages: script.js switches data-en/data-hi. -->
+  <p class="product-category" data-en="${escapeHtml(category)}" data-hi="${escapeHtml(categoryHi)}">${escapeHtml(category)}</p>
+  <h1 data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</h1>
+
   <div class="product-copy" data-copy="en">
-    <p class="product-category">${escapeHtml(category)}</p>
-    <h1>${escapeHtml(name)}</h1>
 
     <p class="product-stock ${available ? "available" : ""}">
       ${escapeHtml(stockLabel)}
@@ -636,7 +702,10 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
+    ${brandLine("Brand", brandName)}
+
     <div class="product-description">${markdownToHtml(description)}</div>
+${specsTable("Specifications", false)}
 
     <div class="product-actions">
       <a
@@ -651,8 +720,6 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
   </div>
 
   <div class="product-copy" data-copy="hi" lang="hi" hidden>
-    <p class="product-category">${escapeHtml(categoryHi)}</p>
-    <h1>${escapeHtml(nameHi)}</h1>
 
     <p class="product-stock ${available ? "available" : ""}">
       ${escapeHtml(stockLabelHi)}
@@ -660,7 +727,10 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
+    ${brandLine("ब्रांड", brandNameHi)}
+
     <div class="product-description">${markdownToHtml(descriptionHi)}</div>
+${specsTable("विशेषताएँ", true)}
 
     <div class="product-actions">
       <a
@@ -776,59 +846,12 @@ function makeCatalogueIndex(sourceHtml) {
 }
 
 
-function updateSitemap(slugs) {
-  let urls = [];
-
-  if (fs.existsSync(SITEMAP)) {
-    const xml = fs.readFileSync(SITEMAP, "utf8");
-
-    urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match =>
-      match[1].replace(/&amp;/g, "&")
-    );
-  }
-
-  // /products/ is a generated copy of products.html, which is the canonical
-  // catalogue URL; keep only the canonical URL in the sitemap.
-  urls = urls.filter(url => url !== `${SITE_URL}/products/`);
-
-  for (const slug of slugs) {
-    const url = `${SITE_URL}/products/${slug}/`;
-
-    if (!urls.includes(url)) {
-      urls.push(url);
-    }
-  }
-
-  const xmlEscape = value =>
-    String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&apos;");
-
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...[...new Set(urls)].map(
-      url => `  <url><loc>${xmlEscape(url)}</loc></url>`
-    ),
-    "</urlset>",
-    ""
-  ].join("\n");
-
-  fs.writeFileSync(SITEMAP, xml, "utf8");
-
-  console.log(`Updated sitemap.xml with ${slugs.length} product URLs.`);
-}
+// sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
 
 function main() {
-  const products = readJson(PRODUCT_DATA);
-
-  if (!Array.isArray(products)) {
-    throw new Error(`${PRODUCT_DATA} must contain a JSON array.`);
-  }
+  // An empty file (Pages CMS writes one when every product is removed) means no products.
+  const products = readProducts(PRODUCT_DATA);
 
   if (!fs.existsSync(CATALOGUE_HTML)) {
     throw new Error(`Required catalogue file not found: ${CATALOGUE_HTML}`);
@@ -883,7 +906,6 @@ function main() {
     );
   }
 
-  updateSitemap(slugs);
 
   console.log(
     `Generated ${slugs.length} product pages in /${OUTPUT_DIR}/.`

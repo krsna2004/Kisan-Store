@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-01T08:50:34.407Z",
+  "results": [
+    {
+      "viewport": "mobile",
+      "name": "Every page loads with HTTP 200 and no uncaught JavaScript errors",
+      "status": "pass",
+      "ms": 8733
+    },
+    {
+      "viewport": "mobile",
+      "name": "Every page has exactly one visible <h1> (hidden language copies excluded)",
+      "status": "pass",
+      "ms": 8836
+    },
+    {
+      "viewport": "mobile",
+      "name": "Mobile navigation drawer opens, shows Explore links and closes",
+      "status": "pass",
+      "ms": 1310
+    },
+    {
+      "viewport": "mobile",
+      "name": "Language toggle switches to Hindi, translates text and persists across pages",
+      "status": "pass",
+      "ms": 1427
+    },
+    {
+      "viewport": "mobile",
+      "name": "Site search finds a product and a blog article",
+      "status": "pass",
+      "ms": 1120
+    },
+    {
+      "viewport": "mobile",
+      "name": "Catalogue lists every product and the category filter narrows results",
+      "status": "pass",
+      "ms": 1037
+    },
+    {
+      "viewport": "mobile",
+      "name": "Every product page renders name, image, WhatsApp enquiry and Hindi switch",
+      "status": "pass",
+      "ms": 5747
+    },
+    {
+      "viewport": "mobile",
+      "name": "Phone and WhatsApp links use the store number on every page",
+      "status": "pass",
+      "ms": 8752
+    },
+    {
+      "viewport": "mobile",
+      "name": "Blog list shows every published article and each ?slug= URL renders its article",
+      "status": "pass",
+      "ms": 3191
+    },
+    {
+      "viewport": "mobile",
+      "name": "Astawan hub lists articles and article page toggles language",
+      "status": "pass",
+      "ms": 1485
+    },
+    {
+      "viewport": "mobile",
+      "name": "Homepage product and guide carousels are populated",
+      "status": "pass",
+      "ms": 767
+    },
+    {
+      "viewport": "mobile",
+      "name": "Gallery and updates pages render their CMS content",
+      "status": "pass",
+      "ms": 1230
+    },
+    {
+      "viewport": "mobile",
+      "name": "First-visit enquiry pop-up opens on the homepage and can be closed",
+      "status": "pass",
+      "ms": 20245
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every page loads with HTTP 200 and no uncaught JavaScript errors",
+      "status": "pass",
+      "ms": 8538
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every page has exactly one visible <h1> (hidden language copies excluded)",
+      "status": "pass",
+      "ms": 8893
+    },
+    {
+      "viewport": "desktop",
+      "name": "Language toggle switches to Hindi, translates text and persists across pages",
+      "status": "pass",
+      "ms": 1465
+    },
+    {
+      "viewport": "desktop",
+      "name": "Site search finds a product and a blog article",
+      "status": "pass",
+      "ms": 1234
+    },
+    {
+      "viewport": "desktop",
+      "name": "Catalogue lists every product and the category filter narrows results",
+      "status": "pass",
+      "ms": 1105
+    },
+    {
+      "viewport": "desktop",
+      "name": "Every product page renders name, image, WhatsApp enquiry and Hindi switch",
+      "status": "pass",
+      "ms": 6134
+    },
+    {
+      "viewport": "desktop",
+      "name": "Phone and WhatsApp links use the store number on every page",
+      "status": "pass",
+      "ms": 9151
+    },
+    {
+      "viewport": "desktop",
+      "name": "Blog list shows every published article and each ?slug= URL renders its article",
+      "status": "pass",
+      "ms": 3267
+    },
+    {
+      "viewport": "desktop",
+      "name": "Astawan hub lists articles and article page toggles language",
+      "status": "pass",
+      "ms": 1517
+    },
+    {
+      "viewport": "desktop",
+      "name": "Homepage product and guide carousels are populated",
+      "status": "pass",
+      "ms": 768
+    },
+    {
+      "viewport": "desktop",
+      "name": "Gallery and updates pages render their CMS content",
+      "status": "pass",
+      "ms": 1249
+    },
+    {
+      "viewport": "desktop",
+      "name": "First-visit enquiry pop-up opens on the homepage and can be closed",
+      "status": "pass",
+      "ms": 20224
+    }
+  ]
+}

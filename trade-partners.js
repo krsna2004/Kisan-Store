@@ -5,7 +5,7 @@
 
   const SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbz1MukerA3rkKCoQEXxWbyuPqksVyeVF1eRR7QGJFc5TiPJeJRQgD-vV22TWkSnJLwu/exec";
-  const WHATSAPP_NUMBER = "919667540112";
+  const WHATSAPP_NUMBER = "919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
 
   const form = document.getElementById("tpPartnerForm");
   const status = document.getElementById("tpFormStatus");
