@@ -131,7 +131,8 @@ check("Changing Business Information updates every page, generated page, script 
   expectIn("products.html", "https://wa.me/919876543211?text=");
   expectIn("products/valve/index.html", "https://wa.me/919876543211?text=");
   expectIn("products/valve/index.html", "<title>Valve | Test Store Name</title>");
-  expectIn("products/valve/index.html", '"seller":{"@type":"HardwareStore","@id":"https://thekisanstore.in/#store","name":"Test Store Name"');
+  // Product pages have no Offer (and so no seller) unless a price is entered (Phase 3).
+  expectIn("products/valve/index.html", '<meta property="og:site_name" content="Test Store Name">');
   expectIn("astawan/mustard-sowing-delay-astawan-farmers/index.html", '"publisher":{"@type":"Organization","@id":"https://thekisanstore.in/#store","name":"Test Store Name"');
   expectIn("products-catalog.js", 'const WHATSAPP_NUMBER = "919876543211"');
   expectIn("trade-partners.js", 'const WHATSAPP_NUMBER = "919876543211"');
