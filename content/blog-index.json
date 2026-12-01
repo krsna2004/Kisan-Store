@@ -1,18 +1,5 @@
 [
   {
-    "title": "test article ",
-    "category": "Buying Guides",
-    "description": "guiggffcc",
-    "date": "2026-12-01",
-    "status": "Published",
-    "featured": false,
-    "slug": "test",
-    "related_articles": [],
-    "related_products": [],
-    "sourceFile": "test.json",
-    "url": "/blog/test/"
-  },
-  {
     "title": "Happy Diwali 2026 – Warm Wishes from The Kisan Store",
     "slug": "happy-diwali-wishes-the-kisan-store",
     "description": "The Kisan Store wishes all its valued customers and their families a very Happy Diwali 2026. May this festival of lights bring happiness, prosperity, good health and success. Thank you for your continued trust and support!",
