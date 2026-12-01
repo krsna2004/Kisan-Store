@@ -1,0 +1,72 @@
+{
+  "name": "The Kisan Store",
+  "alternate_names": [
+    "Kisan Hardware & Sanitary Store",
+    "Kisan Store"
+  ],
+  "business_type": "HardwareStore",
+  "description": "The Kisan Store offers hardware products, sanitaryware, plumbing supplies, building materials, boring pipes, water tanks and agricultural and farming-related products in Astawan, Kumher, Bharatpur, Rajasthan.",
+  "phone": "+919667540112",
+  "whatsapp": "919667540112",
+  "email": "thekisanstore.in@gmail.com",
+  "address": {
+    "street": "RJ SH 44, Kumher–Nadbai Road",
+    "street_hi": "RJ SH 44, कुम्हेर–नदबई रोड",
+    "locality": "Astawan",
+    "locality_hi": "अस्तावन",
+    "subdistrict": "Kumher",
+    "subdistrict_hi": "कुम्हेर",
+    "district": "Bharatpur",
+    "district_hi": "भरतपुर",
+    "state": "Rajasthan",
+    "state_hi": "राजस्थान",
+    "postal_code": "321201",
+    "country": "IN"
+  },
+  "map_url": "https://maps.app.goo.gl/wCw8dX34yxGYktPF6",
+  "latitude": "",
+  "longitude": "",
+  "opening_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "07:00",
+    "closes": "19:00",
+    "short_en": "Open daily · 7 AM–7 PM",
+    "short_hi": "हर दिन खुला · सुबह 7 से शाम 7 बजे",
+    "long_en": "Every day, 7:00 AM–7:00 PM",
+    "long_hi": "हर दिन, सुबह 7 बजे से शाम 7 बजे तक",
+    "time_en": "7:00 AM–7:00 PM",
+    "time_hi": "सुबह 7 बजे से शाम 7 बजे तक"
+  },
+  "areas_served": [
+    {
+      "name": "Astawan",
+      "type": "Place"
+    },
+    {
+      "name": "Kumher",
+      "type": "City"
+    },
+    {
+      "name": "Nadbai",
+      "type": "City"
+    },
+    {
+      "name": "Bharatpur",
+      "type": "City"
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/thekisanstore.in/",
+    "youtube": "https://www.youtube.com/@thekisanstore"
+  },
+  "logo": "favicon.png",
+  "image": "assets/images/share-home.jpg"
+}
