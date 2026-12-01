@@ -3,6 +3,11 @@ media:
     label: Store Images
     input: assets/images
     output: assets/images
+  - name: brand_logos
+    label: Brand Logos
+    input: assets/brands
+    output: assets/brands
+    extensions: [png, jpg, jpeg, webp, svg]
   - name: homepage_promotions
     label: Homepage Promotions
     input: assets/homepage-promotions
@@ -10,12 +15,26 @@ media:
     categories: [image, video]
 
 content:
+  # One file per product (content/products/<slug>.json). The build turns these
+  # into content/products.json, the product pages, the catalogue and search.
   - name: products
     label: Products
-    type: file
-    path: content/products.json
+    type: collection
+    path: content/products
     format: json
-    list: true
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add product
+    view:
+      primary: name
+      fields: [name, category, available, status]
+      search: [name, name_hi, brand, sku, search_keywords]
+      sort: [sort_order, name]
+      default:
+        sort: sort_order
+        order: asc
     fields:
       - name: name
         label: Product Name
@@ -24,35 +43,46 @@ content:
 
       - name: category
         label: Category
-        type: select
+        type: reference
+        required: true
+        description: "Pick from Product Categories. Add a new category there first if it is missing."
         options:
-          values:
-            - Hardware
-            - Sanitary
-            - Plumbing
-            - Electrical
-            - Paint
-            - Tools
-            - Other
+          collection: categories
+          value: "{fields.slug}"
+          label: "{fields.name} · {fields.name_hi}"
+          search: "name,name_hi"
 
-      - name: price
-        label: Price (₹)
-        type: number
-
-      - name: stock
-        label: Stock Quantity
-        type: number
-
-      - name: available
-        label: Available for Sale
-        type: boolean
+      - name: brand
+        label: Brand
+        type: reference
+        description: "Optional. Pick from Brands. Add a new brand there first if it is missing."
+        options:
+          collection: brands
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: "name,name_hi"
 
       - name: image
-        label: Product Image
+        label: Product Photo
         type: image
         options:
           media: store_media
           path: products
+
+      - name: image_alt
+        label: Photo Description (Alt Text)
+        type: string
+        description: "Describe the photo, e.g. Grey PVC boring pipes stacked together."
+
+      - name: available
+        label: Show as Available
+        type: boolean
+        default: true
+
+      - name: price
+        label: Price (₹, optional)
+        type: number
+        description: "Leave empty unless the price is fixed. A price is shown on the page and to Google."
 
       - name: description
         label: Description (English)
@@ -62,64 +92,151 @@ content:
           path: products
           format: markdown
 
+      - name: specifications
+        label: Specifications (optional)
+        type: object
+        list: true
+        description: "Only real details from the product or packaging, e.g. Size: 1 litre. Leave Hindi empty to show English."
+        fields:
+          - name: label
+            label: Name (English), e.g. Size
+            type: string
+          - name: value
+            label: Value (English), e.g. 1 litre
+            type: string
+          - name: label_hi
+            label: Name (Hindi)
+            type: string
+          - name: value_hi
+            label: Value (Hindi)
+            type: string
+
       - name: name_hi
-        label: Product Name (Hindi)
+        label: Hindi · Product Name
         type: string
 
-      - name: category_hi
-        label: Category (Hindi)
-        type: select
-        options:
-          values:
-            - हार्डवेयर
-            - सैनिटरी
-            - प्लंबिंग
-            - इलेक्ट्रिकल
-            - पेंट
-            - औज़ार
-            - अन्य
-
       - name: description_hi
-        label: Description (Hindi)
+        label: Hindi · Description
         type: rich-text
         options:
           media: store_media
           path: products
           format: markdown
-      
+
       - name: slug
-        label: Product URL Slug
+        label: Web Address (URL Slug)
         type: string
-        description: "Unique lowercase URL, e.g. pvc-pipe-fittings. Keep stable after publishing."
-
-      - name: seo_title
-        label: SEO Title
-        type: string
-        description: "Optional search-result title."
-
-      - name: meta_description
-        label: SEO Meta Description
-        type: text
-        description: "A clear summary of this product, ideally around 150–160 characters."
-
-      - name: search_keywords
-        label: Search Keywords / Synonyms
-        type: string
-        description: "Comma-separated alternate terms, Hindi terms, and common spellings."
-
-      - name: image_alt
-        label: Product Image Alt Text
-        type: string
-
-      - name: brand
-        label: Brand
-        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "Lowercase words with hyphens, e.g. pvc-pipe-fittings. The page will be /products/<slug>/. Never change it after publishing."
 
       - name: sku
-        label: SKU / Product Code
+        label: SKU / Product Code (optional)
         type: string
-        
 
+      - name: sort_order
+        label: Position in Catalogue
+        type: number
+        description: "Lower numbers are shown first. Leave empty to show after the numbered products."
+
+      - name: status
+        label: Publication Status
+        type: select
+        default: Published
+        options:
+          values:
+            - Published
+            - Draft
+
+      - name: seo_title
+        label: SEO · Title
+        type: string
+        description: "Optional. Leave empty to use: Product Name | The Kisan Store"
+
+      - name: meta_description
+        label: SEO · Meta Description
+        type: text
+        description: "Optional. About 150–160 characters. Leave empty to use the description."
+
+      - name: search_keywords
+        label: SEO · Search Words / Synonyms
+        type: string
+        description: "Comma-separated other names, Hindi words and spellings people search for."
+
+  - name: categories
+    label: Product Categories
+    type: collection
+    path: content/categories
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add category
+    view:
+      primary: name
+      fields: [name, name_hi]
+      sort: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Category Name (English)
+        type: string
+        required: true
+        description: "Shown in the catalogue filter and on product pages."
+      - name: name_hi
+        label: Category Name (Hindi)
+        type: string
+      - name: slug
+        label: Short ID (Slug)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "Lowercase words with hyphens, e.g. pipes-and-borewell. Never change it after products use the category."
+
+  - name: brands
+    label: Brands
+    type: collection
+    path: content/brands
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add brand
+    view:
+      primary: name
+      fields: [name, show_in_carousel]
+      sort: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Brand Name
+        type: string
+        required: true
+        description: "Spelled exactly as on the product, e.g. Tirupati."
+      - name: name_hi
+        label: Brand Name (Hindi, optional)
+        type: string
+      - name: slug
+        label: Short ID (Slug)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "Lowercase words with hyphens, e.g. tirupati. Never change it after products use the brand."
+      - name: logo
+        label: Logo
+        type: image
+        options:
+          media: brand_logos
+      - name: show_in_carousel
+        label: Show Logo in Homepage Brand Carousel
+        type: boolean
+        default: true
 
   - name: blogs
     label: Blog Posts

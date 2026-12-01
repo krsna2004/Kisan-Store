@@ -23,6 +23,7 @@ import {
 } from "./lib/content.mjs";
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
+import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
 
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
@@ -34,36 +35,77 @@ export function validate() {
   const stale = [];
 
   // ---------------------------------------------------------------- products
-  let products = [];
-  try {
-    const raw = fs.existsSync("content/products.json") ? fs.readFileSync("content/products.json", "utf8") : null;
-    if (raw !== null && !raw.trim()) add("NOTE", "content/products.json is empty, so the website shows no products.");
-    products = readProducts();
-  } catch (error) {
-    add("ERROR", error.message);
+  // Since Phase 3 products are edited one file each (content/products/), with
+  // categories and brands as separate lists. Before the migration they were one
+  // list in content/products.json.
+  let products = [];            // what will be published, in content/products.json shape
+  let productChecks = [];       // every product entry, drafts included
+  if (catalogueExists()) {
+    try {
+      const catalogue = resolveCatalogue();
+      for (const problem of catalogue.problems) add("ERROR", `${problem} The build stops until it is fixed.`);
+      products = catalogue.products;
+      productChecks = catalogue.entries.map(e => ({ ...e, _published: isPublished(e) }));
+      const drafts = productChecks.filter(e => !e._published).length;
+      if (drafts) add("NOTE", `${drafts} product(s) not published (draft).`);
+      const usedCategories = new Set(catalogue.entries.filter(isPublished).map(e => String(e.category || "").trim()));
+      for (const c of catalogue.categories) {
+        if (!usedCategories.has(String(c.slug || "").trim())) add("NOTE", `Category "${c.name}" has no published products, so it does not appear in the catalogue filter.`);
+      }
+      const usedLogos = new Set();
+      for (const b of catalogue.brands) {
+        if (b.logo) {
+          usedLogos.add(path.basename(String(b.logo)));
+          if (isLocalAsset(b.logo) && !assetExists(b.logo)) add("ERROR", `Brand "${b.name}" uses a logo that does not exist: ${b.logo}`);
+        } else if (b.show_in_carousel === true) {
+          add("WARNING", `Brand "${b.name}" is set to show in the homepage brand carousel but has no logo, so it is not shown.`);
+        }
+        if (hasExtraSpaces(b.name)) add("WARNING", `Brand "${b.name}" has extra spaces at the start or end of its name.`);
+      }
+      if (fs.existsSync("assets/brands")) {
+        for (const file of fs.readdirSync("assets/brands")) {
+          if (/\.(png|jpe?g|webp|svg)$/i.test(file) && !usedLogos.has(file)) add("WARNING", `The logo file assets/brands/${file} is not used by any brand, so it is not shown in the brand carousel. Add a brand in Pages CMS and choose this logo.`);
+        }
+      }
+    } catch (error) {
+      add("ERROR", error.message);
+    }
+  } else {
+    try {
+      const raw = fs.existsSync("content/products.json") ? fs.readFileSync("content/products.json", "utf8") : null;
+      if (raw !== null && !raw.trim()) add("NOTE", "content/products.json is empty, so the website shows no products.");
+      products = readProducts();
+      productChecks = products.map(p => ({ ...p, _published: true }));
+    } catch (error) {
+      add("ERROR", error.message);
+    }
   }
   const slugOwners = new Map();
-  products.forEach((product, index) => {
+  productChecks.forEach((product, index) => {
     const name = String(product?.name || "").trim();
     const label = name ? `Product "${name}"` : `Product #${index + 1}`;
     if (!name) {
       add("ERROR", `${label} has no name, so no page is created for it.`);
       return;
     }
+    if (!product._published) return;
     const slug = productSlug(product);
     if (!String(product.slug || "").trim()) {
       add("WARNING", `${label} has no URL slug. Its address (/products/${slug}/) comes from the name and would change if the name is edited.`);
     } else if (!SLUG_PATTERN.test(String(product.slug).trim())) {
       add("WARNING", `${label} has an invalid URL slug "${product.slug}". The address /products/${slug}/ is used instead.`);
     }
-    if (slugOwners.has(slug)) add("ERROR", `${label} has the same URL (/products/${slug}/) as product "${slugOwners.get(slug)}". The build stops until one of them is changed.`);
-    else slugOwners.set(slug, name);
+    if (!catalogueExists()) {
+      if (slugOwners.has(slug)) add("ERROR", `${label} has the same URL (/products/${slug}/) as product "${slugOwners.get(slug)}". The build stops until one of them is changed.`);
+      else slugOwners.set(slug, name);
+    }
 
     if (!product.image) add("WARNING", `${label} has no image.`);
     else if (isLocalAsset(product.image) && !assetExists(product.image)) add("ERROR", `${label} uses an image that does not exist: ${product.image}`);
     if (product.image && !String(product.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
     if (!String(product.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
     if (!String(product.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
+    if (!String(product.category || "").trim()) add("WARNING", `${label} has no category, so it only appears under "All" in the catalogue.`);
     for (const field of ["name", "brand", "category", "slug"]) {
       if (hasExtraSpaces(product[field])) add("WARNING", `${label} has extra spaces at the start or end of its ${field} ("${product[field]}").`);
     }
