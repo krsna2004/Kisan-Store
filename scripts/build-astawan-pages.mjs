@@ -41,7 +41,9 @@ function markdownToHtml(markdown = "") {
 function readArticles() {
   if (!fs.existsSync(SOURCE_DIR)) fs.mkdirSync(SOURCE_DIR,{recursive:true});
   return fs.readdirSync(SOURCE_DIR).filter(name => name.endsWith(".json")).map(name => {
-    const item = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR,name),"utf8"));
+    let item;
+    try { item = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR,name),"utf8")); }
+    catch (error) { throw new Error(path.join(SOURCE_DIR,name) + " is not valid JSON (" + error.message + ")."); }
     return {...item, sourceFile:name};
   }).filter(item => item.status === "Published" && item.slug && item.title)
     .sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));

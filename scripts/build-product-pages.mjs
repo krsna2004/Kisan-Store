@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
+import { readProducts } from "./lib/content.mjs";
 
 const SITE_URL = "https://thekisanstore.in";
 const PRODUCT_DATA = "content/products.json";
 const CATALOGUE_HTML = "products.html";
 const OUTPUT_DIR = "products";
-const SITEMAP = "sitemap.xml";
 const WHATSAPP_NUMBER = "919667540112";
 
 // The shared header/footer markup (see scripts/site-layout.mjs).
@@ -14,14 +14,6 @@ const siteLayout = {
   header: renderHeader("products"),
   footer: renderFooter()
 };
-
-
-function readJson(file) {
-  if (!fs.existsSync(file)) {
-    throw new Error(`Required file not found: ${file}`);
-  }
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
 
 
 function escapeHtml(value = "") {
@@ -776,59 +768,12 @@ function makeCatalogueIndex(sourceHtml) {
 }
 
 
-function updateSitemap(slugs) {
-  let urls = [];
-
-  if (fs.existsSync(SITEMAP)) {
-    const xml = fs.readFileSync(SITEMAP, "utf8");
-
-    urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match =>
-      match[1].replace(/&amp;/g, "&")
-    );
-  }
-
-  // /products/ is a generated copy of products.html, which is the canonical
-  // catalogue URL; keep only the canonical URL in the sitemap.
-  urls = urls.filter(url => url !== `${SITE_URL}/products/`);
-
-  for (const slug of slugs) {
-    const url = `${SITE_URL}/products/${slug}/`;
-
-    if (!urls.includes(url)) {
-      urls.push(url);
-    }
-  }
-
-  const xmlEscape = value =>
-    String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&apos;");
-
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...[...new Set(urls)].map(
-      url => `  <url><loc>${xmlEscape(url)}</loc></url>`
-    ),
-    "</urlset>",
-    ""
-  ].join("\n");
-
-  fs.writeFileSync(SITEMAP, xml, "utf8");
-
-  console.log(`Updated sitemap.xml with ${slugs.length} product URLs.`);
-}
+// sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
 
 function main() {
-  const products = readJson(PRODUCT_DATA);
-
-  if (!Array.isArray(products)) {
-    throw new Error(`${PRODUCT_DATA} must contain a JSON array.`);
-  }
+  // An empty file (Pages CMS writes one when every product is removed) means no products.
+  const products = readProducts(PRODUCT_DATA);
 
   if (!fs.existsSync(CATALOGUE_HTML)) {
     throw new Error(`Required catalogue file not found: ${CATALOGUE_HTML}`);
@@ -883,7 +828,6 @@ function main() {
     );
   }
 
-  updateSitemap(slugs);
 
   console.log(
     `Generated ${slugs.length} product pages in /${OUTPUT_DIR}/.`
