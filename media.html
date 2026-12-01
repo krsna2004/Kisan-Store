@@ -1,14 +1,63 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b91c1c"><meta name="description" content="Photo gallery for Kisan Hardware & Sanitary Store in Astawan, Bharatpur."><title>Gallery | Kisan Hardware & Sanitary Store</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><script src="script.js" defer></script><script src="media.js" defer></script><script src="website-search.js" defer></script></head><body>
-<header class="site-header"><div class="container header-inner">
-  <a class="brand" href="index.html" aria-label="Kisan Hardware & Sanitary Store home">
-  <span class="brand-mark" aria-hidden="true">KH</span>
-  <span class="brand-name">THE KISAN STORE
-    <sup class="brand-trademark">™</sup>
-    <span>HARDWARE | SANITARY | PIPES</span>
-  </span>
-  </a>
-<button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="nav-links" id="navlinks" aria-label="Main navigation"><a href="index.html" data-en="Home" data-hi="होम">Home</a><a href="products.html" data-en="Products" data-hi="उत्पाद">Products</a><a href="trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a><a href="blog.html" data-en="Guides" data-hi="जानकारी">Guides</a><a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a><a class="active" href="media.html" aria-current="page" data-en="Gallery" data-hi="गैलरी">Gallery</a><a href="updates.html" data-en="Updates" data-hi="अपडेट">Updates</a><a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a><a href="reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></nav><div class="header-actions"><button class="language-toggle" id="langBtn" type="button" aria-label="Switch website to Hindi">हिन्दी</button><a class="button button-primary header-cta" href="contact.html" data-en="Contact us" data-hi="संपर्क करें">Contact us</a></div></div></header>
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="The Kisan Store – home">
+        <span class="brand-mark" aria-hidden="true">KH</span>
+        <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
+          <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="/" data-en="Home" data-hi="होम">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="/trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a></li>
+          <li class="nav-item has-submenu">
+            <button class="nav-link nav-submenu-toggle is-current" type="button" aria-expanded="false" aria-controls="nav-explore-menu">
+              <span data-en="Explore" data-hi="और देखें">Explore</span>
+              <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-submenu" id="nav-explore-menu">
+              <li><a class="nav-sublink" href="/blog.html">
+                <span class="nav-sublink-title" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</span>
+                <span class="nav-sublink-desc" data-en="Tips for choosing pipes, fittings and hardware" data-hi="पाइप, फिटिंग और हार्डवेयर चुनने की जानकारी">Tips for choosing pipes, fittings and hardware</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/updates.html">
+                <span class="nav-sublink-title" data-en="Store Updates" data-hi="दुकान के अपडेट">Store Updates</span>
+                <span class="nav-sublink-desc" data-en="Opening hours and announcements" data-hi="दुकान का समय और घोषणाएँ">Opening hours and announcements</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/media.html" aria-current="page">
+                <span class="nav-sublink-title" data-en="Gallery" data-hi="गैलरी">Gallery</span>
+                <span class="nav-sublink-desc" data-en="Photos and videos from the store" data-hi="दुकान की तस्वीरें और वीडियो">Photos and videos from the store</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/astawan/">
+                <span class="nav-sublink-title" data-en="Astawan" data-hi="अस्तावन">Astawan</span>
+                <span class="nav-sublink-desc" data-en="Village news and local information" data-hi="गाँव की खबरें और स्थानीय जानकारी">Village news and local information</span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></li>
+          <li class="nav-item nav-item-contact"><a class="nav-link" href="/contact.html" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-drawer-footer">
+          <p class="nav-drawer-heading" data-en="Talk to the store" data-hi="दुकान से बात करें">Talk to the store</p>
+          <div class="nav-drawer-actions">
+            <a class="button button-primary" href="tel:+919667540112"><span data-en="Call" data-hi="कॉल करें">Call</span>&nbsp;+91 96675 40112</a>
+            <a class="button button-light" href="https://wa.me/919667540112" target="_blank" rel="noopener noreferrer" data-en="WhatsApp the shop ↗" data-hi="व्हाट्सऐप करें ↗">WhatsApp the shop ↗</a>
+          </div>
+          <p class="nav-drawer-note" data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="Switch website to Hindi">हिन्दी</button>
+        <a class="button button-primary header-cta" href="/contact.html" data-en="Contact us" data-hi="संपर्क करें">Contact us</a>
+        <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 <main><section class="page-hero"><div class="container"><p class="eyebrow" data-en="Store gallery" data-hi="दुकान की गैलरी">Store gallery</p><h1 data-en="A closer look at the store." data-hi="दुकान की एक झलक।">A closer look at the store.</h1><p data-en="Photos and videos from our store, products and activities." data-hi="यह पेज दुकान और सामान की असली तस्वीरों के लिए तैयार है। नीचे दिए गए हिस्से केवल नमूने हैं, दुकान की असली तस्वीरें नहीं।">Photos and videos from our store, products and activities.</p></div></section>
 <section class="section">
   <div class="container">
@@ -39,13 +88,59 @@
     <p id="mediaStatus" role="status"></p>
   </div>
 </section></main>
-<footer class="site-footer"><div class="container footer-main">
-  <a class="brand" href="index.html" aria-label="Kisan Hardware & Sanitary Store home">
-  <span class="brand-mark" aria-hidden="true">KH</span>
-  <span class="brand-name">THE KISAN STORE
-    <sup class="brand-trademark">™</sup>
-    <span>HARDWARE | SANITARY | PIPES</span>
-  </span>
-  </a>
-  <p data-en="Hardware, plumbing and sanitary essentials in Astawan, Bharatpur." data-hi="अस्तावन, भरतपुर में हार्डवेयर, प्लंबिंग और सैनिटरी का सामान।">Hardware, plumbing and sanitary essentials in Astawan, Bharatpur.</p><div class="footer-links"><a href="index.html" data-en="Home" data-hi="होम">Home</a><a href="products.html" data-en="Products" data-hi="उत्पाद">Products</a><a href="trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a><a href="blog.html" data-en="Guides" data-hi="जानकारी">Guides</a><a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a><a href="media.html" data-en="Gallery" data-hi="गैलरी">Gallery</a><a href="updates.html" data-en="Updates" data-hi="अपडेट">Updates</a><a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a><a href="reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Kisan Hardware & Sanitary Store</span><span data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</span></div></footer>
+<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="The Kisan Store – home">
+          <span class="brand-mark" aria-hidden="true">KH</span>
+          <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
+            <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
+          </span>
+        </a>
+        <p data-en="Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201." data-hi="अस्तावन, कुम्हेर, भरतपुर, राजस्थान 321201 में हार्डवेयर, सैनिटरी, प्लंबिंग का सामान और पाइप।">Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/thekisanstore.in/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@thekisanstore" class="social-icon youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="currentColor"/></svg>
+          </a>
+          <a href="mailto:thekisanstore.in@gmail.com" class="social-icon email" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <p class="footer-heading" data-en="Store" data-hi="दुकान">Store</p>
+          <ul>
+              <li><a href="/" data-en="Home" data-hi="होम">Home</a></li>
+              <li><a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a></li>
+              <li><a href="/trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a></li>
+              <li><a href="/reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></li>
+              <li><a href="/contact.html" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading" data-en="Explore" data-hi="और देखें">Explore</p>
+          <ul>
+              <li><a href="/blog.html" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</a></li>
+              <li><a href="/updates.html" data-en="Store Updates" data-hi="दुकान के अपडेट">Store Updates</a></li>
+              <li><a href="/media.html" data-en="Gallery" data-hi="गैलरी">Gallery</a></li>
+              <li><a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-contact">
+        <p class="footer-heading" data-en="Visit the store" data-hi="दुकान पर आएँ">Visit the store</p>
+        <address>RJ SH 44, Kumher–Nadbai Road,<br>Astawan, Kumher, Bharatpur,<br>Rajasthan 321201</address>
+        <p data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
+        <p><a href="tel:+919667540112">+91 96675 40112</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> The Kisan Store · Kisan Hardware &amp; Sanitary Store</span>
+      <a href="/privacy.html" data-en="Privacy notice" data-hi="गोपनीयता सूचना">Privacy notice</a>
+    </div>
+  </footer>
 </body></html>

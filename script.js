@@ -1,90 +1,259 @@
+/* The Kisan Store – shared site behaviour: language switch, navigation, footer year. */
 (() => {
   "use strict";
-  const languageButton = document.getElementById("langBtn");
-  const menuButton = document.getElementById("menuBtn");
-  const nav = document.getElementById("navlinks");
-  const year = document.getElementById("year");
-  const storageKey = "kisan-hardware-language";
-  let currentLanguage = document.documentElement.lang === "hi" ? "hi" : "en";
 
+  const STORAGE_KEY = "kisan-hardware-language";
+  const root = document.documentElement;
+  const languageButton = document.getElementById("langBtn");
+  let currentLanguage = root.lang === "hi" ? "hi" : "en";
+
+  /* ---------------------------------------------------------------------
+   * Language
+   * ------------------------------------------------------------------- */
   function applyLanguage(language) {
     currentLanguage = language === "hi" ? "hi" : "en";
-    document.documentElement.lang = currentLanguage;
-    document.querySelectorAll("[data-en][data-hi]").forEach((element) => {
+    root.lang = currentLanguage;
+
+    document.querySelectorAll("[data-en][data-hi]").forEach(element => {
       const translated = element.getAttribute(`data-${currentLanguage}`);
       if (translated !== null) element.textContent = translated;
     });
-    // Show the CMS-authored article content for the selected language.
-    document.querySelectorAll("[data-language-content]").forEach((element) => {
+
+    // Form placeholders that have both language variants.
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-hi]").forEach(element => {
+      element.placeholder = element.getAttribute(`data-placeholder-${currentLanguage}`) || "";
+    });
+
+    // CMS-authored blocks that exist once per language (Astawan articles).
+    document.querySelectorAll("[data-language-content]").forEach(element => {
       element.hidden = element.getAttribute("data-language-content") !== currentLanguage;
     });
+
     if (languageButton) {
-      languageButton.textContent = currentLanguage === "en" ? "हिन्दी" : "English";
-      languageButton.setAttribute(
-        "aria-label",
-        currentLanguage === "en" ? "Switch website to Hindi" : "Switch website to English"
-      );
-      languageButton.setAttribute("aria-pressed", String(currentLanguage === "hi"));
+      const toHindi = currentLanguage === "en";
+      // "English" gets a compact "EN" label on narrow phones (see style.css).
+      languageButton.innerHTML = toHindi
+        ? "हिन्दी"
+        : '<span class="lang-label-full">English</span><span class="lang-label-short" aria-hidden="true">EN</span>';
+      languageButton.lang = toHindi ? "hi" : "en";
+      languageButton.setAttribute("aria-label", toHindi ? "Switch website to Hindi" : "Switch website to English");
     }
-    try { localStorage.setItem(storageKey, currentLanguage); } catch (_) { /* Storage may be unavailable. */ }
-    // Notify generated product pages so their main content follows the header switch.
+
+    try { localStorage.setItem(STORAGE_KEY, currentLanguage); } catch (_) { /* storage unavailable */ }
+
+    // Page scripts re-render their dynamic content when this fires.
     document.dispatchEvent(new CustomEvent("kisan:language-change", {
       detail: { language: currentLanguage }
     }));
   }
 
-  // Expose one shared language controller for generated product pages.
+  // Shared controller used by generated product pages.
   window.setKisanLanguage = applyLanguage;
 
-  // Other page scripts can listen for this event; do not re-apply the
-  // language here, because applyLanguage itself dispatches the event.
+  languageButton?.addEventListener("click", () => {
+    applyLanguage(currentLanguage === "en" ? "hi" : "en");
+  });
 
-  if (languageButton) {
-    languageButton.addEventListener("click", () => {
-      applyLanguage(currentLanguage === "en" ? "hi" : "en");
-    });
+  /* ---------------------------------------------------------------------
+   * Navigation: desktop dropdown + mobile drawer
+   * ------------------------------------------------------------------- */
+  const header = document.querySelector(".site-header");
+  const nav = document.getElementById("site-nav");
+  const menuButton = document.getElementById("menuBtn");
+  const desktopQuery = window.matchMedia("(min-width: 1024px)");
+  const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function setHeaderHeight() {
+    if (header) root.style.setProperty("--header-height", `${Math.round(header.getBoundingClientRect().height)}px`);
   }
 
-  if (menuButton && nav) {
+  /* Submenus ---------------------------------------------------------- */
+  const submenuItems = nav ? [...nav.querySelectorAll(".has-submenu")] : [];
+
+  function setSubmenu(item, open) {
+    const toggle = item.querySelector(".nav-submenu-toggle");
+    if (!toggle) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    item.classList.toggle("is-open", open);
+  }
+
+  function closeSubmenus(except) {
+    submenuItems.forEach(item => { if (item !== except) setSubmenu(item, false); });
+  }
+
+  submenuItems.forEach(item => {
+    const toggle = item.querySelector(".nav-submenu-toggle");
+    const links = () => [...item.querySelectorAll(".nav-submenu a")];
+    let closeTimer = 0;
+
+    toggle?.addEventListener("click", () => {
+      // A mouse click on a menu that hover has just opened keeps it open
+      // instead of immediately closing it again.
+      if (item.dataset.hoverOpen === "true") {
+        delete item.dataset.hoverOpen;
+        return;
+      }
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      if (desktopQuery.matches) closeSubmenus(item);
+      setSubmenu(item, open);
+    });
+
+    toggle?.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown" && desktopQuery.matches) {
+        event.preventDefault();
+        setSubmenu(item, true);
+        links()[0]?.focus();
+      }
+    });
+
+    item.addEventListener("keydown", event => {
+      if (!desktopQuery.matches) return;
+      const list = links();
+      const index = list.indexOf(document.activeElement);
+      if (event.key === "Escape" && item.classList.contains("is-open")) {
+        event.stopPropagation();
+        setSubmenu(item, false);
+        toggle.focus();
+      } else if (index !== -1 && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+        event.preventDefault();
+        const next = (index + (event.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+        list[next].focus();
+      }
+    });
+
+    // Close the dropdown once keyboard focus leaves it (desktop only).
+    item.addEventListener("focusout", event => {
+      if (desktopQuery.matches && !item.contains(event.relatedTarget)) setSubmenu(item, false);
+    });
+
+    // Mouse users on desktop can open the dropdown by hovering.
+    item.addEventListener("mouseenter", () => {
+      if (!desktopQuery.matches || !hoverQuery.matches) return;
+      window.clearTimeout(closeTimer);
+      if (!item.classList.contains("is-open")) item.dataset.hoverOpen = "true";
+      closeSubmenus(item);
+      setSubmenu(item, true);
+    });
+    item.addEventListener("mouseleave", () => {
+      if (!desktopQuery.matches || !hoverQuery.matches) return;
+      delete item.dataset.hoverOpen;
+      closeTimer = window.setTimeout(() => setSubmenu(item, false), 180);
+    });
+  });
+
+  /* Drawer ------------------------------------------------------------ */
+  let backdrop = null;
+  let lastFocus = null;
+
+  function isDrawerOpen() {
+    return root.classList.contains("nav-open");
+  }
+
+  function focusableInDrawer() {
+    if (!nav) return [];
+    return [menuButton, ...nav.querySelectorAll("a[href], button:not([disabled])")]
+      .filter(element => element && element.getClientRects().length > 0);
+  }
+
+  function openDrawer() {
+    if (!nav || !menuButton || desktopQuery.matches) return;
+    setHeaderHeight();
+    lastFocus = document.activeElement;
+    root.classList.add("nav-open");
+    nav.classList.add("is-open");
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Close menu");
+    if (backdrop) backdrop.hidden = false;
+
+    // Expand the section that contains the current page.
+    submenuItems.forEach(item => {
+      if (item.querySelector('[aria-current="page"]')) setSubmenu(item, true);
+    });
+
+    nav.querySelector(".nav-link, .nav-sublink")?.focus({ preventScroll: true });
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    if (!nav || !menuButton || !isDrawerOpen()) return;
+    root.classList.remove("nav-open");
+    nav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open menu");
+    if (backdrop) backdrop.hidden = true;
+    if (restoreFocus) (lastFocus && document.contains(lastFocus) ? lastFocus : menuButton).focus({ preventScroll: true });
+  }
+
+  if (nav && menuButton) {
+    backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.hidden = true;
+    backdrop.addEventListener("click", () => closeDrawer());
+    document.body.appendChild(backdrop);
+
     menuButton.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      if (isDrawerOpen()) closeDrawer();
+      else openDrawer();
     });
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-      });
-    });
-    
-    // Close the mobile navigation when tapping outside it.
-    document.addEventListener("click", (event) => {
-      const isOpen = nav.classList.contains("open");
-      const clickedInsideNav = nav.contains(event.target);
-      const clickedMenuButton = menuButton.contains(event.target);
 
-      if (isOpen && !clickedInsideNav && !clickedMenuButton) {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
+    // Close after choosing a destination (including same-page anchors).
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a[href]")) {
+        closeDrawer(false);
+        closeSubmenus();
       }
     });
-    
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        menuButton.focus();
+
+    // Keep keyboard focus inside the open drawer.
+    document.addEventListener("keydown", event => {
+      if (!isDrawerOpen() || event.key !== "Tab") return;
+      const focusable = focusableInDrawer();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
   }
 
+  // Escape closes whichever navigation layer is open.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (isDrawerOpen()) {
+      closeDrawer();
+    } else if (submenuItems.some(item => item.classList.contains("is-open"))) {
+      const openItem = submenuItems.find(item => item.classList.contains("is-open"));
+      closeSubmenus();
+      if (openItem?.contains(document.activeElement)) openItem.querySelector(".nav-submenu-toggle")?.focus();
+    }
+  });
+
+  // Clicking anywhere outside the navigation closes the desktop dropdown.
+  document.addEventListener("click", event => {
+    if (desktopQuery.matches && nav && !nav.contains(event.target)) closeSubmenus();
+  });
+
+  // Switching between drawer and desktop layouts resets the navigation state.
+  desktopQuery.addEventListener("change", () => {
+    closeDrawer(false);
+    closeSubmenus();
+  });
+
+  window.addEventListener("resize", setHeaderHeight, { passive: true });
+  setHeaderHeight();
+
+  /* ---------------------------------------------------------------------
+   * Footer year + saved language
+   * ------------------------------------------------------------------- */
+  const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
   try {
-    const savedLanguage = localStorage.getItem(storageKey);
-    if (savedLanguage === "hi" || savedLanguage === "en") applyLanguage(savedLanguage);
-  } catch (_) { /* The site remains usable without local storage. */ }
+    const savedLanguage = localStorage.getItem(STORAGE_KEY);
+    if (savedLanguage === "hi") applyLanguage("hi");
+  } catch (_) { /* the site works without local storage */ }
 })();

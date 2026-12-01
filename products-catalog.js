@@ -370,22 +370,8 @@
     }
   });
 
-  document.getElementById("catalog-pagination")
-    ?.addEventListener("click", event => {
-      const button = event.target.closest("[data-page]");
-      if (!button || button.disabled) return;
-
-      currentPage = Number(button.dataset.page) || 1;
-      renderProducts();
-
-      grid.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    });
-
-  // The pagination element is created after the initial render,
-  // so use a delegated listener on the grid's parent instead.
+  // The pagination element is created after the first render, so clicks are
+  // handled by a delegated listener on the grid's parent.
   grid.parentElement?.addEventListener("click", event => {
     const button = event.target.closest(
       "#catalog-pagination [data-page]"
@@ -402,7 +388,7 @@
     });
   });
 
-  document.getElementById("langBtn")?.addEventListener("click", () => {
+  document.addEventListener("kisan:language-change", () => {
     populateCategories();
     renderProducts();
   });

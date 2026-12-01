@@ -208,15 +208,13 @@
 
   search?.addEventListener("input", render);
 
-  document.getElementById("langBtn")?.addEventListener("click", () => {
-    window.setTimeout(() => {
-      language = document.documentElement.lang === "hi" ? "hi" : "en";
-      renderCategoryMenu(
-        [...new Set(blogs.map((post) => post.category).filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b))
-      );
-      render();
-    }, 0);
+  document.addEventListener("kisan:language-change", () => {
+    language = document.documentElement.lang === "hi" ? "hi" : "en";
+    renderCategoryMenu(
+      [...new Set(blogs.map((post) => post.category).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b))
+    );
+    render();
   });
 
   init();

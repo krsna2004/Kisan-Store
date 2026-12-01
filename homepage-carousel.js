@@ -325,9 +325,12 @@
         throw new Error("Homepage promotion data unavailable");
       }
 
-      return response.json();
+      return response.text();
     })
-    .then(items => {
+    .then(text => {
+      // Pages CMS can leave the file empty when every promotion is removed.
+      const items = text.trim() ? JSON.parse(text) : [];
+
       if (!Array.isArray(items)) {
         throw new Error(
           "Homepage promotions must be a JSON array"

@@ -68,443 +68,78 @@
   </script>
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="owner-hero.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="reviews.css">
   <link rel="stylesheet" href="customer-popup.css">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <script src="script.js" defer></script>
   <script src="homepage-carousel.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="brands-carousel.js" defer></script>
   <script src="customer-popup.js" defer></script>
   <script src="website-search.js" defer></script>
   <script src="supabase-config.js" defer></script>
   <script src="reviews.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+  <script src="turnstile-loader.js" defer></script>
 
-  <!-- Homepage-only layout additions; existing site-wide stylesheet remains in use. -->
-  <style>
-    .home-hero { background: linear-gradient(115deg,#fff8e6 0%,#fff 64%); }
-    .home-hero .hero-layout { gap: clamp(28px,5vw,66px); padding-block: clamp(42px,6vw,76px); }
-    .home-hero .hero-copy { max-width: 650px; }
-    .home-hero h1 { max-width: 700px; font-size: clamp(36px,5vw,61px); }
-    .home-hero .hero-intro { max-width: 610px; }
-    .hero-location { display:flex; flex-wrap:wrap; gap:9px 18px; margin-top:20px; color:#555660; font-size:13px; }
-    .hero-location span { display:inline-flex; align-items:center; gap:7px; }
-    .owner-visual { min-width:0; }
-    .trust-strip { border-bottom:1px solid #f0e7d3; background:#fff; }
-    .trust-strip-inner { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-block:18px; }
-    .trust-item { display:flex; gap:11px; align-items:center; min-width:0; }
-    .trust-mark { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:12px; background:#fff0ef; color:var(--red); font-weight:900; }
-    .trust-item strong { display:block; font-size:13px; line-height:1.35; }
-    .trust-item small { display:block; color:var(--muted); font-size:11px; line-height:1.5; margin-top:2px; }
-    .home-section { padding-block:clamp(48px,6vw,76px); }
-    .home-section.soft { background:#fafafa; }
-    .home-section.cream { background:#fff9e9; }
-    .section-heading.centered { text-align:center; margin-inline:auto; }
-    .section-heading.centered > p:last-child { margin-inline:auto; }
-    .home-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .home-card { height:100%; border:1px solid var(--line); border-radius:17px; padding:24px; background:#fff; display:flex; flex-direction:column; align-items:flex-start; transition:transform .2s,box-shadow .2s; }
-    .home-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-    .home-card .feature-icon { margin-bottom:15px; }
-    .home-card h3 { margin:0 0 8px; font-size:18px; line-height:1.3; letter-spacing:-.02em; }
-    .home-card p { margin:0 0 17px; color:var(--muted); font-size:13px; }
-    .home-card .inline-link { margin-top:auto; }
-    .home-card .card-kicker { margin:0 0 9px; color:var(--red); font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    .home-split { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch; }
-    .home-panel { border:1px solid var(--line); border-radius:20px; padding:clamp(24px,4vw,36px); background:#fff; }
-    .home-panel h2 { margin:0 0 12px; font-size:clamp(25px,3vw,35px); line-height:1.15; letter-spacing:-.04em; }
-    .home-panel p { color:var(--muted); font-size:14px; }
-    .check-list { list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px; }
-    .check-list li { display:flex; gap:10px; align-items:flex-start; font-size:13px; }
-    .check-list li span { color:var(--red); font-weight:900; }
-    .resource-card { position:relative; overflow:hidden; }
-    .resource-card.red { background:var(--red); color:#fff; border-color:var(--red); }
-    .resource-card.red p { color:#ffe7e7; }
-    .resource-card.red .card-kicker { color:#ffe17c; }
-    .resource-card.red .inline-link { color:#fff; }
-    .resource-card.yellow { background:#fff8e2; border-color:#f4e4ad; }
-    .resource-card.dark { background:#202024; color:#fff; border-color:#202024; }
-    .resource-card.dark p { color:#d7d7dc; }
-    .resource-card.dark .card-kicker { color:#ffe17c; }
-    .resource-card.dark .inline-link { color:#ffe17c; }
-    .location-panel { display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; padding:clamp(25px,4vw,40px); border-radius:20px; background:#fff9e9; border:1px solid #f0e4c4; }
-    .location-panel h2 { margin:0 0 10px; font-size:clamp(26px,3.5vw,38px); line-height:1.14; letter-spacing:-.04em; }
-    .location-panel p { color:#5f5b51; margin:0 0 12px; font-size:14px; }
-    .address-lines { display:grid; gap:6px; margin:17px 0 20px; font-size:13px; }
-    .address-lines strong { color:#242424; }
-    .location-actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .map-link-card { border:1px dashed #d7c78d; border-radius:16px; padding:25px; background:rgba(255,255,255,.7); }
-    .map-link-card .feature-icon { margin-bottom:14px; }
-    .map-link-card h3 { margin:0 0 7px; }
-    .map-link-card p { font-size:12px; }
-    .home-bottom-cta { padding-bottom:clamp(48px,6vw,76px); }
-    @media (max-width:850px) {
-      .home-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .home-split,.location-panel { grid-template-columns:1fr; }
-      .trust-strip-inner { grid-template-columns:1fr; gap:13px; }
-    }
-    @media (max-width:600px) {
-      .home-hero .hero-layout { grid-template-columns:1fr; padding-block:36px 44px; }
-      .home-hero h1 { font-size:clamp(34px,10vw,46px); }
-      .home-grid { grid-template-columns:1fr; }
-      .home-card { padding:22px; }
-      .hero-location { display:grid; gap:8px; }
-    }
-
-
-
-    .product-preview-image { height:170px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f7f1e7; }
-    .product-preview-card .product-preview-image img { display:block; width:100%; height:100%; object-fit:contain; background:#fff; }
-    .product-preview-placeholder { display:grid; place-items:center; width:100%; height:100%; color:#b91c1c; font-size:40px; background:#f7f1e7; }
-    .product-availability { margin-top:9px !important; font-size:12px !important; color:#6b6258 !important; }
-    .carousel-empty { align-self:stretch; min-width:100%; padding:24px; border:1px dashed #d9c8b5; border-radius:14px; color:#6b6258; background:#fff; }
-    @media (max-width:640px) { .product-preview-image { height:190px; } }
-
-    /* Horizontal product and blog carousels */
-    .carousel-section { margin-top: 34px; }
-    .carousel-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:16px; }
-    .carousel-heading h3 { margin:4px 0 0; font-size:clamp(21px,2.6vw,28px); }
-    .carousel-heading .section-heading { margin:0; text-align:left; max-width:720px; }
-    .carousel-heading .section-heading h2 { margin-bottom:8px; }
-    .carousel-heading .section-heading > p:last-child { margin-bottom:0; }
-    .product-carousel, .blog-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px, 24%); gap:16px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:2px 2px 16px; scrollbar-width:thin; scrollbar-color:#d9c8b5 transparent; }
-    .product-preview-card, .blog-preview-card { min-width:0; overflow:hidden; background:#fff; border:1px solid #eee4d8; border-radius:16px; scroll-snap-align:start; box-shadow:0 5px 18px rgba(55,35,15,.045); }
-    .product-preview-card img { display:block; width:100%; height:170px; object-fit:cover; background:#f7f1e7; }
-    .product-preview-copy { padding:15px 16px 17px; }
-    .product-preview-copy h4 { font-size:17px; margin:0 0 7px; }
-    .product-preview-copy p, .blog-preview-copy p { margin:0; color:#626262; font-size:14px; line-height:1.55; }
-    .carousel-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:5px; }
-    .carousel-footer > span { color:#69645f; font-size:13px; }
-    .blog-carousel { grid-auto-columns:minmax(255px, 31%); }
-    .blog-preview-card img { display:block; width:100%; height:180px; object-fit:cover; background:#f7f1e7; }
-    .blog-preview-copy { padding:17px; }
-    .blog-preview-copy .card-kicker { margin:0 0 8px; font-size:11px; letter-spacing:.08em; color:#b91c1c; font-weight:700; }
-    .blog-preview-copy h3 { margin:0 0 9px; font-size:19px; line-height:1.35; }
-    .blog-preview-copy .inline-link { display:inline-block; margin-top:13px; }
-    .blog-carousel-heading { align-items:end; }
-    @media (max-width:760px) {
-      .product-carousel { grid-auto-columns:minmax(72%, 1fr); }
-      .blog-carousel { grid-auto-columns:minmax(82%, 1fr); }
-      .carousel-heading { align-items:center; }
-      .carousel-heading .section-heading { text-align:left; }
-      .carousel-footer { align-items:flex-start; flex-direction:column; }
-      .product-preview-card img { height:190px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .product-carousel, .blog-carousel { scroll-behavior:auto; }
-    }
-
-    
-/* Customer Reviews Carousel */
-.customer-reviews {
-  padding: clamp(48px, 6vw, 76px) 0;
-  background: #fafafa;
-}
-
-.reviews-heading {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 30px;
-}
-
-.reviews-heading h2 {
-  margin: 0 0 10px;
-  font-size: clamp(26px, 3vw, 36px);
-  letter-spacing: -.03em;
-}
-
-.reviews-heading p:last-child {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.reviews-carousel {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(280px, 34%);
-  gap: 16px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 3px 2px 16px;
-  scrollbar-width: thin;
-  scrollbar-color: #d9c8b5 transparent;
-}
-
-.review-card {
-  min-width: 0;
-  padding: 23px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  scroll-snap-align: start;
-  box-shadow: 0 5px 18px rgba(55,35,15,.045);
-}
-
-.review-stars {
-  color: #d69b16;
-  font-size: 18px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.review-card h3 {
-  margin: 0 0 4px;
-  font-size: 16px;
-}
-
-.review-location {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.review-message {
-  margin: 13px 0 0;
-  color: #555;
-  font-size: 13px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
-.review-empty {
-  min-width: 100%;
-  padding: 28px;
-  text-align: center;
-  color: var(--muted);
-  background: #fff;
-  border: 1px dashed var(--line);
-  border-radius: 14px;
-  font-size: 13px;
-}
-
-.review-write-area {
-  max-width: 650px;
-  margin: 24px auto 0;
-  text-align: center;
-}
-
-.review-write-area > p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.review-form-details {
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.review-form-details summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 15px;
-  padding: 12px 22px;
-  border-radius: 9px;
-  background: var(--red);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-
-.review-form-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.review-form-details summary:hover {
-  background: #991b1b;
-}
-
-.review-form-inner {
-  padding: 8px 22px 24px;
-}
-
-.review-form-inner h3 {
-  margin: 0 0 8px;
-  font-size: 21px;
-}
-
-.review-form-inner > p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.review-form {
-  display: grid;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.review-form label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.review-form input,
-.review-form textarea,
-.review-form select {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  color: #242424;
-  font: inherit;
-  font-size: 14px;
-}
-
-.review-form textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.review-form-status {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@media (max-width: 760px) {
-  .reviews-carousel {
-    grid-auto-columns: minmax(82%, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reviews-carousel {
-    scroll-behavior: auto;
-  }
-  }
-
-  
-/* Homepage custom star-rating dropdown */
-
-.form-rating-dropdown {
-  position: relative;
-  width: 100%;
-}
-
-.form-rating-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 15px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .2s, box-shadow .2s;
-}
-
-.form-rating-trigger:hover,
-.form-rating-trigger[aria-expanded="true"] {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(185, 28, 28, .08);
-}
-
-.form-rating-arrow {
-  color: var(--red);
-  font-size: 21px;
-  transition: transform .2s;
-}
-
-.form-rating-trigger[aria-expanded="true"] .form-rating-arrow {
-  transform: rotate(180deg);
-}
-
-.form-rating-options {
-  position: absolute;
-  z-index: 100;
-  top: calc(100% + 7px);
-  left: 0;
-  width: 100%;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .13);
-}
-
-.form-rating-options[hidden] {
-  display: none;
-}
-
-.form-rating-options button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.form-rating-options button:first-child span:first-child,
-.form-rating-options button span:first-child {
-  color: #d69b16;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.form-rating-options button:hover,
-.form-rating-options button:focus-visible,
-.form-rating-options button.is-selected {
-  outline: none;
-  background: #fff1f0;
-  color: var(--red);
-}
-
-.form-rating-options button.is-selected {
-  font-weight: 800;
-  }
-  
-  
-  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Kisan Hardware & Sanitary Store home">
-  <span class="brand-mark" aria-hidden="true">KH</span>
-  <span class="brand-name">THE KISAN STORE
-    <sup class="brand-trademark">™</sup>
-    <span>HARDWARE | SANITARY | PIPES</span>
-  </span>
+      <a class="brand" href="/" aria-label="The Kisan Store – home">
+        <span class="brand-mark" aria-hidden="true">KH</span>
+        <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
+          <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
+        </span>
       </a>
-      <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open navigation"><span></span><span></span><span></span></button>
-      <nav class="nav-links" id="navlinks" aria-label="Main navigation">
-        <a class="active" href="index.html" aria-current="page" data-en="Home" data-hi="होम">Home</a>
-        <a href="products.html" data-en="Products" data-hi="उत्पाद">Products</a>
-        <a href="trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a>
-        <a href="blog.html" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</a>    
-        <a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a>
-        <a href="media.html" data-en="Gallery" data-hi="गैलरी">Gallery</a>
-        <a href="updates.html" data-en="Updates" data-hi="अपडेट">Updates</a>
-        <a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a>
-        <a href="reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="/" aria-current="page" data-en="Home" data-hi="होम">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="/trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a></li>
+          <li class="nav-item has-submenu">
+            <button class="nav-link nav-submenu-toggle" type="button" aria-expanded="false" aria-controls="nav-explore-menu">
+              <span data-en="Explore" data-hi="और देखें">Explore</span>
+              <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-submenu" id="nav-explore-menu">
+              <li><a class="nav-sublink" href="/blog.html">
+                <span class="nav-sublink-title" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</span>
+                <span class="nav-sublink-desc" data-en="Tips for choosing pipes, fittings and hardware" data-hi="पाइप, फिटिंग और हार्डवेयर चुनने की जानकारी">Tips for choosing pipes, fittings and hardware</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/updates.html">
+                <span class="nav-sublink-title" data-en="Store Updates" data-hi="दुकान के अपडेट">Store Updates</span>
+                <span class="nav-sublink-desc" data-en="Opening hours and announcements" data-hi="दुकान का समय और घोषणाएँ">Opening hours and announcements</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/media.html">
+                <span class="nav-sublink-title" data-en="Gallery" data-hi="गैलरी">Gallery</span>
+                <span class="nav-sublink-desc" data-en="Photos and videos from the store" data-hi="दुकान की तस्वीरें और वीडियो">Photos and videos from the store</span>
+              </a></li>
+              <li><a class="nav-sublink" href="/astawan/">
+                <span class="nav-sublink-title" data-en="Astawan" data-hi="अस्तावन">Astawan</span>
+                <span class="nav-sublink-desc" data-en="Village news and local information" data-hi="गाँव की खबरें और स्थानीय जानकारी">Village news and local information</span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></li>
+          <li class="nav-item nav-item-contact"><a class="nav-link" href="/contact.html" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-drawer-footer">
+          <p class="nav-drawer-heading" data-en="Talk to the store" data-hi="दुकान से बात करें">Talk to the store</p>
+          <div class="nav-drawer-actions">
+            <a class="button button-primary" href="tel:+919667540112"><span data-en="Call" data-hi="कॉल करें">Call</span>&nbsp;+91 96675 40112</a>
+            <a class="button button-light" href="https://wa.me/919667540112" target="_blank" rel="noopener noreferrer" data-en="WhatsApp the shop ↗" data-hi="व्हाट्सऐप करें ↗">WhatsApp the shop ↗</a>
+          </div>
+          <p class="nav-drawer-note" data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
+        </div>
       </nav>
       <div class="header-actions">
-        <button class="language-toggle" id="langBtn" type="button" aria-label="Switch website to Hindi">हिन्दी</button>
-        <a class="button button-primary header-cta" href="contact.html" data-en="Contact us" data-hi="संपर्क करें">Contact us</a>
+        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="Switch website to Hindi">हिन्दी</button>
+        <a class="button button-primary header-cta" href="/contact.html" data-en="Contact us" data-hi="संपर्क करें">Contact us</a>
+        <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -603,7 +238,6 @@
     <div class="brand-marquee">
       <div class="brand-track" id="brand-track"></div>
     </div>
-    <script src="/brands-carousel.js" defer></script>
   </div>
 </section>
 
@@ -909,261 +543,61 @@
   </main>
 
   <footer class="site-footer">
-   
-    <div class="footer-social">
-  <!-- Instagram -->
-  <a href="https://www.instagram.com/thekisanstore.in/"
-     class="social-icon instagram"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Instagram"
-     title="Instagram">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5"
-            fill="none" stroke="currentColor" stroke-width="2"/>
-      <circle cx="12" cy="12" r="4"
-              fill="none" stroke="currentColor" stroke-width="2"/>
-      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
-    </svg>
-  </a>
-
-  <!-- YouTube -->
-  <a href="https://www.youtube.com/@thekisanstore"
-     class="social-icon youtube"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="YouTube"
-     title="YouTube">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"
-            fill="currentColor"/>
-    </svg>
-  </a>
-
-  <!-- Email -->
-  <a href="mailto:thekisanstore.in@gmail.com"
-     class="social-icon email"
-     aria-label="Email"
-     title="Email">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2.5" y="4.5" width="19" height="15"
-            rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="m3.5 6 8.5 7 8.5-7"
-            fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round"/>
-    </svg>
-  </a>
-    </div>
-
-    <div class="container footer-main">
-      <a class="brand" href="index.html" aria-label="Kisan Hardware & Sanitary Store home">
-  <span class="brand-mark" aria-hidden="true">KH</span>
-  <span class="brand-name">THE KISAN STORE
-    <sup class="brand-trademark">™</sup>
-    <span>HARDWARE | SANITARY | PIPES</span>
-  </span>
-      </a>
-      <p data-en="Hardware, plumbing and sanitary products in Astawan, Kumher, Bharatpur, Rajasthan 321201." data-hi="अस्तावन, कुम्हेर, भरतपुर, राजस्थान 321201 में हार्डवेयर, प्लंबिंग और सैनिटरी उत्पाद।">Hardware, plumbing and sanitary products in Astawan, Kumher, Bharatpur, Rajasthan 321201.</p>
-      
-      <div class="footer-links">
-        <a href="products.html" data-en="Products" data-hi="उत्पाद">Products</a>
-        <a href="trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a>
-        <a href="blog.html" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</a>
-        <a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a>
-        <a href="media.html" data-en="Gallery" data-hi="गैलरी">Gallery</a>
-        <a href="updates.html" data-en="Updates" data-hi="अपडेट">Updates</a>
-        <a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a>
-        <a href="reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="The Kisan Store – home">
+          <span class="brand-mark" aria-hidden="true">KH</span>
+          <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
+            <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
+          </span>
+        </a>
+        <p data-en="Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201." data-hi="अस्तावन, कुम्हेर, भरतपुर, राजस्थान 321201 में हार्डवेयर, सैनिटरी, प्लंबिंग का सामान और पाइप।">Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/thekisanstore.in/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@thekisanstore" class="social-icon youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="currentColor"/></svg>
+          </a>
+          <a href="mailto:thekisanstore.in@gmail.com" class="social-icon email" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <p class="footer-heading" data-en="Store" data-hi="दुकान">Store</p>
+          <ul>
+              <li><a href="/" data-en="Home" data-hi="होम">Home</a></li>
+              <li><a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a></li>
+              <li><a href="/trade-partners.html" data-en="Trade Partners" data-hi="ट्रेड पार्टनर्स">Trade Partners</a></li>
+              <li><a href="/reviews.html" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a></li>
+              <li><a href="/contact.html" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading" data-en="Explore" data-hi="और देखें">Explore</p>
+          <ul>
+              <li><a href="/blog.html" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</a></li>
+              <li><a href="/updates.html" data-en="Store Updates" data-hi="दुकान के अपडेट">Store Updates</a></li>
+              <li><a href="/media.html" data-en="Gallery" data-hi="गैलरी">Gallery</a></li>
+              <li><a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-contact">
+        <p class="footer-heading" data-en="Visit the store" data-hi="दुकान पर आएँ">Visit the store</p>
+        <address>RJ SH 44, Kumher–Nadbai Road,<br>Astawan, Kumher, Bharatpur,<br>Rajasthan 321201</address>
+        <p data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
+        <p><a href="tel:+919667540112">+91 96675 40112</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year"></span> Kisan Hardware &amp; Sanitary Store</span>
-      <span data-en="RJ SH 44 · Astawan · Bharatpur 321201" data-hi="RJ SH 44 · अस्तावन · भरतपुर 321201">RJ SH 44 · Astawan · Bharatpur 321201</span>
+      <span>© <span id="year">2026</span> The Kisan Store · Kisan Hardware &amp; Sanitary Store</span>
+      <a href="/privacy.html" data-en="Privacy notice" data-hi="गोपनीयता सूचना">Privacy notice</a>
     </div>
   </footer>
 
-<script>
-(function () {
-  "use strict";
-
-  const PRODUCTS_URL = "content/products.json";
-  const BLOGS_URL = "content/blog-index.json";
-  const WHATSAPP_URL = "https://wa.me/919667540112";
-  const isHindi = () => document.documentElement.lang === "hi";
-
-  function safeText(value, maxLength = 240) {
-    return String(value == null ? "" : value).trim().slice(0, maxLength);
-  }
-
-  function escapeHtml(value) {
-    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-      return ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[char];
-    });
-  }
-
-  function localized(en, hi) {
-    return isHindi() ? (hi || en) : en;
-  }
-
-  function normalizedCategory(product) {
-    return safeText(product.category, 100).toLowerCase();
-  }
-
-  function isHardware(product) {
-    const category = normalizedCategory(product);
-    return /hardware|tools?|fasteners?|locks?|hinges?|paint|building|repair|general/.test(category);
-  }
-
-  function isPlumbingSanitary(product) {
-    const category = normalizedCategory(product);
-    return /plumb|sanitary|sanit(ar|er)y|bathroom|water|pipe|tap|faucet|basin|tank|shower|fitting/.test(category);
-  }
-
-  function productCard(product) {
-    const name = safeText(isHindi() ? (product.name_hi || product.name) : product.name, 140);
-    const category = safeText(isHindi() ? (product.category_hi || product.category) : product.category, 80);
-    const description = safeText(isHindi() ? (product.description_hi || product.description) : product.description, 220);
-    const rawImage = safeText(product.image, 300);
-    const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
-    const available = product.available === true || product.available === "true";
-    const imageMarkup = safeImage
-      ? '<img src="' + escapeHtml(rawImage) + '" alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
-      : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
-    const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
-    return '<article class="product-preview-card">' +
-      '<div class="product-preview-image">' + imageMarkup + '</div>' +
-      '<div class="product-preview-copy">' +
-      (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
-      '<h4>' + escapeHtml(name) + '</h4>' +
-      (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
-      '<p class="product-availability">' + escapeHtml(available ? localized("Listed in catalogue", "कैटलॉग में सूचीबद्ध") : localized("Availability to be confirmed", "उपलब्धता की पुष्टि करें")) + '</p>' +
-      '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(localized("Ask on WhatsApp", "WhatsApp पर पूछें")) + ' ↗</a>' +
-      '</div></article>';
-  }
-
-  function renderCategory(targetId, statusId, products, predicate, emptyMessageEn, emptyMessageHi) {
-    const target = document.getElementById(targetId);
-    const status = document.getElementById(statusId);
-    if (!target) return;
-
-    const matching = products.filter(function (product) {
-      return product && product.name && (product.available === true || product.available === "true") && predicate(product);
-    }).slice(0, 10);
-
-    if (!matching.length) {
-      target.innerHTML = '<p class="carousel-empty">' + escapeHtml(localized(emptyMessageEn, emptyMessageHi)) + '</p>';
-      if (status) status.textContent = localized("Add available products with matching categories in Pages CMS.", "Pages CMS में सही श्रेणी के उपलब्ध उत्पाद जोड़ें।");
-      return;
-    }
-
-    target.innerHTML = matching.map(productCard).join("");
-    if (status) status.textContent = localized(
-      matching.length + (matching.length === 1 ? " product shown from the CMS catalogue." : " products shown from the CMS catalogue."),
-      " CMS कैटलॉग से उत्पाद दिखाए जा रहे हैं।"
-    );
-  }
-
-  async function loadProducts() {
-    try {
-      const response = await fetch(PRODUCTS_URL);
-      if (!response.ok) throw new Error("Product catalogue unavailable");
-      const products = await response.json();
-      if (!Array.isArray(products)) throw new Error("Product catalogue must be a JSON array");
-
-      renderCategory("hardware-carousel", "hardware-carousel-status", products, isHardware,
-        "Hardware products will appear here when available products are added in Pages CMS.",
-        "Pages CMS में उपलब्ध हार्डवेयर उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
-      renderCategory("plumbing-carousel", "plumbing-carousel-status", products, isPlumbingSanitary,
-        "Plumbing and sanitary products will appear here when added in Pages CMS.",
-        "Pages CMS में प्लंबिंग और सैनिटरी उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
-    } catch (error) {
-      ["hardware-carousel", "plumbing-carousel"].forEach(function (id) {
-        const target = document.getElementById(id);
-        if (target) target.innerHTML = '<p class="carousel-empty">' +
-          escapeHtml(localized("Products could not load right now. Please visit the full catalogue.", "अभी उत्पाद लोड नहीं हो सके। कृपया पूरी उत्पाद सूची देखें।")) +
-          '</p>';
-      });
-      console.error("Homepage product catalogue error:", error);
-    }
-  }
-
-  function blogCard(post) {
-    const card = document.createElement("article");
-    card.className = "blog-preview-card";
-
-    const imagePath = safeText(post.image, 300);
-    const safeImage = imagePath && !/^(?:[a-z]+:|\/\/|\/)/i.test(imagePath) && !imagePath.split("/").includes("..");
-    if (safeImage) {
-      const image = document.createElement("img");
-      image.src = imagePath;
-      image.alt = safeText(post.image_alt || post.title || "Kisan Store buying guide", 180);
-      image.loading = "lazy";
-      card.appendChild(image);
-    }
-
-    const copy = document.createElement("div");
-    copy.className = "blog-preview-copy";
-    const kicker = document.createElement("p");
-    kicker.className = "card-kicker";
-    kicker.textContent = safeText(post.category || "BUYING GUIDE", 60);
-    const heading = document.createElement("h3");
-    heading.textContent = safeText(post.title || "Buying guide", 140);
-    const description = document.createElement("p");
-    description.textContent = safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220);
-    const link = document.createElement("a");
-    link.className = "inline-link";
-    link.href = "blog-post.html?slug=" + encodeURIComponent(safeText(post.slug, 180));
-    link.textContent = localized("Read article →", "लेख पढ़ें →");
-    copy.append(kicker, heading, description, link);
-    card.appendChild(copy);
-    return card;
-  }
-
-  async function loadBlogs() {
-    const carousel = document.getElementById("blog-carousel");
-    const status = document.getElementById("blog-carousel-status");
-    if (!carousel) return;
-
-    try {
-      const response = await fetch(BLOGS_URL);
-      if (!response.ok) throw new Error("Blog index unavailable");
-      const posts = await response.json();
-      const published = Array.isArray(posts)
-        ? posts.filter(post => post && post.status === "Published" && post.slug && post.title).slice(0, 8)
-        : [];
-
-      if (!published.length) {
-        carousel.innerHTML = '<p class="carousel-empty">' +
-          escapeHtml(localized("Published blog posts will appear here automatically.", "प्रकाशित ब्लॉग यहाँ अपने आप दिखाई देंगे।")) +
-          '</p>';
-        if (status) status.textContent = localized("Visit the blog page for all guides.", "सभी गाइड के लिए ब्लॉग पेज देखें।");
-        return;
-      }
-
-      carousel.replaceChildren();
-      published.forEach(post => carousel.appendChild(blogCard(post)));
-      if (status) status.textContent = localized("Latest published articles from Kisan Store.", "किसान स्टोर के नवीनतम प्रकाशित लेख।");
-    } catch (error) {
-      if (status) status.textContent = localized("Visit the blog page to explore published guides.", "प्रकाशित गाइड देखने के लिए ब्लॉग पेज पर जाएँ।");
-      console.error("Homepage blog index error:", error);
-    }
-  }
-
-  function refreshDynamicContent() {
-    loadProducts();
-    loadBlogs();
-  }
-
-  refreshDynamicContent();
-  document.getElementById("langBtn")?.addEventListener("click", function () {
-    setTimeout(refreshDynamicContent, 0);
-  });
-})();
-</script>
 
 </body>
 </html>

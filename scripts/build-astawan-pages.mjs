@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderHeader, renderFooter } from "./site-layout.mjs";
 
 const SITE_URL = "https://thekisanstore.in";
 const SOURCE_DIR = "content/astawan";
@@ -64,7 +65,7 @@ function buildArticlePage(post, header, footer) {
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="The Kisan Store"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}">${post.image ? '<meta property="og:image" content="'+escapeHtml(SITE_URL+'/'+String(post.image).replace(/^\//,''))+'">' : ""}
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/astawan.css"><link rel="icon" href="/favicon.png"><script src="/script.js" defer></script><script src="/website-search.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\\\u003c")}</script></head><body>
+<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script></head><body>
 ${header}
 <main class="astawan-post"><nav class="astawan-breadcrumb" aria-label="Breadcrumb"><a href="/" data-en="Home" data-hi="होम">Home</a> / <a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a> / <span><span data-language-content="en">${escapeHtml(post.title)}</span><span data-language-content="hi" hidden>${escapeHtml(titleHi)}</span></span></nav>
 <p class="eyebrow"><span data-language-content="en">${escapeHtml(post.category || "Astawan")}</span><span data-language-content="hi" hidden>${escapeHtml(post.category_hi || post.category || "अस्तावन")}</span></p><h1><span data-language-content="en">${escapeHtml(post.title)}</span><span data-language-content="hi" hidden>${escapeHtml(titleHi)}</span></h1><p class="astawan-post-description"><span data-language-content="en">${escapeHtml(post.description || "")}</span><span data-language-content="hi" hidden>${escapeHtml(descriptionHi)}</span></p>
@@ -79,9 +80,8 @@ fs.mkdirSync("content",{recursive:true});
 fs.writeFileSync(INDEX_FILE,JSON.stringify(articles,null,2)+"\n");
 if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html landing template");
 const landing = fs.readFileSync(LANDING_TEMPLATE,"utf8");
-const header = landing.match(/<header class="site-header">[\s\S]*?<\/header>/i)?.[0];
-const footer = landing.match(/<footer class="site-footer">[\s\S]*?<\/footer>/i)?.[0];
-if (!header || !footer) throw new Error("Astawan landing template must contain site header and footer");
+const header = renderHeader("astawan");
+const footer = renderFooter();
 fs.mkdirSync(OUTPUT_DIR,{recursive:true});
 fs.writeFileSync(path.join(OUTPUT_DIR,"index.html"),landing);
 for (const post of articles) {

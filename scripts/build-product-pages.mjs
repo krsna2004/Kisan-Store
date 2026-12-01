@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderHeader, renderFooter } from "./site-layout.mjs";
 
 const SITE_URL = "https://thekisanstore.in";
 const PRODUCT_DATA = "content/products.json";
@@ -8,50 +9,11 @@ const OUTPUT_DIR = "products";
 const SITEMAP = "sitemap.xml";
 const WHATSAPP_NUMBER = "919667540112";
 
-const HOMEPAGE_HTML = "index.html";
-
-
-function getSiteLayout() {
-  if (!fs.existsSync(HOMEPAGE_HTML)) {
-    throw new Error("index.html is required to build product pages.");
-  }
-
-  const html = fs.readFileSync(HOMEPAGE_HTML, "utf8");
-
-  const header = html.match(
-    /<header class="site-header">[\s\S]*?<\/header>/i
-  );
-
-  const footer = html.match(
-    /<footer class="site-footer">[\s\S]*?<\/footer>/i
-  );
-
-  if (!header || !footer) {
-    throw new Error(
-      "Could not find the site header or footer in index.html."
-    );
-  }
-
-  function fixLocalLinks(markup) {
-    return markup.replace(
-      /\b(href|src)="([^"]+)"/gi,
-      (match, attribute, value) => {
-        if (
-          /^(?:https?:|\/\/|#|mailto:|tel:|javascript:|data:)/i.test(value)
-        ) {
-          return match;
-        }
-
-        return `${attribute}="/${value.replace(/^\.?\//, "").replace(/^\/+/, "")}"`;
-      }
-    );
-  }
-
-  return {
-    header: fixLocalLinks(header[0]),
-    footer: fixLocalLinks(footer[0])
-  };
-}
+// The shared header/footer markup (see scripts/site-layout.mjs).
+const siteLayout = {
+  header: renderHeader("products"),
+  footer: renderFooter()
+};
 
 
 function readJson(file) {
@@ -225,7 +187,6 @@ function absoluteAssetPath(value) {
 
 
 function makeProductPage(product, slug) {
-  const siteLayout = getSiteLayout();
 
   const name = String(product.name || "Product").trim();
   const nameHi = String(product.name_hi || name).trim();
