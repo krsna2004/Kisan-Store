@@ -24,9 +24,11 @@ const pixelmatch = req("pixelmatch");
 const { PNG } = req("pngjs");
 const { chromium } = loadPlaywright();
 
+// --pages /a/,/b/ replaces this list.
 const PAGES = ["/", "/products.html", "/products/valve/", "/products/boring-pipes/", "/trade-partners.html", "/blog.html",
   "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes", "/astawan/", "/astawan/mustard-sowing-delay-astawan-farmers/",
   "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html"];
+if (args.includes("--pages")) PAGES.splice(0, PAGES.length, ...args[args.indexOf("--pages") + 1].split(","));
 const VIEWPORTS = { mobile: { width: 390, height: 844 }, desktop: { width: 1280, height: 900 } };
 
 // Baseline copy of the site.
@@ -53,6 +55,12 @@ async function shot(which, page, viewportName, lang) {
   const p = await context.newPage();
   await p.goto(servers[which].origin + page, { waitUntil: "networkidle" });
   await p.addStyleTag({ content: FREEZE });
+  // Scroll through the page so lazy images start loading, then wait for all of them.
+  await p.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); }
+    window.scrollTo(0, 0);
+    await Promise.all([...document.images].map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; setTimeout(r, 5000); })));
+  });
   await p.evaluate(() => document.fonts && document.fonts.ready);
   await p.waitForTimeout(300);
   const buffer = await p.screenshot({ fullPage: true });
