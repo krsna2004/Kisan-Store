@@ -2511,6 +2511,76 @@ body.ks-search-open {
   .homepage-promo-dot[aria-current="true"] { width: 25px; }
 }
 
+/* 18b. Article pages (blog and Astawan) --------------------------------- */
+/* Tables from the article editor scroll sideways on phones instead of overflowing. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 0 1.3em;
+}
+
+.table-scroll table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: .95em;
+  line-height: 1.55;
+}
+
+.table-scroll th,
+.table-scroll td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-scroll th {
+  background: #f8f8fa;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article-language-note {
+  margin: 0 0 1.2em;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff8ef;
+  color: #5b4a2e;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.article-sources,
+.article-related {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.article-sources h2,
+.article-related h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.article-sources ul,
+.article-related-list {
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+  line-height: 1.8;
+}
+
+.article-sources a,
+.article-related-list a {
+  color: var(--red);
+}
+
+.article-source-date {
+  color: var(--muted);
+  font-size: .9em;
+}
+
 /* 19. Accessibility & motion --------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
