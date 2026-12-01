@@ -21,6 +21,8 @@ and are not loaded by any page.
 | `catalogue-test.mjs` | Product catalogue: adding a category, brand and product; renames; drafts; missing references; specifications and price; one `<h1>` and breadcrumbs on every product page; migration round trip with edge cases; seed provenance. | Node, Git |
 | `articles-test.mjs` | Blog and Astawan publishing, on the real build output: draft vs published, generated page head/structured data/links, Hindi notes, renames, deleted author, source rule, duplicate web addresses, unpublishing, migration round trip. | Node, Git |
 | `markdown-test.mjs` | The article Markdown renderer: every feature, unsafe links and HTML stay inert, the current articles render. | Node |
+| `article-seo-check.mjs` | Read-only check of the built article pages: canonical, Open Graph, title, BlogPosting/NewsArticle/Article and BreadcrumbList against the CMS fields; article text present without JavaScript; internal links and images resolve; indexes, sitemap and old-link forwarder list exactly the published articles. | Node |
+| `content-integrity-check.mjs` | Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -36,6 +38,8 @@ node tests/settings-test.mjs
 node tests/catalogue-test.mjs
 node tests/articles-test.mjs
 node tests/markdown-test.mjs
+node tests/article-seo-check.mjs        # after node scripts/build.mjs
+node tests/content-integrity-check.mjs  # --ref <revision>
 node scripts/migrate/catalogue.mjs --check   # migration round trip on the current content/products.json
 node tests/cms-config-check.mjs
 node tests/settings-diff.mjs 3a04587    # compare with a baseline revision

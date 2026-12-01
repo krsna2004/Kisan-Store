@@ -26,7 +26,7 @@ After you save, the website is rebuilt automatically. The change is online about
 4. **Publication Date**, and **Last Updated** only when you change an article later.
 5. **Publication Status** starts as **Draft**. A draft is saved but not on the website.
 6. Optional: **Feature This Article** (shown first on the blog list), **Tags**, **Related Articles**, **Related Products**.
-7. At the bottom, **SEO · Web Address (URL Slug)**, e.g. `best-pipes-for-borewell`. Lowercase letters, numbers and hyphens only. The page will be `/blog/best-pipes-for-borewell/`.
+7. At the bottom, **SEO · Web Address (URL Slug)**, e.g. `best-pipes-for-borewell`. Lowercase letters, numbers and hyphens only; Pages CMS refuses to save anything else and says why. The page will be `/blog/best-pipes-for-borewell/`.
    **Never change it after publishing**: shared links and Google use it.
 8. Optional: **SEO · Title** (else "Title | The Kisan Store") and **SEO · Meta Description** (else the summary).
 9. **Save**. When you are ready, set **Publication Status** to **Published** and **Save** again.
@@ -112,4 +112,6 @@ node tests/articles-test.mjs      # drafts, publishing, renames, missing author,
 node tests/markdown-test.mjs      # renderer, safety, current articles
 node tests/smoke.mjs              # pages, links, old-link forwarding, language switch in a browser
 node tests/cms-config-check.mjs   # every stored key has a CMS field; content types match the build
+node tests/article-seo-check.mjs  # built pages: head, structured data, text without JavaScript, links, sitemap
+node tests/content-integrity-check.mjs  # article wording, images and content unchanged since f8121f9
 ```

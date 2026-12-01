@@ -38,7 +38,7 @@ function checkValue(value, fields, where) {
       const stored = f.options?.multiple ? (Array.isArray(v) ? v : [v]) : items;
       for (const x of stored) if (x !== "" && !allowed.includes(x)) problems.push(`${label}: stored value "${x}" is not one of the options`);
     }
-    if (f.pattern && typeof v === "string" && v !== "" && !new RegExp(f.pattern).test(v)) problems.push(`${label}: stored value "${v}" does not match the field pattern`);
+    if (f.pattern && typeof v === "string" && v !== "" && !new RegExp(typeof f.pattern === "object" ? f.pattern.regex : f.pattern).test(v)) problems.push(`${label}: stored value "${v}" does not match the field pattern`);
   }
 }
 

@@ -127,7 +127,9 @@ content:
         label: Web Address (URL Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pvc-pipe-fittings. The page will be /products/<slug>/. Never change it after publishing."
 
       - name: sku
@@ -193,7 +195,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pipes-and-borewell. Never change it after products use the category."
 
   - name: brands
@@ -226,7 +230,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. tirupati. Never change it after products use the brand."
       - name: logo
         label: Logo
@@ -374,7 +380,9 @@ content:
           - name: url
             label: Link (if available)
             type: string
-            pattern: "^https?://"
+            pattern:
+              regex: "^https?://\\S+$"
+              message: "Paste the full link, starting with https://"
           - name: checked
             label: Date Checked
             type: date
@@ -401,7 +409,9 @@ content:
         label: SEO · Web Address (URL Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pvc-vs-cpvc-pipes. The page will be /blog/<slug>/. Never change it after publishing."
 
       - name: seo_title
@@ -443,7 +453,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. buying-guides. Never change it after articles use the category."
       - name: order
         label: Position in Lists
@@ -539,7 +551,9 @@ content:
           - name: url
             label: Link (if available)
             type: string
-            pattern: "^https?://"
+            pattern:
+              regex: "^https?://\\S+$"
+              message: "Paste the full link, starting with https://"
             description: "Full web address starting with https://"
           - name: checked
             label: Date Checked
@@ -628,7 +642,9 @@ content:
         label: SEO · Web Address (URL Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pvc-vs-cpvc-pipes. The page will be /astawan/<slug>/. Never change it after publishing."
 
       - name: seo_title
@@ -677,7 +693,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. government-schemes-notices. Never change it after articles use the topic."
       - name: order
         label: Position on the Astawan Page
@@ -713,7 +731,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. hitendra-yadav. Never change it after articles use the author."
 
   - name: updates
@@ -737,7 +757,9 @@ content:
         label: URL Slug
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
 
       - name: message
         label: Update Message

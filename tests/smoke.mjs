@@ -10,6 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadPlaywright } from "./lib/tools.mjs";
 import { startServer } from "./lib/static-server.mjs";
+import { publishedArticles } from "../scripts/lib/articles.mjs";
+import { hindiStatus } from "../scripts/lib/article-page.mjs";
 
 const { chromium } = loadPlaywright();
 const args = process.argv.slice(2);
@@ -206,6 +208,41 @@ test("Old blog-post.html?slug= links forward to the new page (hash kept); unknow
   await page.close();
 });
 
+test("Blog article pages switch language (title, text or Hindi note) and keep the choice on the next article", async ({ open }) => {
+  const posts = publishedArticles("blog").articles;
+  const visible = async (page, sel) => page.$$eval(sel, n => n.some(e => e.getClientRects().length > 0));
+  let first = true;
+  for (const post of posts) {
+    const { page } = await open(`/blog/${post.slug}/`);
+    if (first) {
+      assert(await page.evaluate(() => document.documentElement.lang) === "en", `${post.slug}: did not start in English`);
+      await page.click("#langBtn");
+      await page.waitForTimeout(150);
+      first = false;
+    }
+    assert(await page.evaluate(() => document.documentElement.lang) === "hi", `${post.slug}: Hindi choice not kept`);
+    if (String(post.title_hi || "").trim() && post.title_hi.trim() !== post.title.trim()) {
+      assert(await visible(page, 'h1 [data-language-content="hi"]') && !(await visible(page, 'h1 [data-language-content="en"]')), `${post.slug}: Hindi title not shown`);
+    }
+    const status = hindiStatus(post);
+    if (status === "missing") {
+      assert(await visible(page, ".article-language-note"), `${post.slug}: Hindi-only note not shown`);
+      assert(await visible(page, ".post-content p, .post-content li"), `${post.slug}: English text hidden in Hindi mode`);
+    } else {
+      assert(await visible(page, '.post-content [data-language-content="hi"]'), `${post.slug}: Hindi text not shown`);
+      assert(!(await visible(page, '.post-content [data-language-content="en"]')), `${post.slug}: English text still shown in Hindi mode`);
+      if (status === "partial") assert(await visible(page, ".article-language-note"), `${post.slug}: partial-Hindi note not shown`);
+    }
+    await page.close();
+  }
+  const { page } = await open(`/blog/${posts[0].slug}/`);
+  await page.click("#langBtn");
+  await page.waitForTimeout(150);
+  assert(await page.evaluate(() => document.documentElement.lang) === "en", "could not switch back to English");
+  assert(await visible(page, '.post-content [data-language-content="en"], .post-content > p'), "English text not shown after switching back");
+  await page.close();
+});
+
 test("Astawan hub lists articles and article page toggles language", async ({ open }) => {
   const { page } = await open("/astawan/");
   for (const post of astawanIndex) {
@@ -218,6 +255,10 @@ test("Astawan hub lists articles and article page toggles language", async ({ op
   await article.click("#langBtn");
   await article.waitForTimeout(150);
   assert(await article.isVisible('h1 [data-language-content="hi"]'), "Hindi title not visible after toggle");
+  const bodyVisible = sel => article.$$eval(sel, n => n.some(e => e.getClientRects().length > 0));
+  assert(await bodyVisible('.astawan-post-content [data-language-content="hi"]'), "Hindi article text not visible after toggle");
+  assert(!(await bodyVisible('.astawan-post-content [data-language-content="en"]')), "English article text still visible in Hindi mode");
+  assert(await article.isVisible('.astawan-post-meta time [data-language-content="hi"], .astawan-post-meta time'), "date not shown in Hindi mode");
   await article.close();
 });
 
