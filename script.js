@@ -107,7 +107,7 @@
     });
 
     item.addEventListener("keydown", event => {
-      if (!desktopQuery.matches) return;
+      if (!desktopQuery.matches || event.target === toggle) return;
       const list = links();
       const index = list.indexOf(document.activeElement);
       if (event.key === "Escape" && item.classList.contains("is-open")) {
@@ -149,9 +149,10 @@
     return root.classList.contains("nav-open");
   }
 
+  // Focus order inside the open drawer: its links/buttons, then the close button.
   function focusableInDrawer() {
     if (!nav) return [];
-    return [menuButton, ...nav.querySelectorAll("a[href], button:not([disabled])")]
+    return [...nav.querySelectorAll("a[href], button:not([disabled])"), menuButton]
       .filter(element => element && element.getClientRects().length > 0);
   }
 
@@ -203,20 +204,18 @@
       }
     });
 
-    // Keep keyboard focus inside the open drawer.
+    // Keep keyboard focus inside the open drawer. The close button sits after
+    // the drawer in the DOM, so focus is moved explicitly rather than relying
+    // on the browser's natural tab order.
     document.addEventListener("keydown", event => {
       if (!isDrawerOpen() || event.key !== "Tab") return;
       const focusable = focusableInDrawer();
       if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      event.preventDefault();
+      const index = focusable.indexOf(document.activeElement);
+      const step = event.shiftKey ? -1 : 1;
+      const next = index === -1 ? 0 : (index + step + focusable.length) % focusable.length;
+      focusable[next].focus();
     });
   }
 

@@ -1024,7 +1024,7 @@ html.nav-open {
 }
 
 .footer-contact address,
-.footer-contact p {
+.footer-contact p:not(.footer-heading) {
   margin: 0 0 8px;
   color: var(--muted);
   font-size: 13px;
