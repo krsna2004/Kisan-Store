@@ -140,6 +140,7 @@ export function validate() {
       if (item.status !== "Published") continue;
       const title = String(item.title || "").trim();
       if (!item.date) add("WARNING", `${label} has no publication date.`);
+      if (hasExtraSpaces(item.title)) add("WARNING", `${label} has extra spaces at the start or end of its title (they are ignored on the page).`);
       if (!String(item.content || "").trim()) add("WARNING", `${label} has no article content.`);
       if (title && title === title.toLowerCase() && /[a-z]/.test(title)) add("WARNING", `${label} has a title in all lowercase letters. Titles normally start with a capital letter.`);
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses a cover image that does not exist: ${item.image}`);

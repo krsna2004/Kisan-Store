@@ -38,6 +38,7 @@ function readArticles() {
 }
 
 function buildArticlePage(post, { header, footer, articles, products }) {
+  post = { ...post, title: String(post.title || "").trim() }; // a CMS title may end with a space
   const slug = safeSlug(post.slug);
   const canonical = `${SITE_URL}/astawan/${slug}/`;
   const title = String(post.seo_title || `${post.title} | Astawan Local Information`).trim();

@@ -86,6 +86,7 @@ function relatedSection(post, posts, products) {
 }
 
 function buildArticlePage(post, { header, footer, posts, products }) {
+  post = { ...post, title: String(post.title || "").trim() }; // a CMS title may end with a space
   const canonical = `${SITE_URL}${urlOf(post)}`;
   const title = String(post.seo_title || `${post.title}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`).trim();
   const description = String(post.meta_description || post.description || post.title).trim().slice(0, 300);

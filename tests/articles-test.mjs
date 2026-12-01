@@ -81,7 +81,7 @@ await test("A draft blog article gets no page, index, sitemap or list entry; pub
   assert(!read(dir, "content/blog-index.json").includes("test-guide-for-taps"), "draft in index");
   assert(!read(dir, "blog.html").includes("test-guide-for-taps"), "draft listed on blog.html");
 
-  writeJson(dir, "content/blogs/test-guide-for-taps.json", { ...BLOG, status: "Published", updated_date: "2026-11-25" });
+  writeJson(dir, "content/blogs/test-guide-for-taps.json", { ...BLOG, title: "Test Guide for Taps ", status: "Published", updated_date: "2026-11-25" });
   build(dir);
   const page = read(dir, "blog/test-guide-for-taps/index.html");
   assert(page.includes('<link rel="canonical" href="https://thekisanstore.in/blog/test-guide-for-taps/">'), "canonical wrong");
