@@ -484,21 +484,212 @@ content:
             - Published
 
 
-  - name: settings
-    label: Store Contact Details
+  # Single source of truth for the store's details. Every page, the header,
+  # the footer and Google's structured data are rebuilt from these files.
+  - name: business_settings
+    label: Business Information
     type: file
-    path: content/settings.json
+    path: content/settings/business.json
     format: json
+    operations: false
     fields:
+      - name: name
+        label: Business Name
+        type: string
+        required: true
+        description: "Exactly as on the Google Business Profile."
+      - name: alternate_names
+        label: Other Names Customers Use
+        type: string
+        list: true
+        description: "Other names of the same store, e.g. Kisan Hardware & Sanitary Store."
+      - name: business_type
+        label: Business Type (for Google)
+        type: select
+        required: true
+        options:
+          values:
+            - HardwareStore
+            - HomeAndConstructionBusiness
+            - Store
+            - LocalBusiness
+      - name: description
+        label: Short Business Description
+        type: text
+        description: "One or two sentences about what the store sells and where. Used by Google and AI search."
       - name: phone
         label: Phone Number
         type: string
-      - name: address
-        label: Store Address
-        type: text
-      - name: hours
-        label: Opening Hours
+        required: true
+        pattern: "^\\+91[0-9]{10}$"
+        description: "Format: +91 then 10 digits, no spaces, e.g. +919667540112. Shown on the website as +91 96675 40112."
+      - name: whatsapp
+        label: WhatsApp Number
         type: string
+        pattern: "^91[0-9]{10}$"
+        description: "Format: 91 then 10 digits, no + or spaces, e.g. 919667540112. Leave empty to use the phone number."
+      - name: email
+        label: Email
+        type: string
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - name: street
+            label: Street / Road (English)
+            type: string
+            required: true
+          - name: street_hi
+            label: Street / Road (Hindi)
+            type: string
+          - name: locality
+            label: Village / Locality (English)
+            type: string
+          - name: locality_hi
+            label: Village / Locality (Hindi)
+            type: string
+          - name: subdistrict
+            label: Tehsil / Town (English)
+            type: string
+          - name: subdistrict_hi
+            label: Tehsil / Town (Hindi)
+            type: string
+          - name: district
+            label: District (English)
+            type: string
+          - name: district_hi
+            label: District (Hindi)
+            type: string
+          - name: state
+            label: State (English)
+            type: string
+          - name: state_hi
+            label: State (Hindi)
+            type: string
+          - name: postal_code
+            label: PIN Code
+            type: string
+            required: true
+            pattern: "^[0-9]{6}$"
+          - name: country
+            label: Country Code
+            type: string
+            readonly: true
+            description: "IN for India."
+      - name: map_url
+        label: Google Maps Link
+        type: string
+        description: "The share link of the store on Google Maps."
+      - name: latitude
+        label: Map Latitude (optional)
+        type: string
+        description: "Only from the verified Google Business Profile. Leave empty if unsure."
+      - name: longitude
+        label: Map Longitude (optional)
+        type: string
+        description: "Only from the verified Google Business Profile. Leave empty if unsure."
+      - name: opening_hours
+        label: Opening Hours
+        type: object
+        description: "When hours change, update the times AND the three texts below."
+        fields:
+          - name: days
+            label: Open On
+            type: select
+            options:
+              multiple: true
+              values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+          - name: opens
+            label: Opens At (24-hour, e.g. 07:00)
+            type: string
+            pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          - name: closes
+            label: Closes At (24-hour, e.g. 19:00)
+            type: string
+            pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          - name: short_en
+            label: Short Text (English)
+            type: string
+            description: "Header, footer and homepage, e.g. Open daily · 7 AM–7 PM"
+          - name: short_hi
+            label: Short Text (Hindi)
+            type: string
+          - name: long_en
+            label: Full Text (English)
+            type: string
+            description: "Contact page and homepage, e.g. Every day, 7:00 AM–7:00 PM"
+          - name: long_hi
+            label: Full Text (Hindi)
+            type: string
+          - name: time_en
+            label: Times Only (English)
+            type: string
+            description: "e.g. 7:00 AM–7:00 PM"
+          - name: time_hi
+            label: Times Only (Hindi)
+            type: string
+      - name: areas_served
+        label: Areas Served
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Place Name
+            type: string
+          - name: type
+            label: Type
+            type: select
+            options:
+              values: [Place, City]
+      - name: social
+        label: Social Media Links
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram
+            type: string
+          - name: youtube
+            label: YouTube
+            type: string
+      - name: logo
+        label: Logo File
+        type: string
+        description: "Path of the logo used by Google, e.g. favicon.png"
+      - name: image
+        label: Store Photo for Google and Sharing
+        type: image
+        options:
+          media: store_media
+
+  - name: seo_settings
+    label: SEO Defaults
+    type: file
+    path: content/settings/seo.json
+    format: json
+    operations: false
+    fields:
+      - name: site_url
+        label: Website Address
+        type: string
+        readonly: true
+        description: "Changing the domain needs a developer."
+      - name: title_separator
+        label: Title Separator
+        type: string
+        description: "Between a page name and the store name in browser titles, e.g. ' | '."
+      - name: twitter_card
+        label: Social Card Style
+        type: select
+        options:
+          values:
+            - summary_large_image
+            - summary
+      - name: default_share_image
+        label: Default Sharing Image
+        type: image
+        description: "Used when a page has no image of its own."
+        options:
+          media: store_media
 
   - name: homepage_promotions
     label: Homepage Promotional Carousel

@@ -21,6 +21,8 @@ import {
   SLUG_PATTERN, readJsonFile, readProducts, namedProducts, productSlug,
   readCollection, publishedBlogs, publishedAstawan
 } from "./lib/content.mjs";
+import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
+import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
@@ -135,6 +137,55 @@ export function validate() {
     }
   } catch (error) {
     add("ERROR", error.message);
+  }
+
+  // ---------------------------------------------------------------- business settings
+  let settings = null;
+  try {
+    const business = readJsonFile(BUSINESS_FILE), seo = readJsonFile(SEO_FILE);
+    const problems = settingsProblems(business, seo);
+    for (const p of problems) add("ERROR", `${p} The build stops until it is fixed.`);
+    if (!problems.length) settings = deriveSettings(business, seo);
+    if (!String(business.latitude || "").trim()) add("NOTE", "Business Information: map coordinates (latitude/longitude) are not set. Add them only from the verified Google Business Profile.");
+  } catch (error) {
+    add("ERROR", error.message);
+  }
+  if (settings) {
+    // Contact details written directly in page text do not follow the settings.
+    // Report any that no longer match, so they can be updated by hand.
+    const national = settings.phone.e164.replace(/^\+91/, "");
+    const waNational = settings.whatsapp.digits.replace(/^91/, "");
+    const sources = [...Object.keys(PAGES), ...SCRIPTS].filter(f => fs.existsSync(f));
+    for (const file of sources) {
+      const text = fs.readFileSync(file, "utf8").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+      const seen = new Set();
+      const report = (kind, value, expected) => {
+        const key = kind + value;
+        if (seen.has(key)) return;
+        seen.add(key);
+        add("WARNING", `${file} contains the ${kind} "${value}", which is not the ${kind} in Business Information (${expected}). Update the page text by hand.`);
+      };
+      for (const m of text.matchAll(/(?:\+?91[\s-]?)?\b([6-9]\d{4})\s?(\d{5})\b/g)) {
+        const number = m[1] + m[2];
+        if (number !== national && number !== waNational) report("phone number", m[0].trim(), settings.phone.display);
+      }
+      for (const m of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+        if (settings.email && m[0] !== settings.email && !/^(noreply|41898282)/.test(m[0])) report("email address", m[0], settings.email);
+      }
+      for (const m of text.matchAll(/https:\/\/maps\.app\.goo\.gl\/[\w-]+/g)) {
+        if (settings.mapUrl && m[0] !== settings.mapUrl) report("Google Maps link", m[0], settings.mapUrl);
+      }
+      for (const m of text.matchAll(/(?:Rajasthan|राजस्थान)\s+(\d{6})/g)) {
+        if (m[1] !== settings.postalCode) report("PIN code", m[1], settings.postalCode);
+      }
+      if (file.endsWith(".html")) {
+        // Contact links in the page body should be marked so the build keeps them up to date.
+        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>/g, "");
+        for (const tag of body.match(/<a\b[^>]*\shref="(?:tel:|https:\/\/wa\.me\/|mailto:|https:\/\/maps\.app\.goo\.gl\/)[^"]*"[^>]*>/g) || []) {
+          if (!/data-kisan-href=/.test(tag)) add("WARNING", `${file} has a contact link that is not connected to Business Information, so it will not change when the settings change: ${tag.slice(0, 120)}`);
+        }
+      }
+    }
   }
 
   // ---------------------------------------------------------------- CMS configuration
