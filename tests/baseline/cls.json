@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-01T08:42:37.139Z",
+  "dataType": "LAB, Playwright Chromium, 390x844, no CPU/network throttling",
+  "runs": 5,
+  "results": [
+    {
+      "target": "live",
+      "path": "/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "live",
+      "path": "/products.html",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "live",
+      "path": "/blog.html",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "live",
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "median": 0,
+      "max": 0.052,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0.052
+      ],
+      "worst": [
+        {
+          "value": 0.052029079729876825,
+          "at": 810,
+          "sources": [
+            "#postContent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "live",
+      "path": "/astawan/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "live",
+      "path": "/products/boring-pipes/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "live",
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/products.html",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/blog.html",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/astawan/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/products/boring-pipes/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    },
+    {
+      "target": "local",
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "median": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worst": []
+    }
+  ]
+}

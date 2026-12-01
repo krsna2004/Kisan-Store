@@ -11,6 +11,7 @@ and are not loaded by any page.
 | `smoke.mjs` | Existing behaviour at 390 px and 1280 px: navigation, language switch, search, catalogue filter, product pages, blog, Astawan, carousels, pop-up, phone/WhatsApp links. | Node, Playwright |
 | `seo-snapshot.mjs` | Titles, descriptions, canonicals, Open Graph, JSON-LD, headings and images per page, with and without JavaScript. | Node, Playwright |
 | `a11y-baseline.mjs` | Automated accessibility rules (axe-core, WCAG 2.1 A/AA) in English and Hindi. | Node, Playwright, axe-core |
+| `cls-check.mjs` | Layout shift measured directly in the browser, 5 loads per page, live and local; `--throttle` adds slow-4G and a 4× slower CPU. | Node, Playwright |
 | `perf-baseline.mjs` | Lighthouse lab measurements (mobile), live and local. | Node, Lighthouse |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
@@ -22,6 +23,7 @@ node tests/url-inventory.mjs            # add --no-live to skip the live-site ch
 node tests/smoke.mjs                    # --viewport mobile|desktop|both
 node tests/seo-snapshot.mjs
 node tests/deps-report.mjs
+node tests/cls-check.mjs                # add --throttle --out tests/baseline/cls-throttled.json
 
 # Lighthouse and axe are installed outside the website, in any folder:
 mkdir -p /tmp/test-tools && (cd /tmp/test-tools && npm init -y && npm i lighthouse@12 axe-core@4)

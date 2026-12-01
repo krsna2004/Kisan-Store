@@ -1,0 +1,836 @@
+{
+  "generatedAt": "2026-12-01T08:35:37.146Z",
+  "method": "Lighthouse 12.8.2, mobile preset, simulated throttling, 3 runs per page, median reported",
+  "dataType": "LAB (not field/real-user data)",
+  "results": [
+    {
+      "page": "Home",
+      "path": "/",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 96,
+        "seo": 100,
+        "fcpMs": 940,
+        "lcpMs": 1543,
+        "tbtMs": 80,
+        "cls": 0.001,
+        "speedIndexMs": 1272,
+        "totalKB": 725,
+        "requests": 31
+      },
+      "range": {
+        "performance": [
+          99,
+          100
+        ]
+      },
+      "lcpElement": "<h1 data-en=\"Hardware &amp; Sanitary Shop in Kumher, Bharatpur\" data-hi=\"\u0915\u0941\u092e\u094d\u0939\u0947\u0930, \u092d\u0930\u0924\u092a\u0941\u0930 \u092e\u0947\u0902 \u0939\u093e\u0930\u094d\u0921\u0935\u0947\u092f\u0930 \u0914\u0930 \u0938\u0948\u0928\u093f\u091f\u0930\u0940 \u0915\u0940 \u0926\u0941\u0915\u093e\u0928\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 150
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Products catalogue",
+      "path": "/products.html",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 1067,
+        "lcpMs": 1102,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 1313,
+        "totalKB": 956,
+        "requests": 17
+      },
+      "range": {
+        "performance": [
+          95,
+          100
+        ]
+      },
+      "lcpElement": "<h1 data-en=\"Essentials for home, repair and construction.\" data-hi=\"\u0918\u0930, \u092e\u0930\u092e\u094d\u092e\u0924 \u0914\u0930 \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0915\u0947 \u0932\u093f\u090f \u091c\u093c\u0930\u0942\u0930\u0940 \u0938\u093e\u092e\u093e\u0928\u0964\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 214
+        },
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "savingsMs": 150
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Product page",
+      "path": "/products/boring-pipes/",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 930,
+        "lcpMs": 1559,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 1327,
+        "totalKB": 158,
+        "requests": 6
+      },
+      "range": {
+        "performance": [
+          99,
+          100
+        ]
+      },
+      "lcpElement": "<p>",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 450
+        },
+        {
+          "id": "modern-image-formats",
+          "title": "Serve images in next-gen formats",
+          "savingsMs": 150
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 62
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Blog list",
+      "path": "/blog.html",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 1080,
+        "lcpMs": 1688,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 1379,
+        "totalKB": 535,
+        "requests": 12
+      },
+      "range": {
+        "performance": [
+          100,
+          100
+        ]
+      },
+      "lcpElement": "<img class=\"blog-card-image\" src=\"assets/images/1000089544.webp\" alt=\"The Kisan Store wishes customers a Happy Diwali 2026 \u2013 Hardware, Sanitary \u2026\" loading=\"lazy",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "savingsMs": 300
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 300
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 290
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Blog article",
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 99,
+        "accessibility": 91,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 930,
+        "lcpMs": 2019,
+        "tbtMs": 26,
+        "cls": 0,
+        "speedIndexMs": 1422,
+        "totalKB": 228,
+        "requests": 9
+      },
+      "range": {
+        "performance": [
+          99,
+          99
+        ]
+      },
+      "lcpElement": "<img id=\"postCover\" class=\"post-cover\" alt=\"UPVC vs CPVC vs PVC pipes comparison showing their differences, uses, temp\u2026\" src=\"assets/images/1000089662.webp\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 750
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 135
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Astawan article",
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 99,
+        "accessibility": 90,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 930,
+        "lcpMs": 2196,
+        "tbtMs": 8,
+        "cls": 0,
+        "speedIndexMs": 1238,
+        "totalKB": 277,
+        "requests": 7
+      },
+      "range": {
+        "performance": [
+          99,
+          100
+        ]
+      },
+      "lcpElement": "<p class=\"astawan-post-description\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 750
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 134
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Contact",
+      "path": "/contact.html",
+      "target": "live",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 1080,
+        "lcpMs": 1080,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 1204,
+        "totalKB": 47,
+        "requests": 7
+      },
+      "range": {
+        "performance": [
+          100,
+          100
+        ]
+      },
+      "lcpElement": "<p data-en=\"Call, send a WhatsApp message, or open the map for directions to the store.\" data-hi=\"\u0915\u0949\u0932 \u0915\u0930\u0947\u0902, \u0935\u094d\u0939\u093e\u091f\u094d\u0938\u0910\u092a \u0938\u0902\u0926\u0947\u0936 \u092d\u0947\u091c\u0947\u0902 \u092f\u093e \u0926\u0941\u0915\u093e\u0928 \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092e\u0948\u092a",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 286
+        },
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "savingsMs": 150
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Home",
+      "path": "/",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 99,
+        "accessibility": 96,
+        "bestPractices": 96,
+        "seo": 100,
+        "fcpMs": 906,
+        "lcpMs": 2106,
+        "tbtMs": 88,
+        "cls": 0.001,
+        "speedIndexMs": 906,
+        "totalKB": 723,
+        "requests": 31
+      },
+      "range": {
+        "performance": [
+          98,
+          99
+        ],
+        "lcpMs": [
+          2103,
+          2107
+        ],
+        "tbtMs": [
+          0,
+          104
+        ],
+        "cls": [
+          0.001,
+          0.001
+        ]
+      },
+      "raw": [
+        {
+          "performance": 98,
+          "lcpMs": 2107,
+          "tbtMs": 104,
+          "cls": 0.001,
+          "totalKB": 723
+        },
+        {
+          "performance": 99,
+          "lcpMs": 2106,
+          "tbtMs": 88,
+          "cls": 0.001,
+          "totalKB": 723
+        },
+        {
+          "performance": 99,
+          "lcpMs": 2103,
+          "tbtMs": 0,
+          "cls": 0.001,
+          "totalKB": 723
+        }
+      ],
+      "lcpElement": "<h1 data-en=\"Hardware &amp; Sanitary Shop in Kumher, Bharatpur\" data-hi=\"\u0915\u0941\u092e\u094d\u0939\u0947\u0930, \u092d\u0930\u0924\u092a\u0941\u0930 \u092e\u0947\u0902 \u0939\u093e\u0930\u094d\u0921\u0935\u0947\u092f\u0930 \u0914\u0930 \u0938\u0948\u0928\u093f\u091f\u0930\u0940 \u0915\u0940 \u0926\u0941\u0915\u093e\u0928\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 290
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 142
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Products catalogue",
+      "path": "/products.html",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 95,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 756,
+        "lcpMs": 1209,
+        "tbtMs": 49,
+        "cls": 0.142,
+        "speedIndexMs": 756,
+        "totalKB": 955,
+        "requests": 17
+      },
+      "range": {
+        "performance": [
+          95,
+          95
+        ],
+        "lcpMs": [
+          1204,
+          1210
+        ],
+        "tbtMs": [
+          0,
+          55
+        ],
+        "cls": [
+          0.134,
+          0.142
+        ]
+      },
+      "raw": [
+        {
+          "performance": 95,
+          "lcpMs": 1209,
+          "tbtMs": 55,
+          "cls": 0.142,
+          "totalKB": 955
+        },
+        {
+          "performance": 95,
+          "lcpMs": 1204,
+          "tbtMs": 49,
+          "cls": 0.134,
+          "totalKB": 955
+        },
+        {
+          "performance": 95,
+          "lcpMs": 1210,
+          "tbtMs": 0,
+          "cls": 0.142,
+          "totalKB": 955
+        }
+      ],
+      "lcpElement": "<h1 data-en=\"Essentials for home, repair and construction.\" data-hi=\"\u0918\u0930, \u092e\u0930\u092e\u094d\u092e\u0924 \u0914\u0930 \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0915\u0947 \u0932\u093f\u090f \u091c\u093c\u0930\u0942\u0930\u0940 \u0938\u093e\u092e\u093e\u0928\u0964\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 144
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Product page",
+      "path": "/products/boring-pipes/",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 755,
+        "lcpMs": 1803,
+        "tbtMs": 19,
+        "cls": 0,
+        "speedIndexMs": 755,
+        "totalKB": 157,
+        "requests": 6
+      },
+      "range": {
+        "performance": [
+          100,
+          100
+        ],
+        "lcpMs": [
+          1655,
+          1805
+        ],
+        "tbtMs": [
+          0,
+          38
+        ],
+        "cls": [
+          0,
+          0.001
+        ]
+      },
+      "raw": [
+        {
+          "performance": 100,
+          "lcpMs": 1805,
+          "tbtMs": 38,
+          "cls": 0,
+          "totalKB": 157
+        },
+        {
+          "performance": 100,
+          "lcpMs": 1803,
+          "tbtMs": 19,
+          "cls": 0,
+          "totalKB": 157
+        },
+        {
+          "performance": 100,
+          "lcpMs": 1655,
+          "tbtMs": 0,
+          "cls": 0.001,
+          "totalKB": 157
+        }
+      ],
+      "lcpElement": "<p>",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 600
+        },
+        {
+          "id": "modern-image-formats",
+          "title": "Serve images in next-gen formats",
+          "savingsMs": 300
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 145
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Blog list",
+      "path": "/blog.html",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 90,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 904,
+        "lcpMs": 1506,
+        "tbtMs": 0,
+        "cls": 0.215,
+        "speedIndexMs": 904,
+        "totalKB": 533,
+        "requests": 12
+      },
+      "range": {
+        "performance": [
+          90,
+          90
+        ],
+        "lcpMs": [
+          1506,
+          1507
+        ],
+        "tbtMs": [
+          0,
+          6
+        ],
+        "cls": [
+          0.214,
+          0.215
+        ]
+      },
+      "raw": [
+        {
+          "performance": 90,
+          "lcpMs": 1506,
+          "tbtMs": 6,
+          "cls": 0.214,
+          "totalKB": 533
+        },
+        {
+          "performance": 90,
+          "lcpMs": 1506,
+          "tbtMs": 0,
+          "cls": 0.215,
+          "totalKB": 533
+        },
+        {
+          "performance": 90,
+          "lcpMs": 1507,
+          "tbtMs": 0,
+          "cls": 0.215,
+          "totalKB": 533
+        }
+      ],
+      "lcpElement": "<img class=\"blog-card-image\" src=\"assets/images/1000089544.webp\" alt=\"The Kisan Store wishes customers a Happy Diwali 2026 \u2013 Hardware, Sanitary \u2026\" loading=\"lazy",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 293
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 220
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Blog article",
+      "path": "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 75,
+        "accessibility": 91,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 904,
+        "lcpMs": 2254,
+        "tbtMs": 0,
+        "cls": 0.769,
+        "speedIndexMs": 904,
+        "totalKB": 226,
+        "requests": 9
+      },
+      "range": {
+        "performance": [
+          75,
+          77
+        ],
+        "lcpMs": [
+          1406,
+          2254
+        ],
+        "tbtMs": [
+          0,
+          47
+        ],
+        "cls": [
+          0.712,
+          0.77
+        ]
+      },
+      "raw": [
+        {
+          "performance": 77,
+          "lcpMs": 1406,
+          "tbtMs": 0,
+          "cls": 0.712,
+          "totalKB": 226
+        },
+        {
+          "performance": 75,
+          "lcpMs": 2254,
+          "tbtMs": 0,
+          "cls": 0.77,
+          "totalKB": 226
+        },
+        {
+          "performance": 75,
+          "lcpMs": 2254,
+          "tbtMs": 47,
+          "cls": 0.769,
+          "totalKB": 226
+        }
+      ],
+      "lcpElement": "<img id=\"postCover\" class=\"post-cover\" alt=\"UPVC vs CPVC vs PVC pipes comparison showing their differences, uses, temp\u2026\" src=\"assets/images/1000089662.webp\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 750
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 197
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Astawan article",
+      "path": "/astawan/mustard-sowing-delay-astawan-farmers/",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 97,
+        "accessibility": 90,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 905,
+        "lcpMs": 2555,
+        "tbtMs": 37,
+        "cls": 0,
+        "speedIndexMs": 905,
+        "totalKB": 276,
+        "requests": 7
+      },
+      "range": {
+        "performance": [
+          97,
+          97
+        ],
+        "lcpMs": [
+          2555,
+          2556
+        ],
+        "tbtMs": [
+          22,
+          64
+        ],
+        "cls": [
+          0,
+          0.001
+        ]
+      },
+      "raw": [
+        {
+          "performance": 97,
+          "lcpMs": 2555,
+          "tbtMs": 64,
+          "cls": 0.001,
+          "totalKB": 276
+        },
+        {
+          "performance": 97,
+          "lcpMs": 2555,
+          "tbtMs": 37,
+          "cls": 0,
+          "totalKB": 276
+        },
+        {
+          "performance": 97,
+          "lcpMs": 2556,
+          "tbtMs": 22,
+          "cls": 0,
+          "totalKB": 276
+        }
+      ],
+      "lcpElement": "<p class=\"astawan-post-description\">",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "savingsMs": 900
+        },
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 292
+        }
+      ],
+      "failingAudits": []
+    },
+    {
+      "page": "Contact",
+      "path": "/contact.html",
+      "target": "local",
+      "runs": 3,
+      "errors": [],
+      "median": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 905,
+        "lcpMs": 1208,
+        "tbtMs": 30,
+        "cls": 0.001,
+        "speedIndexMs": 905,
+        "totalKB": 47,
+        "requests": 7
+      },
+      "range": {
+        "performance": [
+          100,
+          100
+        ],
+        "lcpMs": [
+          1020,
+          1355
+        ],
+        "tbtMs": [
+          0,
+          41
+        ],
+        "cls": [
+          0,
+          0.001
+        ]
+      },
+      "raw": [
+        {
+          "performance": 100,
+          "lcpMs": 1355,
+          "tbtMs": 30,
+          "cls": 0,
+          "totalKB": 47
+        },
+        {
+          "performance": 100,
+          "lcpMs": 1208,
+          "tbtMs": 0,
+          "cls": 0.001,
+          "totalKB": 47
+        },
+        {
+          "performance": 100,
+          "lcpMs": 1020,
+          "tbtMs": 41,
+          "cls": 0.001,
+          "totalKB": 47
+        }
+      ],
+      "lcpElement": "<p data-en=\"Call, send a WhatsApp message, or open the map for directions to the store.\" data-hi=\"\u0915\u0949\u0932 \u0915\u0930\u0947\u0902, \u0935\u094d\u0939\u093e\u091f\u094d\u0938\u0910\u092a \u0938\u0902\u0926\u0947\u0936 \u092d\u0947\u091c\u0947\u0902 \u092f\u093e \u0926\u0941\u0915\u093e\u0928 \u0924\u0915 \u092a\u0939\u0941\u0901\u091a\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092e\u0948\u092a",
+      "failedHosts": [],
+      "opportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "savingsMs": 293
+        },
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "savingsMs": 150
+        }
+      ],
+      "failingAudits": []
+    }
+  ],
+  "notes": [
+    "live: measured against https://thekisanstore.in through this machine's network proxy",
+    "local: repository served locally with gzip (like GitHub Pages) and the same network path for third-party requests; use it to compare phases, not as a substitute for live",
+    "CLS from Lighthouse (412x823, DPR 1.75, cold load) differs from direct browser measurement; see tests/baseline/cls.json and cls-throttled.json"
+  ]
+}
