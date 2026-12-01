@@ -132,3 +132,15 @@
 .related-posts {
   margin-top: 60px;
 }
+
+/* Static article pages (/blog/<slug>/): breadcrumb above the category label. */
+.post-breadcrumb {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-breadcrumb a {
+  color: var(--red, #b91c1c);
+  text-decoration: none;
+}

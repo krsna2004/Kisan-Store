@@ -170,7 +170,8 @@ exit 0
   assert(r.code === 0, r.out);
   assert((r.out.match(/Push rejected/g) || []).length === 2, "expected two rejected pushes:\n" + r.out);
   const sitemap = remoteFile("sitemap.xml");
-  assert(sitemap.includes("slug=race-article-0") && sitemap.includes("slug=race-article-1"), "a racing article is missing from the sitemap");
+  assert(sitemap.includes("/blog/race-article-0/") && sitemap.includes("/blog/race-article-1/"), "a racing article is missing from the sitemap");
+  for (const n of [0, 1]) assert(remoteFile(`blog/race-article-${n}/index.html`).includes(`Race article ${n}`), `article page blog/race-article-${n}/ was not committed`);
   assert(remoteFile("content/blog-index.json").includes("race-article-1"), "blog index missing the second article");
   assertRemoteConsistent();
 });

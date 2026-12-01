@@ -29,7 +29,7 @@ const astawanIndex = JSON.parse(fs.readFileSync("content/astawan-index.json", "u
 const PAGES = ["/", "/products.html", "/products/", "/trade-partners.html", "/blog.html", "/astawan/",
   "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html",
   "/products/boring-pipes/", "/astawan/" + astawanIndex[0]?.slug + "/",
-  "/blog-post.html?slug=" + blogIndex[0]?.slug];
+  "/blog/", "/blog/" + blogIndex[0]?.slug + "/"];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -104,7 +104,7 @@ test("Site search finds a product and a blog article", async ({ open, viewport }
   await page.waitForSelector(`${results} a.ks-result[href*="/products/boring-pipes/"]`, { timeout: 5000 });
   await page.fill(input, "");
   await page.fill(input, "CPVC");
-  await page.waitForSelector(`${results} a.ks-result[href*="upvc-vs-cpvc-vs-pvc-pipes"]`, { timeout: 5000 });
+  await page.waitForSelector(`${results} a.ks-result[href="/blog/upvc-vs-cpvc-vs-pvc-pipes/"]`, { timeout: 5000 });
   await page.close();
 });
 
@@ -167,24 +167,43 @@ test("Phone and WhatsApp links use the store number on every page", async ({ ope
   assert(!failures.length, failures.join("\n"));
 });
 
-test("Blog list shows every published article and each ?slug= URL renders its article", async ({ open }) => {
-  const { page } = await open("/blog.html");
-  await page.waitForSelector("a[href*='blog-post.html?slug=']");
-  const listed = await page.$$eval("a[href*='blog-post.html?slug=']", a => [...new Set(a.map(x => new URL(x.href).searchParams.get("slug")))]);
-  await page.close();
-  const missing = blogIndex.map(p => p.slug).filter(s => !listed.includes(s));
-  assert(!missing.length, `not listed on blog.html: ${missing.join(", ")}`);
+test("Blog list links every published article to its /blog/<slug>/ page, which renders it", async ({ open }) => {
+  for (const listPage of ["/blog.html", "/blog/"]) {
+    const { page } = await open(listPage);
+    await page.waitForSelector("#blogList a[href^='/blog/']");
+    const listed = await page.$$eval("#featuredBlog a, #blogList a", a => [...new Set(a.map(x => new URL(x.href).pathname))]);
+    await page.close();
+    const missing = blogIndex.map(p => `/blog/${p.slug}/`).filter(u => !listed.includes(u));
+    assert(!missing.length, `${listPage}: not listed: ${missing.join(", ")}`);
+    assert(!listed.some(u => u.includes("blog-post.html")), `${listPage}: still links to blog-post.html`);
+  }
   for (const post of blogIndex) {
-    const { page: article } = await open(`/blog-post.html?slug=${post.slug}`);
-    try {
-      await article.waitForFunction(t => document.getElementById("postTitle")?.textContent.trim() === t, post.title.trim(), { timeout: 5000 });
-    } catch {
-      throw new Error(`${post.slug}: title shown "${await article.textContent("#postTitle")}" expected "${post.title.trim()}"`);
-    }
-    const paragraphs = await article.$$eval("#postContent p, #postContent h2, #postContent li", n => n.length);
-    assert(paragraphs > 0, `${post.slug}: empty article body`);
+    const { page: article, response } = await open(`/blog/${post.slug}/`);
+    assert(response.status() === 200, `/blog/${post.slug}/: HTTP ${response.status()}`);
+    const h1 = (await article.textContent('h1 [data-language-content="en"], h1:not(:has(span))')).trim();
+    assert(h1 === post.title.trim(), `${post.slug}: h1 "${h1}" expected "${post.title.trim()}"`);
+    const blocks = await article.$$eval(".post-content p, .post-content h2, .post-content li", n => n.length);
+    assert(blocks > 0, `${post.slug}: empty article body`);
+    const canonical = await article.getAttribute('link[rel="canonical"]', "href");
+    assert(canonical === `https://thekisanstore.in/blog/${post.slug}/`, `${post.slug}: canonical ${canonical}`);
     await article.close();
   }
+});
+
+test("Old blog-post.html?slug= links forward to the new page (hash kept); unknown slugs say not found", async ({ open }) => {
+  for (const post of blogIndex) {
+    const { page } = await open(`/blog-post.html?slug=${post.slug}#top`);
+    await page.waitForURL(u => new URL(u).pathname === `/blog/${post.slug}/`, { timeout: 5000 });
+    assert(new URL(page.url()).hash === "#top", `${post.slug}: hash lost (${page.url()})`);
+    await page.close();
+  }
+  const { page } = await open("/blog-post.html?slug=no-such-article");
+  assert(new URL(page.url()).pathname === "/blog-post.html", "unknown slug should stay on blog-post.html");
+  assert((await page.textContent("#postTitle")).trim() === "Article not found", "unknown slug: no not-found message");
+  assert(await page.getAttribute('meta[name="robots"]', "content") === "noindex, follow", "unknown slug: page not marked noindex");
+  const links = await page.$$eval("main a[href^='/blog/']", a => a.length);
+  assert(links >= blogIndex.length, "unknown slug: list of guides missing");
+  await page.close();
 });
 
 test("Astawan hub lists articles and article page toggles language", async ({ open }) => {
@@ -207,6 +226,8 @@ test("Homepage product and guide carousels are populated", async ({ open }) => {
   await page.waitForSelector("#hardware-carousel a, #hardware-carousel article", { timeout: 5000 });
   await page.waitForSelector("#plumbing-carousel a, #plumbing-carousel article", { timeout: 5000 });
   await page.waitForSelector("#blog-carousel a", { timeout: 5000 });
+  const guideLinks = await page.$$eval("#blog-carousel a", a => a.map(x => new URL(x.href).pathname));
+  assert(guideLinks.every(u => /^\/blog\/[a-z0-9-]+\/$/.test(u)), `guide carousel links: ${guideLinks.join(", ")}`);
   const brandLogos = await page.$$eval("#brand-track img", imgs => imgs.length);
   assert(brandLogos > 0, "brand carousel empty");
   await page.close();

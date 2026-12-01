@@ -5,7 +5,7 @@
 // - Hub (astawan.html, copied to /astawan/index.html): the topic grid comes from
 //   Astawan Topics and the article list is pre-rendered, so it is readable without
 //   JavaScript. astawan.js then adds search, filters and the language switch.
-// - content/astawan-index.json for astawan.js and site search.
+// - content/astawan-index.json for astawan.js and site search (no article text).
 import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
@@ -94,7 +94,12 @@ function listCards(articles) {
 // ------------------------------------------------------------------ build
 const articles = readArticles();
 fs.mkdirSync("content", { recursive: true });
-fs.writeFileSync(INDEX_FILE, JSON.stringify(articles.map(withoutHelperFields), null, 2) + "\n");
+// Index for astawan.js and site search: no article text (no script reads it), plus the page URL.
+const index = articles.map(post => {
+  const { content, content_hi, ...rest } = withoutHelperFields(post);
+  return { ...rest, url: `/astawan/${post.slug}/` };
+});
+fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + "\n");
 
 if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html landing template");
 const topics = readCategories("astawan").sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.name).localeCompare(String(b.name)));

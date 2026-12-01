@@ -1,7 +1,6 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { publishedArticles, withoutHelperFields } from "./lib/articles.mjs";
 
 function readCollection(directory, options = {}) {
   const {
@@ -46,15 +45,8 @@ function writeIndex(file, data) {
 
 // sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
-// Blog articles come from scripts/lib/articles.mjs, which turns the category and
-// author references (Pages CMS pickers) back into names, as the website expects.
-const { articles: publishedBlogs, problems } = publishedArticles("blog", { requirePage: false });
-if (problems.length) {
-  throw new Error("Blog articles have problems that must be fixed in Pages CMS:\n  " + problems.join("\n  "));
-}
-const blogs = publishedBlogs.map(withoutHelperFields);
-
-writeIndex("content/blog-index.json", blogs);
+// content/blog-index.json is written by scripts/build-blog-pages.mjs (with the
+// article page URLs).
 
 writeIndex(
   "content/updates-index.json",

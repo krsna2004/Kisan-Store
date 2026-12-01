@@ -142,7 +142,9 @@
     description.textContent = safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220);
     const link = document.createElement("a");
     link.className = "inline-link";
-    link.href = "blog-post.html?slug=" + encodeURIComponent(safeText(post.slug, 180));
+    link.href = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url)
+      ? post.url
+      : "/blog/" + encodeURIComponent(safeText(post.slug, 180)) + "/";
     link.textContent = localized("Read article →", "लेख पढ़ें →");
     copy.append(kicker, heading, description, link);
     card.appendChild(copy);

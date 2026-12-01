@@ -33,7 +33,9 @@
   }
 
   function postURL(post) {
-    return "blog-post.html?slug=" + encodeURIComponent(post.slug || "");
+    // Each article has its own page at /blog/<slug>/ (url comes from the build).
+    if (typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url)) return post.url;
+    return "/blog/" + encodeURIComponent(post.slug || "") + "/";
   }
 
   function card(post) {

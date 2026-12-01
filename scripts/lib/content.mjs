@@ -72,7 +72,7 @@ export function readCollection(directory, { requirePublished = true, excludeExpi
     );
 }
 
-/** Blog articles that are listed and reachable at blog-post.html?slug=… */
+/** Published blog articles with a slug (each has a page at /blog/<slug>/). */
 export function publishedBlogs() {
   return readCollection("content/blogs").filter(post => post.slug);
 }
