@@ -18,6 +18,7 @@ and are not loaded by any page.
 | `cms-config-check.mjs` | Every key in each file Pages CMS edits has a field in `.pages.yml` (otherwise a CMS save would delete it), and stored select values and patterns are valid. | Node, python3 + PyYAML |
 | `settings-diff.mjs` | What changed in the website output compared with a baseline revision, ignoring marker attributes. | Node, Git |
 | `visual-compare.mjs` | Full-page screenshots of a baseline revision and the working tree (390/1280 px, English/Hindi), compared pixel by pixel. | Node, Playwright, pixelmatch, pngjs |
+| `catalogue-test.mjs` | Product catalogue: adding a category, brand and product; renames; drafts; missing references; specifications and price; one `<h1>` and breadcrumbs on every product page; migration round trip with edge cases; seed provenance. | Node, Git |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -30,6 +31,8 @@ node tests/seo-snapshot.mjs
 node tests/deps-report.mjs
 node tests/ci-concurrency-test.mjs     # ONLY=3,4 runs selected scenarios
 node tests/settings-test.mjs
+node tests/catalogue-test.mjs
+node scripts/migrate/catalogue.mjs --check   # migration round trip on the current content/products.json
 node tests/cms-config-check.mjs
 node tests/settings-diff.mjs 3a04587    # compare with a baseline revision
 TEST_TOOLS_DIR=/tmp/test-tools node tests/visual-compare.mjs --ref 3a04587   # needs: npm i pixelmatch@5 pngjs@7

@@ -77,11 +77,21 @@ function runCI(dir, { hook } = {}) {
 }
 const remoteFile = (file) => git(clone("inspect"), "show", `HEAD:${file}`);
 const remoteLog = () => git(clone("inspect-log"), "log", "--format=%s", "-n", "20").split("\n");
+// Simulates editing products in Pages CMS: one file per product in content/products/.
+// fn receives the products in catalogue order; removing one deletes its file.
 const editProducts = (dir, fn) => {
-  const f = path.join(dir, "content/products.json");
-  const list = JSON.parse(fs.readFileSync(f, "utf8"));
+  const folder = path.join(dir, "content/products");
+  const list = fs.readdirSync(folder).filter(f => f.endsWith(".json"))
+    .map(f => ({ ...JSON.parse(fs.readFileSync(path.join(folder, f), "utf8")), _file: f }))
+    .sort((a, b) => (a.sort_order ?? 1e9) - (b.sort_order ?? 1e9));
+  const before = new Set(list.map(p => p._file));
   fn(list);
-  fs.writeFileSync(f, JSON.stringify(list, null, 2) + "\n");
+  for (const p of list) {
+    const { _file, ...data } = p;
+    fs.writeFileSync(path.join(folder, _file), JSON.stringify(data, null, 2) + "\n");
+    before.delete(_file);
+  }
+  for (const removed of before) fs.rmSync(path.join(folder, removed));
 };
 // A fresh build of the final remote content must produce exactly what is committed.
 function assertRemoteConsistent() {
@@ -103,7 +113,7 @@ check("1. No content change: build commits nothing", () => {
 });
 
 check("2. CMS edit, then build: generated files follow the edit", () => {
-  cmsEdit(clone("cms"), "Update content/products.json (via Pages CMS)", d =>
+  cmsEdit(clone("cms"), "Update content/products (via Pages CMS)", d =>
     editProducts(d, list => { list[0].description = "TEST-EDIT-ONE valve description."; }));
   const r = runCI(clone("ci2"));
   assert(r.code === 0, r.out);
@@ -120,15 +130,15 @@ M="$(cd "$(dirname "$0")" && pwd)/raced"; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_
 [ -f "$M" ] && exit 0
 touch "$M"
 cd "${cms}" && git pull -q --rebase origin main && \\
-node -e 'const f="content/products.json";const l=JSON.parse(require("fs").readFileSync(f));l[1].description="TEST-RACE-EDIT shower";require("fs").writeFileSync(f,JSON.stringify(l,null,2)+"\\n")' && \\
-git add -A && git -c "user.name=Pages CMS test" -c user.email=cms@test.local commit -q -m "Update content/products.json (via Pages CMS)" && git push -q origin main
+node -e 'const f="content/products/high-pressure-shower.json";const p=JSON.parse(require("fs").readFileSync(f));p.description="TEST-RACE-EDIT shower";require("fs").writeFileSync(f,JSON.stringify(p,null,2)+"\\n")' && \\
+git add -A && git -c "user.name=Pages CMS test" -c user.email=cms@test.local commit -q -m "Update content/products (via Pages CMS)" && git push -q origin main
 status=$?
 [ $status -ne 0 ] && echo "TEST HOOK FAILED ($status)" >&2
 exit 0
 `;
   const ci = clone("ci3");
   // Give the build something to commit so it reaches the push.
-  cmsEdit(clone("cms3b"), "Update content/products.json (via Pages CMS)", d =>
+  cmsEdit(clone("cms3b"), "Update content/products (via Pages CMS)", d =>
     editProducts(d, list => { list[2].description = "TEST-BEFORE-RACE tank"; }));
   git(ci, "pull", "-q", "origin", "main");
   const r = runCI(ci, { hook });
@@ -154,7 +164,7 @@ echo "{\\"title\\":\\"Race article $n\\",\\"slug\\":\\"race-article-$n\\",\\"des
 git add -A && git -c "user.name=Pages CMS test" -c user.email=cms@test.local commit -q -m "Create content/blogs/race-$n.json (via Pages CMS)" && git push -q origin main
 exit 0
 `;
-  cmsEdit(clone("cms4b"), "Update content/products.json (via Pages CMS)", d =>
+  cmsEdit(clone("cms4b"), "Update content/products (via Pages CMS)", d =>
     editProducts(d, list => { list[3].description = "TEST-FOUR fasteners"; }));
   const r = runCI(clone("ci4"), { hook });
   assert(r.code === 0, r.out);
@@ -178,7 +188,7 @@ check("5. Invalid JSON saved: build fails, nothing is pushed", () => {
 });
 
 check("6. Product deleted in CMS: page reported as stale, not deleted; sitemap updated", () => {
-  cmsEdit(clone("cms6"), "Update content/products.json (via Pages CMS)", d =>
+  cmsEdit(clone("cms6"), "Update content/products (via Pages CMS)", d =>
     editProducts(d, list => { list.splice(list.findIndex(p => p.name === "Water Tank"), 1); }));
   const r = runCI(clone("ci6"));
   assert(r.code === 0, r.out);
@@ -189,12 +199,11 @@ check("6. Product deleted in CMS: page reported as stale, not deleted; sitemap u
   assertRemoteConsistent();
 });
 
-check("7. All products removed (Pages CMS saves a 0-byte file): build succeeds, pages kept", () => {
-  cmsEdit(clone("cms7"), "Update content/products.json (via Pages CMS)", d =>
-    fs.writeFileSync(path.join(d, "content/products.json"), ""));
+check("7. All products removed in CMS: build succeeds, pages kept and reported", () => {
+  cmsEdit(clone("cms7"), "Delete content/products (via Pages CMS)", d => editProducts(d, list => list.splice(0)));
   const r = runCI(clone("ci7"));
   assert(r.code === 0, "build failed on an empty products file:\n" + r.out);
-  assert(/content\/products\.json is empty/.test(sh("node", ["scripts/validate-content.mjs"], clone("x7"))), "empty file not reported");
+  assert(remoteFile("content/products.json").trim() === "[]", "products.json should be an empty list");
   assert((r.out.match(/STALE PAGE: \/products\//g) || []).length === 9, "expected 9 stale product pages");
   assert(fs.existsSync(path.join(clone("y7"), "products/valve/index.html")), "product page deleted");
   assert(!remoteFile("sitemap.xml").includes("/products/"), "sitemap still lists products");
@@ -213,6 +222,10 @@ check("8. A build that changes a non-generated file commits nothing", () => {
   assert(r.code !== 0, "expected failure");
   assert(/must never change/.test(r.out) && /diwali-shop-timing\.json/.test(r.out), r.out);
   assert(git(clone("y8"), "rev-parse", "HEAD") === before, "something was pushed");
+  // Remove the faulty generator again so later scenarios start clean.
+  const fix = clone("fix8");
+  git(fix, "revert", "--no-edit", "HEAD");
+  git(fix, "push", "-q", "origin", "main");
 });
 
 check("10. Business Information saved in CMS: every page and script is rebuilt and committed", () => {

@@ -129,13 +129,22 @@ test("Every product page renders name, image, WhatsApp enquiry and Hindi switch"
     const { page, response } = await open(`/products/${slug}/`);
     try {
       assert(response.status() === 200, `HTTP ${response.status()}`);
-      const h1 = (await page.textContent('[data-copy="en"] h1')).trim();
+      // The site remembers the language chosen on the previous product page; start in English.
+      await page.click('.product-language-button[data-language="en"]');
+      // One <h1> per page (since Phase 3); older pages had one inside each language copy.
+      const h1Count = await page.$$eval("h1", list => list.length);
+      const h1Selector = h1Count === 1 ? "h1" : '[data-copy="en"] h1';
+      const h1 = (await page.textContent(h1Selector)).trim();
       assert(h1 === product.name.trim(), `h1 "${h1}" != "${product.name}"`);
       if (product.image) assert(await page.$(`img.product-image[src="/${product.image}"]`), "product image missing");
       const wa = await page.getAttribute('[data-copy="en"] a[href^="https://wa.me/"]', "href");
       assert(wa.startsWith(WHATSAPP + "?text="), `WhatsApp link wrong: ${wa}`);
       await page.click('.product-language-button[data-language="hi"]');
-      assert(await page.isVisible('[data-copy="hi"] h1'), "Hindi copy not shown");
+      assert(await page.isVisible('[data-copy="hi"]'), "Hindi copy not shown");
+      if (h1Count === 1 && product.name_hi) {
+        const h1Hi = (await page.textContent("h1")).trim();
+        assert(h1Hi === product.name_hi.trim(), `Hindi h1 "${h1Hi}" != "${product.name_hi}"`);
+      }
       assert(await page.evaluate(() => document.documentElement.lang) === "hi", "site language not synced");
     } catch (error) {
       failures.push(`${slug}: ${error.message}`);

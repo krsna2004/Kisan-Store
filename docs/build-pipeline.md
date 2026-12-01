@@ -10,11 +10,12 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    ├─ node scripts/build.mjs
                                                    │    ├─ content check (warn-only, reports stale pages; invalid settings are errors)
                                                    │    ├─ apply-settings.mjs        → business details on hand-written pages and scripts
+                                                   │    ├─ build-products-json.mjs   → content/products.json from content/products/, categories/, brands/
                                                    │    ├─ build-blog-index.mjs      → blog, update, gallery indexes
                                                    │    ├─ build-product-catalog.mjs → products-index.json, product-pages/
                                                    │    ├─ build-product-pages.mjs   → products/<slug>/, products/index.html
                                                    │    ├─ build-astawan-pages.mjs   → astawan/<slug>/, astawan/index.html, astawan-index.json
-                                                   │    ├─ build-brands-index.mjs    → brands.json
+                                                   │    ├─ build-brands-index.mjs    → brands.json (from the Brands list)
                                                    │    └─ build-sitemap.mjs         → sitemap.xml (the only sitemap writer)
                                                    ├─ stage only the generated paths (fails if anything else changed)
                                                    └─ commit and push; if new commits arrived meanwhile, start again from the newest commit

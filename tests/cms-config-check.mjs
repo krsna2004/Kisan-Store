@@ -41,6 +41,32 @@ function checkValue(value, fields, where) {
   }
 }
 
+// Values a reference field may store: the target collection's entries rendered with options.value.
+function referenceValues(name) {
+  const target = entries(config.content || []).find(e => e.name === name);
+  if (!target || !fs.existsSync(target.path)) return null;
+  return target;
+}
+const referenceProblems = [];
+function checkReferences(value, fields, where) {
+  if (!value || typeof value !== "object") return;
+  for (const f of fields || []) {
+    const v = value[f.name];
+    if (f.type === "object" && v) (f.list ? v : [v]).forEach((item, i) => checkReferences(item, f.fields, `${where}.${f.name}`));
+    if (f.type !== "reference" || v === undefined || v === null || v === "") continue;
+    const target = referenceValues(f.options?.collection);
+    if (!target) { referenceProblems.push(`${where}.${f.name}: reference collection "${f.options?.collection}" is not configured`); continue; }
+    const template = f.options?.value || "{path}";
+    const allowed = new Set(fs.readdirSync(target.path).filter(x => x.endsWith(".json")).map(file => {
+      const data = JSON.parse(fs.readFileSync(`${target.path}/${file}`, "utf8"));
+      return template.replace(/\{(?:fields\.)?([\w.]+)\}/g, (m, key) => key === "path" ? `${target.path}/${file}` : String(key.split(".").reduce((o, k) => o?.[k], data) ?? ""));
+    }));
+    for (const x of Array.isArray(v) ? v : [v]) {
+      if (!allowed.has(x)) referenceProblems.push(`${where}.${f.name}: "${x}" is not an entry of "${f.options.collection}" (the CMS picker would show it as missing)`);
+    }
+  }
+}
+
 let checked = 0;
 for (const e of entries(config.content || [])) {
   if (!fs.existsSync(e.path)) { problems.push(`${e.name}: path ${e.path} does not exist`); continue; }
@@ -53,10 +79,12 @@ for (const e of entries(config.content || [])) {
     const data = JSON.parse(raw);
     const values = e.list ? data : [data];
     values.forEach((v, i) => checkValue(v, e.fields, e.list ? `${file}[${i}]` : file));
+    values.forEach((v, i) => checkReferences(v, e.fields, e.list ? `${file}[${i}]` : file));
     checked++;
   }
 }
 
+problems.push(...referenceProblems);
 if (problems.length) {
   console.log(`CMS configuration check: ${problems.length} problem(s) in ${checked} file(s):`);
   for (const p of problems) console.log(`  - ${p}`);
