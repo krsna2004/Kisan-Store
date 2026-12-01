@@ -141,13 +141,16 @@ test("Migration round trip with edge cases (missing slug, empty fields, Hindi, s
   assert(regenerated[1].brand === "Jaquar" && regenerated[1].available === false, "spaced brand or false availability wrong");
 });
 
-test("Every category and brand name, Hindi name and logo existed in the repository before Phase 3 (3c95858)", () => {
+// Checks the lists as the migration seeded them (commit 6cc9bd2). Later edits made
+// by the owner in Pages CMS are the owner's data and are not checked here.
+test("Every seeded category and brand name, Hindi name and logo existed in the repository before Phase 3 (3c95858)", () => {
+  const SEED = "6cc9bd2";
   const files = sh("git", ["ls-tree", "-r", "--name-only", "3c95858"], SRC).split("\n");
   const corpus = files.filter(f => /\.(json|yml|html|js|mjs)$/.test(f)).map(f => sh("git", ["show", `3c95858:${f}`], SRC)).join("\n");
   const missing = [];
   for (const folder of ["content/categories", "content/brands"]) {
-    for (const file of fs.readdirSync(path.join(SRC, folder)).filter(f => f.endsWith(".json"))) {
-      const entry = json(SRC, `${folder}/${file}`);
+    for (const file of sh("git", ["ls-tree", "--name-only", `${SEED}:${folder}`], SRC).split("\n").filter(f => f.endsWith(".json"))) {
+      const entry = JSON.parse(sh("git", ["show", `${SEED}:${folder}/${file}`], SRC));
       for (const key of ["name", "name_hi"]) if (entry[key] && !corpus.includes(entry[key])) missing.push(`${folder}/${file} ${key}: ${entry[key]}`);
       if (entry.logo && !files.includes(entry.logo)) missing.push(`${folder}/${file} logo: ${entry.logo}`);
     }
