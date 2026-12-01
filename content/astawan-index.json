@@ -1,19 +1,5 @@
 [
   {
-    "title": "test 2",
-    "category": "Businesses & Shops",
-    "content_type": "Original report",
-    "description": "gssjw",
-    "date": "2026-12-01",
-    "status": "Published",
-    "featured": false,
-    "slug": "test2",
-    "related_articles": [],
-    "related_products": [],
-    "sourceFile": "test2.json",
-    "url": "/astawan/test2/"
-  },
-  {
     "title": "Mustard Sowing Delayed in Astawan After Heavy Rain, Farmers Face Higher Costs and Lower Yield Concerns",
     "slug": "mustard-sowing-delay-astawan-farmers",
     "description": "Heavy rainfall disrupted the first round of mustard sowing in Astawan, forcing most farmers to re-sow their fields in mid-October. This has increased cultivation costs and raised concerns about lower mustard yields. Meanwhile, farmers remain optimistic about this season's wheat crop and expect better production.",
