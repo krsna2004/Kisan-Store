@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "title": "Hitendra ",
+    "media_type": "Image",
+    "image": "/assets/homepage-promotions/slides/1000090298.png",
+    "active": true,
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-02"
+  }
+]
