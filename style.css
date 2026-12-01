@@ -2519,6 +2519,11 @@ body.ks-search-open {
   margin: 0 0 1.3em;
 }
 
+.table-scroll:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
 .table-scroll table {
   width: 100%;
   min-width: 480px;

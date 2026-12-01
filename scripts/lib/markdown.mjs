@@ -109,7 +109,7 @@ function renderTable(lines) {
   const width = Math.max(header.length, ...body.map(r => r.length));
   const pad = row => row.concat(Array(Math.max(0, width - row.length)).fill(""));
   return [
-    '<div class="table-scroll"><table>',
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>',
     `<thead><tr>${pad(header).map((c, i) => `<th scope="col"${attr(i)}>${renderInline(c)}</th>`).join("")}</tr></thead>`,
     `<tbody>${body.map(r => `<tr>${pad(r).map((c, i) => `<td${attr(i)}>${renderInline(c)}</td>`).join("")}</tr>`).join("")}</tbody>`,
     "</table></div>"

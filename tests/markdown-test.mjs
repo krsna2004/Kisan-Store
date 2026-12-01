@@ -43,9 +43,9 @@ eq("numbered list keeps its start number", markdownToHtml("3. c\n4. d"), '<ol st
 eq("nested list", markdownToHtml("- a\n  - a1\n- b"), "<ul><li>a<ul><li>a1</li></ul></li><li>b</li></ul>");
 eq("list items separated by blank lines stay one list", markdownToHtml("- a\n\n- b"), "<ul><li>a</li><li>b</li></ul>");
 eq("table", markdownToHtml("| A | B |\n|---|---:|\n| 1 | 2 |"),
-  '<div class="table-scroll"><table><thead><tr><th scope="col">A</th><th scope="col" style="text-align:right">B</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">2</td></tr></tbody></table></div>');
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table><thead><tr><th scope="col">A</th><th scope="col" style="text-align:right">B</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">2</td></tr></tbody></table></div>');
 eq("table rows are shown exactly as written (extra cells are kept)", markdownToHtml("| A | B |\n|---|---|\n| 1 | | 2 |"),
-  '<div class="table-scroll"><table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col"></th></tr></thead><tbody><tr><td>1</td><td></td><td>2</td></tr></tbody></table></div>');
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col"></th></tr></thead><tbody><tr><td>1</td><td></td><td>2</td></tr></tbody></table></div>');
 eq("block quote", markdownToHtml("> hi"), "<blockquote><p>hi</p></blockquote>");
 eq("horizontal rule", markdownToHtml("a\n\n---\n\nb"), "<p>a</p>\n<hr>\n<p>b</p>");
 eq("fenced code is escaped, not executed", markdownToHtml("```\n<b>x</b>\n```"), "<pre><code>&lt;b&gt;x&lt;/b&gt;</code></pre>");
@@ -64,7 +64,7 @@ for (const file of files) {
     ok(`${file} ${key}: no literal Markdown link`, !/\]\(https?:/.test(html.replace(/<pre>[\s\S]*?<\/pre>/g, "")));
     ok(`${file} ${key}: no <h1> inside the article`, !html.includes("<h1"));
     // The only <div> the renderer creates is its own table wrapper.
-    ok(`${file} ${key}: no unescaped tags from the content`, !/<(script|iframe|style)/.test(html) && !/<div(?! class="table-scroll">)/.test(html));
+    ok(`${file} ${key}: no unescaped tags from the content`, !/<(script|iframe|style)/.test(html) && !/<div(?! class="table-scroll" tabindex="0")/.test(html));
   }
 }
 const upvc = JSON.parse(fs.readFileSync("content/blogs/upvc-vs-cpvc-vs-pvc-pipes-differences-uses-and-which-is-best.json", "utf8"));
