@@ -59,6 +59,7 @@ function generateSitemap(blogs) {
     "/media.html",
     "/updates.html",
     "/contact.html",
+    "/reviews.html",
   ];
 
   const blogUrls = blogs
