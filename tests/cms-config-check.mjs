@@ -4,7 +4,8 @@
 // the file without a matching field would be DELETED on the next save. This test
 // makes sure every key in each configured file has a field, that every select
 // field offers the value currently stored, that required fields are filled, and
-// that every configured path exists.
+// that every configured path exists. It also reads every file the way Pages CMS
+// does, so a file the CMS cannot open (for example an empty list file) fails here.
 //
 // Usage: node tests/cms-config-check.mjs        (needs python3 with PyYAML to read YAML)
 import fs from "node:fs";
@@ -75,8 +76,26 @@ for (const e of entries(config.content || [])) {
     : [e.path];
   for (const file of files) {
     const raw = fs.readFileSync(file, "utf8");
-    if (!raw.trim()) continue; // Pages CMS writes an empty file when a list is emptied
-    const data = JSON.parse(raw);
+    // Read the file the way Pages CMS 3 does (src/shared/content-serialization.ts:
+    // an empty file becomes {}; src/server/content/entry-editor.ts: a "list: true"
+    // file must be an array, anything else must be an object). Otherwise the CMS
+    // page fails with "Something went wrong".
+    let data;
+    try {
+      data = raw.trim() ? JSON.parse(raw) : {};
+    } catch (error) {
+      problems.push(`${file}: invalid JSON, Pages CMS cannot open it (${error.message})`);
+      continue;
+    }
+    if (e.list && !Array.isArray(data)) {
+      problems.push(`${file}: Pages CMS cannot open "${e.label || e.name}": the file must contain a list ([] when empty)${raw.trim() ? "" : ", but it is empty"}`);
+      continue;
+    }
+    if (!e.list && (data === null || typeof data !== "object" || Array.isArray(data))) {
+      problems.push(`${file}: Pages CMS cannot open "${e.label || e.name}": the file must contain an object ({...})`);
+      continue;
+    }
+    if (!raw.trim()) { checked++; continue; }
     const values = e.list ? data : [data];
     values.forEach((v, i) => checkValue(v, e.fields, e.list ? `${file}[${i}]` : file));
     values.forEach((v, i) => checkReferences(v, e.fields, e.list ? `${file}[${i}]` : file));

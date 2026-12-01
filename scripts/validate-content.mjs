@@ -237,6 +237,19 @@ export function validate() {
       if (!p.includes("/")) continue;
       if (!fs.existsSync(p)) add("WARNING", `The Pages CMS entry for "${p}" points to a file or folder that does not exist.`);
     }
+    // Pages CMS reads an empty file as an empty object. A "list: true" file must
+    // contain a JSON list, or Pages CMS cannot open it ("Something went wrong").
+    for (const { label, path: file } of cmsListFiles(fs.readFileSync(".pages.yml", "utf8"))) {
+      if (!fs.existsSync(file)) continue;
+      const raw = fs.readFileSync(file, "utf8");
+      if (!raw.trim()) {
+        add("ERROR", `${file} is empty, so Pages CMS cannot open "${label}" (it shows "Something went wrong"). It must contain [] when there are no items. Fix it in GitHub: edit the file so it contains only [] and commit.`);
+        continue;
+      }
+      try {
+        if (!Array.isArray(JSON.parse(raw))) add("ERROR", `${file} must contain a list ([...]) for Pages CMS "${label}".`);
+      } catch { /* invalid JSON is reported where the file is read */ }
+    }
   }
 
   // ---------------------------------------------------------------- stale generated pages
@@ -259,6 +272,18 @@ export function validate() {
     blogsPublished: (() => { try { return publishedBlogs().length; } catch { return 0; } })(),
     astawanPublished: expected.astawan ? expected.astawan.size : 0
   } };
+}
+
+/** Pages CMS entries that are a single file holding a list (type: file, list: true). */
+export function cmsListFiles(yml) {
+  const blocks = yml.split(/\n(?=  - name: )/).filter(b => /^  - name: /.test(b));
+  return blocks
+    .filter(b => /^    type: file\s*$/m.test(b) && /^    list: true\s*$/m.test(b))
+    .map(b => ({
+      label: ((b.match(/^    label: (.+)$/m) || [])[1] || (b.match(/^  - name: (.+)$/m) || [])[1] || "").trim(),
+      path: ((b.match(/^    path: ["']?([^"'\s#]+)/m) || [])[1] || "").trim()
+    }))
+    .filter(x => x.path);
 }
 
 const ORDER = ["ERROR", "STALE PAGE", "WARNING", "SEO WARNING", "NOTE"];
