@@ -10,7 +10,25 @@ export const GENERATED_PATHS = [
   "content/brands.json",
   "products/",
   "astawan/",
-  "sitemap.xml"
+  "sitemap.xml",
+  // Hand-written pages and scripts: the build only rewrites the parts that come
+  // from content/settings/ (see scripts/apply-settings.mjs).
+  "index.html",
+  "products.html",
+  "trade-partners.html",
+  "blog.html",
+  "blog-post.html",
+  "astawan.html",
+  "media.html",
+  "updates.html",
+  "contact.html",
+  "reviews.html",
+  "privacy.html",
+  "home.js",
+  "products-catalog.js",
+  "trade-partners.js",
+  "contact.js",
+  "customer-popup.js"
 ];
 
 /** True when a repository-relative path is inside the generated set. */

@@ -5,12 +5,15 @@
 // - scripts/build-product-pages.mjs and scripts/build-astawan-pages.mjs use it
 //   for generated pages.
 //
-// After editing this file run:  node scripts/sync-layout.mjs
+// Contact details (phone, WhatsApp, hours, address, social links, name) come
+// from content/settings/business.json via scripts/lib/settings.mjs.
+//
+// The build (node scripts/build.mjs) applies this layout to every page.
 // All links are root-relative so the markup works at any URL depth.
+import { loadSettings } from "./lib/settings.mjs";
 
-const PHONE_DISPLAY = "+91 96675 40112";
-const PHONE_LINK = "tel:+919667540112";
-const WHATSAPP_URL = "https://wa.me/919667540112";
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 
 // Primary links shown directly in the header bar.
 const PRIMARY_LINKS = [
@@ -69,7 +72,8 @@ function navLink(link, active, extraClass = "") {
  * @param {string} active key of the current section ("home", "products", ...);
  *                        pass "" when no navigation item should be marked.
  */
-export function renderHeader(active = "") {
+export function renderHeader(active = "", settings = loadSettings()) {
+  const s = settings;
   const exploreActive = EXPLORE_LINKS.some(link => link.key === active);
 
   const explore = EXPLORE_LINKS.map(link => `
@@ -98,10 +102,10 @@ export function renderHeader(active = "") {
         <div class="nav-drawer-footer">
           <p class="nav-drawer-heading" data-en="Talk to the store" data-hi="दुकान से बात करें">Talk to the store</p>
           <div class="nav-drawer-actions">
-            <a class="button button-primary" href="${PHONE_LINK}"><span data-en="Call" data-hi="कॉल करें">Call</span>&nbsp;${PHONE_DISPLAY}</a>
-            <a class="button button-light" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" data-en="WhatsApp the shop ↗" data-hi="व्हाट्सऐप करें ↗">WhatsApp the shop ↗</a>
+            <a class="button button-primary" href="tel:${escapeHtml(s.phone.e164)}"><span data-en="Call" data-hi="कॉल करें">Call</span>&nbsp;${escapeHtml(s.phone.display)}</a>
+            <a class="button button-light" href="${escapeHtml(s.whatsapp.url)}" target="_blank" rel="noopener noreferrer" data-en="WhatsApp the shop ↗" data-hi="व्हाट्सऐप करें ↗">WhatsApp the shop ↗</a>
           </div>
-          <p class="nav-drawer-note" data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
+          <p class="nav-drawer-note" data-en="${escapeHtml(s.hours.short.en)}" data-hi="${escapeHtml(s.hours.short.hi)}">${escapeHtml(s.hours.short.en)}</p>
         </div>
       </nav>
       <div class="header-actions">
@@ -115,24 +119,32 @@ export function renderHeader(active = "") {
   </header>`;
 }
 
-const SOCIAL = `<div class="footer-social">
-          <a href="https://www.instagram.com/thekisanstore.in/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+function socialLinks(s) {
+  const links = [];
+  if (s.social.instagram) links.push(`
+          <a href="${escapeHtml(s.social.instagram)}" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@thekisanstore" class="social-icon youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          </a>`);
+  if (s.social.youtube) links.push(`
+          <a href="${escapeHtml(s.social.youtube)}" class="social-icon youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" fill="currentColor"/></svg>
-          </a>
-          <a href="mailto:thekisanstore.in@gmail.com" class="social-icon email" aria-label="Email">
+          </a>`);
+  if (s.email) links.push(`
+          <a href="mailto:${escapeHtml(s.email)}" class="social-icon email" aria-label="Email">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          </a>`);
+  return `<div class="footer-social">${links.join("")}
         </div>`;
+}
 
 function footerLink(link) {
   return `<li><a href="${link.href}" data-en="${link.en}" data-hi="${link.hi}">${link.en}</a></li>`;
 }
 
 /** Render the site footer (identical on every page). */
-export function renderFooter() {
+export function renderFooter(settings = loadSettings()) {
+  const s = settings;
+  const a = s.address.parts;
   const shop = [...PRIMARY_LINKS, ...TRAILING_LINKS, CONTACT_LINK].map(footerLink).join("\n              ");
   const explore = EXPLORE_LINKS.map(footerLink).join("\n              ");
 
@@ -140,8 +152,8 @@ export function renderFooter() {
     <div class="container footer-grid">
       <div class="footer-brand">
         ${BRAND.replace(/\n {6}/g, "\n        ")}
-        <p data-en="Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201." data-hi="अस्तावन, कुम्हेर, भरतपुर, राजस्थान 321201 में हार्डवेयर, सैनिटरी, प्लंबिंग का सामान और पाइप।">Hardware, sanitaryware, plumbing materials and pipes in Astawan, Kumher, Bharatpur, Rajasthan 321201.</p>
-        ${SOCIAL}
+        <p data-en="Hardware, sanitaryware, plumbing materials and pipes in ${escapeHtml(s.address.area.en)}." data-hi="${escapeHtml(s.address.area.hi)} में हार्डवेयर, सैनिटरी, प्लंबिंग का सामान और पाइप।">Hardware, sanitaryware, plumbing materials and pipes in ${escapeHtml(s.address.area.en)}.</p>
+        ${socialLinks(s)}
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <div>
@@ -159,13 +171,13 @@ export function renderFooter() {
       </nav>
       <div class="footer-contact">
         <p class="footer-heading" data-en="Visit the store" data-hi="दुकान पर आएँ">Visit the store</p>
-        <address>RJ SH 44, Kumher–Nadbai Road,<br>Astawan, Kumher, Bharatpur,<br>Rajasthan 321201</address>
-        <p data-en="Open daily · 7 AM–7 PM" data-hi="हर दिन खुला · सुबह 7 से शाम 7 बजे">Open daily · 7 AM–7 PM</p>
-        <p><a href="${PHONE_LINK}">${PHONE_DISPLAY}</a></p>
+        <address>${escapeHtml(a.en.street)},<br>${escapeHtml(a.en.locality)}, ${escapeHtml(a.en.subdistrict)}, ${escapeHtml(a.en.district)},<br>${escapeHtml(a.en.state)} ${escapeHtml(s.postalCode)}</address>
+        <p data-en="${escapeHtml(s.hours.short.en)}" data-hi="${escapeHtml(s.hours.short.hi)}">${escapeHtml(s.hours.short.en)}</p>
+        <p><a href="tel:${escapeHtml(s.phone.e164)}">${escapeHtml(s.phone.display)}</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">${new Date().getFullYear()}</span> The Kisan Store · Kisan Hardware &amp; Sanitary Store</span>
+      <span>© <span id="year">${new Date().getFullYear()}</span> ${escapeHtml([s.name, ...s.alternateNames.slice(0, 1)].join(" · "))}</span>
       <a href="/privacy.html" data-en="Privacy notice" data-hi="गोपनीयता सूचना">Privacy notice</a>
     </div>
   </footer>`;
@@ -175,7 +187,7 @@ export function renderFooter() {
  * Replace the <header class="site-header"> and <footer class="site-footer">
  * blocks of an HTML document with the shared markup.
  */
-export function applyLayout(html, active) {
+export function applyLayout(html, active, settings = loadSettings()) {
   const headerPattern = /<header class="site-header">[\s\S]*?<\/header>/i;
   const footerPattern = /<footer class="site-footer">[\s\S]*?<\/footer>/i;
 
@@ -184,6 +196,6 @@ export function applyLayout(html, active) {
   }
 
   return html
-    .replace(headerPattern, () => renderHeader(active))
-    .replace(footerPattern, () => renderFooter());
+    .replace(headerPattern, () => renderHeader(active, settings))
+    .replace(footerPattern, () => renderFooter(settings));
 }

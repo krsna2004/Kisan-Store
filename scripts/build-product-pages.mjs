@@ -2,12 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { readProducts } from "./lib/content.mjs";
+import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
 
-const SITE_URL = "https://thekisanstore.in";
+// Store name, website address and WhatsApp number come from the business settings.
+const SETTINGS = loadSettings();
+const SITE_URL = SETTINGS.siteUrl;
 const PRODUCT_DATA = "content/products.json";
 const CATALOGUE_HTML = "products.html";
 const OUTPUT_DIR = "products";
-const WHATSAPP_NUMBER = "919667540112";
+const WHATSAPP_NUMBER = SETTINGS.whatsapp.digits;
 
 // The shared header/footer markup (see scripts/site-layout.mjs).
 const siteLayout = {
@@ -188,7 +191,7 @@ function makeProductPage(product, slug) {
 
   const description = String(
     product.description ||
-    `Ask Kisan Hardware & Sanitary Store about ${name}, current brands, sizes, stock and price.`
+    `Ask ${SETTINGS.name} about ${name}, current brands, sizes, stock and price.`
   ).trim();
 
   const descriptionHi = String(
@@ -196,7 +199,7 @@ function makeProductPage(product, slug) {
   ).trim();
 
   const seoTitle = String(
-    product.seo_title || `${name} | Kisan Hardware & Sanitary Store`
+    product.seo_title || `${name}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`
   ).trim();
 
   const plainDescription = markdownToPlainText(description);
@@ -210,6 +213,8 @@ function makeProductPage(product, slug) {
   const imageAlt = String(product.image_alt || name).trim();
 
   const canonical = `${SITE_URL}/products/${slug}/`;
+  // Social sharing image: the product photo, or the site default when there is none.
+  const shareImage = image ? SITE_URL + image : absoluteUrl(SETTINGS, SETTINGS.seo.defaultShareImage);
 
   const available =
     product.available === true ||
@@ -258,9 +263,10 @@ function makeProductPage(product, slug) {
       priceCurrency: "INR",
       availability: availabilitySchema,
       seller: {
-        "@type": "LocalBusiness",
-        name: "Kisan Hardware & Sanitary Store",
-        url: SITE_URL
+        "@type": SETTINGS.businessType,
+        "@id": `${SITE_URL}/#store`,
+        name: SETTINGS.name,
+        url: `${SITE_URL}/`
       }
     }
   };
@@ -312,12 +318,12 @@ function makeProductPage(product, slug) {
 <link rel="canonical" href="${escapeHtml(canonical)}">
 
 <meta property="og:type" content="product">
-<meta property="og:site_name" content="Kisan Hardware &amp; Sanitary Store">
+<meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
 <meta property="og:title" content="${escapeHtml(seoTitle)}">
 <meta property="og:description" content="${escapeHtml(metaDescription)}">
 <meta property="og:url" content="${escapeHtml(canonical)}">
 
-${image ? `<meta property="og:image" content="${escapeHtml(SITE_URL + image)}">` : ""}
+${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
 ${keywordsMarkup}
 
 <link rel="stylesheet" href="/style.css">

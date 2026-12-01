@@ -44,7 +44,7 @@
         // Google Apps Script responses may not permit CORS. no-cors submits the URL-encoded request but cannot verify server success.
         await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', body:values });
         form.reset(); form.hidden = true; status.textContent = 'Thank you! Your enquiry has been sent. We’ll get in touch if needed.'; status.className = 'ks-form-status success'; status.hidden = false; submitButton.textContent = 'Enquiry sent';
-      } catch (_) { status.textContent = 'We couldn’t send this right now. Please call or WhatsApp the store at +91 9667540112.'; status.className = 'ks-form-status error'; status.hidden = false; submitButton.disabled = false; submitButton.textContent = 'Try again'; }
+      } catch (_) { status.textContent = 'We couldn’t send this right now. Please call or WhatsApp the store at +91 96675 40112.'; status.className = 'ks-form-status error'; status.hidden = false; submitButton.disabled = false; submitButton.textContent = 'Try again'; } // kisan:phone-display
     });
     let seen = false; try { seen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
     if (!seen) window.setTimeout(openPopup, DELAY_MS);

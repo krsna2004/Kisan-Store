@@ -2,8 +2,10 @@
 // for local builds:   node scripts/build.mjs
 //
 // 1. Content check (warn-only: reports problems and stale pages, deletes nothing)
-// 2. Generators, in the same order the workflow has always used
-// 3. sitemap.xml, written once from the final content (build-sitemap.mjs)
+// 2. Business settings applied to the hand-written pages and scripts
+//    (header, footer, contact details, structured data) - apply-settings.mjs
+// 3. Generators, in the same order the workflow has always used
+// 4. sitemap.xml, written once from the final content (build-sitemap.mjs)
 //
 // The build stops at the first generator that fails, and the workflow then
 // commits nothing.
@@ -11,6 +13,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { validate, summaryMarkdown } from "./validate-content.mjs";
 import { writeSitemap } from "./build-sitemap.mjs";
+import { applySettings } from "./apply-settings.mjs";
 
 const STEPS = [
   ["Blog, update and gallery indexes", "scripts/build-blog-index.mjs"],
@@ -33,8 +36,23 @@ console.log(`Content check: ${count("ERROR")} error(s), ${check.stale.length} st
   `${count("WARNING") + count("SEO WARNING")} warning(s). Full list: node scripts/validate-content.mjs`);
 summary(summaryMarkdown(check));
 
-// 2. Generators
+// 2. Business settings -> hand-written pages and scripts. Must run before the
+//    generators, which copy products.html and astawan.html.
 const results = [];
+{
+  const t = Date.now();
+  try {
+    const changed = applySettings();
+    console.log(changed.length ? `Business settings applied to: ${changed.join(", ")}` : "Business settings: pages already up to date.");
+    results.push({ label: "Business settings", ok: true, ms: Date.now() - t });
+  } catch (error) {
+    console.error(`\nBUILD FAILED at "Business settings". Nothing will be published.\n${error.message}`);
+    summary(`## Build failed\n\nStep **Business settings** failed:\n\n\`\`\`\n${error.message}\n\`\`\`\n`);
+    process.exit(1);
+  }
+}
+
+// 3. Generators
 for (const [label, script] of STEPS) {
   const t = Date.now();
   try {
@@ -51,7 +69,7 @@ for (const [label, script] of STEPS) {
   }
 }
 
-// 3. Sitemap
+// 4. Sitemap
 const urls = writeSitemap();
 
 const total = Date.now() - started;

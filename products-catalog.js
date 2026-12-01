@@ -3,6 +3,7 @@
 
   const INDEX_URL = "/content/products-index.json";
   const PAGE_SIZE = 12;
+  const WHATSAPP_NUMBER = "919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
 
   const grid = document.getElementById("cms-products-grid");
   const status = document.getElementById("catalog-status");
@@ -119,7 +120,7 @@
           <a class="inline-link"
              target="_blank"
              rel="noopener noreferrer"
-             href="https://wa.me/919667540112?text=${message}">
+             href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}">
             ${text("Ask for Price ↗", "कीमत पूछें ↗")}
           </a>
         </div>

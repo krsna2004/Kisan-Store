@@ -4,7 +4,7 @@
 
   const PRODUCTS_URL = "content/products.json";
   const BLOGS_URL = "content/blog-index.json";
-  const WHATSAPP_URL = "https://wa.me/919667540112";
+  const WHATSAPP_URL = "https://wa.me/919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
   const isHindi = () => document.documentElement.lang === "hi";
 
   function safeText(value, maxLength = 240) {
