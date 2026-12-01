@@ -1,0 +1,269 @@
+// Smoke tests for existing website behaviour. Run before and after every phase.
+//
+// Runs against a local copy of the repository (served like GitHub Pages) with all
+// third-party requests blocked, so results depend only on repository content.
+// Third-party features (Supabase reviews, Turnstile, Google Apps Script forms,
+// YouTube, maps) are therefore NOT exercised here.
+//
+// Usage: node tests/smoke.mjs [--viewport mobile|desktop|both] [--out file.json]
+import fs from "node:fs";
+import path from "node:path";
+import { loadPlaywright } from "./lib/tools.mjs";
+import { startServer } from "./lib/static-server.mjs";
+
+const { chromium } = loadPlaywright();
+const args = process.argv.slice(2);
+const viewportArg = args.includes("--viewport") ? args[args.indexOf("--viewport") + 1] : "both";
+const OUT = args.includes("--out") ? args[args.indexOf("--out") + 1] : "tests/baseline/smoke-results.json";
+
+const VIEWPORTS = {
+  mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
+  desktop: { viewport: { width: 1280, height: 900 } }
+};
+const PHONE = "tel:+919667540112";
+const WHATSAPP = "https://wa.me/919667540112";
+
+const products = JSON.parse(fs.readFileSync("content/products.json", "utf8"));
+const blogIndex = JSON.parse(fs.readFileSync("content/blog-index.json", "utf8"));
+const astawanIndex = JSON.parse(fs.readFileSync("content/astawan-index.json", "utf8"));
+const PAGES = ["/", "/products.html", "/products/", "/trade-partners.html", "/blog.html", "/astawan/",
+  "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html",
+  "/products/boring-pipes/", "/astawan/" + astawanIndex[0]?.slug + "/",
+  "/blog-post.html?slug=" + blogIndex[0]?.slug];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const tests = [];
+const test = (name, fn, only, options = {}) => tests.push({ name, fn, only, ...options });
+const POPUP_KEY = "kisan-store-enquiry-popup-seen"; // customer-popup.js SESSION_KEY
+
+// ---------------------------------------------------------------- tests
+test("Every page loads with HTTP 200 and no uncaught JavaScript errors", async ({ open }) => {
+  const failures = [];
+  for (const p of PAGES) {
+    const { page, response, errors } = await open(p);
+    if (!response || response.status() !== 200) failures.push(`${p}: HTTP ${response?.status()}`);
+    if (errors.length) failures.push(`${p}: ${errors.join(" | ")}`);
+    await page.close();
+  }
+  assert(!failures.length, failures.join("\n"));
+});
+
+test("Every page has exactly one visible <h1> (hidden language copies excluded)", async ({ open }) => {
+  const failures = [];
+  for (const p of PAGES) {
+    const { page } = await open(p);
+    const visible = await page.$$eval("h1", list => list.filter(h => h.offsetParent !== null || h.getClientRects().length).length);
+    if (visible !== 1) failures.push(`${p}: ${visible} visible h1`);
+    await page.close();
+  }
+  assert(!failures.length, failures.join("\n"));
+});
+
+test("Mobile navigation drawer opens, shows Explore links and closes", async ({ open }) => {
+  const { page } = await open("/");
+  await page.click("#menuBtn");
+  assert(await page.getAttribute("#menuBtn", "aria-expanded") === "true", "menu button not expanded");
+  assert(await page.isVisible("#site-nav"), "navigation drawer not visible");
+  await page.click(".nav-submenu-toggle");
+  assert(await page.isVisible('#nav-explore-menu a[href="/astawan/"]'), "Explore submenu link not visible");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  const expanded = await page.getAttribute("#menuBtn", "aria-expanded");
+  if (expanded === "true") await page.click("#menuBtn");
+  assert(await page.getAttribute("#menuBtn", "aria-expanded") === "false", "drawer did not close");
+  await page.close();
+}, "mobile");
+
+test("Language toggle switches to Hindi, translates text and persists across pages", async ({ open }) => {
+  const { page } = await open("/");
+  await page.click("#langBtn");
+  assert(await page.evaluate(() => document.documentElement.lang) === "hi", "html lang not 'hi'");
+  const navText = await page.textContent('.nav-link[data-hi="उत्पाद"]');
+  assert(navText.trim() === "उत्पाद", `nav not translated: ${navText}`);
+  await page.goto(page.url().replace(/\/$/, "") + "/contact.html");
+  await page.waitForLoadState("networkidle");
+  assert(await page.evaluate(() => document.documentElement.lang) === "hi", "language not persisted to next page");
+  await page.click("#langBtn");
+  assert(await page.evaluate(() => document.documentElement.lang) === "en", "could not switch back to English");
+  await page.close();
+});
+
+test("Site search finds a product and a blog article", async ({ open, viewport }) => {
+  const { page } = await open("/");
+  let input, results;
+  if (viewport === "mobile") {
+    await page.click(".ks-mobile-trigger");
+    input = "#ksMobileInput"; results = "#ksOverlayResults";
+  } else {
+    input = "#ksDesktopInput"; results = "#ksDesktopResults";
+  }
+  await page.fill(input, "boring");
+  await page.waitForSelector(`${results} a.ks-result[href*="/products/boring-pipes/"]`, { timeout: 5000 });
+  await page.fill(input, "");
+  await page.fill(input, "CPVC");
+  await page.waitForSelector(`${results} a.ks-result[href*="upvc-vs-cpvc-vs-pvc-pipes"]`, { timeout: 5000 });
+  await page.close();
+});
+
+test("Catalogue lists every product and the category filter narrows results", async ({ open }) => {
+  const { page } = await open("/products.html");
+  await page.waitForSelector("#cms-products-grid a[href*='/products/']");
+  const all = await page.$$eval("#cms-products-grid a[href*='/products/']", a => new Set(a.map(x => x.getAttribute("href"))).size);
+  assert(all === Math.min(products.length, 12), `expected ${Math.min(products.length, 12)} products on page 1, saw ${all}`);
+  await page.click("#product-category-trigger");
+  await page.click('#product-category-menu [data-category="Plumbing"]');
+  await page.waitForTimeout(300);
+  const filtered = await page.$$eval("#cms-products-grid a[href*='/products/']", a => new Set(a.map(x => x.getAttribute("href"))).size);
+  const expected = products.filter(p => p.category === "Plumbing").length;
+  assert(filtered === expected, `Plumbing filter: expected ${expected}, saw ${filtered}`);
+  await page.close();
+});
+
+test("Every product page renders name, image, WhatsApp enquiry and Hindi switch", async ({ open }) => {
+  const failures = [];
+  for (const product of products) {
+    const slug = product.slug || String(product.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const { page, response } = await open(`/products/${slug}/`);
+    try {
+      assert(response.status() === 200, `HTTP ${response.status()}`);
+      const h1 = (await page.textContent('[data-copy="en"] h1')).trim();
+      assert(h1 === product.name.trim(), `h1 "${h1}" != "${product.name}"`);
+      if (product.image) assert(await page.$(`img.product-image[src="/${product.image}"]`), "product image missing");
+      const wa = await page.getAttribute('[data-copy="en"] a[href^="https://wa.me/"]', "href");
+      assert(wa.startsWith(WHATSAPP + "?text="), `WhatsApp link wrong: ${wa}`);
+      await page.click('.product-language-button[data-language="hi"]');
+      assert(await page.isVisible('[data-copy="hi"] h1'), "Hindi copy not shown");
+      assert(await page.evaluate(() => document.documentElement.lang) === "hi", "site language not synced");
+    } catch (error) {
+      failures.push(`${slug}: ${error.message}`);
+    }
+    await page.close();
+  }
+  assert(!failures.length, failures.join("\n"));
+});
+
+test("Phone and WhatsApp links use the store number on every page", async ({ open }) => {
+  const failures = [];
+  for (const p of PAGES) {
+    const { page } = await open(p);
+    const hrefs = await page.$$eval("a[href^='tel:'], a[href^='https://wa.me/']", a => a.map(x => x.getAttribute("href")));
+    const bad = hrefs.filter(h => !(h === PHONE || h.startsWith(WHATSAPP)));
+    if (!hrefs.length) failures.push(`${p}: no phone/WhatsApp link`);
+    if (bad.length) failures.push(`${p}: unexpected ${bad.join(", ")}`);
+    await page.close();
+  }
+  assert(!failures.length, failures.join("\n"));
+});
+
+test("Blog list shows every published article and each ?slug= URL renders its article", async ({ open }) => {
+  const { page } = await open("/blog.html");
+  await page.waitForSelector("a[href*='blog-post.html?slug=']");
+  const listed = await page.$$eval("a[href*='blog-post.html?slug=']", a => [...new Set(a.map(x => new URL(x.href).searchParams.get("slug")))]);
+  await page.close();
+  const missing = blogIndex.map(p => p.slug).filter(s => !listed.includes(s));
+  assert(!missing.length, `not listed on blog.html: ${missing.join(", ")}`);
+  for (const post of blogIndex) {
+    const { page: article } = await open(`/blog-post.html?slug=${post.slug}`);
+    try {
+      await article.waitForFunction(t => document.getElementById("postTitle")?.textContent.trim() === t, post.title.trim(), { timeout: 5000 });
+    } catch {
+      throw new Error(`${post.slug}: title shown "${await article.textContent("#postTitle")}" expected "${post.title.trim()}"`);
+    }
+    const paragraphs = await article.$$eval("#postContent p, #postContent h2, #postContent li", n => n.length);
+    assert(paragraphs > 0, `${post.slug}: empty article body`);
+    await article.close();
+  }
+});
+
+test("Astawan hub lists articles and article page toggles language", async ({ open }) => {
+  const { page } = await open("/astawan/");
+  for (const post of astawanIndex) {
+    await page.waitForSelector(`a[href*="/astawan/${post.slug}/"]`, { timeout: 5000 });
+  }
+  await page.close();
+  const post = astawanIndex[0];
+  const { page: article } = await open(`/astawan/${post.slug}/`);
+  assert(await article.isVisible('h1 [data-language-content="en"]'), "English title not visible");
+  await article.click("#langBtn");
+  await article.waitForTimeout(150);
+  assert(await article.isVisible('h1 [data-language-content="hi"]'), "Hindi title not visible after toggle");
+  await article.close();
+});
+
+test("Homepage product and guide carousels are populated", async ({ open }) => {
+  const { page } = await open("/");
+  await page.waitForSelector("#hardware-carousel a, #hardware-carousel article", { timeout: 5000 });
+  await page.waitForSelector("#plumbing-carousel a, #plumbing-carousel article", { timeout: 5000 });
+  await page.waitForSelector("#blog-carousel a", { timeout: 5000 });
+  const brandLogos = await page.$$eval("#brand-track img", imgs => imgs.length);
+  assert(brandLogos > 0, "brand carousel empty");
+  await page.close();
+});
+
+test("Gallery and updates pages render their CMS content", async ({ open }) => {
+  const media = JSON.parse(fs.readFileSync("content/media-index.json", "utf8"));
+  const { page } = await open("/media.html");
+  if (media.length) await page.waitForSelector("#mediaGallery img", { timeout: 5000 });
+  await page.close();
+  const { page: updates } = await open("/updates.html");
+  await updates.waitForLoadState("networkidle");
+  await updates.close();
+});
+
+test("First-visit enquiry pop-up opens on the homepage and can be closed", async ({ open }) => {
+  const { page } = await open("/");
+  await page.waitForSelector("#ks-customer-dialog", { state: "visible", timeout: 15000 });
+  await page.click(".ks-popup-close");
+  await page.waitForSelector("#ks-customer-dialog", { state: "hidden", timeout: 3000 });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForTimeout(10000);
+  assert(!(await page.isVisible("#ks-customer-dialog")), "pop-up reappeared in the same session");
+  await page.close();
+}, undefined, { showPopup: true });
+
+// ---------------------------------------------------------------- runner
+const server = await startServer({ root: process.cwd() });
+const browser = await chromium.launch();
+const viewports = viewportArg === "both" ? ["mobile", "desktop"] : [viewportArg];
+const results = [];
+
+for (const viewport of viewports) {
+  for (const t of tests) {
+    if (t.only && t.only !== viewport) continue;
+    // Fresh context per test: no shared language choice, pop-up flags or cache.
+    const context = await browser.newContext(VIEWPORTS[viewport]);
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
+    // The 9-second first-visit pop-up is tested on its own; other tests behave
+    // like a visitor who has already dismissed it this session.
+    if (!t.showPopup) await context.addInitScript(key => { try { sessionStorage.setItem(key, "1"); } catch (_) {} }, POPUP_KEY);
+    const open = async p => {
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", e => errors.push(String(e.message).split("\n")[0]));
+      const response = await page.goto(server.origin + p, { waitUntil: "networkidle", timeout: 20000 });
+      return { page, response, errors };
+    };
+    const started = Date.now();
+    try {
+      await t.fn({ open, viewport });
+      results.push({ viewport, name: t.name, status: "pass", ms: Date.now() - started });
+    } catch (error) {
+      results.push({ viewport, name: t.name, status: "fail", ms: Date.now() - started, error: String(error.message || error).split("\n").slice(0, 6).join("\n") });
+    }
+    await context.close();
+  }
+}
+await browser.close();
+server.close();
+
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2) + "\n");
+for (const r of results) {
+  console.log(`${r.status === "pass" ? "PASS" : "FAIL"}  [${r.viewport}] ${r.name}${r.error ? "\n      " + r.error.replace(/\n/g, "\n      ") : ""}`);
+}
+const failed = results.filter(r => r.status === "fail").length;
+console.log(`\n${results.length - failed} passed, ${failed} failed`);
+process.exitCode = failed ? 1 : 0;
