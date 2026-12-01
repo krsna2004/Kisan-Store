@@ -1,0 +1,67 @@
+// Single entry point for the website build. Used by the GitHub workflow and
+// for local builds:   node scripts/build.mjs
+//
+// 1. Content check (warn-only: reports problems and stale pages, deletes nothing)
+// 2. Generators, in the same order the workflow has always used
+// 3. sitemap.xml, written once from the final content (build-sitemap.mjs)
+//
+// The build stops at the first generator that fails, and the workflow then
+// commits nothing.
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { validate, summaryMarkdown } from "./validate-content.mjs";
+import { writeSitemap } from "./build-sitemap.mjs";
+
+const STEPS = [
+  ["Blog, update and gallery indexes", "scripts/build-blog-index.mjs"],
+  ["Product catalogue data", "scripts/build-product-catalog.mjs"],
+  ["Product pages", "scripts/build-product-pages.mjs"],
+  ["Astawan pages", "scripts/build-astawan-pages.mjs"],
+  ["Brand index", "scripts/build-brands-index.mjs"]
+];
+
+const summary = text => {
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + "\n");
+};
+const started = Date.now();
+
+// 1. Content check
+const check = validate();
+const count = level => check.issues.filter(i => i.level === level).length;
+for (const i of check.issues.filter(i => ["ERROR", "STALE PAGE"].includes(i.level))) console.log(`${i.level}: ${i.message}`);
+console.log(`Content check: ${count("ERROR")} error(s), ${check.stale.length} stale page(s), ` +
+  `${count("WARNING") + count("SEO WARNING")} warning(s). Full list: node scripts/validate-content.mjs`);
+summary(summaryMarkdown(check));
+
+// 2. Generators
+const results = [];
+for (const [label, script] of STEPS) {
+  const t = Date.now();
+  try {
+    const out = execFileSync(process.execPath, [script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    process.stdout.write(out);
+    results.push({ label, ok: true, ms: Date.now() - t });
+  } catch (error) {
+    process.stdout.write(error.stdout || "");
+    process.stderr.write(error.stderr || "");
+    const reason = String(error.stderr || error.message).trim().split("\n").find(l => /Error|error/.test(l)) || "see log";
+    console.error(`\nBUILD FAILED at "${label}" (${script}). Nothing will be published.\n${reason}`);
+    summary(`## Build failed\n\nStep **${label}** (\`${script}\`) failed:\n\n\`\`\`\n${String(error.stderr || error.message).trim().slice(0, 3000)}\n\`\`\`\n`);
+    process.exit(1);
+  }
+}
+
+// 3. Sitemap
+const urls = writeSitemap();
+
+const total = Date.now() - started;
+console.log(`Build finished in ${total} ms.`);
+summary([
+  "## Build",
+  "",
+  "| Step | Result | Time |",
+  "|---|---|---:|",
+  ...results.map(r => `| ${r.label} | ✅ | ${r.ms} ms |`),
+  `| Sitemap | ✅ ${urls.length} URLs | |`,
+  ""
+].join("\n"));
