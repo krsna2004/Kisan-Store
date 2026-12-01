@@ -1,0 +1,5 @@
+# The Kisan Store – https://thekisanstore.in
+User-agent: *
+Allow: /
+
+Sitemap: https://thekisanstore.in/sitemap.xml

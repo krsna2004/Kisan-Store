@@ -16,7 +16,7 @@
         <div class="ks-popup-body"><p class="ks-form-status" id="ks-popup-status" role="status" aria-live="polite" hidden></p>
           <form id="ks-customer-form">
             <label class="ks-field"><span>Your name *</span><input name="customerName" autocomplete="name" maxlength="100" required placeholder="Enter your name"></label>
-            <label class="ks-field"><span>Mobile number *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required pattern="[+0-9()\\s-]{8,20}" placeholder="Enter your mobile number"></label>
+            <label class="ks-field"><span>Mobile number *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required pattern="[+0-9\\(\\)\\s\\-]{8,20}" placeholder="Enter your mobile number"></label>
             <label class="ks-field"><span>Village / locality *</span><input name="locality" autocomplete="address-level2" maxlength="120" required placeholder="Your village or locality"></label>
             <label class="ks-field"><span>Product you need *</span><input name="product" maxlength="250" required placeholder="e.g. PVC pipes, taps, paint, tools"></label>
             <label class="ks-consent"><input type="checkbox" name="enquiryConsent" value="yes" required><span>I agree that Kisan Store may use these details to respond to this enquiry. <a href="privacy.html" target="_blank" rel="noopener">Privacy details</a></span></label>

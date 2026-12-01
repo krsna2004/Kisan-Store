@@ -20,6 +20,7 @@ on:
       - "scripts/build-blog-index.mjs"
       - "scripts/build-product-catalog.mjs"
       - "scripts/build-product-pages.mjs"
+      - "scripts/site-layout.mjs"
       - ".github/workflows/build-blog-index.yml"
       - "assets/brands/**"
       - "scripts/build-brands-index.mjs"

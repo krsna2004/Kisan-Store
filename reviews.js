@@ -27,9 +27,8 @@
   }
 
   function resetCaptcha() {
-  if (window.turnstile) {
-    window.turnstile.reset();
-  }
+    if (window.kisanTurnstile) window.kisanTurnstile.reset();
+    else if (window.turnstile) window.turnstile.reset();
   }
   
 // Custom homepage rating dropdown
@@ -231,6 +230,7 @@
     }
 
     if (!turnstileToken) {
+      window.kisanTurnstile?.load();
       setMessage("Please complete the security verification.", true);
       return;
     }

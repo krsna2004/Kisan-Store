@@ -1,0 +1,187 @@
+/* Homepage: product and buying-guide carousels populated from the CMS data files. */
+(function () {
+  "use strict";
+
+  const PRODUCTS_URL = "content/products.json";
+  const BLOGS_URL = "content/blog-index.json";
+  const WHATSAPP_URL = "https://wa.me/919667540112";
+  const isHindi = () => document.documentElement.lang === "hi";
+
+  function safeText(value, maxLength = 240) {
+    return String(value == null ? "" : value).trim().slice(0, maxLength);
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+      return ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char];
+    });
+  }
+
+  function localized(en, hi) {
+    return isHindi() ? (hi || en) : en;
+  }
+
+  function normalizedCategory(product) {
+    return safeText(product.category, 100).toLowerCase();
+  }
+
+  function isHardware(product) {
+    const category = normalizedCategory(product);
+    return /hardware|tools?|fasteners?|locks?|hinges?|paint|building|repair|general/.test(category);
+  }
+
+  function isPlumbingSanitary(product) {
+    const category = normalizedCategory(product);
+    return /plumb|sanitary|sanit(ar|er)y|bathroom|water|pipe|tap|faucet|basin|tank|shower|fitting/.test(category);
+  }
+
+  function productCard(product) {
+    const name = safeText(isHindi() ? (product.name_hi || product.name) : product.name, 140);
+    const category = safeText(isHindi() ? (product.category_hi || product.category) : product.category, 80);
+    const description = safeText(isHindi() ? (product.description_hi || product.description) : product.description, 220);
+    const rawImage = safeText(product.image, 300);
+    const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
+    const available = product.available === true || product.available === "true";
+    const imageMarkup = safeImage
+      ? '<img src="' + escapeHtml(rawImage) + '" alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
+      : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
+    const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
+    return '<article class="product-preview-card">' +
+      '<div class="product-preview-image">' + imageMarkup + '</div>' +
+      '<div class="product-preview-copy">' +
+      (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
+      '<h4>' + escapeHtml(name) + '</h4>' +
+      (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
+      '<p class="product-availability">' + escapeHtml(available ? localized("Listed in catalogue", "कैटलॉग में सूचीबद्ध") : localized("Availability to be confirmed", "उपलब्धता की पुष्टि करें")) + '</p>' +
+      '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(localized("Ask on WhatsApp", "WhatsApp पर पूछें")) + ' ↗</a>' +
+      '</div></article>';
+  }
+
+  function renderCategory(targetId, statusId, products, predicate, emptyMessageEn, emptyMessageHi) {
+    const target = document.getElementById(targetId);
+    const status = document.getElementById(statusId);
+    if (!target) return;
+
+    const matching = products.filter(function (product) {
+      return product && product.name && (product.available === true || product.available === "true") && predicate(product);
+    }).slice(0, 10);
+
+    if (!matching.length) {
+      target.innerHTML = '<p class="carousel-empty">' + escapeHtml(localized(emptyMessageEn, emptyMessageHi)) + '</p>';
+      if (status) status.textContent = localized("Add available products with matching categories in Pages CMS.", "Pages CMS में सही श्रेणी के उपलब्ध उत्पाद जोड़ें।");
+      return;
+    }
+
+    target.innerHTML = matching.map(productCard).join("");
+    if (status) status.textContent = localized(
+      matching.length + (matching.length === 1 ? " product shown from the CMS catalogue." : " products shown from the CMS catalogue."),
+      " CMS कैटलॉग से उत्पाद दिखाए जा रहे हैं।"
+    );
+  }
+
+  // Fetch each data file once; language switches re-render from memory.
+  const cache = {};
+  function getJson(url) {
+    if (!cache[url]) {
+      cache[url] = fetch(url).then(response => {
+        if (!response.ok) throw new Error("Could not load " + url);
+        return response.json();
+      });
+      cache[url].catch(() => { delete cache[url]; });
+    }
+    return cache[url];
+  }
+
+  async function loadProducts() {
+    try {
+      const products = await getJson(PRODUCTS_URL);
+      if (!Array.isArray(products)) throw new Error("Product catalogue must be a JSON array");
+
+      renderCategory("hardware-carousel", "hardware-carousel-status", products, isHardware,
+        "Hardware products will appear here when available products are added in Pages CMS.",
+        "Pages CMS में उपलब्ध हार्डवेयर उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
+      renderCategory("plumbing-carousel", "plumbing-carousel-status", products, isPlumbingSanitary,
+        "Plumbing and sanitary products will appear here when added in Pages CMS.",
+        "Pages CMS में प्लंबिंग और सैनिटरी उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
+    } catch (error) {
+      ["hardware-carousel", "plumbing-carousel"].forEach(function (id) {
+        const target = document.getElementById(id);
+        if (target) target.innerHTML = '<p class="carousel-empty">' +
+          escapeHtml(localized("Products could not load right now. Please visit the full catalogue.", "अभी उत्पाद लोड नहीं हो सके। कृपया पूरी उत्पाद सूची देखें।")) +
+          '</p>';
+      });
+      console.error("Homepage product catalogue error:", error);
+    }
+  }
+
+  function blogCard(post) {
+    const card = document.createElement("article");
+    card.className = "blog-preview-card";
+
+    const imagePath = safeText(post.image, 300);
+    const safeImage = imagePath && !/^(?:[a-z]+:|\/\/|\/)/i.test(imagePath) && !imagePath.split("/").includes("..");
+    if (safeImage) {
+      const image = document.createElement("img");
+      image.src = imagePath;
+      image.alt = safeText(post.image_alt || post.title || "Kisan Store buying guide", 180);
+      image.loading = "lazy";
+      card.appendChild(image);
+    }
+
+    const copy = document.createElement("div");
+    copy.className = "blog-preview-copy";
+    const kicker = document.createElement("p");
+    kicker.className = "card-kicker";
+    kicker.textContent = safeText(post.category || "BUYING GUIDE", 60);
+    const heading = document.createElement("h3");
+    heading.textContent = safeText(post.title || "Buying guide", 140);
+    const description = document.createElement("p");
+    description.textContent = safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220);
+    const link = document.createElement("a");
+    link.className = "inline-link";
+    link.href = "blog-post.html?slug=" + encodeURIComponent(safeText(post.slug, 180));
+    link.textContent = localized("Read article →", "लेख पढ़ें →");
+    copy.append(kicker, heading, description, link);
+    card.appendChild(copy);
+    return card;
+  }
+
+  async function loadBlogs() {
+    const carousel = document.getElementById("blog-carousel");
+    const status = document.getElementById("blog-carousel-status");
+    if (!carousel) return;
+
+    try {
+      const posts = await getJson(BLOGS_URL);
+      const published = Array.isArray(posts)
+        ? posts.filter(post => post && post.status === "Published" && post.slug && post.title).slice(0, 8)
+        : [];
+
+      if (!published.length) {
+        carousel.innerHTML = '<p class="carousel-empty">' +
+          escapeHtml(localized("Published blog posts will appear here automatically.", "प्रकाशित ब्लॉग यहाँ अपने आप दिखाई देंगे।")) +
+          '</p>';
+        if (status) status.textContent = localized("Visit the blog page for all guides.", "सभी गाइड के लिए ब्लॉग पेज देखें।");
+        return;
+      }
+
+      carousel.replaceChildren();
+      published.forEach(post => carousel.appendChild(blogCard(post)));
+      if (status) status.textContent = localized("Latest published articles from Kisan Store.", "किसान स्टोर के नवीनतम प्रकाशित लेख।");
+    } catch (error) {
+      if (status) status.textContent = localized("Visit the blog page to explore published guides.", "प्रकाशित गाइड देखने के लिए ब्लॉग पेज पर जाएँ।");
+      console.error("Homepage blog index error:", error);
+    }
+  }
+
+  function refreshDynamicContent() {
+    loadProducts();
+    loadBlogs();
+  }
+
+  refreshDynamicContent();
+  document.addEventListener("kisan:language-change", refreshDynamicContent);
+})();

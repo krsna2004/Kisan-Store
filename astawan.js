@@ -17,6 +17,15 @@
   let selectedCategory = "";
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // CMS image paths are stored relative to the site root ("assets/images/x.webp");
+  // resolve them from "/" so they also work on /astawan/ URLs.
+  function assetUrl(path) {
+    const value = String(path || "").trim();
+    if (/^(https?:)?\/\//i.test(value) || value.startsWith("/")) return value;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return "";
+    return "/" + value.replace(/^\.\//, "");
+  }
   const dateLabel = value => {
     if (!value) return "";
     const d = new Date(value + "T00:00:00");
@@ -24,7 +33,7 @@
   };
 
   function card(post) {
-    const image = post.image ? '<img src="' + escapeHTML(post.image) + '" alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
+    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '" alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
     return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(post.category || "Astawan") + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(post.title) + '</a></h3><p>' + escapeHTML(post.description || "") + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
   }
 
@@ -65,7 +74,7 @@
 
     const lead = filtered.find(post => post.featured);
     featured.innerHTML = lead
-      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(lead.image) + '" alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '<div></div>') + '<div class="astawan-featured-copy"><p class="astawan-article-category">FEATURED · ' + escapeHTML(lead.category || "ASTAWAN") + '</p><h3>' + escapeHTML(lead.title) + '</h3><p>' + escapeHTML(lead.description || "") + '</p><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">Read the story →</a></div></article>'
+      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '" alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '<div></div>') + '<div class="astawan-featured-copy"><p class="astawan-article-category">FEATURED · ' + escapeHTML(lead.category || "ASTAWAN") + '</p><h3>' + escapeHTML(lead.title) + '</h3><p>' + escapeHTML(lead.description || "") + '</p><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">Read the story →</a></div></article>'
       : "";
 
     const rest = filtered.filter(post => post !== lead);

@@ -45,7 +45,8 @@
   function resetCaptcha() {
     if (window.turnstile) {
       try {
-        window.turnstile.reset();
+        if (window.kisanTurnstile) window.kisanTurnstile.reset();
+        else window.turnstile.reset();
       } catch (error) {
         console.warn("Turnstile reset could not be completed:", error);
       }
@@ -552,6 +553,7 @@
       }
 
       if (!turnstileToken) {
+        window.kisanTurnstile?.load();
         setFormMessage(
           "Please complete the security verification.",
           true

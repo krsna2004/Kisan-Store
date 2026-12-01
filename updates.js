@@ -83,11 +83,9 @@
     }
   }
 
-  document.getElementById("langBtn")?.addEventListener("click", () => {
-    setTimeout(() => {
-      language = document.documentElement.lang === "hi" ? "hi" : "en";
-      render();
-    }, 0);
+  document.addEventListener("kisan:language-change", () => {
+    language = document.documentElement.lang === "hi" ? "hi" : "en";
+    render();
   });
   init();
 })();
