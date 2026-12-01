@@ -13,6 +13,7 @@ and are not loaded by any page.
 | `a11y-baseline.mjs` | Automated accessibility rules (axe-core, WCAG 2.1 A/AA) in English and Hindi. | Node, Playwright, axe-core |
 | `cls-check.mjs` | Layout shift measured directly in the browser, 5 loads per page, live and local; `--throttle` adds slow-4G and a 4× slower CPU. | Node, Playwright |
 | `perf-baseline.mjs` | Lighthouse lab measurements (mobile), live and local. | Node, Lighthouse |
+| `ci-concurrency-test.mjs` | Runs the workflow's build-and-commit script against a throwaway local Git remote, with simulated Pages CMS saves landing during the build. Checks that no edit or generated output is lost, that broken content publishes nothing, and that only generated files are committed. | Node, Git |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -23,6 +24,7 @@ node tests/url-inventory.mjs            # add --no-live to skip the live-site ch
 node tests/smoke.mjs                    # --viewport mobile|desktop|both
 node tests/seo-snapshot.mjs
 node tests/deps-report.mjs
+node tests/ci-concurrency-test.mjs     # ONLY=3,4 runs selected scenarios
 node tests/cls-check.mjs                # add --throttle --out tests/baseline/cls-throttled.json
 
 # Lighthouse and axe are installed outside the website, in any folder:

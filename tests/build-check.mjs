@@ -16,7 +16,7 @@ import { execFileSync } from "node:child_process";
 const args = process.argv.slice(2);
 const REF = args.includes("--ref") ? args[args.indexOf("--ref") + 1] : "HEAD";
 
-// Same order as .github/workflows/build-blog-index.yml.
+// Build order used before scripts/build.mjs existed (baseline 3c95858).
 const STEPS = [
   "scripts/build-blog-index.mjs",
   "scripts/build-product-catalog.mjs",
@@ -36,7 +36,9 @@ try {
   run("git", ["-c", "user.email=check@local", "-c", "user.name=check", "commit", "-qm", "base"], tmp);
 
   const started = Date.now();
-  for (const step of STEPS) {
+  // Since Phase 1 the build has a single entry point; older revisions use the step list.
+  const steps = fs.existsSync(path.join(tmp, "scripts/build.mjs")) ? ["scripts/build.mjs"] : STEPS;
+  for (const step of steps) {
     if (!fs.existsSync(path.join(tmp, step))) continue;
     try {
       run("node", [step], tmp);
