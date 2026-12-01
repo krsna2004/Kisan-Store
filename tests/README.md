@@ -14,6 +14,10 @@ and are not loaded by any page.
 | `cls-check.mjs` | Layout shift measured directly in the browser, 5 loads per page, live and local; `--throttle` adds slow-4G and a 4× slower CPU. | Node, Playwright |
 | `perf-baseline.mjs` | Lighthouse lab measurements (mobile), live and local. | Node, Lighthouse |
 | `ci-concurrency-test.mjs` | Runs the workflow's build-and-commit script against a throwaway local Git remote, with simulated Pages CMS saves landing during the build. Checks that no edit or generated output is lost, that broken content publishes nothing, and that only generated files are committed. | Node, Git |
+| `settings-test.mjs` | Business settings: every seeded value existed in the baseline; changing every detail updates all pages, generated pages, scripts and structured data; invalid settings stop the build; a second build changes nothing. | Node, Git |
+| `cms-config-check.mjs` | Every key in each file Pages CMS edits has a field in `.pages.yml` (otherwise a CMS save would delete it), and stored select values and patterns are valid. | Node, python3 + PyYAML |
+| `settings-diff.mjs` | What changed in the website output compared with a baseline revision, ignoring marker attributes. | Node, Git |
+| `visual-compare.mjs` | Full-page screenshots of a baseline revision and the working tree (390/1280 px, English/Hindi), compared pixel by pixel. | Node, Playwright, pixelmatch, pngjs |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -25,6 +29,10 @@ node tests/smoke.mjs                    # --viewport mobile|desktop|both
 node tests/seo-snapshot.mjs
 node tests/deps-report.mjs
 node tests/ci-concurrency-test.mjs     # ONLY=3,4 runs selected scenarios
+node tests/settings-test.mjs
+node tests/cms-config-check.mjs
+node tests/settings-diff.mjs 3a04587    # compare with a baseline revision
+TEST_TOOLS_DIR=/tmp/test-tools node tests/visual-compare.mjs --ref 3a04587   # needs: npm i pixelmatch@5 pngjs@7
 node tests/cls-check.mjs                # add --throttle --out tests/baseline/cls-throttled.json
 
 # Lighthouse and axe are installed outside the website, in any folder:

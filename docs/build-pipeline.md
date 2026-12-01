@@ -8,7 +8,8 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                               2. scripts/ci/commit-generated.sh
                                                    ├─ start from the newest commit on the branch
                                                    ├─ node scripts/build.mjs
-                                                   │    ├─ content check (warn-only, reports stale pages)
+                                                   │    ├─ content check (warn-only, reports stale pages; invalid settings are errors)
+                                                   │    ├─ apply-settings.mjs        → business details on hand-written pages and scripts
                                                    │    ├─ build-blog-index.mjs      → blog, update, gallery indexes
                                                    │    ├─ build-product-catalog.mjs → products-index.json, product-pages/
                                                    │    ├─ build-product-pages.mjs   → products/<slug>/, products/index.html
@@ -32,6 +33,7 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
 | Pages CMS saves an empty list file | Empty `products.json` means "no products"; the build continues | scenario 7 |
 | Deleted products/articles stay in the sitemap | The sitemap is rebuilt from current content on every build | scenario 6 |
 | Deleted products/articles stay online | Reported as `STALE PAGE` in the build log and job summary. **Not deleted**: removal needs approval | scenarios 6 and 7 |
+| Business details differ between pages | Header, footer, contact elements, structured data and scripts are all rendered from `content/settings/` (see `docs/settings.md`) | `tests/settings-test.mjs`, scenario 10 |
 | Expired store updates stay visible | Daily scheduled build (00:41 UTC = 06:11 IST) on `main` | after merge only (GitHub runs schedules on the default branch) |
 
 ## Timing

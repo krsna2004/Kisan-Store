@@ -215,6 +215,24 @@ check("8. A build that changes a non-generated file commits nothing", () => {
   assert(git(clone("y8"), "rev-parse", "HEAD") === before, "something was pushed");
 });
 
+check("10. Business Information saved in CMS: every page and script is rebuilt and committed", () => {
+  cmsEdit(clone("cms10"), "Update content/settings/business.json (via Pages CMS)", d => {
+    const f = path.join(d, "content/settings/business.json");
+    const b = JSON.parse(fs.readFileSync(f, "utf8"));
+    b.phone = "+919876543210";
+    b.whatsapp = "919876543210";
+    fs.writeFileSync(f, JSON.stringify(b, null, 2) + "\n");
+  });
+  const r = runCI(clone("ci10"));
+  assert(r.code === 0, r.out);
+  for (const file of ["index.html", "contact.html", "privacy.html", "products.html", "products/index.html", "astawan/index.html", "contact.js", "customer-popup.js", "home.js", "products-catalog.js", "trade-partners.js"]) {
+    const text = remoteFile(file);
+    assert(!text.includes("9667540112"), `${file} still has the old number after the CMS edit`);
+  }
+  assert(remoteFile("index.html").includes('"telephone": "+919876543210"'), "structured data not updated");
+  assertRemoteConsistent();
+});
+
 check("9. Refuses to run outside CI (protects a working copy)", () => {
   let code = 0;
   try { sh("bash", ["scripts/ci/commit-generated.sh", "main"], clone("ci9"), { ALLOW_LOCAL_CI_SCRIPT: "", GITHUB_ACTIONS: "" }); }
