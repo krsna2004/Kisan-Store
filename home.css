@@ -17,6 +17,7 @@
 .owner-shape-red{width:min(88%,390px);height:390px;right:7%;top:32px;background:var(--red);border-radius:48% 48% 24px 24px;transform:rotate(3deg)}
 .owner-shape-yellow{width:min(88%,390px);height:390px;right:3%;top:48px;background:var(--yellow);border-radius:48% 48% 24px 24px;transform:rotate(-4deg)}
 .owner-photo-frame{position:relative;z-index:-1;width:min(100%,420px);height:420px;display:flex;align-items:flex-end;justify-content:center}
+.owner-photo-frame picture{display:contents}
 .owner-photo-frame img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 12px rgba(30,20,20,.12))}
 .owner-float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid rgba(0,0,0,.06);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(30,20,20,.10);color:#292929;font-size:11px;font-weight:850}
 .owner-float-top{top:54px;left:0}
