@@ -16,6 +16,7 @@ import { writeSitemap } from "./build-sitemap.mjs";
 import { applySettings } from "./apply-settings.mjs";
 
 const STEPS = [
+  ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
   ["Blog, update and gallery indexes", "scripts/build-blog-index.mjs"],
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],

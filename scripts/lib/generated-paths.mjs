@@ -5,6 +5,7 @@ export const GENERATED_PATHS = [
   "content/updates-index.json",
   "content/media-index.json",
   "content/products-index.json",
+  "content/products.json",
   "content/product-pages/",
   "content/astawan-index.json",
   "content/brands.json",

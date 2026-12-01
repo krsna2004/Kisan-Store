@@ -239,9 +239,10 @@ function makeProductPage(product, slug) {
 
   const validPrice = Number.isFinite(price) && price >= 0;
 
-  const availabilitySchema = available
-    ? "https://schema.org/InStock"
-    : "https://schema.org/OutOfStock";
+  // Specifications entered in Pages CMS (label/value, optional Hindi). Nothing is
+  // translated automatically: the Hindi column falls back to the English text.
+  const specifications = (Array.isArray(product.specifications) ? product.specifications : [])
+    .filter(row => row && String(row.label || "").trim() && String(row.value || "").trim());
 
   const schema = {
     "@context": "https://schema.org",
@@ -253,33 +254,58 @@ function makeProductPage(product, slug) {
       ? [`${SITE_URL}${image.startsWith("/") ? image : "/" + image}`]
       : undefined,
     category,
-    sku: String(product.sku || slug),
+    // Only a real SKU from the CMS; never made up from the URL.
+    sku: String(product.sku || "").trim() || undefined,
     brand: product.brand
       ? { "@type": "Brand", name: String(product.brand) }
       : undefined,
-    offers: {
+    additionalProperty: specifications.length
+      ? specifications.map(row => ({ "@type": "PropertyValue", name: String(row.label).trim(), value: String(row.value).trim() }))
+      : undefined,
+    // An Offer is only valid with a price. Without a price (the usual case here:
+    // prices are given on request) no Offer is published, and availability is
+    // never guessed.
+    offers: validPrice ? {
       "@type": "Offer",
       url: canonical,
       priceCurrency: "INR",
-      availability: availabilitySchema,
+      price: price.toFixed(2),
+      availability: available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: {
         "@type": SETTINGS.businessType,
         "@id": `${SITE_URL}/#store`,
         name: SETTINGS.name,
         url: `${SITE_URL}/`
       }
-    }
+    } : undefined
   };
-
-  if (validPrice) {
-    schema.offers.price = price.toFixed(2);
-  } else {
-    delete schema.offers.price;
-  }
 
   for (const key of Object.keys(schema)) {
     if (schema[key] === undefined) delete schema[key];
   }
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` },
+      { "@type": "ListItem", position: 3, name, item: canonical }
+    ]
+  };
+
+  const brandName = String(product.brand || "").trim();
+  const brandNameHi = String(product.brand_hi || brandName).trim();
+  const brandLine = (label, value) => value
+    ? `<p class="product-brand">${label}: <strong>${escapeHtml(value)}</strong></p>`
+    : "";
+  const specsTable = (caption, hindi) => specifications.length ? `
+    <table class="product-specs">
+      <caption>${caption}</caption>
+      <tbody>
+${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (row.label_hi || row.label) : row.label)}</th><td>${escapeHtml(hindi ? (row.value_hi || row.value) : row.value)}</td></tr>`).join("\n")}
+      </tbody>
+    </table>` : "";
 
   const imageMarkup = image
     ? `<img class="product-image"
@@ -317,7 +343,7 @@ function makeProductPage(product, slug) {
 <meta name="description" content="${escapeHtml(metaDescription)}">
 <link rel="canonical" href="${escapeHtml(canonical)}">
 
-<meta property="og:type" content="product">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
 <meta property="og:title" content="${escapeHtml(seoTitle)}">
 <meta property="og:description" content="${escapeHtml(metaDescription)}">
@@ -332,6 +358,7 @@ ${keywordsMarkup}
 <script src="/website-search.js" defer></script>
 
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")}</script>
 
 <style>
 .product-detail {
@@ -456,6 +483,45 @@ ${keywordsMarkup}
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 14px;
+}
+
+.product-brand {
+  margin: 0 0 12px;
+  color: #4b5563;
+  font-size: .95rem;
+}
+
+.product-brand strong {
+  color: var(--ink, #1f2937);
+}
+
+.product-specs {
+  width: 100%;
+  max-width: 600px;
+  margin: 18px auto 0;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .95rem;
+}
+
+.product-specs caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink, #1f2937);
+  margin-bottom: 8px;
+}
+
+.product-specs th,
+.product-specs td {
+  padding: 9px 10px;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.product-specs th {
+  width: 40%;
+  color: #4b5563;
+  font-weight: 600;
 }
 
 .product-description {
@@ -624,9 +690,11 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
 <section>
 
+  <!-- One heading for both languages: script.js switches data-en/data-hi. -->
+  <p class="product-category" data-en="${escapeHtml(category)}" data-hi="${escapeHtml(categoryHi)}">${escapeHtml(category)}</p>
+  <h1 data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</h1>
+
   <div class="product-copy" data-copy="en">
-    <p class="product-category">${escapeHtml(category)}</p>
-    <h1>${escapeHtml(name)}</h1>
 
     <p class="product-stock ${available ? "available" : ""}">
       ${escapeHtml(stockLabel)}
@@ -634,7 +702,10 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
+    ${brandLine("Brand", brandName)}
+
     <div class="product-description">${markdownToHtml(description)}</div>
+${specsTable("Specifications", false)}
 
     <div class="product-actions">
       <a
@@ -649,8 +720,6 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
   </div>
 
   <div class="product-copy" data-copy="hi" lang="hi" hidden>
-    <p class="product-category">${escapeHtml(categoryHi)}</p>
-    <h1>${escapeHtml(nameHi)}</h1>
 
     <p class="product-stock ${available ? "available" : ""}">
       ${escapeHtml(stockLabelHi)}
@@ -658,7 +727,10 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
+    ${brandLine("ब्रांड", brandNameHi)}
+
     <div class="product-description">${markdownToHtml(descriptionHi)}</div>
+${specsTable("विशेषताएँ", true)}
 
     <div class="product-actions">
       <a
