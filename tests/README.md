@@ -19,6 +19,8 @@ and are not loaded by any page.
 | `settings-diff.mjs` | What changed in the website output compared with a baseline revision, ignoring marker attributes. | Node, Git |
 | `visual-compare.mjs` | Full-page screenshots of a baseline revision and the working tree (390/1280 px, English/Hindi), compared pixel by pixel. | Node, Playwright, pixelmatch, pngjs |
 | `catalogue-test.mjs` | Product catalogue: adding a category, brand and product; renames; drafts; missing references; specifications and price; one `<h1>` and breadcrumbs on every product page; migration round trip with edge cases; seed provenance. | Node, Git |
+| `articles-test.mjs` | Blog and Astawan publishing, on the real build output: draft vs published, generated page head/structured data/links, Hindi notes, renames, deleted author, source rule, duplicate web addresses, unpublishing, migration round trip. | Node, Git |
+| `markdown-test.mjs` | The article Markdown renderer: every feature, unsafe links and HTML stay inert, the current articles render. | Node |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -32,6 +34,8 @@ node tests/deps-report.mjs
 node tests/ci-concurrency-test.mjs     # ONLY=3,4 runs selected scenarios
 node tests/settings-test.mjs
 node tests/catalogue-test.mjs
+node tests/articles-test.mjs
+node tests/markdown-test.mjs
 node scripts/migrate/catalogue.mjs --check   # migration round trip on the current content/products.json
 node tests/cms-config-check.mjs
 node tests/settings-diff.mjs 3a04587    # compare with a baseline revision

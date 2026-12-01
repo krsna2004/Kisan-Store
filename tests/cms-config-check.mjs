@@ -104,6 +104,18 @@ for (const e of entries(config.content || [])) {
 }
 
 problems.push(...referenceProblems);
+
+// The Astawan "Type of Article" choices must be exactly the build's list
+// (scripts/lib/articles.mjs CONTENT_TYPES), or the source rule could be skipped.
+{
+  const { CONTENT_TYPES } = await import("../scripts/lib/articles.mjs");
+  const astawan = entries(config.content || []).find(e => e.path === "content/astawan");
+  const field = (astawan?.fields || []).find(f => f.name === "content_type");
+  const cms = (field?.options?.values || []).map(v => (typeof v === "object" ? v.value : v));
+  const build = CONTENT_TYPES.map(t => t.value);
+  if (JSON.stringify(cms) !== JSON.stringify(build)) problems.push(`Astawan "Type of Article" choices ${JSON.stringify(cms)} differ from the build's list ${JSON.stringify(build)}`);
+}
+
 if (problems.length) {
   console.log(`CMS configuration check: ${problems.length} problem(s) in ${checked} file(s):`);
   for (const p of problems) console.log(`  - ${p}`);

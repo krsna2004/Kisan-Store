@@ -11,7 +11,8 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    │    ├─ content check (warn-only, reports stale pages; invalid settings are errors)
                                                    │    ├─ apply-settings.mjs        → business details on hand-written pages and scripts
                                                    │    ├─ build-products-json.mjs   → content/products.json from content/products/, categories/, brands/
-                                                   │    ├─ build-blog-index.mjs      → blog, update, gallery indexes
+                                                   │    ├─ build-blog-index.mjs      → update and gallery indexes
+                                                   │    ├─ build-blog-pages.mjs      → blog/<slug>/, blog/index.html, blog.html list, blog-post.html forwarder, blog-index.json
                                                    │    ├─ build-product-catalog.mjs → products-index.json, product-pages/
                                                    │    ├─ build-product-pages.mjs   → products/<slug>/, products/index.html
                                                    │    ├─ build-astawan-pages.mjs   → astawan/<slug>/, astawan/index.html, astawan-index.json
@@ -33,6 +34,7 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
 | Broken content publishes a broken site | A failing build step stops the run; nothing is committed | scenario 5 |
 | Pages CMS saves an empty list file | Empty `products.json` means "no products"; the build continues | scenario 7 |
 | Deleted products/articles stay in the sitemap | The sitemap is rebuilt from current content on every build | scenario 6 |
+| An article is published with a missing category/author, a duplicate web address, or (Astawan) an official notice without a source link | The page builders stop with a plain message; nothing is committed (see `docs/articles.md`) | `tests/articles-test.mjs` |
 | Deleted products/articles stay online | Reported as `STALE PAGE` in the build log and job summary. **Not deleted**: removal needs approval | scenarios 6 and 7 |
 | Business details differ between pages | Header, footer, contact elements, structured data and scripts are all rendered from `content/settings/` (see `docs/settings.md`) | `tests/settings-test.mjs`, scenario 10 |
 | Expired store updates stay visible | Daily scheduled build (00:41 UTC = 06:11 IST) on `main` | after merge only (GitHub runs schedules on the default branch) |

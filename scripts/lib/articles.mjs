@@ -29,6 +29,10 @@ export const CONTENT_TYPES = [
 ];
 export const contentType = value => CONTENT_TYPES.find(t => t.value === value);
 
+/** Sources that have a web link (http or https). */
+export const sourceLinks = article => (Array.isArray(article.sources) ? article.sources : [])
+  .filter(s => s && /^https?:\/\/\S+$/.test(String(s.url || "").trim()));
+
 const blank = v => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
 
 function readFolder(dir) {
@@ -64,7 +68,12 @@ function indexBy(list, kind, problems) {
 
 /**
  * All articles of a section (drafts included), with references resolved.
- * Returns { articles, problems, categories, authors }. Each article keeps all its
+ * Returns { articles, problems, draftProblems, categories, authors }.
+ *   problems       - stop the build (published articles, and the lists themselves):
+ *                    a missing category/topic or author, a missing or invalid or
+ *                    duplicate web address, and (Astawan) an official or
+ *                    externally sourced article without a source link
+ *   draftProblems  - the same checks for drafts; reported, never block the build Each article keeps all its
  * stored fields; these are replaced by display values:
  *   category, category_hi  - names (from the category/topic)
  *   author                 - name (from Authors), or absent
@@ -74,6 +83,7 @@ function indexBy(list, kind, problems) {
 export function resolveArticles(section) {
   const conf = SECTIONS[section];
   const problems = [];
+  const draftProblems = [];
   const lists = articleListsExist();
   const categories = readCategories(section);
   const authors = readAuthors();
@@ -86,6 +96,8 @@ export function resolveArticles(section) {
     const raw = readJsonFile(path.join(conf.dir, file));
     const item = { ...raw, sourceFile: file };
     const label = `${conf.kind} "${String(raw.title || file).trim()}"`;
+    const published = raw.status === "Published";
+    const report = message => (published ? problems : draftProblems).push(message);
 
     if (!blank(raw.category)) {
       const value = String(raw.category).trim();
@@ -95,7 +107,7 @@ export function resolveArticles(section) {
         if (!blank(cat.name_hi)) item.category_hi = String(cat.name_hi).trim();
         item.category_slug = cat.slug;
       } else if (lists) {
-        problems.push(`${label} uses the ${conf.categoryKind.toLowerCase()} "${value}", which does not exist. Choose another one in the article, or add it again.`);
+        report(`${label} uses the ${conf.categoryKind.toLowerCase()} "${value}", which does not exist. Choose another one in the article, or add it again.`);
       }
     }
     if (!blank(raw.author)) {
@@ -106,15 +118,35 @@ export function resolveArticles(section) {
         item.author_slug = author.slug;
         item.author_info = { name: String(author.name).trim(), role: String(author.role || "").trim(), bio: String(author.bio || "").trim() };
       } else if (lists) {
-        problems.push(`${label} uses the author "${value}", who is not in Authors. Choose an author in the article, or add the author again.`);
+        report(`${label} uses the author "${value}", who is not in Authors. Choose an author in the article, or add the author again.`);
       } else {
         item.author = value; // before the migration: plain text
       }
     }
     if (raw.tags !== undefined) item.tags = tagList(raw.tags);
+
+    if (section === "astawan" && !blank(raw.content_type)) {
+      const type = contentType(raw.content_type);
+      if (!type) report(`${label} has the content type "${raw.content_type}", which is not one of the choices in Pages CMS.`);
+      else if (type.needsSource && !sourceLinks(raw).length) {
+        report(`${label} is marked "${type.value}" but has no source with a web link. Add the official notice or original source under Sources (name and link) before publishing.`);
+      }
+    }
     articles.push(item);
   }
-  return { articles, problems, categories, authors };
+
+  // Web addresses of published articles: present, valid and unique.
+  const seen = new Map();
+  for (const a of articles.filter(a => a.status === "Published")) {
+    const label = `${conf.kind} "${String(a.title || a.sourceFile).trim()}"`;
+    const slug = String(a.slug || "").trim();
+    if (!String(a.title || "").trim()) problems.push(`${conf.kind} file ${a.sourceFile} is published but has no title.`);
+    if (!slug) problems.push(`${label} is published but has no web address (SEO · Web Address).`);
+    else if (!SLUG_PATTERN.test(slug)) problems.push(`${label} has an invalid web address "${a.slug}". Use lowercase letters, numbers and hyphens only.`);
+    else if (seen.has(slug)) problems.push(`${label} has the same web address "${slug}" as "${seen.get(slug)}". Each article needs its own.`);
+    else seen.set(slug, String(a.title || "").trim());
+  }
+  return { articles, problems, draftProblems, categories, authors };
 }
 
 /**

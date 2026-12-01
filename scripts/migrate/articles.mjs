@@ -178,7 +178,9 @@ export async function check(root = ROOT) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const mode = process.argv[2];
   try {
-    if (mode === "--check" || mode === "--forward") {
+    if ((mode === "--check" || mode === "--forward") && fs.existsSync(path.join(ROOT, "content/authors")) && !process.argv.includes("--force")) {
+      console.log("The articles are already migrated (content/authors/ exists). The round trip is tested on the pre-migration files by tests/articles-test.mjs.");
+    } else if (mode === "--check" || mode === "--forward") {
       const { summary, diffs } = await check();
       console.log(`Round trip of ${summary.blog} blog and ${summary.astawan} Astawan articles: ${diffs.length ? diffs.length + " difference(s)" : "identical (apart from documented normalisations)"}`);
       for (const d of diffs) console.log("  " + d);
