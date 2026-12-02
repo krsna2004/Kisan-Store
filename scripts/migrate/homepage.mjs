@@ -298,7 +298,9 @@ function snapshot(root) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const mode = process.argv[2];
   try {
-    if (mode === "--check" || mode === "--forward") {
+    if ((mode === "--check" || mode === "--forward") && fs.existsSync(path.join(ROOT, HOMEPAGE_FILE))) {
+      console.log(`Already migrated (${HOMEPAGE_FILE} exists). The round trip is tested on the pre-migration pages by tests/homepage-test.mjs.`);
+    } else if (mode === "--check" || mode === "--forward") {
       const diffs = check();
       console.log(`Homepage migration check: ${diffs.length ? diffs.length + " difference(s)" : "every page's text, links, image descriptions and head tags are unchanged"}`);
       for (const d of diffs) console.log("  " + d);

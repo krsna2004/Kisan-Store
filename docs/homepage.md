@@ -1,0 +1,85 @@
+# Homepage and page titles in Pages CMS
+
+| CMS entry | File | What it controls |
+|---|---|---|
+| **Homepage** | `content/settings/homepage.json` | Every heading, text and button label on the homepage (English and Hindi); Google title, description and share preview; which products and guides the carousels show; the announcement banner |
+| **Page Titles & Descriptions** | `content/settings/pages.json` | Google title, description and share preview of Products, Trade Partners, Buying Guides, Astawan, Gallery, Store Updates, Contact, Reviews and Privacy |
+| Business Information (unchanged) | `content/settings/business.json` | Address, phone, WhatsApp, hours, map. Shown on the homepage too; change them there, not in Homepage |
+
+After you save, the website is rebuilt automatically. The change is online about 2–3 minutes later.
+
+## Change a homepage text (phone)
+
+1. **Homepage** → open the section, for example **Top of the Page (Hero)**.
+2. Change the English text. Fill in the field below it, **Hindi · …**, for the Hindi version.
+   - Leave a Hindi field empty to show the English text in Hindi mode.
+3. **Save**.
+
+Every English text is required. The website is not updated if one is empty, and the build log says which one.
+
+Not changed here:
+- **Address, hours and phone** under the hero and in "Visit Our Shop": these come from **Business Information**.
+- **The owner photo**: only its description can be changed (**Owner photo: description**). Replacing the photo is planned for a later update, together with image sizes for phones.
+
+## Main button
+
+**Top of the Page (Hero) → Main button goes to** is a choice of site pages (Products, Contact, Trade Partners, …), so the link cannot be mistyped.
+
+## Product carousels
+
+**Products Section**:
+- **First / Second carousel: categories**: available products in these categories are shown, up to 10. Today: Hardware, Paint, Tools / Sanitary, Plumbing.
+- **Featured products (optional)**: shown first, in the order you choose, then the rest of the categories. Leave empty for the automatic choice.
+
+A product that is not published or not available is not shown, even when featured. The content check warns about it.
+
+## Buying guides carousel
+
+**Buying Guides Section → Featured guides (optional)**: shown first, in your order. The rest of the 8 places are the newest guides.
+
+## Announcement banner
+
+1. **News & Updates** → open or add an update:
+   - **Feature This Update** on;
+   - **Expiry Date** (the last day it should show);
+   - **Publication Status** Published.
+2. **Homepage → Announcement Banner → Show the banner** on. **Save**.
+3. The banner appears above the homepage. It shows the update's title and message, or **Own banner text** if you fill it in. It has a link to Store Updates.
+4. After the expiry date it disappears by itself: visitors' browsers hide it, and the daily rebuild removes it.
+
+If the banner is on but no update qualifies, nothing is shown and the content check warns.
+
+## Google title, description and share preview
+
+- **Homepage → Google & Sharing**, and **Page Titles & Descriptions → (page)**:
+  - **Page title (Google)**: browser tab and Google results. Google usually shows about 60 characters.
+  - **Meta description (Google)**: one or two sentences. Google usually shows about 155 characters.
+  - **Share title / Share text**: the preview on WhatsApp, Facebook and X. Leave empty to use the page title and description.
+  - **Share image** (homepage only), with its description.
+- Titles over 65 characters and descriptions over 160 get an SEO warning. These are not errors.
+- Search ranking is not guaranteed by any title.
+
+## What the build checks
+
+| Level | Check |
+|---|---|
+| Stops the build | An empty English homepage text; an empty page title or description; a featured product, guide or carousel category that no longer exists; a main-button link that is not a site page; a missing share image |
+| Warning | Homepage texts without Hindi; long titles or descriptions; banner on with no featured, unexpired update; featured product not available; a phone number, e-mail, map link or PIN in these texts that differs from Business Information |
+
+## How it works
+
+- `scripts/apply-settings.mjs` writes the texts into `index.html`. Each text element is marked `data-kisan-home="section.field"`. It also writes the head tags of every page.
+- `scripts/build-homepage.mjs` builds the product and guide carousels into the page, so they are readable without JavaScript. It also writes the banner. `home.js` re-renders the carousels for the language switch and hides an expired banner.
+- `scripts/migrate/homepage.mjs` moved the texts into the CMS (Phase 6).
+  - **Check:** the text, links, image descriptions and head tags of every page were unchanged. Exceptions:
+    - arrows on 12 buttons now stay in Hindi mode;
+    - the X/Twitter title and description of the homepage and Trade Partners page now follow the share title and text.
+  - **`--reverse`:** removes the bindings again.
+
+## Tests
+
+```
+node tests/homepage-test.mjs      # texts, head tags, carousels, featured items, banner, errors, browser
+node tests/smoke.mjs              # homepage carousels, links without JavaScript, language switch
+node tests/cms-config-check.mjs   # every stored key has a CMS field
+```
