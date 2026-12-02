@@ -178,7 +178,7 @@
           const currentImageIndex = imageIndex++;
           const alt = item.image_alt || text || item.title || "Store gallery photo";
           media = `<button class="gallery-image-open" type="button" data-gallery-image-index="${currentImageIndex}" aria-label="${esc(language === "hi" ? "फोटो को पूरी स्क्रीन पर देखें" : "View image full screen")}">
-            <img src="${esc(item.image)}" alt="${esc(alt)}" loading="lazy">
+            <img src="${esc(item.image)}"${typeof item.image_srcset === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(item.image_srcset) ? ` srcset="${item.image_srcset}" sizes="(max-width: 540px) 45vw, 280px"` : ""} alt="${esc(alt)}" loading="lazy">
             <span class="gallery-image-expand" aria-hidden="true">⛶</span>
           </button>`;
         }

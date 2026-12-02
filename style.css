@@ -217,7 +217,7 @@ summary:focus-visible {
   display: block;
   margin-top: 4px;
   overflow: hidden;
-  color: #777;
+  color: #666;
   font-size: 7.5px;
   letter-spacing: .08em;
   text-overflow: ellipsis;
@@ -851,7 +851,7 @@ html.nav-open {
 
 .product-kicker {
   margin: 0 0 7px;
-  color: #8a8a93;
+  color: var(--muted);
   font-size: 9px;
   font-weight: 950;
   letter-spacing: .13em;

@@ -218,6 +218,10 @@
 .product-description h4,
 .product-description h5,
 .product-description h6 { font-size: 1.05rem; }
+.product-description [data-look="3"] { font-size: 1.15rem; }
+.product-description [data-look="4"],
+.product-description [data-look="5"],
+.product-description [data-look="6"] { font-size: 1.05rem; }
 
 .product-description p {
   margin: 0 0 1em;
@@ -327,7 +331,7 @@
 <body>
 <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="The Kisan Store – home">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">KH</span>
         <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
           <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
@@ -375,7 +379,7 @@
         </div>
       </nav>
       <div class="header-actions">
-        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="Switch website to Hindi">हिन्दी</button>
+        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="हिन्दी – Switch website to Hindi">हिन्दी</button>
         <a class="button button-primary header-cta" href="/contact.html" data-en="Contact us" data-hi="संपर्क करें">Contact us</a>
         <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -411,7 +415,7 @@
 <div class="product-detail-grid">
 
 <div class="product-image-wrap"><img class="product-image"
-        src="/assets/images/1000088404.jpg"
+        src="/assets/images/1000088404.jpg" srcset="/assets/resized/1000088404-81c54a90-320.webp 320w, /assets/resized/1000088404-81c54a90-500.webp 500w" sizes="(max-width: 540px) 70vw, 320px"
         alt="Valve"
         width="600"
         height="600"
@@ -484,7 +488,7 @@
 <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="The Kisan Store – home">
+        <a class="brand" href="/">
           <span class="brand-mark" aria-hidden="true">KH</span>
           <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
             <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>

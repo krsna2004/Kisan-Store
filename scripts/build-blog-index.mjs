@@ -1,6 +1,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { srcsetFor } from "./lib/images.mjs";
 
 function readCollection(directory, options = {}) {
   const {
@@ -57,6 +58,9 @@ writeIndex(
 
 writeIndex(
   "content/media-index.json",
-  readCollection("content/media")
+  readCollection("content/media").map(item => {
+    const set = item.image ? srcsetFor(item.image) : "";
+    return set ? { ...item, image_srcset: set } : item;
+  })
 );
 

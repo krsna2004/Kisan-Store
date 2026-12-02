@@ -88,6 +88,7 @@ async function main() {
     slug: product.slug,
     image: product.image || "",
     image_alt: product.image_alt || product.name,
+    image_srcset: product.image_srcset || "",
     available:
       product.available === true ||
       product.available === "true",

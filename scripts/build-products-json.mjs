@@ -9,6 +9,7 @@
 // content/products.json stays in charge.
 import fs from "node:fs";
 import { catalogueExists, resolveCatalogue } from "./lib/catalogue.mjs";
+import { srcsetFor } from "./lib/images.mjs";
 
 export function writeProductsJson(file = "content/products.json") {
   if (!catalogueExists()) {
@@ -19,7 +20,12 @@ export function writeProductsJson(file = "content/products.json") {
   if (problems.length) {
     throw new Error("The product catalogue has problems that must be fixed in Pages CMS:\n  " + problems.join("\n  "));
   }
-  fs.writeFileSync(file, JSON.stringify(products, null, 2) + "\n", "utf8");
+  // image_srcset: smaller photo versions for phones (scripts/lib/images.mjs), when available.
+  const withImages = products.map(p => {
+    const set = p.image ? srcsetFor(p.image) : "";
+    return set ? { ...p, image_srcset: set } : p;
+  });
+  fs.writeFileSync(file, JSON.stringify(withImages, null, 2) + "\n", "utf8");
   console.log(`Generated ${file}: ${products.length} published products`);
   return products;
 }

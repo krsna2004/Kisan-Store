@@ -7,6 +7,7 @@
     "image_alt": "owner at gas station ",
     "date": "2026-10-27",
     "status": "Published",
-    "sourceFile": "owner-with-scooty.json"
+    "sourceFile": "owner-with-scooty.json",
+    "image_srcset": "/assets/resized/1000088145-1e195b0d-320.webp 320w, /assets/resized/1000088145-1e195b0d-640.webp 640w, /assets/resized/1000088145-1e195b0d-960.webp 960w, /assets/resized/1000088145-1e195b0d-1024.webp 1024w"
   }
 ]

@@ -16,6 +16,7 @@ export const GENERATED_PATHS = [
   "robots.txt",
   "llms.txt",
   "content/reports/",
+  "assets/resized/",
   // Hand-written pages and scripts: the build only rewrites the parts that come
   // from content/settings/ (see scripts/apply-settings.mjs).
   "index.html",

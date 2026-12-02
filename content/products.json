@@ -8,7 +8,8 @@
     "name_hi": "वाल्व",
     "category_hi": "प्लंबिंग",
     "description_hi": "टिकाऊ और विश्वसनीय पानी के प्रवाह नियंत्रण के लिए डिज़ाइन किया गया उच्च गुणवत्ता वाला बाथरूम प्लंबिंग वाल्व। यह आवासीय प्लंबिंग की जरूरतों के लिए एकदम सही है, जो रिसाव मुक्त और लंबे समय तक चलने वाला प्रदर्शन सुनिश्चित करता है।",
-    "slug": "valve"
+    "slug": "valve",
+    "image_srcset": "/assets/resized/1000088404-81c54a90-320.webp 320w, /assets/resized/1000088404-81c54a90-500.webp 500w"
   },
   {
     "name": "High Pressure Shower",
@@ -19,7 +20,8 @@
     "name_hi": "हाई-प्रेशर शावर",
     "category_hi": "सैनिटरी",
     "description_hi": "अपने बाथरूम को बेहतरीन हाई-प्रेशर रेन शावर हेड के साथ अपग्रेड करें। टिकाऊ स्टेनलेस स्टील से निर्मित, जो घर पर ही शानदार स्पा जैसा अनुभव देता है।",
-    "slug": "high-pressure-shower"
+    "slug": "high-pressure-shower",
+    "image_srcset": "/assets/resized/1000088558-88899327-320.webp 320w, /assets/resized/1000088558-88899327-640.webp 640w, /assets/resized/1000088558-88899327-736.webp 736w"
   },
   {
     "name": "Water Tank",
@@ -30,7 +32,8 @@
     "name_hi": "वॉटर टैंक",
     "category_hi": "सैनिटरी",
     "description_hi": "उच्च गुणवत्ता और मजबूत प्लास्टिक वॉटर टैंक, जो टिकाऊ, लीक-प्रूफ और पानी को सुरक्षित रखने के लिए सही विकल्प हैं।",
-    "slug": "water-tank"
+    "slug": "water-tank",
+    "image_srcset": "/assets/resized/home-water-tank-4ae930dc-320.webp 320w, /assets/resized/home-water-tank-4ae930dc-500.webp 500w"
   },
   {
     "name": "Fasteners",
@@ -44,7 +47,8 @@
     "slug": "fasteners",
     "seo_title": "Hardware Fasteners – Nuts, Bolts & Screws | The Kisan Store",
     "meta_description": "Quality hardware fasteners, including nuts, bolts, screws and washers for construction, furniture assembly, machinery installation and repairs at The Kisan Store.",
-    "image_alt": "Hardware fasteners including nuts, bolts, screws and washers at The Kisan Store"
+    "image_alt": "Hardware fasteners including nuts, bolts, screws and washers at The Kisan Store",
+    "image_srcset": "/assets/resized/home-hardware-fasteners-4edeb7df-320.webp 320w, /assets/resized/home-hardware-fasteners-4edeb7df-640.webp 640w, /assets/resized/home-hardware-fasteners-4edeb7df-736.webp 736w"
   },
   {
     "name": "Boring Pipes",
@@ -61,7 +65,8 @@
     "search_keywords": "PVC Boring Pipes, Borewell Pipes, PVC Borewell Pipe, Boring Pipe Price, Borewell Pipe Supplier, PVC Pipes for Borewell",
     "image_alt": "Grey PVC boring pipes stacked together, featuring durable and high-quality pipes suitable for borewell installation, water supply and underground plumbing applications.",
     "brand": "Trilok",
-    "brand_hi": "त्रिलोक"
+    "brand_hi": "त्रिलोक",
+    "image_srcset": "/assets/resized/1000089802-d2375e90-320.webp 320w, /assets/resized/1000089802-d2375e90-640.webp 640w, /assets/resized/1000089802-d2375e90-960.webp 960w, /assets/resized/1000089802-d2375e90-1000.webp 1000w"
   },
   {
     "name": "Water Hose Pipes",
@@ -77,7 +82,8 @@
     "meta_description": "Buy flexible and durable water hose pipes at The Kisan Store. Ideal for gardening, agriculture, household cleaning and general water supply applications.",
     "search_keywords": "Water hose pipe, Flexible water pipe, Garden water hose, Agricultural water pipe, Water supply hose pipe, Water hose pipe price",
     "image_alt": "Flexible water hose pipe for gardening, agriculture and household water supply – The Kisan Store.",
-    "brand": "Tirupati"
+    "brand": "Tirupati",
+    "image_srcset": "/assets/resized/1000090065-208768be-320.webp 320w, /assets/resized/1000090065-208768be-640.webp 640w, /assets/resized/1000090065-208768be-960.webp 960w, /assets/resized/1000090065-208768be-1000.webp 1000w"
   },
   {
     "name": "Astral Vega Quick (Instant Adhesive)",
@@ -93,7 +99,8 @@
     "meta_description": "Buy Astral Vega Quick Instant Adhesive for fast and convenient bonding. Ideal for compatible surfaces, household repairs and DIY applications.",
     "search_keywords": "Astral Vega Quick, Vega Instant Adhesive, Astral Instant Glue, Quick Adhesive, Instant Bonding Glue, Fast Adhesive, Strong Glue, इंस्टेंट गोंद, फेविक गोंद, चिपकाने वाला गोंद, एस्ट्रल एडहेसिव, Vega Quick Glue",
     "image_alt": "Astral Vega Quick Instant Adhesive Glue",
-    "brand": "Astral"
+    "brand": "Astral",
+    "image_srcset": "/assets/resized/1000090118-c72c3739-320.webp 320w, /assets/resized/1000090118-c72c3739-500.webp 500w"
   },
   {
     "name": "Laal Ghoda Diesel Engine Oil 20W-40",
@@ -109,7 +116,8 @@
     "meta_description": "Buy Laal Ghoda 20W-40 Engine Oil (1 Litre). Multigrade diesel and petrol engine oil offering engine wear protection, rust protection and smooth performance.",
     "search_keywords": "Laal Ghoda Engine Oil, Laal Ghoda Diesel Engine Oil, 20W-40 Engine Oil, Diesel Engine Oil 1 Litre, Petrol Engine Oil 20W-40, Multigrade Engine Oil, API CF/SF Engine Oil, Automotive Lubricants, Engine Oil for Diesel Vehicles, Engine Oil for Petrol Vehicles",
     "image_alt": "Laal Ghoda Diesel Engine Oil 20W-40 1 Litre Bottle",
-    "brand": "HP"
+    "brand": "HP",
+    "image_srcset": "/assets/resized/1000090191-4f3f65b7-320.webp 320w, /assets/resized/1000090191-4f3f65b7-640.webp 640w, /assets/resized/1000090191-4f3f65b7-960.webp 960w, /assets/resized/1000090191-4f3f65b7-1000.webp 1000w"
   },
   {
     "name": "Biroja (Rosin)",
@@ -125,6 +133,7 @@
     "meta_description": "Buy Apollo Biroja (Rosin) 130g. Explore Apollo Biroja in convenient metal tin packaging at The Kisan Store.",
     "search_keywords": "Apollo Biroja, Apollo Rosin, Biroja 130g, Biroja price, Rosin resin, बिरोजा, अपोलो बिरोजा, बिरोजा 130 ग्राम, रोज़िन",
     "image_alt": "Apollo Biroja Rosin 130g Metal Tin Packaging",
-    "brand": "Apollo"
+    "brand": "Apollo",
+    "image_srcset": "/assets/resized/1000090399-33389b5b-320.webp 320w, /assets/resized/1000090399-33389b5b-500.webp 500w"
   }
 ]

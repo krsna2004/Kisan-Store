@@ -1,0 +1,11 @@
+{
+  "name": "kisan-store-website",
+  "private": true,
+  "description": "Build tools for thekisanstore.in. The website itself has no npm dependencies; sharp is used only by the build (scripts/build-images.mjs).",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

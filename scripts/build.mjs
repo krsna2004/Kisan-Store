@@ -20,10 +20,12 @@ import { coverageProblems } from "./check-cms-coverage.mjs";
 import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
 
 const STEPS = [
+  ["Responsive images", "scripts/build-images.mjs"],
   ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
   ["Update and gallery indexes", "scripts/build-blog-index.mjs"],
   ["Blog article pages and list", "scripts/build-blog-pages.mjs"],
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
+  ["Catalogue page cards", "scripts/build-catalogue-page.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],
   ["Brand index", "scripts/build-brands-index.mjs"],

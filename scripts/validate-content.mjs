@@ -244,8 +244,8 @@ export function validate() {
       }
       if (file.endsWith(".html")) {
         // Contact links in the page body should be marked so the build keeps them up to date.
-        // Header, footer and the homepage carousels are generated from Business Information.
-        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>|<!-- kisan:(home-carousel-[12]) -->[\s\S]*?<!-- \/kisan:\1 -->/g, "");
+        // Header, footer, homepage carousels and catalogue cards are generated from Business Information.
+        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>|<!-- kisan:(home-carousel-[12]|catalogue-cards) -->[\s\S]*?<!-- \/kisan:\1 -->/g, "");
         for (const tag of body.match(/<a\b[^>]*\shref="(?:tel:|https:\/\/wa\.me\/|mailto:|https:\/\/maps\.app\.goo\.gl\/)[^"]*"[^>]*>/g) || []) {
           if (!/data-kisan-href=/.test(tag)) add("WARNING", `${file} has a contact link that is not connected to Business Information, so it will not change when the settings change: ${tag.slice(0, 120)}`);
         }

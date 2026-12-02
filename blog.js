@@ -42,7 +42,10 @@
     const title = field(post, "title", "title_hi");
     const description = field(post, "description", "description_hi");
     const image = post.image
-      ? `<img class="blog-card-image" src="${escapeHTML(post.image)}"
+      ? `<img class="blog-card-image" src="${escapeHTML(post.image)}"${
+          typeof post.image_srcset === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(post.image_srcset)
+            ? ` srcset="${post.image_srcset}" sizes="(max-width: 600px) 92vw, 760px"`
+            : ""}
           alt="${escapeHTML(post.image_alt || title)}" loading="lazy">`
       : "";
 

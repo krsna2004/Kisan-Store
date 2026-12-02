@@ -36,7 +36,8 @@
         ? "हिन्दी"
         : '<span class="lang-label-full">English</span><span class="lang-label-short" aria-hidden="true">EN</span>';
       languageButton.lang = toHindi ? "hi" : "en";
-      languageButton.setAttribute("aria-label", toHindi ? "Switch website to Hindi" : "Switch website to English");
+      // The accessible name starts with the visible label (WCAG 2.5.3 "label in name").
+      languageButton.setAttribute("aria-label", toHindi ? "हिन्दी – Switch website to Hindi" : "EN – English – Switch website to English");
     }
 
     try { localStorage.setItem(STORAGE_KEY, currentLanguage); } catch (_) { /* storage unavailable */ }

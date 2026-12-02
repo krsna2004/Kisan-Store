@@ -27,7 +27,7 @@
 .owner-name-card{position:absolute;z-index:4;left:5%;right:5%;bottom:5px;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-left:4px solid var(--yellow);border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(30,20,20,.11)}
 .owner-name-kicker{color:var(--red);font-size:9px;font-weight:950;letter-spacing:.12em}
 .owner-name-card strong{color:#242424;font-size:14px;line-height:1.35}
-.owner-name-location{color:#777;font-size:11px}
+.owner-name-location{color:#666;font-size:11px}
 @media(max-width:800px){.owner-hero-layout{grid-template-columns:1fr;gap:20px;padding-block:42px 36px}.owner-hero-copy{max-width:650px}.owner-visual{width:min(100%,520px);min-height:430px;margin:0 auto;padding:8px 12px 78px}.owner-shape-red,.owner-shape-yellow{width:min(82%,350px);height:335px;top:22px}.owner-photo-frame{height:365px;width:min(100%,380px)}.owner-float-top{top:36px;left:0}.owner-float-bottom{right:0;bottom:100px}.owner-name-card{left:4%;right:4%;bottom:4px}}
 @media(max-width:540px){.owner-hero-layout{padding-block:34px 28px;gap:12px}.owner-hero h1{font-size:clamp(35px,10.5vw,46px)}.owner-hero .hero-intro{font-size:14px;line-height:1.75}.owner-trust-line{align-items:flex-start;font-size:12px}.owner-hero .hero-actions{flex-direction:column;align-items:stretch}.owner-hero .hero-actions .button{width:100%}.owner-visual{min-height:365px;padding:0 5px 78px}.owner-shape-red,.owner-shape-yellow{width:79%;height:285px;top:17px;border-radius:48% 48% 18px 18px}.owner-photo-frame{height:315px;width:min(100%,330px)}.owner-float-card{padding:9px 10px;gap:6px;font-size:9px;border-radius:10px}.owner-float-top{top:28px;left:0}.owner-float-icon{width:19px;height:19px;flex-basis:19px}.owner-float-bottom{right:0;bottom:96px}.owner-name-card{padding:12px 13px}.owner-name-card strong{font-size:12px}.owner-name-kicker{font-size:8px}.owner-name-location{font-size:10px}}
 
@@ -114,7 +114,10 @@
 .carousel-heading .section-heading { margin:0; text-align:left; max-width:720px; }
 .carousel-heading .section-heading h2 { margin-bottom:8px; }
 .carousel-heading .section-heading > p:last-child { margin-bottom:0; }
-.product-carousel, .blog-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px, 24%); gap:16px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:2px 2px 16px; scrollbar-width:thin; scrollbar-color:#d9c8b5 transparent; }
+/* scroll-padding-inline matches the 2px padding: the first card is already in its snap
+   position at load, so the browser does not scroll (a load-time snap scroll made Chrome
+   stop recording Largest Contentful Paint for the homepage). */
+.product-carousel, .blog-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px, 24%); gap:16px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-padding-inline:2px; scroll-behavior:smooth; padding:2px 2px 16px; scrollbar-width:thin; scrollbar-color:#d9c8b5 transparent; }
 .product-preview-card, .blog-preview-card { min-width:0; overflow:hidden; background:#fff; border:1px solid #eee4d8; border-radius:16px; scroll-snap-align:start; box-shadow:0 5px 18px rgba(55,35,15,.045); }
 .product-preview-card img { display:block; width:100%; height:170px; object-fit:cover; background:#f7f1e7; }
 .product-preview-copy { padding:15px 16px 17px; }

@@ -10,7 +10,8 @@
 //     author    name -> slug of the same author (same name, trimmed)
 //     tags      comma text -> list with the same tags
 //     content_type added to Astawan articles ("Original report")
-// - No file under assets/ was added, changed or deleted.
+// - No file under assets/ was added, changed or deleted (except the generated
+//   smaller versions in assets/resized/).
 // - The UPVC article still holds the C1/C2 tables exactly as before (4E not applied).
 //
 // Usage: node tests/content-integrity-check.mjs [--ref f8121f9]
@@ -57,9 +58,10 @@ for (const [section, dir] of [["blog", "content/blogs"], ["astawan", "content/as
 }
 
 // No image or other asset changed.
-const assetChanges = git("diff", "--name-status", REF, "--", "assets/").trim();
+// assets/resized/ holds generated smaller versions (Phase 9); the originals stay protected.
+const assetChanges = git("diff", "--name-status", REF, "--", "assets/", ":(exclude)assets/resized/").trim();
 expect(!assetChanges, `assets changed since ${REF}:\n${assetChanges}`);
-const untracked = git("ls-files", "--others", "--exclude-standard", "--", "assets/").trim();
+const untracked = git("ls-files", "--others", "--exclude-standard", "--", "assets/", ":(exclude)assets/resized/").trim();
 expect(!untracked, `untracked files in assets/: ${untracked}`);
 
 // 4E not applied: the UPVC article still has the rows with the extra empty cell (C1)

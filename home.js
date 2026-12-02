@@ -23,6 +23,10 @@
     return isHindi() ? (hi || en) : en;
   }
 
+  // Smaller photo versions for phones, written by the build (scripts/lib/images.mjs).
+  const validSrcset = value => typeof value === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(value);
+  const srcsetAttr = value => validSrcset(value) ? ' srcset="' + value + '" sizes="300px"' : "";
+
   function normalizedCategory(product) {
     return safeText(product.category, 100).toLowerCase();
   }
@@ -45,7 +49,7 @@
     const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
     const available = product.available === true || product.available === "true";
     const imageMarkup = safeImage
-      ? '<img src="' + escapeHtml(rawImage) + '" alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
+      ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttr(product.image_srcset) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
       : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
     const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
     return '<article class="product-preview-card">' +
@@ -142,6 +146,7 @@
     if (safeImage) {
       const image = document.createElement("img");
       image.src = imagePath;
+      if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = "300px"; }
       image.alt = safeText(post.image_alt || post.title || "Kisan Store buying guide", 180);
       image.loading = "lazy";
       card.appendChild(image);
