@@ -52,7 +52,7 @@ const TRAILING_LINKS = [
 
 const CONTACT_LINK = { key: "contact", href: "/contact.html", en: "Contact", hi: "संपर्क" };
 
-const BRAND = `<a class="brand" href="/" aria-label="The Kisan Store – home">
+const BRAND = `<a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">KH</span>
         <span class="brand-name">THE KISAN STORE<sup class="brand-trademark">™</sup>
           <span class="brand-tagline">HARDWARE | SANITARY | PIPES</span>
@@ -109,7 +109,7 @@ export function renderHeader(active = "", settings = loadSettings()) {
         </div>
       </nav>
       <div class="header-actions">
-        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="Switch website to Hindi">हिन्दी</button>
+        <button class="language-toggle" id="langBtn" type="button" lang="hi" aria-label="हिन्दी – Switch website to Hindi">हिन्दी</button>
         <a class="button button-primary header-cta" href="${CONTACT_LINK.href}"${current(CONTACT_LINK, active)} data-en="Contact us" data-hi="संपर्क करें">Contact us</a>
         <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
