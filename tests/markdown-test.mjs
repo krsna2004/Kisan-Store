@@ -69,10 +69,13 @@ for (const file of files) {
 }
 const upvc = JSON.parse(fs.readFileSync("content/blogs/upvc-vs-cpvc-vs-pvc-pipes-differences-uses-and-which-is-best.json", "utf8"));
 const upvcEn = markdownToHtml(upvc.content), upvcHi = markdownToHtml(upvc.content_hi);
-ok("UPVC English: comparison table rendered", (upvcEn.match(/<table>/g) || []).length === 1);
+// After 4E (owner approved): the comparison table and the section-7 table (C5).
+ok("UPVC English: both tables rendered", (upvcEn.match(/<table>/g) || []).length === 2);
+ok("UPVC English: section-7 table (C5) has 8 rows", ((upvcEn.split('<th scope="col">Requirement</th>')[1] || "").split("</table>")[0].match(/<tr>/g) || []).length === 8);
 ok("UPVC English: 10 headings h2 + 10 h3", (upvcEn.match(/<h2>/g) || []).length === 10 && (upvcEn.match(/<h3>/g) || []).length === 10);
 ok("UPVC Hindi: link is clickable", upvcHi.includes('<a href="https://thekisanstore.in/">The Kisan Store</a>'));
 ok("UPVC Hindi: numbered lists rendered", (upvcHi.match(/<ol/g) || []).length > 0);
+ok("UPVC Hindi: both tables rendered as tables, no code block (C2, C2b)", (upvcHi.match(/<table>/g) || []).length === 2 && !/<pre>/.test(upvcHi));
 const pipes = JSON.parse(fs.readFileSync("content/blogs/how-to-choose-the-right-pipes-for-agriculture-borewell-plumbing-and-construction.json", "utf8"));
 ok("Pipes guide English: numbered lists rendered", (markdownToHtml(pipes.content).match(/<ol/g) || []).length === 7);
 

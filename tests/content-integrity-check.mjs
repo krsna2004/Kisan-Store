@@ -12,13 +12,17 @@
 //     content_type added to Astawan articles ("Original report")
 // - No file under assets/ was added, changed or deleted (except the generated
 //   smaller versions in assets/resized/).
-// - The UPVC article still holds the C1/C2 tables exactly as before (4E not applied).
+// - The UPVC article differs only by the owner-approved 4E table corrections
+//   (scripts/migrate/upvc-tables.mjs): C1 three empty cells removed; C2/C2b the two
+//   Hindi HTML tables and C5 the English section-7 lines turned into Markdown
+//   tables with the same cells.
 //
 // Usage: node tests/content-integrity-check.mjs [--ref f8121f9]
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { resolveArticles, tagList } from "../scripts/lib/articles.mjs";
+import { applyFixes, FILE as UPVC_FILE } from "../scripts/migrate/upvc-tables.mjs";
 
 const args = process.argv.slice(2);
 const REF = args.includes("--ref") ? args[args.indexOf("--ref") + 1] : "f8121f9";
@@ -35,7 +39,9 @@ for (const [section, dir] of [["blog", "content/blogs"], ["astawan", "content/as
   const before = git("ls-tree", "--name-only", `${REF}:${dir}`).split("\n").filter(f => f.endsWith(".json"));
   const resolved = new Map(resolveArticles(section).articles.map(a => [a.sourceFile, a]));
   for (const file of before) {
-    const old = JSON.parse(git("show", `${REF}:${dir}/${file}`));
+    let old = JSON.parse(git("show", `${REF}:${dir}/${file}`));
+    // The only approved wording-level change: 4E on the UPVC guide.
+    if (`${dir}/${file}` === UPVC_FILE) old = applyFixes(old);
     const cur = path.join(dir, file);
     expect(fs.existsSync(cur), `${cur}: article file missing (renamed or deleted)`);
     if (!fs.existsSync(cur)) continue;
@@ -64,13 +70,15 @@ expect(!assetChanges, `assets changed since ${REF}:\n${assetChanges}`);
 const untracked = git("ls-files", "--others", "--exclude-standard", "--", "assets/", ":(exclude)assets/resized/").trim();
 expect(!untracked, `untracked files in assets/: ${untracked}`);
 
-// 4E not applied: the UPVC article still has the rows with the extra empty cell (C1)
-// and the Hindi table as HTML in a code fence (C2).
-const upvc = JSON.parse(fs.readFileSync("content/blogs/upvc-vs-cpvc-vs-pvc-pipes-differences-uses-and-which-is-best.json", "utf8"));
+// 4E applied exactly: C1 rows have no empty cell; the first Hindi table is Markdown;
+// everything else in both texts is compared above against the original with 4E applied.
+const upvc = JSON.parse(fs.readFileSync(UPVC_FILE, "utf8"));
 for (const row of ["Full form", "Composition", "Structure"]) {
-  expect(new RegExp(`^\\| ${row} \\|  \\| `, "m").test(upvc.content), `C1: the '${row}' row no longer has its extra empty cell (4E applied?)`);
+  expect(new RegExp(`^\\| ${row} \\| [^|\\s]`, "m").test(upvc.content), `C1: the '${row}' row still has an empty cell`);
 }
-expect(/```[^\n]*\n[\s\S]*<table/i.test(upvc.content_hi || ""), "C2: the Hindi table is no longer HTML in a code fence (4E applied?)");
+expect(upvc.content_hi.includes("| तुलना का आधार | PVC पाइप | UPVC पाइप | CPVC पाइप |"), "C2: the Hindi comparison table is not a Markdown table");
+expect(upvc.content_hi.includes("| उपयोग | उपयुक्त विकल्प |") && !/```/.test(upvc.content_hi), "C2b: the Hindi section-7 table is not a Markdown table");
+expect(upvc.content.includes("| Requirement | Recommended option |") && !/^Requirement\| /m.test(upvc.content), "C5: the English section-7 lines are not a table");
 
 for (const p of problems) console.log("FAIL  " + p);
 console.log(`Content integrity (${REF} -> working tree): ${checks} checks, ${problems.length} problem(s).`);
