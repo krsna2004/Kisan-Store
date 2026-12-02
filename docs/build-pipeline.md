@@ -18,7 +18,9 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    │    ├─ build-astawan-pages.mjs   → astawan/<slug>/, astawan/index.html, astawan-index.json
                                                    │    ├─ build-brands-index.mjs    → brands.json (from the Brands list)
                                                    │    ├─ build-homepage.mjs        → homepage carousels and announcement banner (docs/homepage.md)
-                                                   │    └─ build-sitemap.mjs         → sitemap.xml (the only sitemap writer)
+                                                   │    ├─ build-sitemap.mjs         → sitemap.xml (the only sitemap writer)
+                                                   │    ├─ check-cms-coverage.mjs    → stops the build if a CMS entry is unused or content/ has unmanaged files
+                                                   │    └─ build-health-report.mjs   → content/reports/health.json (Pages CMS "Website Health")
                                                    ├─ stage only the generated paths (fails if anything else changed)
                                                    └─ commit and push; if new commits arrived meanwhile, start again from the newest commit
                                             ──► on "main" only: GitHub Pages deploys the result

@@ -21,7 +21,7 @@ The build turns the three lists into `content/products.json`, in exactly the for
    - **Product Photo** and **Photo Description**;
    - **Show as Available**, and **Description**;
    - **Hindi · Product Name** and **Hindi · Description** (optional; leave empty if you don't have the text);
-   - **Web Address (URL Slug)**, e.g. `pvc-elbow-1-inch`. The page will be `/products/pvc-elbow-1-inch/`. Never change it after publishing.
+   - **SEO · Web Address (URL Slug)**, e.g. `pvc-elbow-1-inch`. The page will be `/products/pvc-elbow-1-inch/`. Never change it after publishing.
 3. After about 2–3 minutes the product is on the site.
 
 Optional fields:

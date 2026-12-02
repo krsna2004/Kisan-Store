@@ -14,6 +14,8 @@ import { execFileSync } from "node:child_process";
 import { validate, summaryMarkdown } from "./validate-content.mjs";
 import { writeSitemap } from "./build-sitemap.mjs";
 import { applySettings } from "./apply-settings.mjs";
+import { coverageProblems } from "./check-cms-coverage.mjs";
+import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
 
 const STEPS = [
   ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
@@ -74,6 +76,24 @@ for (const [label, script] of STEPS) {
 
 // 4. Sitemap
 const urls = writeSitemap();
+
+// 5. Pages CMS coverage (every CMS entry is used; everything in content/ is
+//    edited in the CMS or generated) and the Website Health report for the CMS.
+try {
+  const problems = coverageProblems();
+  if (problems.length) {
+    console.error(`\nBUILD FAILED at "Pages CMS coverage". Nothing will be published.\n  ${problems.join("\n  ")}`);
+    summary(`## Build failed\n\nPages CMS coverage:\n\n${problems.map(p => `- ${p}`).join("\n")}\n`);
+    process.exit(1);
+  }
+} catch (error) {
+  if (!error.skipped) throw error;
+  console.log(`Pages CMS coverage check skipped: ${error.message}.`);
+}
+const health = healthReport();
+fs.mkdirSync("content/reports", { recursive: true });
+fs.writeFileSync(HEALTH_FILE, JSON.stringify(health, null, 2) + "\n", "utf8");
+console.log(`Website Health report: ${health.errors.length} error(s), ${health.warnings.length} warning(s), ${health.stale_pages.length} stale page(s).`);
 
 const total = Date.now() - started;
 console.log(`Build finished in ${total} ms.`);
