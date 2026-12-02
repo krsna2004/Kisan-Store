@@ -157,7 +157,7 @@
     let url = firstString(item, ["url"]);
     if (!url || /^javascript:/i.test(url)) {
       url = {
-        blog: slug ? `/blog-post.html?slug=${encodeURIComponent(slug)}` : "/blog.html",
+        blog: slug ? `/blog/${encodeURIComponent(slug)}/` : "/blog.html",
         products: slug ? `/products/${encodeURIComponent(slug)}/` : "/products.html",
         astawan: slug ? `/astawan/${encodeURIComponent(slug)}/` : "/astawan/",
         updates: "/updates.html",

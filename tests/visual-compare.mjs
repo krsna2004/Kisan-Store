@@ -26,7 +26,7 @@ const { chromium } = loadPlaywright();
 
 // --pages /a/,/b/ replaces this list.
 const PAGES = ["/", "/products.html", "/products/valve/", "/products/boring-pipes/", "/trade-partners.html", "/blog.html",
-  "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes", "/astawan/", "/astawan/mustard-sowing-delay-astawan-farmers/",
+  "/blog/upvc-vs-cpvc-vs-pvc-pipes/", "/astawan/", "/astawan/mustard-sowing-delay-astawan-farmers/",
   "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html"];
 if (args.includes("--pages")) PAGES.splice(0, PAGES.length, ...args[args.indexOf("--pages") + 1].split(","));
 const VIEWPORTS = { mobile: { width: 390, height: 844 }, desktop: { width: 1280, height: 900 } };

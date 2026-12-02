@@ -26,15 +26,19 @@
     if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return "";
     return "/" + value.replace(/^\.\//, "");
   }
+  // Language: follows the site-wide switch (script.js). Hindi fields are used when filled in.
+  const isHindi = () => document.documentElement.lang === "hi";
+  const t = (en, hi) => (isHindi() ? hi : en);
+  const pick = (post, key) => (isHindi() && post[key + "_hi"] ? post[key + "_hi"] : post[key] || "");
   const dateLabel = value => {
     if (!value) return "";
     const d = new Date(value + "T00:00:00");
-    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString(isHindi() ? "hi-IN" : "en-IN",{day:"numeric",month:isHindi() ? "long" : "short",year:"numeric"});
   };
 
   function card(post) {
     const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '" alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
-    return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(post.category || "Astawan") + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(post.title) + '</a></h3><p>' + escapeHTML(post.description || "") + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
+    return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(pick(post, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(pick(post, "title")) + '</a></h3><p>' + escapeHTML(pick(post, "description")) + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
   }
 
   function setMenuOpen(open) {
@@ -45,7 +49,7 @@
   function chooseCategory(value) {
     selectedCategory = value;
     const selectedOption = [...menu.querySelectorAll("[data-category]")].find(option => option.dataset.category === value);
-    label.textContent = selectedOption ? selectedOption.firstChild.textContent.trim() : "All categories";
+    label.textContent = selectedOption ? selectedOption.firstChild.textContent.trim() : t("All categories", "सभी विषय");
 
     menu.querySelectorAll("[data-category]").forEach(option => {
       const selected = option.dataset.category === value;
@@ -61,8 +65,11 @@
 
   function renderCategoryOptions() {
     const values = [...new Set(articles.map(post => post.category).filter(Boolean))].sort();
-    menu.innerHTML = '<button type="button" class="catalog-category-option is-selected" role="option" aria-selected="true" data-category="">All categories<span class="catalog-category-check">✓</span></button>' +
-      values.map(value => '<button type="button" class="catalog-category-option" role="option" aria-selected="false" data-category="' + escapeHTML(value) + '">' + escapeHTML(value) + '<span class="catalog-category-check"></span></button>').join("");
+    const labelFor = value => { const post = articles.find(p => p.category === value); return post ? pick(post, "category") : value; };
+    const selected = value => value === selectedCategory;
+    menu.innerHTML = '<button type="button" class="catalog-category-option' + (selected("") ? " is-selected" : "") + '" role="option" aria-selected="' + selected("") + '" data-category="">' + t("All categories", "सभी विषय") + '<span class="catalog-category-check">' + (selected("") ? "✓" : "") + '</span></button>' +
+      values.map(value => '<button type="button" class="catalog-category-option' + (selected(value) ? " is-selected" : "") + '" role="option" aria-selected="' + selected(value) + '" data-category="' + escapeHTML(value) + '">' + escapeHTML(labelFor(value)) + '<span class="catalog-category-check">' + (selected(value) ? "✓" : "") + '</span></button>').join("");
+    label.textContent = selectedCategory ? labelFor(selectedCategory) : t("All categories", "सभी विषय");
   }
 
   function render() {
@@ -74,15 +81,15 @@
 
     const lead = filtered.find(post => post.featured);
     featured.innerHTML = lead
-      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '" alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '<div></div>') + '<div class="astawan-featured-copy"><p class="astawan-article-category">FEATURED · ' + escapeHTML(lead.category || "ASTAWAN") + '</p><h3>' + escapeHTML(lead.title) + '</h3><p>' + escapeHTML(lead.description || "") + '</p><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">Read the story →</a></div></article>'
+      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '" alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '<div></div>') + '<div class="astawan-featured-copy"><p class="astawan-article-category">' + t("FEATURED · ", "विशेष · ") + escapeHTML(pick(lead, "category") || t("ASTAWAN", "अस्तावन")) + '</p><h3>' + escapeHTML(pick(lead, "title")) + '</h3><p>' + escapeHTML(pick(lead, "description")) + '</p><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + t("Read the story →", "पूरी खबर पढ़ें →") + '</a></div></article>'
       : "";
 
     const rest = filtered.filter(post => post !== lead);
     list.innerHTML = rest.length
       ? rest.map(card).join("")
-      : '<p class="astawan-empty">' + (articles.length ? "No articles match your search. Try another keyword or category." : "Astawan articles will appear here after you publish them in Pages CMS.") + '</p>';
+      : '<p class="astawan-empty">' + (articles.length ? t("No articles match your search. Try another keyword or category.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।") : t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")) + '</p>';
 
-    if (status) status.textContent = filtered.length + (filtered.length === 1 ? " published article" : " published articles");
+    if (status) status.textContent = isHindi() ? filtered.length + " प्रकाशित लेख" : filtered.length + (filtered.length === 1 ? " published article" : " published articles");
   }
 
   trigger.addEventListener("click", () => setMenuOpen(menu.hidden));
@@ -120,6 +127,13 @@
       console.error(error);
     }
   }
+
+  // Re-render cards and filter labels when the visitor switches language.
+  document.addEventListener("kisan:language-change", () => {
+    if (!articles.length) return;
+    renderCategoryOptions();
+    render();
+  });
 
   init();
 })();

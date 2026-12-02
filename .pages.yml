@@ -127,7 +127,9 @@ content:
         label: Web Address (URL Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pvc-pipe-fittings. The page will be /products/<slug>/. Never change it after publishing."
 
       - name: sku
@@ -193,7 +195,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. pipes-and-borewell. Never change it after products use the category."
 
   - name: brands
@@ -226,7 +230,9 @@ content:
         label: Short ID (Slug)
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
         description: "Lowercase words with hyphens, e.g. tirupati. Never change it after products use the brand."
       - name: logo
         label: Logo
@@ -239,222 +245,496 @@ content:
         default: true
 
   - name: blogs
-    label: Blog Posts
+    label: Buying Guides (Blog)
     type: collection
     path: content/blogs
     format: json
-    filename: "{primary}.json"
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Write a new article
     view:
       primary: title
-      fields: [title, date, category, status, featured]
+      fields: [title, status, date]
+      search: [title, title_hi, tags]
       sort: [date, title]
-      order: desc
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
-        label: Blog Title
+        label: Title
         type: string
         required: true
 
-      - name: slug
-        label: URL Slug
-        type: string
+      - name: category
+        label: Category
+        type: reference
         required: true
-        description: "Lowercase words separated by hyphens, e.g. choose-right-water-pipes"
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "Pick from Blog Categories. Add a new category there first if it is missing."
+        options:
+          collection: blog_categories
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: "name,name_hi"
 
       - name: description
-        label: Short Description
+        label: Short Summary
         type: text
         required: true
+        description: "One or two sentences shown on article cards and in Google (if no SEO description is set)."
+
+      - name: image
+        label: Cover Image
+        type: image
+        options:
+          media: store_media
+          path: blog
+
+      - name: image_alt
+        label: Cover Image Description (Alt Text)
+        type: string
+        description: "Describe what the photo shows, e.g. Farmers re-sowing mustard in a wet field."
+
+      - name: content
+        label: Article Text
+        type: rich-text
+        description: "Use headings, lists, tables and links from the editor toolbar."
+        options:
+          media: store_media
+          path: blog
+          format: markdown
+
+      - name: author
+        label: Author
+        type: reference
+        description: "Pick from Authors. Leave empty to show The Kisan Store."
+        options:
+          collection: authors
+          value: "{fields.slug}"
+          label: "{fields.name}"
 
       - name: date
         label: Publication Date
         type: date
         required: true
 
-      - name: author
-        label: Author
-        type: string
+      - name: updated_date
+        label: Last Updated (optional)
+        type: date
+        default: ""
+        description: "Set only when you change facts in an already published article."
 
-      - name: category
-        label: Category
+      - name: status
+        label: Publication Status
         type: select
+        required: true
+        default: Draft
+        description: "Draft is saved but not shown on the website. Choose Published when it is ready."
         options:
           values:
-            - Buying Guides
-            - Plumbing
-            - Sanitaryware
-            - Hardware
-            - Home Improvement
-            - Store News
+            - Draft
+            - Published
+
+      - name: featured
+        label: Feature This Article
+        type: boolean
 
       - name: tags
         label: Tags
         type: string
+        list: true
+        description: "Short topics people search for, one per line, e.g. PVC pipes."
+
+      - name: related_articles
+        label: Related Articles
+        type: reference
+        options:
+          collection: blogs
+          multiple: true
+          value: "{fields.slug}"
+          label: "{fields.title}"
+          search: "title,title_hi"
+
+      - name: related_products
+        label: Related Products
+        type: reference
+        options:
+          collection: products
+          multiple: true
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: "name,name_hi"
+
+      - name: sources
+        label: Sources (optional)
+        type: object
+        list: true
+        description: "Add when the article uses facts from a manufacturer, standard or other website."
+        fields:
+          - name: name
+            label: Source Name
+            type: string
+            required: true
+          - name: url
+            label: Link (if available)
+            type: string
+            pattern:
+              regex: "^https?://\\S+$"
+              message: "Paste the full link, starting with https://"
+          - name: checked
+            label: Date Checked
+            type: date
+            default: ""
+
+      - name: title_hi
+        label: Hindi · Title
+        type: string
+
+      - name: description_hi
+        label: Hindi · Short Summary
+        type: text
+
+      - name: content_hi
+        label: Hindi · Article Text
+        type: rich-text
+        description: "Leave empty if there is no Hindi version; the page then says the article is in English."
+        options:
+          media: store_media
+          path: blog
+          format: markdown
+
+      - name: slug
+        label: SEO · Web Address (URL Slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
+        description: "Lowercase words with hyphens, e.g. pvc-vs-cpvc-pipes. The page will be /blog/<slug>/. Never change it after publishing."
+
+      - name: seo_title
+        label: SEO · Title
+        type: string
+        description: "Optional, about 50–60 characters. Leave empty to use: Title | The Kisan Store"
+
+      - name: meta_description
+        label: SEO · Meta Description
+        type: text
+        description: "Optional, about 150–160 characters. Leave empty to use the short summary."
+
+  - name: blog_categories
+    label: Blog Categories
+    type: collection
+    path: content/blog-categories
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add blog category
+    view:
+      primary: name
+      fields: [name, name_hi]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Category Name (English)
+        type: string
+        required: true
+      - name: name_hi
+        label: Category Name (Hindi)
+        type: string
+      - name: slug
+        label: Short ID (Slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
+        description: "Lowercase words with hyphens, e.g. buying-guides. Never change it after articles use the category."
+      - name: order
+        label: Position in Lists
+        type: number
+
+  - name: astawan_articles
+    label: Astawan Articles
+    type: collection
+    path: content/astawan
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add Astawan article
+    view:
+      primary: title
+      fields: [title, status, date]
+      search: [title, title_hi, tags]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: category
+        label: Topic
+        type: reference
+        required: true
+        description: "Pick from Astawan Topics. Add a new topic there first if it is missing."
+        options:
+          collection: astawan_topics
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: "name,name_hi"
+
+      - name: content_type
+        label: Type of Article
+        type: select
+        required: true
+        default: Original report
+        description: "Official announcements and articles based on other sources need at least one source with a link (see Sources)."
+        options:
+          values:
+            - Original report
+            - Interview or community update
+            - Information guide
+            - Official announcement or government scheme
+            - Based on other sources
+
+      - name: description
+        label: Short Summary
+        type: text
+        required: true
+        description: "One or two sentences shown on article cards and in Google (if no SEO description is set)."
 
       - name: image
         label: Cover Image
         type: image
         options:
           media: store_media
-          path: blog
+          path: astawan
 
       - name: image_alt
-        label: Cover Image Alt Text
+        label: Cover Image Description (Alt Text)
         type: string
-        description: Describe the image for accessibility and image search.
+        description: "Describe what the photo shows, e.g. Farmers re-sowing mustard in a wet field."
 
       - name: content
-        label: Article Content
+        label: Article Text
         type: rich-text
+        description: "Use headings, lists, tables and links from the editor toolbar."
         options:
           media: store_media
-          path: blog
+          path: astawan
           format: markdown
 
-      - name: seo_title
-        label: SEO Title
-        type: string
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        description: "Where the facts come from. Required with a link for official announcements and 'based on other sources'. Optional for your own reporting and interviews (you can name a person or 'Local farmers' without a link)."
+        fields:
+          - name: name
+            label: Source Name
+            type: string
+            required: true
+            description: "e.g. Rajasthan Agriculture Department, Gram Panchayat Astawan, or the person interviewed."
+          - name: url
+            label: Link (if available)
+            type: string
+            pattern:
+              regex: "^https?://\\S+$"
+              message: "Paste the full link, starting with https://"
+            description: "Full web address starting with https://"
+          - name: checked
+            label: Date Checked
+            type: date
+            default: ""
 
-      - name: meta_description
-        label: Meta Description
-        type: text
-
-      - name: featured
-        label: Featured Article
-        type: boolean
-
-      - name: status
-        label: Publication Status
-        type: select
-        required: true
+      - name: author
+        label: Author
+        type: reference
+        description: "Pick from Authors. Leave empty to show The Kisan Store."
         options:
-          values:
-            - Draft
-            - Published
+          collection: authors
+          value: "{fields.slug}"
+          label: "{fields.name}"
 
-      - name: title_hi
-        label: Blog Title (Hindi)
-        type: string
-
-      - name: description_hi
-        label: Short Description (Hindi)
-        type: text
-
-      - name: content_hi
-        label: Article Content (Hindi)
-        type: rich-text
-        options:
-          media: store_media
-          path: blog
-          format: markdown
-          
-  
-
-  - name: astawan_articles
-    label: Astawan Local Articles
-    type: collection
-    path: content/astawan
-    format: json
-    filename: "{primary}.json"
-    view:
-      primary: title
-      fields: [title, date, category, status, featured]
-      sort: [date, title]
-      order: desc
-    fields:
-      - name: title
-        label: Article Title
-        type: string
-        required: true
-      - name: slug
-        label: URL Slug
-        type: string
-        required: true
-        description: "Lowercase words separated by hyphens. Keep stable after publishing."
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-      - name: description
-        label: Short Description
-        type: text
-        required: true
       - name: date
         label: Publication Date
         type: date
         required: true
+
       - name: updated_date
-        label: Last Updated Date
+        label: Last Updated (optional)
         type: date
-      - name: author
-        label: Author
-        type: string
-      - name: category
-        label: Astawan Topic
-        type: select
-        options:
-          values:
-            - Local News & Updates
-            - Weather & Climate
-            - Businesses & Shops
-            - Development & Infrastructure
-            - Education & Opportunities
-            - Events & Community
-            - Agriculture & Farming
-            - History & Places
-      - name: tags
-        label: Search Tags (comma-separated)
-        type: string
-      - name: image
-        label: Cover Image
-        type: image
-        options:
-          media: store_media
-          path: astawan
-      - name: image_alt
-        label: Cover Image Alt Text
-        type: string
-      - name: content
-        label: Article Content
-        type: rich-text
-        options:
-          media: store_media
-          path: astawan
-          format: markdown
-      - name: source_name
-        label: Information Source Name
-        type: string
-      - name: source_url
-        label: Source URL
-        type: string
-      - name: seo_title
-        label: SEO Title
-        type: string
-      - name: meta_description
-        label: SEO Meta Description
-        type: text
-      - name: featured
-        label: Featured Article
-        type: boolean
+        default: ""
+        description: "Set only when you change facts in an already published article."
+
       - name: status
         label: Publication Status
         type: select
         required: true
+        default: Draft
+        description: "Draft is saved but not shown on the website. Choose Published when it is ready."
         options:
           values:
             - Draft
             - Published
-      - name: title_hi
-        label: Article Title (Hindi)
+
+      - name: featured
+        label: Feature This Article
+        type: boolean
+
+      - name: tags
+        label: Tags
         type: string
+        list: true
+        description: "Short topics people search for, one per line, e.g. PVC pipes."
+
+      - name: related_articles
+        label: Related Articles
+        type: reference
+        options:
+          collection: astawan_articles
+          multiple: true
+          value: "{fields.slug}"
+          label: "{fields.title}"
+          search: "title,title_hi"
+
+      - name: related_products
+        label: Related Products
+        type: reference
+        options:
+          collection: products
+          multiple: true
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: "name,name_hi"
+
+      - name: title_hi
+        label: Hindi · Title
+        type: string
+
       - name: description_hi
-        label: Short Description (Hindi)
+        label: Hindi · Short Summary
         type: text
+
       - name: content_hi
-        label: Article Content (Hindi)
+        label: Hindi · Article Text
         type: rich-text
+        description: "Leave empty if there is no Hindi version; the page then says the article is in English."
         options:
           media: store_media
           path: astawan
           format: markdown
+
+      - name: slug
+        label: SEO · Web Address (URL Slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
+        description: "Lowercase words with hyphens, e.g. pvc-vs-cpvc-pipes. The page will be /astawan/<slug>/. Never change it after publishing."
+
+      - name: seo_title
+        label: SEO · Title
+        type: string
+        description: "Optional, about 50–60 characters. Leave empty to use: Title | The Kisan Store"
+
+      - name: meta_description
+        label: SEO · Meta Description
+        type: text
+        description: "Optional, about 150–160 characters. Leave empty to use the short summary."
+
+  - name: astawan_topics
+    label: Astawan Topics
+    type: collection
+    path: content/astawan-topics
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add Astawan topic
+    view:
+      primary: name
+      fields: [name, name_hi]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Topic Name (English)
+        type: string
+        required: true
+      - name: name_hi
+        label: Topic Name (Hindi)
+        type: string
+      - name: description
+        label: Short Description (English)
+        type: string
+        description: "Shown under the topic on the Astawan page, e.g. Village news and announcements."
+      - name: description_hi
+        label: Short Description (Hindi)
+        type: string
+      - name: slug
+        label: Short ID (Slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
+        description: "Lowercase words with hyphens, e.g. government-schemes-notices. Never change it after articles use the topic."
+      - name: order
+        label: Position on the Astawan Page
+        type: number
+
+  - name: authors
+    label: Authors
+    type: collection
+    path: content/authors
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    create:
+      label: Add author
+    view:
+      primary: name
+      fields: [name, role]
+    fields:
+      - name: name
+        label: Full Name
+        type: string
+        required: true
+      - name: role
+        label: Role (optional)
+        type: string
+        description: "e.g. Owner, The Kisan Store. Shown under the author name."
+      - name: bio
+        label: Short Bio (optional)
+        type: text
+        description: "One or two true sentences about the author's experience. Leave empty if unsure."
+      - name: slug
+        label: Short ID (Slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
+        description: "Lowercase words with hyphens, e.g. hitendra-yadav. Never change it after articles use the author."
 
   - name: updates
     label: News & Updates
@@ -477,7 +757,9 @@ content:
         label: URL Slug
         type: string
         required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
 
       - name: message
         label: Update Message

@@ -59,6 +59,8 @@
 .astawan-post-cover{display:block;width:100%;max-height:480px;object-fit:cover;border-radius:17px;margin:25px 0}
 .astawan-post-content{font-size:16px;line-height:1.85;color:#343434}
 .astawan-post-content h2,.astawan-post-content h3{margin:1.6em 0 .55em;line-height:1.25;color:#222}
+/* Article sections are <h2> (the title is the only <h1>); keep the size they always had. */
+.astawan-post-content h2{font-size:1.17em}.astawan-post-content h3{font-size:1.05em}
 .astawan-post-content p{margin:0 0 1.1em}
 .astawan-post-content ul,.astawan-post-content ol{padding-left:1.5em;margin:0 0 1.2em}
 .astawan-post-content a{color:#b91c1c;text-decoration:underline}

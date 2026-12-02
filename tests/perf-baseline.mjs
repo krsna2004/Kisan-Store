@@ -23,7 +23,7 @@ const PAGES = [
   ["Products catalogue", "/products.html"],
   ["Product page", "/products/boring-pipes/"],
   ["Blog list", "/blog.html"],
-  ["Blog article", "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes"],
+  ["Blog article", "/blog/upvc-vs-cpvc-vs-pvc-pipes/"],
   ["Astawan article", "/astawan/mustard-sowing-delay-astawan-farmers/"],
   ["Contact", "/contact.html"]
 ];

@@ -19,8 +19,10 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   SLUG_PATTERN, readJsonFile, readProducts, namedProducts, productSlug,
-  readCollection, publishedBlogs, publishedAstawan
+  readCollection
 } from "./lib/content.mjs";
+import { SECTIONS, resolveArticles } from "./lib/articles.mjs";
+import { hindiStatus } from "./lib/article-page.mjs";
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
@@ -112,39 +114,43 @@ export function validate() {
   });
 
   // ---------------------------------------------------------------- articles
-  const collections = [
-    { dir: "content/blogs", kind: "Blog article", strictSlug: false },
-    { dir: "content/astawan", kind: "Astawan article", strictSlug: true }
-  ];
-  for (const { dir, kind, strictSlug } of collections) {
-    let all = [];
+  // Problems found by scripts/lib/articles.mjs stop the blog and Astawan page
+  // builds (missing category/topic/author, missing/invalid/duplicate web address,
+  // official or sourced Astawan article without a source link). The same checks
+  // on drafts are only warnings.
+  const publishedSlugs = {};
+  for (const section of ["blog", "astawan"]) {
+    const kind = SECTIONS[section].kind;
+    let resolved;
     try {
-      all = readCollection(dir, { requirePublished: false });
+      resolved = resolveArticles(section);
     } catch (error) {
       add("ERROR", error.message);
       continue;
     }
+    for (const problem of resolved.problems) add("ERROR", `${problem} The build stops until it is fixed.`);
+    for (const problem of resolved.draftProblems) add("WARNING", `${problem} (Draft: fix it before publishing.)`);
+    const all = resolved.articles;
     const drafts = all.filter(item => item.status !== "Published");
     if (drafts.length) add("NOTE", `${drafts.length} ${kind.toLowerCase()}(s) not published (draft).`);
-    const seen = new Map();
+    publishedSlugs[section] = new Set(all.filter(a => a.status === "Published" && SLUG_PATTERN.test(String(a.slug || "").trim()) && String(a.title || "").trim()).map(a => String(a.slug).trim()));
     for (const item of all) {
       const label = `${kind} "${String(item.title || item.sourceFile).trim()}"`;
       if (!["Published", "Draft"].includes(item.status)) add("WARNING", `${label} has no publication status, so it is treated as a draft.`);
       if (item.status !== "Published") continue;
-      if (!String(item.title || "").trim()) add("ERROR", `${kind} file ${item.sourceFile} is published but has no title.`);
-      const slug = String(item.slug || "").trim();
-      if (!slug) add("ERROR", `${label} is published but has no URL slug, so it does not appear on the website.`);
-      else if (!SLUG_PATTERN.test(slug)) add(strictSlug ? "ERROR" : "WARNING", `${label} has an invalid URL slug "${item.slug}". Use lowercase letters, numbers and hyphens only.${strictSlug ? " The build stops until it is fixed." : ""}`);
-      if (slug && seen.has(slug)) add("ERROR", `${label} has the same URL slug "${slug}" as ${kind.toLowerCase()} "${seen.get(slug)}".`);
-      else if (slug) seen.set(slug, String(item.title || "").trim());
+      const title = String(item.title || "").trim();
       if (!item.date) add("WARNING", `${label} has no publication date.`);
+      if (hasExtraSpaces(item.title)) add("WARNING", `${label} has extra spaces at the start or end of its title (they are ignored on the page).`);
       if (!String(item.content || "").trim()) add("WARNING", `${label} has no article content.`);
+      if (title && title === title.toLowerCase() && /[a-z]/.test(title)) add("WARNING", `${label} has a title in all lowercase letters. Titles normally start with a capital letter.`);
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses a cover image that does not exist: ${item.image}`);
       if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its cover image description (alt text).`);
       if (!String(item.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
       if (!String(item.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
-      if (String(item.title_hi || "").trim() && !String(item.content_hi || "").trim()) add("WARNING", `${label} has a Hindi title but no Hindi article content.`);
-      if (hasExtraSpaces(item.author)) add("WARNING", `${label} has extra spaces in the author name ("${item.author}").`);
+      const hindi = hindiStatus(item);
+      if (String(item.title_hi || "").trim() && hindi === "missing") add("WARNING", `${label} has a Hindi title but no Hindi article content. In Hindi mode the page shows the English article with a note.`);
+      else if (hindi === "partial") add("WARNING", `${label} has a much shorter Hindi article than English (under a quarter of its length). In Hindi mode the page shows the Hindi text with a note that the full article is in English.`);
+      if (section === "astawan" && !String(item.content_type || "").trim()) add("WARNING", `${label} has no content type. Choose one (for example "Original report").`);
     }
   }
 
@@ -255,7 +261,8 @@ export function validate() {
   // ---------------------------------------------------------------- stale generated pages
   const expected = {
     products: new Set(namedProducts(products).map(productSlug)),
-    astawan: (() => { try { return new Set(publishedAstawan().map(p => p.slug)); } catch { return null; } })()
+    astawan: publishedSlugs.astawan || null,
+    blog: publishedSlugs.blog || null
   };
   for (const [dir, slugs] of Object.entries(expected)) {
     if (!slugs || !fs.existsSync(dir)) continue;
@@ -269,7 +276,7 @@ export function validate() {
 
   return { issues, stale, counts: {
     products: namedProducts(products).length,
-    blogsPublished: (() => { try { return publishedBlogs().length; } catch { return 0; } })(),
+    blogsPublished: expected.blog ? expected.blog.size : 0,
     astawanPublished: expected.astawan ? expected.astawan.size : 0
   } };
 }

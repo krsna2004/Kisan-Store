@@ -16,7 +16,7 @@ const { chromium } = loadPlaywright();
 const args = process.argv.slice(2);
 const OUT = args.includes("--out") ? args[args.indexOf("--out") + 1] : "tests/baseline/a11y.json";
 const PAGES = ["/", "/products.html", "/products/boring-pipes/", "/trade-partners.html", "/blog.html",
-  "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes", "/astawan/", "/astawan/mustard-sowing-delay-astawan-farmers/",
+  "/blog/upvc-vs-cpvc-vs-pvc-pipes/", "/astawan/", "/astawan/mustard-sowing-delay-astawan-farmers/",
   "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html"];
 
 const AXE = axeSource();

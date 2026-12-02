@@ -17,7 +17,8 @@ import { applySettings } from "./apply-settings.mjs";
 
 const STEPS = [
   ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
-  ["Blog, update and gallery indexes", "scripts/build-blog-index.mjs"],
+  ["Update and gallery indexes", "scripts/build-blog-index.mjs"],
+  ["Blog article pages and list", "scripts/build-blog-pages.mjs"],
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],

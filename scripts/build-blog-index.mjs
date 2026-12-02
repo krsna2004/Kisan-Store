@@ -45,9 +45,8 @@ function writeIndex(file, data) {
 
 // sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
-const blogs = readCollection("content/blogs");
-
-writeIndex("content/blog-index.json", blogs);
+// content/blog-index.json is written by scripts/build-blog-pages.mjs (with the
+// article page URLs).
 
 writeIndex(
   "content/updates-index.json",

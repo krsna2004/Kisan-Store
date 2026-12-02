@@ -11,7 +11,7 @@ const RUNS = Number(args.includes("--runs") ? args[args.indexOf("--runs") + 1] :
 const OUT = args.includes("--out") ? args[args.indexOf("--out") + 1] : "tests/baseline/cls.json";
 // --throttle: emulate a slow mobile connection (150 ms RTT, 1.6 Mbps down) and a 4x slower CPU.
 const THROTTLE = args.includes("--throttle");
-const PAGES = ["/", "/products.html", "/blog.html", "/blog-post.html?slug=upvc-vs-cpvc-vs-pvc-pipes",
+const PAGES = ["/", "/products.html", "/blog.html", "/blog/upvc-vs-cpvc-vs-pvc-pipes/",
   "/astawan/", "/products/boring-pipes/", "/astawan/mustard-sowing-delay-astawan-farmers/"];
 
 const server = await startServer({ root: process.cwd() });
