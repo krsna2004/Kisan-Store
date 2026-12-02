@@ -13,8 +13,9 @@
 // - No file under assets/ was added, changed or deleted (except the generated
 //   smaller versions in assets/resized/).
 // - The UPVC article differs only by the owner-approved 4E table corrections
-//   (scripts/migrate/upvc-tables.mjs): C1 three empty cells removed, C2 the first
-//   Hindi HTML table turned into a Markdown table with the same cells.
+//   (scripts/migrate/upvc-tables.mjs): C1 three empty cells removed; C2/C2b the two
+//   Hindi HTML tables and C5 the English section-7 lines turned into Markdown
+//   tables with the same cells.
 //
 // Usage: node tests/content-integrity-check.mjs [--ref f8121f9]
 import fs from "node:fs";
@@ -76,6 +77,8 @@ for (const row of ["Full form", "Composition", "Structure"]) {
   expect(new RegExp(`^\\| ${row} \\| [^|\\s]`, "m").test(upvc.content), `C1: the '${row}' row still has an empty cell`);
 }
 expect(upvc.content_hi.includes("| तुलना का आधार | PVC पाइप | UPVC पाइप | CPVC पाइप |"), "C2: the Hindi comparison table is not a Markdown table");
+expect(upvc.content_hi.includes("| उपयोग | उपयुक्त विकल्प |") && !/```/.test(upvc.content_hi), "C2b: the Hindi section-7 table is not a Markdown table");
+expect(upvc.content.includes("| Requirement | Recommended option |") && !/^Requirement\| /m.test(upvc.content), "C5: the English section-7 lines are not a table");
 
 for (const p of problems) console.log("FAIL  " + p);
 console.log(`Content integrity (${REF} -> working tree): ${checks} checks, ${problems.length} problem(s).`);

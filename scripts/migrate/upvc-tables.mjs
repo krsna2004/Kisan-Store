@@ -1,93 +1,132 @@
-// Phase 4E (owner approved): the two table corrections in the guide
+// Phase 4E (owner approved): table corrections in the guide
 // "UPVC vs CPVC vs PVC Pipes" (content/blogs/upvc-vs-cpvc-vs-pvc-pipes-…json).
 //
-//   C1  English table: the rows "Full form", "Composition" and "Structure" had one
-//       extra empty cell after the row label, which pushed their values one
-//       column to the right. Only that empty cell is removed.
-//   C2  Hindi table: it was HTML inside a code block, so the page showed the HTML
-//       code instead of a table. It becomes a Markdown table with exactly the
-//       same cell text, in the same order.
+//   C1   English comparison table: the rows "Full form", "Composition" and
+//        "Structure" had one extra empty cell after the row label, which pushed
+//        their values one column to the right. Only that empty cell is removed.
+//   C2   Hindi comparison table (section 2) and
+//   C2b  Hindi "which pipe for which use" table (section 7): both were HTML
+//        inside a code block, so the page showed the HTML code. They become
+//        Markdown tables with exactly the same cell text, in the same order.
+//   C5   English "which pipe for which use" (section 7): the lines
+//        "Requirement| Recommended option", "Cold-water supply| UPVC", … were
+//        separate paragraphs. They become one Markdown table with the same text.
 //
-// No word is changed. Everything outside these two places stays byte-identical
-// (checked by --check and by tests/content-integrity-check.mjs).
+// No word is changed. Each fix is applied only where it is still needed, so the
+// script can be run again safely. Everything outside these places stays
+// byte-identical (checked here and by tests/content-integrity-check.mjs).
 //
-//   node scripts/migrate/upvc-tables.mjs --check     show what would change, verify cell by cell
+//   node scripts/migrate/upvc-tables.mjs --check     verify against the original (git), cell by cell
 //   node scripts/migrate/upvc-tables.mjs --apply     write the corrected article
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 
 export const FILE = "content/blogs/upvc-vs-cpvc-vs-pvc-pipes-differences-uses-and-which-is-best.json";
+export const ORIGINAL_REF = "f8121f9"; // the article before Phase 4
 const C1_ROWS = ["Full form", "Composition", "Structure"];
+const C5_HEADER = "Requirement| Recommended option";
 
 const decode = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const line = cells => `| ${cells.join(" | ")} |`;
+const markdownTable = (header, rows) => [line(header), line(header.map(() => "---")), ...rows.map(line)].join("\n");
+const HTML_FENCE = /```[^\n]*\n(<div class="table-responsive">[\s\S]*?<\/table>\s*<\/div>)\n```/g;
 
-/** C1: "| Full form |  | a | b | c |" -> "| Full form | a | b | c |". */
+/** C1: "| Full form |  | a | …" -> "| Full form | a | …" (only where the empty cell is still there). */
 export function fixC1(content) {
   let out = content;
-  for (const row of C1_ROWS) {
-    const re = new RegExp(`^(\\| ${row} \\|)  \\| `, "m");
-    if (!re.test(out)) throw new Error(`C1: row "${row}" does not have the extra empty cell (already fixed?).`);
-    out = out.replace(re, "$1 ");
-  }
+  for (const row of C1_ROWS) out = out.replace(new RegExp(`^(\\| ${row} \\|)  \\| `, "m"), "$1 ");
   return out;
 }
 
-/** Cells of the HTML table inside the ``` code block: { header: [...], rows: [[...]] }. */
+/** Cells of an HTML table: { header: [...], rows: [[...]] }. */
 export function htmlTableCells(block) {
-  const cells = tag => [...tag.matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2].trim()));
+  const cells = html => [...html.matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2].trim()));
   const header = cells((block.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || "");
   const rows = [...((block.match(/<tbody>([\s\S]*?)<\/tbody>/) || [])[1] || "").matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => cells(m[1]));
   return { header, rows };
 }
 
-/** C2: the code block holding the HTML table -> Markdown table (same cells). */
-export function fixC2(contentHi) {
-  const m = contentHi.match(/```[^\n]*\n(<div class="table-responsive">[\s\S]*?<\/table>\s*<\/div>)\n```/);
-  if (!m) throw new Error("C2: the Hindi HTML table in a code block was not found (already fixed?).");
-  const { header, rows } = htmlTableCells(m[1]);
-  if (header.length !== 4 || !rows.length || rows.some(r => r.length !== header.length)) throw new Error(`C2: unexpected table shape ${header.length} columns / ${rows.map(r => r.length)}`);
-  for (const c of [...header, ...rows.flat()]) if (/[|\n]/.test(c)) throw new Error(`C2: cell "${c}" contains "|" or a line break.`);
-  const line = cells => `| ${cells.join(" | ")} |`;
-  const table = [line(header), line(header.map(() => "---")), ...rows.map(line)].join("\n");
-  return { text: contentHi.replace(m[0], table), header, rows, table };
+/** C2 + C2b: every HTML table inside a code block -> Markdown table (same cells). */
+export function fixHindiTables(contentHi) {
+  return contentHi.replace(HTML_FENCE, (whole, block) => {
+    const { header, rows } = htmlTableCells(block);
+    if (!header.length || !rows.length || rows.some(r => r.length !== header.length)) throw new Error(`Hindi table has an unexpected shape: ${header.length} columns, rows ${rows.map(r => r.length)}`);
+    for (const c of [...header, ...rows.flat()]) if (/[|\n]/.test(c)) throw new Error(`Hindi table cell "${c}" contains "|" or a line break.`);
+    return markdownTable(header, rows);
+  });
 }
 
-/** Both corrections applied to an article object (a new object). */
+/** C5: the "Requirement| Recommended option" paragraphs -> one Markdown table. */
+export function fixC5(content) {
+  const start = content.indexOf(C5_HEADER);
+  if (start === -1) return content; // already a table
+  const lines = [];
+  let end = start;
+  for (const m of content.slice(start).matchAll(/([^\n|]+)\| ([^\n]+)\n*/gy)) {
+    lines.push([m[1].trim(), m[2].trim()]);
+    end += m[0].length;
+  }
+  // Keep the blank lines that followed the last row (before the next paragraph).
+  const trailing = content.slice(start, end).match(/\n*$/)[0];
+  const [header, ...rows] = lines;
+  if (header.join("|") !== "Requirement|Recommended option" || rows.length < 1) throw new Error("C5: unexpected lines " + JSON.stringify(lines));
+  return content.slice(0, start) + markdownTable(header, rows) + trailing + content.slice(end);
+}
+
+/** All 4E corrections applied to an article (a new object). Safe to run again. */
 export function applyFixes(article) {
-  return { ...article, content: fixC1(article.content), content_hi: fixC2(article.content_hi).text };
+  return { ...article, content: fixC5(fixC1(article.content)), content_hi: fixHindiTables(article.content_hi) };
 }
 
-/** Cells of a Markdown table as the site's renderer reads them (for the cell-by-cell check). */
-function markdownCells(table) {
-  return table.split("\n").filter((l, i) => i !== 1).map(l => l.replace(/^\|\s*|\s*\|$/g, "").split(/\s*\|\s*/));
+// ------------------------------------------------------------------ checks
+/** Cells of every Markdown table in a text, in order. */
+function markdownTables(text) {
+  const tables = [];
+  let cur = null;
+  for (const l of text.split("\n")) {
+    if (/^\|.*\|$/.test(l)) {
+      if (/^\|( ?-{3,} ?\|)+$/.test(l.replace(/\s+/g, " "))) continue;
+      (cur ||= []).push(l.replace(/^\|\s*|\s*\|$/g, "").split(/\s*\|\s*/));
+    } else if (cur) { tables.push(cur); cur = null; }
+  }
+  if (cur) tables.push(cur);
+  return tables;
 }
+const words = s => s.replace(/<[^>]+>/g, " ").replace(/```|-{3,}|\|/g, " ").replace(/\s+/g, " ").trim();
 
-export function check(article) {
+export function check(original, after) {
   const problems = [];
-  const after = applyFixes(article);
-  // C1: same words, three empty cells fewer.
-  const words = s => s.replace(/[|\s-]+/g, " ").trim();
-  if (words(after.content) !== words(article.content)) problems.push("C1 changed words");
-  if (article.content.length - after.content.length !== 3 * 3) problems.push(`C1 removed ${article.content.length - after.content.length} characters, expected 9`);
-  // C2: every cell, in order, identical to the HTML table.
-  const { header, rows, table } = fixC2(article.content_hi);
-  const back = markdownCells(table);
-  const want = [header, ...rows];
-  if (JSON.stringify(back) !== JSON.stringify(want)) problems.push("C2 cells differ from the HTML table");
-  // Outside the code block, the Hindi text is unchanged.
-  const fence = article.content_hi.match(/```[^\n]*\n<div class="table-responsive">[\s\S]*?<\/div>\n```/)[0];
-  const [pre, post] = article.content_hi.split(fence);
-  if (!after.content_hi.startsWith(pre) || !after.content_hi.endsWith(post)) problems.push("C2 changed text outside the table");
-  // No other field changes.
-  for (const k of Object.keys(article)) if (!["content", "content_hi"].includes(k) && JSON.stringify(after[k]) !== JSON.stringify(article[k])) problems.push(`field ${k} changed`);
-  return { problems, cells: want.flat().length, after };
+  // Words: identical (only table markup, empty cells and blank lines differ).
+  if (words(after.content) !== words(original.content)) problems.push("English text: words changed");
+  if (words(after.content_hi) !== words(original.content_hi)) problems.push("Hindi text: words changed");
+  // C2/C2b: each Markdown table equals the HTML table it replaced, cell by cell.
+  const html = [...original.content_hi.matchAll(HTML_FENCE)].map(m => { const t = htmlTableCells(m[1]); return [t.header, ...t.rows]; });
+  const md = markdownTables(after.content_hi);
+  if (JSON.stringify(md) !== JSON.stringify(html)) problems.push("Hindi tables differ from the original HTML tables");
+  // C1 and C5: the English tables.
+  const en = markdownTables(after.content);
+  const comparison = en.find(t => t[0][0] === "Comparison");
+  if (!comparison || comparison.some(r => r.length !== 4)) problems.push("C1: comparison table rows do not all have 4 cells");
+  const original5 = [...original.content.matchAll(/^([^\n|#]+)\| ([^\n]+)$/gm)].map(m => [m[1].trim(), m[2].trim()]);
+  const requirement = en.find(t => t[0][0] === "Requirement");
+  if (!requirement || JSON.stringify(requirement) !== JSON.stringify(original5)) problems.push("C5: table differs from the original lines");
+  const cells = html.flat(2).length + (requirement ? requirement.flat().length : 0) + (comparison ? comparison.flat().length : 0);
+  return { problems, cells, tables: { english: en.length, hindi: md.length } };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const mode = process.argv[2];
-  const article = JSON.parse(fs.readFileSync(FILE, "utf8"));
   try {
-    const { problems, cells, after } = check(article);
-    console.log(`C1: 3 rows fixed. C2: ${cells} cells compared one by one. Problems: ${problems.length ? problems.join("; ") : "none"}.`);
+    const original = JSON.parse(execFileSync("git", ["show", `${ORIGINAL_REF}:${FILE}`], { encoding: "utf8" }));
+    const current = JSON.parse(fs.readFileSync(FILE, "utf8"));
+    const after = applyFixes(current);
+    const fromOriginal = applyFixes(original);
+    const { problems, cells, tables } = check(original, after);
+    // The article text must be exactly the original with 4E applied (other fields
+    // changed only by the documented Phase 4A migration, checked elsewhere).
+    for (const k of ["content", "content_hi"]) if (after[k] !== fromOriginal[k]) problems.push(`${k} has other changes than 4E`);
+    for (const k of Object.keys(current)) if (!["content", "content_hi"].includes(k) && JSON.stringify(after[k]) !== JSON.stringify(current[k])) problems.push(`field ${k} would change`);
+    console.log(`4E: ${tables.english} English and ${tables.hindi} Hindi tables, ${cells} cells compared with the original. Problems: ${problems.length ? problems.join("; ") : "none"}.`);
     if (problems.length) process.exitCode = 1;
     else if (mode === "--apply") {
       fs.writeFileSync(FILE, JSON.stringify(after, null, 2) + "\n", "utf8");

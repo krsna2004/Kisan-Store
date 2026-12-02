@@ -211,8 +211,8 @@ The new guide pages were compared side by side with the old `?slug=` rendering, 
 
 Everything else in the article is byte-identical: `tests/content-integrity-check.mjs` compares it against the original with exactly these corrections applied.
 
-**Still open, reported only:**
-- **C5:** the English "Requirement | Recommended option" lines in section 7 are separate paragraphs, not a table.
-- **C2b:** the matching Hindi table in section 7 is also HTML inside a code block.
+**Follow-up (owner approved, same day):**
+- **C5:** the English section-7 lines ("Requirement | Recommended option", 8 rows) were separate paragraphs and are now a table.
+- **C2b:** the matching Hindi section-7 table (HTML inside a code block) is now a Markdown table.
 
-Both need the owner's approval.
+All 104 table cells were compared with the original article. The page now shows 4 real tables (2 English, 2 Hindi) and no code blocks.
