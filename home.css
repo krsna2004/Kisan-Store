@@ -140,3 +140,32 @@
 @media (prefers-reduced-motion:reduce) {
   .product-carousel, .blog-carousel { scroll-behavior:auto; }
 }
+
+/* Announcement banner (Pages CMS "Homepage" > Announcement Banner; built from a featured Store Update). */
+.home-announcement {
+  background: var(--red);
+  color: #fff;
+}
+
+.home-announcement-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  justify-content: center;
+  padding-block: 10px;
+  text-align: center;
+}
+
+.home-announcement p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.home-announcement .inline-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}

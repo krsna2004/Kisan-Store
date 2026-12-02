@@ -23,6 +23,7 @@ import {
 } from "./lib/content.mjs";
 import { SECTIONS, resolveArticles } from "./lib/articles.mjs";
 import { hindiStatus } from "./lib/article-page.mjs";
+import { loadHomepage, loadPageSeo, homepageProblems, announcementUpdate, HOMEPAGE_SCHEMA, GROUP_LABELS, PAGE_KEYS, PAGE_LABELS } from "./lib/homepage.mjs";
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
@@ -203,7 +204,8 @@ export function validate() {
     // Report any that no longer match, so they can be updated by hand.
     const national = settings.phone.e164.replace(/^\+91/, "");
     const waNational = settings.whatsapp.digits.replace(/^91/, "");
-    const sources = [...Object.keys(PAGES), ...SCRIPTS].filter(f => fs.existsSync(f));
+    // Homepage and page-title texts are edited in Pages CMS, so they are checked too.
+    const sources = [...Object.keys(PAGES), ...SCRIPTS, "content/settings/homepage.json", "content/settings/pages.json"].filter(f => fs.existsSync(f));
     for (const file of sources) {
       const text = fs.readFileSync(file, "utf8").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
       const seen = new Set();
@@ -211,7 +213,9 @@ export function validate() {
         const key = kind + value;
         if (seen.has(key)) return;
         seen.add(key);
-        add("WARNING", `${file} contains the ${kind} "${value}", which is not the ${kind} in Business Information (${expected}). Update the page text by hand.`);
+        const where = { "content/settings/homepage.json": "Homepage settings (Pages CMS)", "content/settings/pages.json": "Page Titles & Descriptions (Pages CMS)" }[file] || file;
+        const fix = file.startsWith("content/") ? "Update it in Pages CMS." : "Update the page text by hand.";
+        add("WARNING", `${where} contains the ${kind} "${value}", which is not the ${kind} in Business Information (${expected}). ${fix}`);
       };
       for (const m of text.matchAll(/(?:\+?91[\s-]?)?\b([6-9]\d{4})\s?(\d{5})\b/g)) {
         const number = m[1] + m[2];
@@ -228,11 +232,39 @@ export function validate() {
       }
       if (file.endsWith(".html")) {
         // Contact links in the page body should be marked so the build keeps them up to date.
-        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>/g, "");
+        // Header, footer and the homepage carousels are generated from Business Information.
+        const body = text.replace(/<header class="site-header">[\s\S]*?<\/header>|<footer class="site-footer">[\s\S]*?<\/footer>|<!-- kisan:(home-carousel-[12]) -->[\s\S]*?<!-- \/kisan:\1 -->/g, "");
         for (const tag of body.match(/<a\b[^>]*\shref="(?:tel:|https:\/\/wa\.me\/|mailto:|https:\/\/maps\.app\.goo\.gl\/)[^"]*"[^>]*>/g) || []) {
           if (!/data-kisan-href=/.test(tag)) add("WARNING", `${file} has a contact link that is not connected to Business Information, so it will not change when the settings change: ${tag.slice(0, 120)}`);
         }
       }
+    }
+  }
+
+  // ---------------------------------------------------------------- homepage and page titles
+  {
+    const home = loadHomepage(), pages = loadPageSeo();
+    for (const problem of homepageProblems(home, pages)) add("ERROR", `${problem} The build stops until it is fixed.`);
+    if (home) {
+      const noHindi = HOMEPAGE_SCHEMA.filter(([g, k]) => String(home[g]?.[k] || "").trim() && !String(home[g]?.[`${k}_hi`] || "").trim());
+      if (noHindi.length) add("WARNING", `Homepage: ${noHindi.length} text(s) have no Hindi version, so Hindi mode shows English: ${noHindi.map(([g, k, l]) => `${GROUP_LABELS[g]} › ${l}`).join("; ")}.`);
+      if (home.announcement?.show === true) {
+        let updates = [];
+        try { updates = readCollection("content/updates", { requirePublished: false }); } catch { /* reported above */ }
+        if (!announcementUpdate(updates)) add("WARNING", "Homepage › Announcement Banner is switched on, but no published Store Update has \"Feature This Update\" on and an expiry date still to come, so no banner is shown.");
+      }
+      const products = readCollection("content/products", { requirePublished: false });
+      for (const n of [1, 2]) for (const slug of home.products?.[`carousel_${n}_featured`] || []) {
+        const p = products.find(x => String(x.slug || "").trim() === slug);
+        if (p && !(p.available === true && isPublished(p))) add("WARNING", `Homepage › Products Section: the featured product "${p.name}" is not published or not available, so it is not shown in carousel ${n}.`);
+      }
+    }
+    const seoChecks = [["Homepage", home?.seo], ...Object.entries(PAGE_KEYS).map(([file, key]) => [`Page Titles & Descriptions › ${PAGE_LABELS[key]}`, pages?.[key]])];
+    for (const [label, v] of seoChecks) {
+      if (!v) continue;
+      const title = String(v.title || "").trim(), description = String(v.description || "").trim();
+      if (title.length > 65) add("SEO WARNING", `${label}: the page title is ${title.length} characters; Google usually shows about 60.`);
+      if (description.length > 160) add("SEO WARNING", `${label}: the meta description is ${description.length} characters; Google usually shows about 155.`);
     }
   }
 

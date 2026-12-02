@@ -11,10 +11,16 @@
 //   4. <!-- kisan:structured-data --> ... <!-- /kisan:structured-data -->
 //   5. og:site_name, and twitter:card on pages that have a sharing image
 //   6. Script lines marked "kisan:whatsapp-number" or "kisan:phone-display"
+//   7. Homepage texts (content/settings/homepage.json): elements marked
+//      data-kisan-home="group.key" get their text and data-en/data-hi;
+//      data-kisan-home-href / data-kisan-home-alt set a link or image description
+//   8. <title>, meta description and Open Graph/Twitter title, description (and
+//      on the homepage the share image) from homepage.json / pages.json
 //
 // Usage: node scripts/apply-settings.mjs [--check]   (--check: report, do not write)
 import fs from "node:fs";
-import { loadSettings, storeStructuredData } from "./lib/settings.mjs";
+import { loadSettings, storeStructuredData, absoluteUrl } from "./lib/settings.mjs";
+import { loadHomepage, loadPageSeo, homeText, homepageProblems, PAGE_KEYS } from "./lib/homepage.mjs";
 import { applyLayout } from "./site-layout.mjs";
 
 // page -> navigation key marked as current (same list as scripts/sync-layout.mjs)
@@ -122,6 +128,47 @@ export function applyHeadIdentity(html, s) {
   return html;
 }
 
+/** Homepage texts, button link and owner photo description (index.html only). */
+export function applyHomepage(html, home) {
+  html = html.replace(/<(\w+)(\s[^>]*?\bdata-kisan-home="(\w+)\.(\w+)"[^>]*)>([\s\S]*?)<\/\1>/g, (whole, name, attrs, group, key, inner) => {
+    if (/</.test(inner)) throw new Error(`index.html: data-kisan-home="${group}.${key}" must be on an element that contains only text`);
+    const { en, hi } = homeText(home, group, key);
+    if (!en) throw new Error(`index.html: data-kisan-home="${group}.${key}" has no text in the Homepage settings`);
+    let start = `<${name}${attrs}>`;
+    start = setAttr(start, "data-en", en);
+    start = setAttr(start, "data-hi", hi);
+    const lead = inner.match(/^\s*/)[0], trail = inner.slice(lead.length).match(/\s*$/)[0];
+    return `${start}${lead}${escapeHtml(en)}${trail}</${name}>`;
+  });
+  html = html.replace(/<a\b[^>]*\bdata-kisan-home-href="hero\.button_link"[^>]*>/, tag => setAttr(tag, "href", home.hero.button_link));
+  html = html.replace(/<img\b[^>]*\bdata-kisan-home-alt="hero\.photo_alt"[^>]*>/, tag => setAttr(tag, "alt", String(home.hero.photo_alt || "").trim()));
+  return html;
+}
+
+/** <title>, description and share tags. Only tags already on the page are changed. */
+export function applyPageHead(html, values, s) {
+  const head = html.indexOf("</head>");
+  let top = html.slice(0, head);
+  const rest = html.slice(head);
+  const v = k => String(values[k] || "").trim();
+  const title = v("title"), description = v("description");
+  const shareTitle = v("share_title") || title, shareDescription = v("share_description") || description;
+  const meta = (re, value) => { if (value) top = top.replace(re, (m, a, b) => a + escapeHtml(value) + b); };
+  if (title) top = top.replace(/(<title>)[^<]*(<\/title>)/, (m, a, b) => a + escapeHtml(title) + b);
+  meta(/(<meta name="description" content=")[^"]*(")/, description);
+  meta(/(<meta property="og:title" content=")[^"]*(")/, shareTitle);
+  meta(/(<meta property="og:description" content=")[^"]*(")/, shareDescription);
+  meta(/(<meta name="twitter:title" content=")[^"]*(")/, shareTitle);
+  meta(/(<meta name="twitter:description" content=")[^"]*(")/, shareDescription);
+  if (v("share_image")) {
+    const url = absoluteUrl(s, v("share_image"));
+    meta(/(<meta property="og:image" content=")[^"]*(")/, url);
+    meta(/(<meta name="twitter:image" content=")[^"]*(")/, url);
+  }
+  if ("share_image_alt" in values) meta(/(<meta property="og:image:alt" content=")[^"]*(")/, v("share_image_alt"));
+  return top + rest;
+}
+
 export function applyScriptSettings(js, s) {
   return js.split("\n").map(line => {
     if (line.includes("kisan:whatsapp-number")) line = line.replace(/\b91\d{10}\b/g, s.whatsapp.digits);
@@ -132,6 +179,9 @@ export function applyScriptSettings(js, s) {
 
 export function applySettings({ write = true } = {}) {
   const s = loadSettings();
+  const home = loadHomepage(), pages = loadPageSeo();
+  const problems = homepageProblems(home, pages);
+  if (problems.length) throw new Error("Homepage or page title settings must be fixed in Pages CMS:\n  " + problems.join("\n  "));
   const changed = [];
   for (const [file, active] of Object.entries(PAGES)) {
     const before = fs.readFileSync(file, "utf8");
@@ -139,6 +189,8 @@ export function applySettings({ write = true } = {}) {
     after = applyBindings(after, s, file);
     after = applyStructuredData(after, s);
     after = applyHeadIdentity(after, s);
+    if (file === "index.html" && home) after = applyPageHead(applyHomepage(after, home), home.seo || {}, s);
+    if (PAGE_KEYS[file] && pages?.[PAGE_KEYS[file]]) after = applyPageHead(after, pages[PAGE_KEYS[file]], s);
     if (after !== before) {
       changed.push(file);
       if (write) fs.writeFileSync(file, after, "utf8");

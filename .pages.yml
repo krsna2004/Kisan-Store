@@ -1090,6 +1090,933 @@ content:
         options:
           media: store_media
 
+  # Homepage texts, sharing and featured items (content/settings/homepage.json).
+  # Applied by scripts/apply-settings.mjs and scripts/build-homepage.mjs.
+  - name: homepage
+    label: Homepage
+    type: file
+    path: content/settings/homepage.json
+    format: json
+    operations: false
+    fields:
+      - name: seo
+        label: "Google & Sharing"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+            description: "Shown in Google results and the browser tab. About 50–60 characters."
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+            description: "One or two sentences, about 150 characters."
+          - name: share_title
+            label: "Share title (WhatsApp, Facebook, X)"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+          - name: share_image
+            label: "Share image"
+            type: image
+            options:
+              media: store_media
+          - name: share_image_alt
+            label: "Share image description"
+            type: string
+      - name: announcement
+        label: "Announcement Banner"
+        type: object
+        description: "Shows the newest featured Store Update (News & Updates, 'Feature This Update' on) above the homepage until its expiry date."
+        fields:
+          - name: show
+            label: "Show the banner"
+            type: boolean
+            default: false
+          - name: text
+            label: "Own banner text (optional)"
+            type: text
+            description: "Leave empty to show the update's title and message."
+          - name: text_hi
+            label: "Hindi · Own banner text (optional)"
+            type: text
+      - name: hero
+        label: "Top of the Page (Hero)"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Main heading (H1)"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Main heading (H1)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: intro
+            label: "Intro text"
+            type: text
+            required: true
+          - name: intro_hi
+            label: "Hindi · Intro text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button
+            label: "Main button label"
+            type: string
+            required: true
+          - name: button_hi
+            label: "Hindi · Main button label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button_link
+            label: "Main button goes to"
+            type: select
+            required: true
+            options:
+              values:
+                - products.html
+                - contact.html
+                - trade-partners.html
+                - blog.html
+                - astawan/
+                - media.html
+                - updates.html
+                - reviews.html
+          - name: whatsapp_button
+            label: "WhatsApp button label"
+            type: string
+            required: true
+          - name: whatsapp_button_hi
+            label: "Hindi · WhatsApp button label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: note
+            label: "Small note under the buttons"
+            type: text
+            required: true
+          - name: note_hi
+            label: "Hindi · Small note under the buttons"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: badge_top
+            label: "Photo badge (top)"
+            type: string
+            required: true
+          - name: badge_top_hi
+            label: "Hindi · Photo badge (top)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: name_kicker
+            label: "Photo card: small label"
+            type: string
+            required: true
+          - name: name_kicker_hi
+            label: "Hindi · Photo card: small label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: name_text
+            label: "Photo card: text"
+            type: string
+            required: true
+          - name: name_text_hi
+            label: "Hindi · Photo card: text"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: badge_bottom
+            label: "Photo badge (bottom)"
+            type: string
+            required: true
+          - name: badge_bottom_hi
+            label: "Hindi · Photo badge (bottom)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: photo_alt
+            label: "Owner photo: description (alt text)"
+            type: string
+            description: "Describe the photo for people who cannot see it. The photo itself is changed in a later update."
+      - name: trust
+        label: "Three Points Under the Hero"
+        type: object
+        fields:
+          - name: item_1_title
+            label: "Point 1: title"
+            type: string
+            required: true
+          - name: item_1_title_hi
+            label: "Hindi · Point 1: title"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: item_1_text
+            label: "Point 1: text"
+            type: string
+            required: true
+          - name: item_1_text_hi
+            label: "Hindi · Point 1: text"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: item_2_title
+            label: "Point 2: title (the address below comes from Business Information)"
+            type: string
+            required: true
+          - name: item_2_title_hi
+            label: "Hindi · Point 2: title (the address below comes from Business Information)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: item_3_title
+            label: "Point 3: title (the hours below come from Business Information)"
+            type: string
+            required: true
+          - name: item_3_title_hi
+            label: "Hindi · Point 3: title (the hours below come from Business Information)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: products
+        label: "Products Section"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: intro
+            label: "Intro text"
+            type: text
+            required: true
+          - name: intro_hi
+            label: "Hindi · Intro text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: carousel_1_heading
+            label: "First carousel: heading"
+            type: string
+            required: true
+          - name: carousel_1_heading_hi
+            label: "Hindi · First carousel: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: carousel_1_button
+            label: "First carousel: button label"
+            type: string
+            required: true
+          - name: carousel_1_button_hi
+            label: "Hindi · First carousel: button label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: carousel_1_categories
+            label: "First carousel: categories"
+            type: reference
+            required: true
+            description: "Available products in these categories are shown (up to 10)."
+            options:
+              collection: categories
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: name,name_hi
+          - name: carousel_1_featured
+            label: "First carousel: featured products (optional)"
+            type: reference
+            description: "Shown first, in this order, before the rest of the category."
+            options:
+              collection: products
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: name,name_hi
+          - name: carousel_2_heading
+            label: "Second carousel: heading"
+            type: string
+            required: true
+          - name: carousel_2_heading_hi
+            label: "Hindi · Second carousel: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: carousel_2_button
+            label: "Second carousel: button label"
+            type: string
+            required: true
+          - name: carousel_2_button_hi
+            label: "Hindi · Second carousel: button label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: carousel_2_categories
+            label: "Second carousel: categories"
+            type: reference
+            required: true
+            description: "Available products in these categories are shown (up to 10)."
+            options:
+              collection: categories
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: name,name_hi
+          - name: carousel_2_featured
+            label: "Second carousel: featured products (optional)"
+            type: reference
+            description: "Shown first, in this order, before the rest of the category."
+            options:
+              collection: products
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: name,name_hi
+      - name: brands
+        label: "Top Brands Section"
+        type: object
+        fields:
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: subtitle
+            label: "Text under the heading"
+            type: string
+            required: true
+          - name: subtitle_hi
+            label: "Hindi · Text under the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: reviews
+        label: "Customer Reviews Section"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: intro
+            label: "Intro text"
+            type: text
+            required: true
+          - name: intro_hi
+            label: "Hindi · Intro text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: write_prompt
+            label: "Text above \"Write a Review\""
+            type: string
+            required: true
+          - name: write_prompt_hi
+            label: "Hindi · Text above \"Write a Review\""
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: help
+        label: "\"A Real Local Store\" Panel"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: text
+            label: "Text"
+            type: text
+            required: true
+          - name: text_hi
+            label: "Hindi · Text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: point_1
+            label: "Checklist point 1"
+            type: string
+            required: true
+          - name: point_1_hi
+            label: "Hindi · Checklist point 1"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: point_2
+            label: "Checklist point 2"
+            type: string
+            required: true
+          - name: point_2_hi
+            label: "Hindi · Checklist point 2"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: point_3
+            label: "Checklist point 3"
+            type: string
+            required: true
+          - name: point_3_hi
+            label: "Hindi · Checklist point 3"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button_1
+            label: "Button 1 label (Contact page)"
+            type: string
+            required: true
+          - name: button_1_hi
+            label: "Hindi · Button 1 label (Contact page)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button_2
+            label: "Button 2 label (Trade Partners page)"
+            type: string
+            required: true
+          - name: button_2_hi
+            label: "Hindi · Button 2 label (Trade Partners page)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: trade
+        label: "Trade Partners Panel"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: text
+            label: "Text"
+            type: text
+            required: true
+          - name: text_hi
+            label: "Hindi · Text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: link
+            label: "Link label (Trade Partners page)"
+            type: string
+            required: true
+          - name: link_hi
+            label: "Hindi · Link label (Trade Partners page)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: more
+        label: "\"More from Kisan Store\" Cards"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: intro
+            label: "Intro text"
+            type: text
+            required: true
+          - name: intro_hi
+            label: "Hindi · Intro text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: guides_kicker
+            label: "Guides card: small label"
+            type: string
+            required: true
+          - name: guides_kicker_hi
+            label: "Hindi · Guides card: small label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: guides_heading
+            label: "Guides card: heading"
+            type: string
+            required: true
+          - name: guides_heading_hi
+            label: "Hindi · Guides card: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: guides_text
+            label: "Guides card: text"
+            type: text
+            required: true
+          - name: guides_text_hi
+            label: "Hindi · Guides card: text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: guides_link
+            label: "Guides card: link label"
+            type: string
+            required: true
+          - name: guides_link_hi
+            label: "Hindi · Guides card: link label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: gallery_kicker
+            label: "Gallery card: small label"
+            type: string
+            required: true
+          - name: gallery_kicker_hi
+            label: "Hindi · Gallery card: small label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: gallery_heading
+            label: "Gallery card: heading"
+            type: string
+            required: true
+          - name: gallery_heading_hi
+            label: "Hindi · Gallery card: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: gallery_text
+            label: "Gallery card: text"
+            type: text
+            required: true
+          - name: gallery_text_hi
+            label: "Hindi · Gallery card: text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: gallery_link
+            label: "Gallery card: link label"
+            type: string
+            required: true
+          - name: gallery_link_hi
+            label: "Hindi · Gallery card: link label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: updates_kicker
+            label: "Updates card: small label"
+            type: string
+            required: true
+          - name: updates_kicker_hi
+            label: "Hindi · Updates card: small label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: updates_heading
+            label: "Updates card: heading"
+            type: string
+            required: true
+          - name: updates_heading_hi
+            label: "Hindi · Updates card: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: updates_text
+            label: "Updates card: text"
+            type: text
+            required: true
+          - name: updates_text_hi
+            label: "Hindi · Updates card: text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: updates_link
+            label: "Updates card: link label"
+            type: string
+            required: true
+          - name: updates_link_hi
+            label: "Hindi · Updates card: link label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: guides
+        label: "Buying Guides Section"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: intro
+            label: "Intro text"
+            type: text
+            required: true
+          - name: intro_hi
+            label: "Hindi · Intro text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button
+            label: "Button label (all guides)"
+            type: string
+            required: true
+          - name: button_hi
+            label: "Hindi · Button label (all guides)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: featured
+            label: "Featured guides (optional)"
+            type: reference
+            description: "Shown first, in this order. The rest of the 8 places are the newest guides. Leave empty for the newest 8."
+            options:
+              collection: blogs
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.title}"
+              search: title,title_hi
+      - name: location
+        label: "Visit Our Shop Section"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: text
+            label: "Text"
+            type: text
+            required: true
+          - name: text_hi
+            label: "Hindi · Text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button_1
+            label: "Button 1 label (Contact page)"
+            type: string
+            required: true
+          - name: button_1_hi
+            label: "Hindi · Button 1 label (Contact page)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button_2
+            label: "Button 2 label (WhatsApp)"
+            type: string
+            required: true
+          - name: button_2_hi
+            label: "Hindi · Button 2 label (WhatsApp)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: map_heading
+            label: "Map card: heading"
+            type: string
+            required: true
+          - name: map_heading_hi
+            label: "Hindi · Map card: heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: map_text
+            label: "Map card: text"
+            type: text
+            required: true
+          - name: map_text_hi
+            label: "Hindi · Map card: text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: map_link
+            label: "Map card: link label"
+            type: string
+            required: true
+          - name: map_link_hi
+            label: "Hindi · Map card: link label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+      - name: cta
+        label: "Bottom Call to Action"
+        type: object
+        fields:
+          - name: eyebrow
+            label: "Small label above the heading"
+            type: string
+            required: true
+          - name: eyebrow_hi
+            label: "Hindi · Small label above the heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: heading
+            label: "Heading"
+            type: string
+            required: true
+          - name: heading_hi
+            label: "Hindi · Heading"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: text
+            label: "Text"
+            type: text
+            required: true
+          - name: text_hi
+            label: "Hindi · Text"
+            type: text
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: button
+            label: "Button label (Contact page)"
+            type: string
+            required: true
+          - name: button_hi
+            label: "Hindi · Button label (Contact page)"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+          - name: whatsapp_button
+            label: "WhatsApp button label"
+            type: string
+            required: true
+          - name: whatsapp_button_hi
+            label: "Hindi · WhatsApp button label"
+            type: string
+            description: "Leave empty to show the English text in Hindi mode."
+
+  # <title>, meta description and share text of the other pages (content/settings/pages.json).
+  - name: page_titles
+    label: Page Titles & Descriptions
+    type: file
+    path: content/settings/pages.json
+    format: json
+    operations: false
+    fields:
+      - name: products
+        label: "Products page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: trade_partners
+        label: "Trade Partners page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: blog
+        label: "Buying Guides list"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: astawan
+        label: "Astawan page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: gallery
+        label: "Gallery page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: updates
+        label: "Store Updates page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: contact
+        label: "Contact page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: reviews
+        label: "Reviews page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+      - name: privacy
+        label: "Privacy page"
+        type: object
+        fields:
+          - name: title
+            label: "Page title (Google)"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description (Google)"
+            type: text
+            required: true
+          - name: share_title
+            label: "Share title"
+            type: string
+            description: "Leave empty to use the page title."
+          - name: share_description
+            label: "Share text"
+            type: text
+            description: "Leave empty to use the meta description."
+
   - name: homepage_promotions
     label: Homepage Promotional Carousel
     type: file
