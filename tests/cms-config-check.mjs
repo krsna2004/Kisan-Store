@@ -116,6 +116,16 @@ problems.push(...referenceProblems);
   if (JSON.stringify(cms) !== JSON.stringify(build)) problems.push(`Astawan "Type of Article" choices ${JSON.stringify(cms)} differ from the build's list ${JSON.stringify(build)}`);
 }
 
+// The build's own detection of Pages CMS list files (validate-content.mjs, which
+// stops the build when such a file is empty) must find exactly the list files
+// in .pages.yml, wherever they sit in the sidebar groups.
+{
+  const { cmsListFiles } = await import("../scripts/validate-content.mjs");
+  const detected = cmsListFiles(fs.readFileSync(".pages.yml", "utf8")).map(x => x.path).sort();
+  const actual = entries(config.content || []).filter(e => e.type === "file" && e.list === true).map(e => e.path).sort();
+  if (JSON.stringify(detected) !== JSON.stringify(actual)) problems.push(`the content check detects list files ${JSON.stringify(detected)}, but .pages.yml has ${JSON.stringify(actual)}`);
+}
+
 // Phone-friendly setup (Phase 7): at most 5 sidebar groups, an "Add …" button and
 // a default sort on every collection, file types on every media library, and
 // every button's workflow exists and accepts the Pages CMS "payload" input.

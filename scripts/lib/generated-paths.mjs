@@ -13,6 +13,8 @@ export const GENERATED_PATHS = [
   "astawan/",
   "blog/",
   "sitemap.xml",
+  "robots.txt",
+  "llms.txt",
   "content/reports/",
   // Hand-written pages and scripts: the build only rewrites the parts that come
   // from content/settings/ (see scripts/apply-settings.mjs).
