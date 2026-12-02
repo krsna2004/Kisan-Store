@@ -25,6 +25,7 @@ and are not loaded by any page.
 | `content-integrity-check.mjs` | Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
 | `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
 | `seo-extras-test.mjs` | Phase 8: every kind of content error stops the build and changes nothing; large-image and missing-description warnings; sitemap photos, drafts and hidden pages; robots.txt and llms.txt follow the settings. | Node, Git |
+| `images-test.mjs` | Responsive images: every srcset file exists and is smaller than its original; a build without the image tool gives the same pages; a replaced photo falls back to the original; a new photo gets versions; unchanged photos are skipped. | Node, Git, sharp (npm ci) |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -41,6 +42,7 @@ node tests/catalogue-test.mjs
 node tests/articles-test.mjs
 node tests/homepage-test.mjs
 node tests/seo-extras-test.mjs
+node tests/images-test.mjs              # npm ci first for all scenarios
 node tests/markdown-test.mjs
 node tests/article-seo-check.mjs        # after node scripts/build.mjs
 node tests/content-integrity-check.mjs  # --ref <revision>

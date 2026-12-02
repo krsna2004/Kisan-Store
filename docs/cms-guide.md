@@ -46,7 +46,8 @@ The sidebar buttons **Rebuild website** and **Check the website** are explained 
 
 - Upload from the phone in the image field. File names are made web-safe automatically: spaces become hyphens, and special characters are removed.
 - Always fill in the **image description (alt text)**: say what the photo shows, e.g. "Blue 1000-litre water tank on a roof". It helps people who cannot see the image, and Google.
-- Prefer clear, well-lit photos. Very large photos (over about 2 MB) make pages slow on phones.
+- Prefer clear, well-lit photos. Photos over 1 MB get a warning in Website Health.
+- The website automatically makes smaller versions of every published photo for phones (in `assets/resized/`, not shown in the CMS). Your original stays unchanged and is still used on large screens. A replaced photo gets new versions on the next build.
 - Uploaded files stay in the repository even when you remove them from an entry. Deleting files is done separately.
 
 ## Hindi

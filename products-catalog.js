@@ -45,6 +45,12 @@
           .replace(/^-+|-+$/g, "");
   };
 
+  // Smaller photo versions for phones, written by the build (scripts/lib/images.mjs).
+  const srcset = (value, sizes) =>
+    typeof value === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(value)
+      ? ` srcset="${value}" sizes="${sizes}"`
+      : "";
+
   const isAvailable = product =>
     product.available === true ||
     product.available === "true";
@@ -74,7 +80,7 @@
     const image = safeImage
       ? `<img
           class="catalog-product-image"
-          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"
+          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"${srcset(product.image_srcset, "150px")}
           alt="${escapeHtml(
             isHindi()
               ? product.image_alt_hi || product.image_alt || name

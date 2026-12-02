@@ -17,6 +17,7 @@ import { loadSettings } from "./lib/settings.mjs";
 import { publishedArticles, withoutHelperFields } from "./lib/articles.mjs";
 import { readProducts, SLUG_PATTERN } from "./lib/content.mjs";
 import { escapeHtml } from "./lib/markdown.mjs";
+import { srcsetFor, srcsetAttributes, SIZES } from "./lib/images.mjs";
 import {
   bilingual, bilingualText, formatDate, readingMinutes, articleBody, sourcesBlock,
   headTags, articleStructuredData, breadcrumbStructuredData, fillRegion
@@ -46,7 +47,7 @@ function metaParagraph(post) {
 /** Same card markup as blog.js, so the page looks the same before and after JavaScript runs. */
 function card(post) {
   const image = post.image
-    ? `<img class="blog-card-image" src="${escapeHtml(asset(post.image))}" alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">`
+    ? `<img class="blog-card-image" src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.blogCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">`
     : "";
   return `
       <article class="article-card">
@@ -91,7 +92,7 @@ function buildArticlePage(post, { header, footer, posts, products }) {
   const title = String(post.seo_title || `${post.title}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`).trim();
   const description = String(post.meta_description || post.description || post.title).trim().slice(0, 300);
   const cover = post.image
-    ? `<img class="post-cover" src="${escapeHtml(asset(post.image))}" alt="${escapeHtml(post.image_alt || post.title)}" width="1200" height="630" fetchpriority="high">`
+    ? `<img class="post-cover" src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.cover)} alt="${escapeHtml(post.image_alt || post.title)}" width="1200" height="630" fetchpriority="high">`
     : "";
   const crumbs = [
     { name: "Home", url: `${SITE_URL}/` },
@@ -193,7 +194,9 @@ for (const post of posts) if (!SLUG_PATTERN.test(post.slug)) throw new Error(`Bl
 const { articles: allPublished } = publishedArticles("blog", { requirePage: false });
 const index = allPublished.map(p => {
   const { content, content_hi, ...rest } = withoutHelperFields(p);
-  return p.slug ? { ...rest, url: urlOf(p) } : rest;
+  const set = p.image ? srcsetFor(p.image) : "";
+  const entry = set ? { ...rest, image_srcset: set } : rest;
+  return p.slug ? { ...entry, url: urlOf(p) } : entry;
 });
 fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + "\n", "utf8");
 

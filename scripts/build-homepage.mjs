@@ -14,6 +14,7 @@ import { loadHomepage, carouselProducts, carouselGuides, announcementUpdate } fr
 import { loadSettings } from "./lib/settings.mjs";
 import { readJsonFile } from "./lib/content.mjs";
 import { fillRegion } from "./lib/article-page.mjs";
+import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 
 const PAGE = "index.html";
 const home = loadHomepage();
@@ -35,7 +36,7 @@ function productCard(product) {
   const rawImage = safeText(product.image, 300);
   const available = product.available === true || product.available === "true";
   const imageMarkup = safeImage(rawImage)
-    ? '<img src="' + escapeHtml(rawImage) + '" alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
+    ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttributes(rawImage, SIZES.card) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
     : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
   const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
   return '<article class="product-preview-card">' +
@@ -54,7 +55,7 @@ function productCard(product) {
 // ------------------------------------------------------------------ guides (same as home.js)
 function guideCard(post) {
   const image = safeImage(safeText(post.image, 300))
-    ? `<img src="${escapeHtml(safeText(post.image, 300))}" alt="${escapeHtml(safeText(post.image_alt || post.title || "Kisan Store buying guide", 180))}" loading="lazy">`
+    ? `<img src="${escapeHtml(safeText(post.image, 300))}"${srcsetAttributes(safeText(post.image, 300), SIZES.card)} alt="${escapeHtml(safeText(post.image_alt || post.title || "Kisan Store buying guide", 180))}" loading="lazy">`
     : "";
   const url = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url) ? post.url : "/blog/" + encodeURIComponent(safeText(post.slug, 180)) + "/";
   return `<article class="blog-preview-card">${image}<div class="blog-preview-copy">` +

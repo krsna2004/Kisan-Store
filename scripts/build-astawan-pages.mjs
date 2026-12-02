@@ -13,6 +13,7 @@ import { loadSettings } from "./lib/settings.mjs";
 import { publishedArticles, readCategories, withoutHelperFields, SECTIONS } from "./lib/articles.mjs";
 import { readProducts, SLUG_PATTERN } from "./lib/content.mjs";
 import { escapeHtml } from "./lib/markdown.mjs";
+import { srcsetFor, srcsetAttributes, SIZES } from "./lib/images.mjs";
 import {
   bilingualText, bilingual, formatDate, articleBody, metaLine, sourcesBlock, relatedBlock,
   headTags, articleStructuredData, breadcrumbStructuredData, astawanType, fillRegion
@@ -45,7 +46,7 @@ function buildArticlePage(post, { header, footer, articles, products }) {
   const description = String(post.meta_description || post.description || post.title).trim().slice(0, 300);
   const type = astawanType(post);
   const image = post.image
-    ? `<img class="astawan-post-cover" src="${escapeHtml(asset(post.image))}" alt="${escapeHtml(post.image_alt || post.title)}" loading="eager">`
+    ? `<img class="astawan-post-cover" src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.cover)} alt="${escapeHtml(post.image_alt || post.title)}" loading="eager">`
     : "";
   const crumbs = [
     { name: "Home", url: `${SITE_URL}/` },
@@ -86,7 +87,7 @@ function topicGrid(topics) {
 function listCards(articles) {
   if (!articles.length) return '<p class="astawan-empty">Astawan articles will appear here after you publish them in Pages CMS.</p>';
   return articles.map(post => {
-    const image = post.image ? `<img src="${escapeHtml(asset(post.image))}" alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
+    const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.card)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
     const meta = `<span>${escapeHtml(formatDate(post.date, "en"))}</span>${post.author ? `<span>${escapeHtml(post.author)}</span>` : ""}`;
     return `<article class="astawan-article-card">${image}<div class="astawan-article-copy">${bilingualText("p", post.category || "Astawan", post.category_hi, 'class="astawan-article-category"')}<h3><a href="/astawan/${encodeURIComponent(post.slug)}/">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<div class="astawan-article-meta">${meta}</div></div></article>`;
   }).join("");
@@ -98,7 +99,8 @@ fs.mkdirSync("content", { recursive: true });
 // Index for astawan.js and site search: no article text (no script reads it), plus the page URL.
 const index = articles.map(post => {
   const { content, content_hi, ...rest } = withoutHelperFields(post);
-  return { ...rest, url: `/astawan/${post.slug}/` };
+  const set = post.image ? srcsetFor(post.image) : "";
+  return { ...rest, ...(set ? { image_srcset: set } : {}), url: `/astawan/${post.slug}/` };
 });
 fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + "\n");
 

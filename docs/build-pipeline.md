@@ -10,10 +10,12 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    ├─ node scripts/build.mjs
                                                    │    ├─ content check: any ERROR stops the build before anything is written; warnings and stale pages are reported
                                                    │    ├─ apply-settings.mjs        → business details, homepage texts and page titles on hand-written pages and scripts
+                                                   │    ├─ build-images.mjs          → smaller WebP versions of published photos (assets/resized/; needs npm ci)
                                                    │    ├─ build-products-json.mjs   → content/products.json from content/products/, categories/, brands/
                                                    │    ├─ build-blog-index.mjs      → update and gallery indexes
                                                    │    ├─ build-blog-pages.mjs      → blog/<slug>/, blog/index.html, blog.html list, blog-post.html forwarder, blog-index.json
                                                    │    ├─ build-product-catalog.mjs → products-index.json, product-pages/
+                                                   │    ├─ build-catalogue-page.mjs  → first page of catalogue cards in products.html
                                                    │    ├─ build-product-pages.mjs   → products/<slug>/, products/index.html
                                                    │    ├─ build-astawan-pages.mjs   → astawan/<slug>/, astawan/index.html, astawan-index.json
                                                    │    ├─ build-brands-index.mjs    → brands.json (from the Brands list)

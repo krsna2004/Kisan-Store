@@ -20,6 +20,7 @@ import { coverageProblems } from "./check-cms-coverage.mjs";
 import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
 
 const STEPS = [
+  ["Responsive images", "scripts/build-images.mjs"],
   ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
   ["Update and gallery indexes", "scripts/build-blog-index.mjs"],
   ["Blog article pages and list", "scripts/build-blog-pages.mjs"],

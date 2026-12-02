@@ -1,5 +1,7 @@
 (() => {
   "use strict";
+  // Smaller photo versions for phones, written by the build (scripts/lib/images.mjs).
+  const srcsetAttr = (value, sizes) => typeof value === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(value) ? ' srcset="' + value + '" sizes="' + sizes + '"' : "";
 
   const INDEX_URL = "/content/astawan-index.json";
   const list = document.getElementById("astawanList");
@@ -37,7 +39,7 @@
   };
 
   function card(post) {
-    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '" alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
+    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '"' + srcsetAttr(post.image_srcset, "300px") + ' alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
     return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(pick(post, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(pick(post, "title")) + '</a></h3><p>' + escapeHTML(pick(post, "description")) + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
   }
 

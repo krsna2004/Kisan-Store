@@ -11,6 +11,7 @@ import fs from "node:fs";
 import { readJsonFile } from "./lib/content.mjs";
 import { loadSettings } from "./lib/settings.mjs";
 import { fillRegion } from "./lib/article-page.mjs";
+import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 
 const PAGE = "products.html";
 const PAGE_SIZE = 12; // products-catalog.js PAGE_SIZE
@@ -25,7 +26,7 @@ const getSlug = product => {
 };
 
 /** English card, same markup as makeCard() in products-catalog.js. */
-export function catalogueCard(product, imageAttributes = () => "") {
+export function catalogueCard(product, imageAttributes = src => srcsetAttributes(src, SIZES.catalogue)) {
   const name = String(product.name).trim();
   const category = String(product.category || "Hardware").trim();
   const slug = getSlug(product);
@@ -81,7 +82,7 @@ export function buildCataloguePage({ imageAttributes } = {}) {
   const first = products.slice(0, PAGE_SIZE);
   const pages = Math.ceil(products.length / PAGE_SIZE);
   let html = fs.readFileSync(PAGE, "utf8");
-  html = fillRegion(html, "catalogue-cards", first.map(p => catalogueCard(p, imageAttributes)).join(""));
+  html = fillRegion(html, "catalogue-cards", first.map(p => catalogueCard(p, imageAttributes || undefined)).join(""));
   html = fillRegion(html, "catalogue-status", products.length
     ? escapeHtml(`${products.length} product(s) found. Showing 1–${Math.min(PAGE_SIZE, products.length)}.`)
     : "No products match your search.");

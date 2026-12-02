@@ -1,0 +1,314 @@
+{
+  "assets/images/1000057271.jpg": {
+    "hash": "d5b8701814294c51",
+    "generator": 2,
+    "width": 333,
+    "height": 333,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000057271-d5b87018-320.webp"
+      },
+      {
+        "w": 333,
+        "file": "assets/resized/1000057271-d5b87018-333.webp"
+      }
+    ]
+  },
+  "assets/images/1000088145.webp": {
+    "hash": "1e195b0d2efc9f61",
+    "generator": 2,
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000088145-1e195b0d-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000088145-1e195b0d-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000088145-1e195b0d-960.webp"
+      },
+      {
+        "w": 1024,
+        "file": "assets/resized/1000088145-1e195b0d-1024.webp"
+      }
+    ]
+  },
+  "assets/images/1000088404.jpg": {
+    "hash": "81c54a909075241f",
+    "generator": 2,
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000088404-81c54a90-320.webp"
+      },
+      {
+        "w": 500,
+        "file": "assets/resized/1000088404-81c54a90-500.webp"
+      }
+    ]
+  },
+  "assets/images/1000088558.jpg": {
+    "hash": "8889932768a0ef89",
+    "generator": 2,
+    "width": 736,
+    "height": 735,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000088558-88899327-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000088558-88899327-640.webp"
+      },
+      {
+        "w": 736,
+        "file": "assets/resized/1000088558-88899327-736.webp"
+      }
+    ]
+  },
+  "assets/images/1000088830.webp": {
+    "hash": "36dc9f4b97009cbf",
+    "generator": 2,
+    "width": 1080,
+    "height": 607,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000088830-36dc9f4b-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000088830-36dc9f4b-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000088830-36dc9f4b-960.webp"
+      },
+      {
+        "w": 1080,
+        "file": "assets/resized/1000088830-36dc9f4b-1080.webp"
+      }
+    ]
+  },
+  "assets/images/1000089544.webp": {
+    "hash": "9e0e4d6c8564c454",
+    "generator": 2,
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000089544-9e0e4d6c-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000089544-9e0e4d6c-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000089544-9e0e4d6c-960.webp"
+      },
+      {
+        "w": 1280,
+        "file": "assets/resized/1000089544-9e0e4d6c-1280.webp"
+      }
+    ]
+  },
+  "assets/images/1000089662.webp": {
+    "hash": "22546ae9238cfd94",
+    "generator": 2,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000089662-22546ae9-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000089662-22546ae9-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000089662-22546ae9-960.webp"
+      },
+      {
+        "w": 1672,
+        "file": "assets/resized/1000089662-22546ae9-1672.webp"
+      }
+    ]
+  },
+  "assets/images/1000089802.jpg": {
+    "hash": "d2375e902868c41c",
+    "generator": 2,
+    "width": 1000,
+    "height": 1000,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000089802-d2375e90-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000089802-d2375e90-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000089802-d2375e90-960.webp"
+      },
+      {
+        "w": 1000,
+        "file": "assets/resized/1000089802-d2375e90-1000.webp"
+      }
+    ]
+  },
+  "assets/images/1000090065.jpg": {
+    "hash": "208768be6e78e0ee",
+    "generator": 2,
+    "width": 1000,
+    "height": 1000,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000090065-208768be-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000090065-208768be-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000090065-208768be-960.webp"
+      },
+      {
+        "w": 1000,
+        "file": "assets/resized/1000090065-208768be-1000.webp"
+      }
+    ]
+  },
+  "assets/images/1000090118.webp": {
+    "hash": "c72c37398cf0ed3e",
+    "generator": 2,
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000090118-c72c3739-320.webp"
+      },
+      {
+        "w": 500,
+        "file": "assets/resized/1000090118-c72c3739-500.webp"
+      }
+    ]
+  },
+  "assets/images/1000090191.jpg": {
+    "hash": "4f3f65b7eac2d80c",
+    "generator": 2,
+    "width": 1000,
+    "height": 1000,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000090191-4f3f65b7-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000090191-4f3f65b7-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000090191-4f3f65b7-960.webp"
+      },
+      {
+        "w": 1000,
+        "file": "assets/resized/1000090191-4f3f65b7-1000.webp"
+      }
+    ]
+  },
+  "assets/images/1000090399.webp": {
+    "hash": "33389b5bc72038fa",
+    "generator": 2,
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000090399-33389b5b-320.webp"
+      },
+      {
+        "w": 500,
+        "file": "assets/resized/1000090399-33389b5b-500.webp"
+      }
+    ]
+  },
+  "assets/images/1000090537.webp": {
+    "hash": "a848d261181e280e",
+    "generator": 2,
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/1000090537-a848d261-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/1000090537-a848d261-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/1000090537-a848d261-960.webp"
+      },
+      {
+        "w": 1280,
+        "file": "assets/resized/1000090537-a848d261-1280.webp"
+      }
+    ]
+  },
+  "assets/images/home-hardware-fasteners.jpg": {
+    "hash": "4edeb7df772ef779",
+    "generator": 2,
+    "width": 736,
+    "height": 736,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/home-hardware-fasteners-4edeb7df-320.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/home-hardware-fasteners-4edeb7df-640.webp"
+      },
+      {
+        "w": 736,
+        "file": "assets/resized/home-hardware-fasteners-4edeb7df-736.webp"
+      }
+    ]
+  },
+  "assets/images/home-water-tank.jpg": {
+    "hash": "4ae930dc295795d8",
+    "generator": 2,
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/home-water-tank-4ae930dc-320.webp"
+      },
+      {
+        "w": 500,
+        "file": "assets/resized/home-water-tank-4ae930dc-500.webp"
+      }
+    ]
+  }
+}

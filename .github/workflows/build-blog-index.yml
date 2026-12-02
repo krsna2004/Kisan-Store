@@ -67,6 +67,11 @@ jobs:
         with:
           node-version: 22
 
+      # Build-only tools (package.json: sharp for smaller photo versions).
+      # The website itself loads no npm packages.
+      - name: Install build tools
+        run: npm ci --no-audit --no-fund
+
       - name: Check workflow safety
         run: node scripts/ci/check-workflow.mjs .github/workflows/build-blog-index.yml
 

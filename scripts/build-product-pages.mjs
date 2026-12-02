@@ -3,6 +3,7 @@ import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { readProducts } from "./lib/content.mjs";
 import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
+import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 
 // Store name, website address and WhatsApp number come from the business settings.
 const SETTINGS = loadSettings();
@@ -58,6 +59,10 @@ function markdownInline(value = "") {
 
 function markdownToHtml(markdown = "") {
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+  // The highest heading level used in the description becomes <h2>, so headings
+  // follow the page's <h1> without skipping a level (Lighthouse "heading-order").
+  const levels = lines.map(l => (l.trim().match(/^(#{1,6})\s+/) || [])[1]).filter(Boolean).map(h => h.length);
+  const top = levels.length ? Math.min(...levels) : 1;
   const output = [];
   let paragraph = [];
   let listType = "";
@@ -92,11 +97,14 @@ function markdownToHtml(markdown = "") {
       closeList();
 
       // The product name is already the page's H1, so description
-      // headings begin at H2 to preserve a sensible document outline.
-      const level = Math.min(6, heading[1].length + 1);
+      // headings begin at H2. data-look keeps the size they had before
+      // (one level below the Markdown level), so nothing changes visually.
+      const level = Math.min(6, 2 + heading[1].length - top);
+      const look = Math.min(6, heading[1].length + 1);
+      const lookAttr = look !== level ? ` data-look="${look}"` : "";
 
       output.push(
-        `<h${level}>${markdownInline(heading[2])}</h${level}>`
+        `<h${level}${lookAttr}>${markdownInline(heading[2])}</h${level}>`
       );
 
       continue;
@@ -309,7 +317,7 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 
   const imageMarkup = image
     ? `<img class="product-image"
-        src="${escapeHtml(image)}"
+        src="${escapeHtml(image)}"${srcsetAttributes(image, SIZES.productPage)}
         alt="${escapeHtml(imageAlt)}"
         width="600"
         height="600"
@@ -551,6 +559,10 @@ ${keywordsMarkup}
 .product-description h4,
 .product-description h5,
 .product-description h6 { font-size: 1.05rem; }
+.product-description [data-look="3"] { font-size: 1.15rem; }
+.product-description [data-look="4"],
+.product-description [data-look="5"],
+.product-description [data-look="6"] { font-size: 1.05rem; }
 
 .product-description p {
   margin: 0 0 1em;
