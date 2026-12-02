@@ -1,7 +1,8 @@
 // Single entry point for the website build. Used by the GitHub workflow and
 // for local builds:   node scripts/build.mjs
 //
-// 1. Content check (warn-only: reports problems and stale pages, deletes nothing)
+// 1. Content check: any ERROR stops the build before anything is written;
+//    warnings and stale pages are reported only (nothing is deleted)
 // 2. Business settings applied to the hand-written pages and scripts
 //    (header, footer, contact details, structured data) - apply-settings.mjs
 // 3. Generators, in the same order the workflow has always used
@@ -12,7 +13,8 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { validate, summaryMarkdown } from "./validate-content.mjs";
-import { writeSitemap } from "./build-sitemap.mjs";
+import { writeSitemap, writeRobots } from "./build-sitemap.mjs";
+import { writeLlms } from "./build-llms.mjs";
 import { applySettings } from "./apply-settings.mjs";
 import { coverageProblems } from "./check-cms-coverage.mjs";
 import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
@@ -40,6 +42,11 @@ for (const i of check.issues.filter(i => ["ERROR", "STALE PAGE"].includes(i.leve
 console.log(`Content check: ${count("ERROR")} error(s), ${check.stale.length} stale page(s), ` +
   `${count("WARNING") + count("SEO WARNING")} warning(s). Full list: node scripts/validate-content.mjs`);
 summary(summaryMarkdown(check));
+if (count("ERROR")) {
+  console.error(`\nBUILD FAILED: the content check found ${count("ERROR")} error(s), listed above. Fix them in Pages CMS; nothing will be published until then.`);
+  summary(`## Build failed\n\nThe content check found **${count("ERROR")} error(s)** (listed above). Fix them in Pages CMS; nothing was published.\n`);
+  process.exit(1);
+}
 
 // 2. Business settings -> hand-written pages and scripts. Must run before the
 //    generators, which copy products.html and astawan.html.
@@ -74,8 +81,10 @@ for (const [label, script] of STEPS) {
   }
 }
 
-// 4. Sitemap
+// 4. Sitemap, robots.txt and llms.txt
 const urls = writeSitemap();
+writeRobots();
+writeLlms();
 
 // 5. Pages CMS coverage (every CMS entry is used; everything in content/ is
 //    edited in the CMS or generated) and the Website Health report for the CMS.

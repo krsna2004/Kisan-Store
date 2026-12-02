@@ -83,10 +83,19 @@ It never shows drafts, file paths or settings.
 
 Only the Pages CMS owner (manager role) can press them.
 
+## Search engines and AI tools
+
+These files are written automatically on every build; there is nothing to edit:
+- `sitemap.xml`: every published page, with its photo.
+- `robots.txt`: all crawlers allowed.
+- `llms.txt`: a short factual overview of the store, built from Business Information and published content.
+  - It is an optional, proposed convention: some AI tools read it, many do not.
+  - It does not affect Google ranking.
+
 ## When something goes wrong
 
 | What you see | What to do |
 |---|---|
-| The change is not on the website after 5 minutes | Press **Check the website**, or look at GitHub → Actions. Fix the item it names and save again. |
+| The change is not on the website after 5 minutes | Something is wrong in the content: a photo file that is missing, the same web address twice, a deleted category still in use. The build stops so nothing broken is published. Press **Check the website**, or look at GitHub → Actions. Fix the item it names and save again. |
 | "Something went wrong" when opening an entry | Send a screenshot to the developer. Nothing on the website is affected. |
 | A page you unpublished is still reachable | Expected: it is listed under **Old pages** and removed after your approval. It is not in Google's sitemap. |

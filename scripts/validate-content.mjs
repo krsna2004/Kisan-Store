@@ -11,8 +11,9 @@
 //                 Reported only; this script never deletes anything.
 //   NOTE        - information, no action needed
 //
-// Phase 1 runs in warn-only mode: the build continues whatever is found.
-// `--strict` makes ERRORs fail the run (planned for a later phase).
+// In the build (scripts/build.mjs) every ERROR stops the build before anything
+// is written, so nothing broken is published. Warnings never stop it.
+// Run on its own, this script only reports; `--strict` makes ERRORs fail the run.
 //
 // Usage: node scripts/validate-content.mjs [--strict] [--json report.json]
 import fs from "node:fs";
@@ -31,6 +32,13 @@ import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
 const hasExtraSpaces = value => typeof value === "string" && value !== value.trim();
+// Images over this size load slowly on phones (mobile data).
+export const LARGE_IMAGE_BYTES = 1024 * 1024;
+const largeImage = value => {
+  if (!isLocalAsset(value) || !assetExists(value)) return false;
+  return fs.statSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, "")).size > LARGE_IMAGE_BYTES;
+};
+const sizeText = value => `${(fs.statSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, "")).size / 1048576).toFixed(1)} MB`;
 
 export function validate() {
   const issues = [];
@@ -106,6 +114,8 @@ export function validate() {
     if (!product.image) add("WARNING", `${label} has no image.`);
     else if (isLocalAsset(product.image) && !assetExists(product.image)) add("ERROR", `${label} uses an image that does not exist: ${product.image}`);
     if (product.image && !String(product.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
+    if (product.image && largeImage(product.image)) add("WARNING", `${label} uses a large image (${sizeText(product.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
+    if (!String(product.description || "").trim()) add("WARNING", `${label} has no description, so its page and catalogue card show only the name.`);
     if (!String(product.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
     if (!String(product.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
     if (!String(product.category || "").trim()) add("WARNING", `${label} has no category, so it only appears under "All" in the catalogue.`);
@@ -146,6 +156,7 @@ export function validate() {
       if (title && title === title.toLowerCase() && /[a-z]/.test(title)) add("WARNING", `${label} has a title in all lowercase letters. Titles normally start with a capital letter.`);
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses a cover image that does not exist: ${item.image}`);
       if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its cover image description (alt text).`);
+      if (item.image && largeImage(item.image)) add("WARNING", `${label} uses a large cover image (${sizeText(item.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
       if (!String(item.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
       if (!String(item.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
       const hindi = hindiStatus(item);
@@ -169,6 +180,7 @@ export function validate() {
       const label = `Gallery item "${String(item.title || item.sourceFile).trim()}"`;
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses an image that does not exist: ${item.image}`);
       if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
+      if (item.image && largeImage(item.image)) add("WARNING", `${label} uses a large image (${sizeText(item.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
     }
   } catch (error) {
     add("ERROR", error.message);
@@ -314,15 +326,33 @@ export function validate() {
 }
 
 /** Pages CMS entries that are a single file holding a list (type: file, list: true). */
+/**
+ * Pages CMS entries that are a single file holding a list (type: file, list: true).
+ * Works at any indentation, so entries inside sidebar groups are found too.
+ * An entry's own keys are the lines two spaces deeper than its "- name:" line;
+ * fields (which have no "path" at that level) are not matched.
+ */
 export function cmsListFiles(yml) {
-  const blocks = yml.split(/\n(?=  - name: )/).filter(b => /^  - name: /.test(b));
-  return blocks
-    .filter(b => /^    type: file\s*$/m.test(b) && /^    list: true\s*$/m.test(b))
-    .map(b => ({
-      label: ((b.match(/^    label: (.+)$/m) || [])[1] || (b.match(/^  - name: (.+)$/m) || [])[1] || "").trim(),
-      path: ((b.match(/^    path: ["']?([^"'\s#]+)/m) || [])[1] || "").trim()
-    }))
-    .filter(x => x.path);
+  const lines = yml.split("\n");
+  const found = [];
+  lines.forEach((line, i) => {
+    const m = line.match(/^(\s*)- name: (\S+)/);
+    if (!m) return;
+    const keyIndent = m[1].length + 2;
+    const own = {};
+    for (let k = i + 1; k < lines.length; k++) {
+      const l = lines[k];
+      if (!l.trim() || /^\s*#/.test(l)) continue;
+      const indent = l.match(/^\s*/)[0].length;
+      if (indent < keyIndent) break;
+      if (indent === keyIndent) {
+        const kv = l.trim().match(/^(\w+):\s*(.*)$/);
+        if (kv) own[kv[1]] = kv[2].replace(/^["']|["']$/g, "").replace(/\s+#.*$/, "").trim();
+      }
+    }
+    if (own.type === "file" && own.list === "true" && own.path) found.push({ label: own.label || m[2], path: own.path });
+  });
+  return found;
 }
 
 const ORDER = ["ERROR", "STALE PAGE", "WARNING", "SEO WARNING", "NOTE"];
@@ -357,7 +387,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const errors = result.issues.filter(i => i.level === "ERROR").length;
   console.log(`\nContent check: ${errors} error(s), ${result.stale.length} stale page(s), ` +
     `${result.issues.filter(i => i.level.endsWith("WARNING")).length} warning(s).` +
-    (args.includes("--strict") ? "" : " (warn-only mode: the build continues)"));
+    (errors ? " The website build stops until the errors are fixed." : ""));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown(result) + "\n");
   if (args.includes("--json")) fs.writeFileSync(args[args.indexOf("--json") + 1], JSON.stringify(result, null, 2) + "\n");
   if (args.includes("--strict") && errors) process.exitCode = 1;

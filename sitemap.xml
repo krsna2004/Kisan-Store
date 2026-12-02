@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://thekisanstore.in/</loc></url>
   <url><loc>https://thekisanstore.in/products.html</loc></url>
   <url><loc>https://thekisanstore.in/trade-partners.html</loc></url>
@@ -9,18 +9,18 @@
   <url><loc>https://thekisanstore.in/updates.html</loc></url>
   <url><loc>https://thekisanstore.in/contact.html</loc></url>
   <url><loc>https://thekisanstore.in/reviews.html</loc></url>
-  <url><loc>https://thekisanstore.in/blog/happy-diwali-wishes-the-kisan-store/</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://thekisanstore.in/blog/upvc-vs-cpvc-vs-pvc-pipes/</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://thekisanstore.in/blog/how-to-choose-the-right-pipes/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://thekisanstore.in/blog/choose-right-plumbing-path/</loc><lastmod>2026-10-27</lastmod></url>
-  <url><loc>https://thekisanstore.in/astawan/mustard-sowing-delay-astawan-farmers/</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://thekisanstore.in/products/valve/</loc></url>
-  <url><loc>https://thekisanstore.in/products/high-pressure-shower/</loc></url>
-  <url><loc>https://thekisanstore.in/products/water-tank/</loc></url>
-  <url><loc>https://thekisanstore.in/products/fasteners/</loc></url>
-  <url><loc>https://thekisanstore.in/products/boring-pipes/</loc></url>
-  <url><loc>https://thekisanstore.in/products/water-hose-pipes/</loc></url>
-  <url><loc>https://thekisanstore.in/products/astral-vega-quick-instant-adhesive/</loc></url>
-  <url><loc>https://thekisanstore.in/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/</loc></url>
-  <url><loc>https://thekisanstore.in/products/apollo-biroja-rosin/</loc></url>
+  <url><loc>https://thekisanstore.in/blog/happy-diwali-wishes-the-kisan-store/</loc><lastmod>2026-11-07</lastmod><image:image><image:loc>https://thekisanstore.in/assets/images/1000089544.webp</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/blog/upvc-vs-cpvc-vs-pvc-pipes/</loc><lastmod>2026-11-05</lastmod><image:image><image:loc>https://thekisanstore.in/assets/images/1000089662.webp</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/blog/how-to-choose-the-right-pipes/</loc><lastmod>2026-10-29</lastmod><image:image><image:loc>https://thekisanstore.in/assets/images/1000088830.webp</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/blog/choose-right-plumbing-path/</loc><lastmod>2026-10-27</lastmod><image:image><image:loc>https://thekisanstore.in/assets/images/1000057271.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/astawan/mustard-sowing-delay-astawan-farmers/</loc><lastmod>2026-11-12</lastmod><image:image><image:loc>https://thekisanstore.in/assets/images/1000090537.webp</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/valve/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000088404.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/high-pressure-shower/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000088558.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/water-tank/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/home-water-tank.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/fasteners/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/home-hardware-fasteners.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/boring-pipes/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000089802.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/water-hose-pipes/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000090065.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/astral-vega-quick-instant-adhesive/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000090118.webp</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000090191.jpg</image:loc></image:image></url>
+  <url><loc>https://thekisanstore.in/products/apollo-biroja-rosin/</loc><image:image><image:loc>https://thekisanstore.in/assets/images/1000090399.webp</image:loc></image:image></url>
 </urlset>

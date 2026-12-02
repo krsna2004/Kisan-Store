@@ -16,6 +16,7 @@
 //
 // Usage: node tests/article-seo-check.mjs
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { publishedArticles, contentType } from "../scripts/lib/articles.mjs";
 import { markdownToPlainText, wordCount } from "../scripts/lib/markdown.mjs";
@@ -185,7 +186,8 @@ for (const [section, file] of [["blog", "content/blog-index.json"], ["astawan", 
 
 // ------------------------------------------------------------------ sitemap
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => ({ loc: decode(m[1]), lastmod: m[2] }));
+const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?(?:<image:image><image:loc>[^<]+<\/image:loc><\/image:image>)?<\/url>/g)].map(m => ({ loc: decode(m[1]), lastmod: m[2] }));
+expect(entries.length === (sitemap.match(/<url>/g) || []).length, "sitemap has <url> entries in an unexpected format");
 expect(!entries.some(e => e.loc.includes("?")), "sitemap contains ?slug= or other query URLs");
 for (const e of entries) expect(fileFor(e.loc), `sitemap: ${e.loc} does not resolve`);
 const sitemapArticles = entries.filter(e => /\/(blog|astawan)\/[^/]+\/$/.test(e.loc));
@@ -196,6 +198,44 @@ for (const w of wantArticles) {
   const got = entries.find(e => e.loc === w.loc);
   expect(got && got.lastmod === w.lastmod, `sitemap: ${w.loc} lastmod ${got?.lastmod} expected ${w.lastmod}`);
 }
+
+// ------------------------------------------------------------------ sitemap rules (Phase 8)
+// Every sitemap page is indexable and names itself as the main address; hidden
+// pages are absent; listed images exist; the file is valid XML.
+for (const e of entries) {
+  const f = fileFor(e.loc);
+  if (!f) continue;
+  const html = fs.readFileSync(f, "utf8");
+  const head = html.slice(0, html.indexOf("</head>")).replace(/<script[\s\S]*?<\/script>/g, "");
+  expect(!/<meta name="robots" content="[^"]*noindex/i.test(head), `sitemap: ${e.loc} is marked noindex`);
+  expect(canonicalOf(html) === e.loc, `sitemap: ${e.loc} names ${canonicalOf(html)} as its main address`);
+}
+for (const hidden of ["/admin-reviews.html", "/blog-post.html", "/blog/", "/products/", "/privacy.html"]) {
+  expect(!entries.some(e => e.loc === SITE + hidden), `sitemap lists ${hidden}`);
+}
+const images = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => decode(m[1]));
+for (const img of images) expect(fileFor(img), `sitemap image ${img} does not exist`);
+expect(images.length > 0, "sitemap lists no images");
+try {
+  execFileSync("python3", ["-c", "import sys,xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])", "sitemap.xml"], { stdio: ["ignore", "ignore", "pipe"] });
+  checks++;
+} catch (error) {
+  problems.push("sitemap.xml is not valid XML: " + String(error.stderr || error.message).trim().split("\n").pop());
+}
+
+// robots.txt: every crawler allowed, sitemap at the site address.
+const robots = fs.readFileSync("robots.txt", "utf8");
+expect(/^User-agent: \*\nAllow: \/$/m.test(robots) && !/Disallow:\s*\/\s*$/m.test(robots), "robots.txt does not allow all crawlers");
+expect(robots.includes(`Sitemap: ${SITE}/sitemap.xml`), "robots.txt does not name the sitemap at the site address");
+
+// llms.txt: built from settings and published content only; every link resolves.
+if (fs.existsSync("llms.txt")) {
+  const llms = fs.readFileSync("llms.txt", "utf8");
+  for (const m of llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)) if (m[1].startsWith(SITE)) expect(fileFor(m[1]), `llms.txt links to ${m[1]}, which does not exist`);
+  for (const a of published.blog) expect(llms.includes(`${SITE}/blog/${a.slug}/`), `llms.txt misses the guide ${a.slug}`);
+  expect(llms.includes(SETTINGS.phone.display) && llms.includes(SETTINGS.address.full.en), "llms.txt store details differ from Business Information");
+  expect(!/#{2,}\s|\*\*/.test(llms.split("\n").filter(l => l.startsWith("- ")).join("\n")), "llms.txt list items contain Markdown formatting");
+} else expect(false, "llms.txt missing");
 
 // ------------------------------------------------------------------ result
 for (const p of problems) console.log("FAIL  " + p);

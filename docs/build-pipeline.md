@@ -8,7 +8,7 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                               2. scripts/ci/commit-generated.sh
                                                    ├─ start from the newest commit on the branch
                                                    ├─ node scripts/build.mjs
-                                                   │    ├─ content check (warn-only, reports stale pages; invalid settings are errors)
+                                                   │    ├─ content check: any ERROR stops the build before anything is written; warnings and stale pages are reported
                                                    │    ├─ apply-settings.mjs        → business details, homepage texts and page titles on hand-written pages and scripts
                                                    │    ├─ build-products-json.mjs   → content/products.json from content/products/, categories/, brands/
                                                    │    ├─ build-blog-index.mjs      → update and gallery indexes
@@ -18,7 +18,8 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    │    ├─ build-astawan-pages.mjs   → astawan/<slug>/, astawan/index.html, astawan-index.json
                                                    │    ├─ build-brands-index.mjs    → brands.json (from the Brands list)
                                                    │    ├─ build-homepage.mjs        → homepage carousels and announcement banner (docs/homepage.md)
-                                                   │    ├─ build-sitemap.mjs         → sitemap.xml (the only sitemap writer)
+                                                   │    ├─ build-sitemap.mjs         → sitemap.xml (the only sitemap writer; with page photos) and robots.txt
+                                                   │    ├─ build-llms.mjs            → llms.txt (store overview for AI tools, from settings and content)
                                                    │    ├─ check-cms-coverage.mjs    → stops the build if a CMS entry is unused or content/ has unmanaged files
                                                    │    └─ build-health-report.mjs   → content/reports/health.json (Pages CMS "Website Health")
                                                    ├─ stage only the generated paths (fails if anything else changed)
@@ -34,7 +35,7 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
 | A CMS save during a build is lost or left un-built | Every attempt resets to the newest branch commit and rebuilds; the push only succeeds on top of the newest commit | `tests/ci-concurrency-test.mjs` scenarios 3 and 4 |
 | The bot's own commit starts the workflow again (loop) | The push uses the built-in `GITHUB_TOKEN`; GitHub does not start workflows for pushes made with it | `scripts/ci/check-workflow.mjs` fails on any other token, secret or deploy key |
 | A generator bug commits changes to content or code | `scripts/ci/stage-generated.mjs` stages only `scripts/lib/generated-paths.mjs` and fails if anything else changed | scenario 8 |
-| Broken content publishes a broken site | A failing build step stops the run; nothing is committed | scenario 5 |
+| Broken content publishes a broken site (missing image, duplicate address, missing reference, invalid file) | A failing build step stops the run; nothing is committed | scenario 5 |
 | Pages CMS saves an empty list file | Empty `products.json` means "no products"; the build continues | scenario 7 |
 | Deleted products/articles stay in the sitemap | The sitemap is rebuilt from current content on every build | scenario 6 |
 | An article is published with a missing category/author, a duplicate web address, or (Astawan) an official notice without a source link | The page builders stop with a plain message; nothing is committed (see `docs/articles.md`) | `tests/articles-test.mjs` |
