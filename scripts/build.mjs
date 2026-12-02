@@ -24,6 +24,7 @@ const STEPS = [
   ["Update and gallery indexes", "scripts/build-blog-index.mjs"],
   ["Blog article pages and list", "scripts/build-blog-pages.mjs"],
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
+  ["Catalogue page cards", "scripts/build-catalogue-page.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],
   ["Brand index", "scripts/build-brands-index.mjs"],
