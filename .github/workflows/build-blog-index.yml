@@ -21,8 +21,15 @@ on:
       - "package-lock.json"
       - ".github/workflows/**"
 
-  # Manual run (Actions tab, and later a "Rebuild website" button in Pages CMS).
+  # Manual run: the Actions tab, or the "Rebuild website" button in Pages CMS.
+  # Pages CMS sends its context as "payload" (required by Pages CMS actions);
+  # the build does not read it.
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON (not used by the build)
+        required: false
+        type: string
 
   # Daily rebuild so expired store updates disappear even when nothing is edited.
   # Scheduled runs only happen on the default branch (main). 00:41 UTC = 06:11 IST.

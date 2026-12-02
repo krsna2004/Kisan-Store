@@ -1,0 +1,59 @@
+name: Check the website
+
+# Read-only check, started by the "Check the website" button in Pages CMS or
+# from the Actions tab. It changes nothing and commits nothing; the results are
+# in this run's summary (and in Website Health in Pages CMS after the next build).
+#
+# Pages CMS sends its context as "payload"; it is not read here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON (not used by the check)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+# "shell: bash" makes GitHub use pipefail, so a failing check is not hidden by "| tee".
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Workflow safety
+        run: node scripts/ci/check-workflow.mjs .github/workflows/site-check.yml --read-only
+
+      - name: Content check
+        run: node scripts/validate-content.mjs
+
+      - name: Article pages, sitemap and search data
+        run: node tests/article-seo-check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pages CMS configuration
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          node tests/cms-config-check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pages CMS coverage
+        run: node scripts/check-cms-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"

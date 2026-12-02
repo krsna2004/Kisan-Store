@@ -116,6 +116,25 @@ problems.push(...referenceProblems);
   if (JSON.stringify(cms) !== JSON.stringify(build)) problems.push(`Astawan "Type of Article" choices ${JSON.stringify(cms)} differ from the build's list ${JSON.stringify(build)}`);
 }
 
+// Phone-friendly setup (Phase 7): at most 5 sidebar groups, an "Add …" button and
+// a default sort on every collection, file types on every media library, and
+// every button's workflow exists and accepts the Pages CMS "payload" input.
+{
+  const groups = (config.content || []).filter(e => e.type === "group");
+  if (groups.length > 5) problems.push(`${groups.length} sidebar groups; keep at most 5 for phones`);
+  for (const e of entries(config.content || [])) {
+    if (e.type !== "collection") continue;
+    if (!e.create?.label) problems.push(`${e.label || e.name}: no create.label ("Add …" button text)`);
+    if (!e.view?.default?.sort) problems.push(`${e.label || e.name}: no view.default.sort`);
+  }
+  for (const m of config.media || []) if (!m.categories && !m.extensions) problems.push(`media library ${m.name}: no categories or extensions (any file type could be uploaded)`);
+  for (const a of config.actions || []) {
+    const wf = `.github/workflows/${a.workflow}`;
+    if (!fs.existsSync(wf)) { problems.push(`button "${a.label}": ${wf} does not exist`); continue; }
+    if (!/workflow_dispatch:\s*\n\s+inputs:\s*\n\s+payload:/.test(fs.readFileSync(wf, "utf8"))) problems.push(`button "${a.label}": ${wf} does not accept the "payload" input`);
+  }
+}
+
 if (problems.length) {
   console.log(`CMS configuration check: ${problems.length} problem(s) in ${checked} file(s):`);
   for (const p of problems) console.log(`  - ${p}`);

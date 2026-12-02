@@ -1,0 +1,29 @@
+{
+  "status": "The website is up to date. 20 suggestion(s).",
+  "counts": "Published: 9 products · 4 buying guides · 1 Astawan article. Drafts (not on the website): 0.",
+  "errors": [],
+  "warnings": [
+    "Product \"High Pressure Shower\" is missing its image description (alt text).",
+    "Product \"High Pressure Shower\" is missing its SEO title.",
+    "Product \"High Pressure Shower\" is missing its meta description.",
+    "Product \"Valve\" is missing its image description (alt text).",
+    "Product \"Valve\" is missing its SEO title.",
+    "Product \"Valve\" is missing its meta description.",
+    "Product \"Water Tank\" is missing its image description (alt text).",
+    "Product \"Water Tank\" is missing its SEO title.",
+    "Product \"Water Tank\" is missing its meta description.",
+    "Blog article \"How to Choose the Right Pipes for Agriculture, Borewell, Plumbing and Construction\" has a much shorter Hindi article than English (under a quarter of its length). In Hindi mode the page shows the Hindi text with a note that the full article is in English.",
+    "Blog article \"how to choose the right plumbing path\" has a title in all lowercase letters. Titles normally start with a capital letter.",
+    "Blog article \"how to choose the right plumbing path\" is missing its cover image description (alt text).",
+    "Blog article \"how to choose the right plumbing path\" is missing its SEO title.",
+    "Blog article \"how to choose the right plumbing path\" is missing its meta description.",
+    "Blog article \"how to choose the right plumbing path\" has a Hindi title but no Hindi article content. In Hindi mode the page shows the English article with a note.",
+    "Homepage: 2 text(s) have no Hindi version, so Hindi mode shows English: Top Brands Section › Heading; Top Brands Section › Text under the heading.",
+    "Homepage: the page title is 70 characters; Google usually shows about 60.",
+    "Page Titles & Descriptions › Trade Partners page: the page title is 70 characters; Google usually shows about 60.",
+    "Page Titles & Descriptions › Trade Partners page: the meta description is 323 characters; Google usually shows about 155.",
+    "Page Titles & Descriptions › Astawan page: the page title is 70 characters; Google usually shows about 60."
+  ],
+  "stale_pages": [],
+  "about": "Rebuilt with every website build. It lists published content only. Fix items in the matching Pages CMS entry; the report updates about 2-3 minutes after you save."
+}
