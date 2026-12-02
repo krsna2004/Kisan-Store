@@ -201,3 +201,18 @@ The new guide pages were compared side by side with the old `?slug=` rendering, 
 1. **4E (C1, C2):** not approved, not done.
 2. **C3, C4 and the 15 warnings:** content edits for the owner in Pages CMS.
 3. **Merge into `main`** (which deploys): needs explicit approval. Before merging, reconcile `content/blogs`, `content/astawan` and `content/brands` on `main` with `f8121f9`, as in the earlier merge protocol.
+
+## Update: 4E done (owner approved, 2 Dec 2026)
+
+`scripts/migrate/upvc-tables.mjs` corrected the guide "UPVC vs CPVC vs PVC Pipes":
+
+- **C1:** the English rows "Full form", "Composition" and "Structure" lost their extra empty cell, so each value now sits under the right pipe. No word was changed.
+- **C2:** the first Hindi comparison table was HTML inside a code block, so the page showed code. It is now a Markdown table, and all 32 cells were compared one by one with the old table.
+
+Everything else in the article is byte-identical: `tests/content-integrity-check.mjs` compares it against the original with exactly these corrections applied.
+
+**Still open, reported only:**
+- **C5:** the English "Requirement | Recommended option" lines in section 7 are separate paragraphs, not a table.
+- **C2b:** the matching Hindi table in section 7 is also HTML inside a code block.
+
+Both need the owner's approval.
