@@ -263,7 +263,11 @@ test("Astawan hub lists articles and article page toggles language", async ({ op
 });
 
 test("Homepage product and guide carousels are populated", async ({ open }) => {
-  const { page } = await open("/");
+  const { page, response } = await open("/");
+  // Without JavaScript: the initial HTML already links to the guides and lists the products.
+  const raw = await response.text();
+  for (const post of blogIndex.slice(0, 8)) assert(raw.includes(`href="/blog/${post.slug}/"`), `initial HTML has no link to /blog/${post.slug}/`);
+  assert((raw.match(/class="product-preview-card"/g) || []).length > 0, "initial HTML has no product cards");
   await page.waitForSelector("#hardware-carousel a, #hardware-carousel article", { timeout: 5000 });
   await page.waitForSelector("#plumbing-carousel a, #plumbing-carousel article", { timeout: 5000 });
   await page.waitForSelector("#blog-carousel a", { timeout: 5000 });

@@ -22,7 +22,8 @@ const STEPS = [
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],
-  ["Brand index", "scripts/build-brands-index.mjs"]
+  ["Brand index", "scripts/build-brands-index.mjs"],
+  ["Homepage carousels and announcement", "scripts/build-homepage.mjs"]
 ];
 
 const summary = text => {

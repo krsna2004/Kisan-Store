@@ -60,14 +60,30 @@
       '</div></article>';
   }
 
+  // Carousel settings written by the build (Pages CMS "Homepage" > Products Section):
+  // data-categories = category names, data-featured = product slugs shown first.
+  function carouselSetting(target, name) {
+    try {
+      const value = JSON.parse(target.getAttribute("data-" + name) || "null");
+      return Array.isArray(value) ? value.map(String) : null;
+    } catch (_) { return null; }
+  }
+
   function renderCategory(targetId, statusId, products, predicate, emptyMessageEn, emptyMessageHi) {
     const target = document.getElementById(targetId);
     const status = document.getElementById(statusId);
     if (!target) return;
 
-    const matching = products.filter(function (product) {
-      return product && product.name && (product.available === true || product.available === "true") && predicate(product);
-    }).slice(0, 10);
+    const isAvailable = product => product && product.name && (product.available === true || product.available === "true");
+    const categories = carouselSetting(target, "categories");
+    const featured = carouselSetting(target, "featured") || [];
+    const inCarousel = categories ? product => categories.indexOf(String(product.category || "")) !== -1 : predicate;
+    const picked = featured
+      .map(slug => products.find(product => product && product.slug === slug))
+      .filter(isAvailable);
+    const matching = picked.concat(products.filter(function (product) {
+      return isAvailable(product) && inCarousel(product) && picked.indexOf(product) === -1;
+    })).slice(0, 10);
 
     if (!matching.length) {
       target.innerHTML = '<p class="carousel-empty">' + escapeHtml(localized(emptyMessageEn, emptyMessageHi)) + '</p>';
@@ -158,9 +174,13 @@
 
     try {
       const posts = await getJson(BLOGS_URL);
-      const published = Array.isArray(posts)
-        ? posts.filter(post => post && post.status === "Published" && post.slug && post.title).slice(0, 8)
+      const all = Array.isArray(posts)
+        ? posts.filter(post => post && post.status === "Published" && post.slug && post.title)
         : [];
+      // Featured guides (Pages CMS "Homepage" > Buying Guides Section) first, then the newest.
+      const featured = carouselSetting(carousel, "featured") || [];
+      const picked = featured.map(slug => all.find(post => post.slug === slug)).filter(Boolean);
+      const published = picked.concat(all.filter(post => picked.indexOf(post) === -1)).slice(0, 8);
 
       if (!published.length) {
         carousel.innerHTML = '<p class="carousel-empty">' +
@@ -177,6 +197,16 @@
       if (status) status.textContent = localized("Visit the blog page to explore published guides.", "प्रकाशित गाइड देखने के लिए ब्लॉग पेज पर जाएँ।");
       console.error("Homepage blog index error:", error);
     }
+  }
+
+  // Announcement banner: hidden once its Store Update has expired, even before the
+  // next daily rebuild removes it.
+  const announcement = document.getElementById("home-announcement");
+  if (announcement) {
+    const expiry = announcement.getAttribute("data-expiry");
+    const now = new Date();
+    const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    if (expiry && today > expiry) announcement.hidden = true;
   }
 
   function refreshDynamicContent() {

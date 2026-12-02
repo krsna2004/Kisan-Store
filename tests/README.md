@@ -23,6 +23,7 @@ and are not loaded by any page.
 | `markdown-test.mjs` | The article Markdown renderer: every feature, unsafe links and HTML stay inert, the current articles render. | Node |
 | `article-seo-check.mjs` | Read-only check of the built article pages: canonical, Open Graph, title, BlogPosting/NewsArticle/Article and BreadcrumbList against the CMS fields; article text present without JavaScript; internal links and images resolve; indexes, sitemap and old-link forwarder list exactly the published articles. | Node |
 | `content-integrity-check.mjs` | Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
+| `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -37,6 +38,7 @@ node tests/ci-concurrency-test.mjs     # ONLY=3,4 runs selected scenarios
 node tests/settings-test.mjs
 node tests/catalogue-test.mjs
 node tests/articles-test.mjs
+node tests/homepage-test.mjs
 node tests/markdown-test.mjs
 node tests/article-seo-check.mjs        # after node scripts/build.mjs
 node tests/content-integrity-check.mjs  # --ref <revision>

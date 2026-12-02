@@ -152,12 +152,17 @@ check("A changed PIN code is updated in managed places and reported where it is 
   const b = JSON.parse(fs.readFileSync(file, "utf8"));
   b.address.postal_code = "321999";
   fs.writeFileSync(file, JSON.stringify(b, null, 2) + "\n");
+  // A PIN written into a CMS text (here the homepage location text) cannot be updated automatically.
+  const homeFile = path.join(dir, "content/settings/homepage.json");
+  const home = JSON.parse(fs.readFileSync(homeFile, "utf8"));
+  home.location.text += " Astawan, Rajasthan 321201.";
+  fs.writeFileSync(homeFile, JSON.stringify(home, null, 2) + "\n");
   sh("node", ["scripts/build.mjs"], dir);
   const footer = fs.readFileSync(path.join(dir, "contact.html"), "utf8").match(/<footer[\s\S]*<\/footer>/)[0];
   assert(footer.includes("Rajasthan 321999") && !footer.includes("321201"), "footer PIN not updated");
   const report = sh("node", ["scripts/validate-content.mjs"], dir);
-  const warned = [...report.matchAll(/WARNING: (\S+) contains the PIN code "321201"/g)].map(m => m[1]);
-  assert(warned.includes("index.html"), "prose PIN in index.html (meta descriptions) not reported:\n" + report);
+  assert(/WARNING: Homepage settings \(Pages CMS\) contains the PIN code "321201"[^\n]*Update it in Pages CMS\./.test(report), "PIN written in the homepage text not reported:\n" + report);
+  assert(/WARNING: index\.html contains the PIN code "321201"/.test(report), "PIN on the built homepage not reported:\n" + report);
 });
 
 // ------------------------------------------------------------------ 3. invalid settings
