@@ -1,10 +1,11 @@
 /* Homepage motion and interaction (index.html only).
-   1. Scroll reveal   2. Carousel arrows   3. Hero depth   4. Card spotlight
+   1. Scroll reveal   2. Card galleries   3. Statement fill   4. Hero depth
+   5. Tile spotlight  6. Pause loops off screen
 
    Progressive enhancement: the page is complete without this file. It changes no
-   text and no layout; everything it animates is transform or opacity (see home.css,
-   "6. Motion"). With "reduce motion" switched on in the device settings, only the
-   carousel arrows are added. */
+   text and no layout; everything it animates is transform or opacity, except the
+   statement fill (one heading's background size). With "reduce motion" switched
+   on in the device settings, only the gallery controls are added. */
 (() => {
   "use strict";
 
@@ -17,19 +18,17 @@
      Only blocks that start below the visible screen are hidden, so nothing the
      visitor has already seen disappears, and the first paint is unchanged. */
   const REVEAL = [
-    ".trust-item",
-    "#products > .container > .section-heading",
-    ".carousel-section",
-    ".top-brands h2", ".top-brands-subtitle", ".brand-marquee",
-    ".reviews-heading", ".reviews-carousel", ".review-write-area",
-    ".home-panel",
-    ".home-section .section-heading.centered",
-    ".home-card",
-    "#latest-guides .carousel-heading", "#blog-carousel", "#latest-guides .carousel-footer",
-    ".location-panel",
-    ".cta-card"
+    ".kh-highlight",
+    ".kh-head",
+    ".kh-rail",
+    ".kh-brands .brand-marquee",
+    ".kh-statement .kh-eyebrow", ".kh-statement-text", ".kh-step", ".kh-statement .kh-actions",
+    ".kh-tile",
+    ".reviews-carousel", ".review-write-area",
+    ".kh-visit-copy", ".kh-map",
+    ".kh-cta-card"
   ].join(",");
-  const STAGGER_MS = 90;
+  const STAGGER_MS = 110;
 
   function setupReveal() {
     if (!motionAllowed() || !("IntersectionObserver" in window)) return;
@@ -59,91 +58,128 @@
         window.setTimeout(() => {
           element.classList.remove("reveal", "is-revealed");
           element.style.removeProperty("--reveal-delay");
-        }, delay + 1200);
+        }, delay + 1300);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.06 });
 
     pending.forEach(element => observer.observe(element));
   }
 
-  /* 2. Carousel arrows -------------------------------------------------
-     Touch screens swipe; mouse and keyboard users get previous/next buttons.
-     The buttons only appear when the cards do not all fit on the screen. */
+  /* 2. Card galleries ---------------------------------------------------
+     Under each strip: a scroll progress line and previous/next buttons.
+     Touch screens swipe; the buttons serve mouse and keyboard users. Both only
+     appear when the cards do not all fit on the screen. */
   const CHEVRON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">' +
     '<path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  function arrowButton(carousel, direction) {
+  function arrowButton(strip, direction) {
     const en = direction < 0 ? "Show previous items" : "Show next items";
     const hi = direction < 0 ? "पिछले देखें" : "अगले देखें";
     const button = document.createElement("button");
     button.type = "button";
     button.className = `carousel-arrow carousel-arrow-${direction < 0 ? "prev" : "next"}`;
-    button.setAttribute("aria-controls", carousel.id);
+    button.setAttribute("aria-controls", strip.id);
     // data-en/data-hi: script.js translates the label with the rest of the page.
     button.innerHTML = `${CHEVRON}<span class="visually-hidden" data-en="${en}" data-hi="${hi}">${root.lang === "hi" ? hi : en}</span>`;
     button.addEventListener("click", () => {
       if (button.getAttribute("aria-disabled") === "true") return;
-      carousel.scrollBy({
-        left: direction * Math.max(carousel.clientWidth * 0.8, 220),
-        behavior: motionAllowed() ? "smooth" : "auto"
-      });
+      const card = strip.firstElementChild;
+      const step = card ? card.getBoundingClientRect().width + 20 : 300;
+      const visible = Math.max(1, Math.floor(strip.clientWidth / step));
+      strip.scrollBy({ left: direction * step * visible, behavior: motionAllowed() ? "smooth" : "auto" });
     });
     return button;
   }
 
-  function setupCarousel(carousel) {
-    const host = carousel && carousel.previousElementSibling;
-    if (!host || !host.classList.contains("carousel-heading") || !carousel.id) return;
+  function setupGallery(foot) {
+    const strip = document.getElementById(foot.getAttribute("data-rail-for"));
+    if (!strip) return;
 
-    const previous = arrowButton(carousel, -1);
-    const next = arrowButton(carousel, 1);
+    const progress = document.createElement("div");
+    progress.className = "kh-rail-progress";
+    progress.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("span");
+    progress.appendChild(bar);
+
+    const previous = arrowButton(strip, -1);
+    const next = arrowButton(strip, 1);
     const controls = document.createElement("div");
-    controls.className = "carousel-controls";
-    controls.hidden = true;
+    controls.className = "kh-rail-controls";
     controls.append(previous, next);
-    host.appendChild(controls);
+    progress.hidden = controls.hidden = true;
+    foot.append(progress, controls);
 
     let frame = 0;
     function update() {
       frame = 0;
-      const max = carousel.scrollWidth - carousel.clientWidth;
-      controls.hidden = max <= 4;
-      previous.setAttribute("aria-disabled", String(carousel.scrollLeft <= 4));
-      next.setAttribute("aria-disabled", String(carousel.scrollLeft >= max - 4));
+      const max = strip.scrollWidth - strip.clientWidth;
+      const scrollable = max > 4;
+      progress.hidden = controls.hidden = !scrollable;
+      if (!scrollable) return;
+      // The visible share of the strip, growing to full width at the end.
+      const share = strip.clientWidth / strip.scrollWidth;
+      bar.style.setProperty("--p", (share + (1 - share) * Math.min(1, strip.scrollLeft / max)).toFixed(3));
+      previous.setAttribute("aria-disabled", String(strip.scrollLeft <= 4));
+      next.setAttribute("aria-disabled", String(strip.scrollLeft >= max - 4));
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
 
-    carousel.addEventListener("scroll", schedule, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(carousel);
+    strip.addEventListener("scroll", schedule, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(strip);
     else window.addEventListener("resize", schedule, { passive: true });
-    // home.js re-renders the cards after loading the catalogue and on language change.
-    new MutationObserver(schedule).observe(carousel, { childList: true });
+    // home.js and reviews.js re-render the cards after loading and on language change.
+    new MutationObserver(schedule).observe(strip, { childList: true });
     schedule();
   }
 
-  /* 3. Hero depth --------------------------------------------------------
-     The owner photo, shapes and cards follow the mouse by a few pixels, each by a
+  /* 3. Statement fill ----------------------------------------------------
+     The statement heading fills in from grey to ink while it moves from the
+     lower part of the screen to the upper third. */
+  function setupStatement() {
+    const section = document.querySelector(".kh-statement");
+    const text = section && section.querySelector(".kh-fill");
+    if (!text || !motionAllowed() || !("IntersectionObserver" in window)) return;
+
+    let frame = 0;
+    let active = false;
+    function update() {
+      frame = 0;
+      const box = text.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const start = viewport * 0.85;  // heading top here: nothing filled
+      const end = viewport * 0.3;     // heading bottom here: all filled
+      const progress = (start - box.top) / (start - end + box.height);
+      text.style.setProperty("--fill", `${(Math.max(0, Math.min(1, progress)) * 100).toFixed(1)}%`);
+    }
+    const schedule = () => { if (active && !frame) frame = requestAnimationFrame(update); };
+
+    new IntersectionObserver(entries => {
+      active = entries[0].isIntersecting;
+      schedule();
+    }, { rootMargin: "20% 0px" }).observe(section);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    update();
+    section.classList.add("is-fill-ready");
+    reduceMotion.addEventListener?.("change", () => section.classList.toggle("is-fill-ready", motionAllowed()));
+  }
+
+  /* 4. Hero depth --------------------------------------------------------
+     The discs, photo and cards follow the mouse by a few pixels, each by a
      different amount, which reads as depth. Mouse only. */
   function setupHero() {
-    const hero = document.querySelector(".owner-hero");
-    const visual = hero && hero.querySelector(".owner-visual");
-    if (!hero || !visual) return;
-
-    // The ambient loops (home.css section 6) pause while their section is off screen.
-    if ("IntersectionObserver" in window) {
-      const loops = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle("is-paused", !entry.isIntersecting));
-      });
-      [hero, document.querySelector(".home-bottom-cta")].forEach(section => section && loops.observe(section));
-    }
+    const hero = document.querySelector(".kh-hero");
+    const stage = hero && hero.querySelector(".kh-stage");
+    if (!hero || !stage) return;
 
     let frame = 0;
     let x = 0;
     let y = 0;
     function apply() {
       frame = 0;
-      visual.style.setProperty("--px", x.toFixed(3));
-      visual.style.setProperty("--py", y.toFixed(3));
+      stage.style.setProperty("--px", x.toFixed(3));
+      stage.style.setProperty("--py", y.toFixed(3));
     }
 
     hero.addEventListener("pointermove", event => {
@@ -161,9 +197,9 @@
     });
   }
 
-  /* 4. Card spotlight -----------------------------------------------------
-     A soft light follows the mouse across the large cards. */
-  const SPOTLIGHT = ".home-card, .home-panel, .map-link-card";
+  /* 5. Tile spotlight -----------------------------------------------------
+     A soft light follows the mouse across the bento tiles and the map card. */
+  const SPOTLIGHT = ".kh-tile, .kh-map";
 
   function setupSpotlight() {
     const main = document.querySelector("main");
@@ -191,8 +227,20 @@
     }, { passive: true });
   }
 
-  document.querySelectorAll(".product-carousel, .blog-carousel").forEach(setupCarousel);
+  /* 6. Ambient loops (home.css section 15) pause while their section is off
+     screen and resume where they were. */
+  function setupPausing() {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("is-paused", !entry.isIntersecting));
+    });
+    document.querySelectorAll(".kh-hero, .kh-map, .kh-cta").forEach(section => observer.observe(section));
+  }
+
+  document.querySelectorAll(".kh-rail-foot[data-rail-for]").forEach(setupGallery);
   setupReveal();
+  setupStatement();
   setupHero();
   setupSpotlight();
+  setupPausing();
 })();

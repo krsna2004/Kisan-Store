@@ -1,287 +1,355 @@
 /* =========================================================================
-   Homepage styles (index.html only)
-   1. Owner hero   2. Trust strip & sections   3. Product / blog carousels
+   Homepage design (index.html only).
+   A calm, product-first layout: large type, generous space, soft surfaces and
+   rounded cards, in the store's red and yellow.
+
+   1. Tokens & shared parts   2. Hero   3. Highlights   4. Sections & headings
+   5. Card galleries (products, guides, reviews)   6. Brands   7. Statement
+   8. Bento tiles   9. Reviews   10. Visit   11. Closing CTA   12. Banner
+   13. Header on the homepage   14. Hindi   15. First-paint motion
+
+   Everything that affects layout or the first paint is here. Hover, scroll reveal
+   and scroll-linked effects load later from home-motion.css / home-motion.js.
+   Pages CMS writes the texts; nothing here depends on their length.
    ========================================================================= */
 
-/* 1. Owner hero ------------------------------------------------------------ */
-.owner-hero{background:linear-gradient(115deg,#fff9e9 0%,#fffdf8 48%,#fff 100%);border-bottom:1px solid #f2ead4}
-.owner-hero-layout{grid-template-columns:1fr .92fr;gap:clamp(32px,5vw,68px);padding-block:clamp(46px,6vw,76px)}
-.owner-hero-copy{position:relative;z-index:2}
-.owner-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff0ef;letter-spacing:.1em}
-.owner-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-.owner-hero h1{max-width:630px}
-.owner-trust-line{display:flex;align-items:center;gap:10px;margin-top:20px;color:#353535;font-size:13px;font-weight:800}
-.owner-check{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:var(--yellow);color:#332600;font-size:14px}
-.owner-visual{position:relative;isolation:isolate;min-width:0;min-height:490px;display:flex;align-items:flex-end;justify-content:center;padding:10px 18px 74px}
-.owner-visual-shape{position:absolute;z-index:-2;pointer-events:none}
-.owner-shape-red{width:min(88%,390px);height:390px;right:7%;top:32px;background:var(--red);border-radius:48% 48% 24px 24px;transform:rotate(3deg)}
-.owner-shape-yellow{width:min(88%,390px);height:390px;right:3%;top:48px;background:var(--yellow);border-radius:48% 48% 24px 24px;transform:rotate(-4deg)}
-.owner-photo-frame{position:relative;z-index:-1;width:min(100%,420px);height:420px;display:flex;align-items:flex-end;justify-content:center}
-.owner-photo-frame picture{display:contents}
-.owner-photo-frame img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 12px rgba(30,20,20,.12))}
-.owner-float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid rgba(0,0,0,.06);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(30,20,20,.10);color:#292929;font-size:11px;font-weight:850}
-.owner-float-top{top:54px;left:0}
-.owner-float-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff0ef;color:var(--red);font-size:13px}
-.owner-float-bottom{right:0;bottom:98px}
-.owner-float-bottom>span:first-child{color:#269653;font-size:10px}
-.owner-name-card{position:absolute;z-index:4;left:5%;right:5%;bottom:5px;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-left:4px solid var(--yellow);border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(30,20,20,.11)}
-.owner-name-kicker{color:var(--red);font-size:9px;font-weight:950;letter-spacing:.12em}
-.owner-name-card strong{color:#242424;font-size:14px;line-height:1.35}
-.owner-name-location{color:#666;font-size:11px}
-@media(max-width:800px){.owner-hero-layout{grid-template-columns:1fr;gap:20px;padding-block:42px 36px}.owner-hero-copy{max-width:650px}.owner-visual{width:min(100%,520px);min-height:430px;margin:0 auto;padding:8px 12px 78px}.owner-shape-red,.owner-shape-yellow{width:min(82%,350px);height:335px;top:22px}.owner-photo-frame{height:365px;width:min(100%,380px)}.owner-float-top{top:36px;left:0}.owner-float-bottom{right:0;bottom:100px}.owner-name-card{left:4%;right:4%;bottom:4px}}
-@media(max-width:540px){.owner-hero-layout{padding-block:34px 28px;gap:12px}.owner-hero h1{font-size:clamp(35px,10.5vw,46px)}.owner-hero .hero-intro{font-size:14px;line-height:1.75}.owner-trust-line{align-items:flex-start;font-size:12px}.owner-hero .hero-actions{flex-direction:column;align-items:stretch}.owner-hero .hero-actions .button{width:100%}.owner-visual{min-height:365px;padding:0 5px 78px}.owner-shape-red,.owner-shape-yellow{width:79%;height:285px;top:17px;border-radius:48% 48% 18px 18px}.owner-photo-frame{height:315px;width:min(100%,330px)}.owner-float-card{padding:9px 10px;gap:6px;font-size:9px;border-radius:10px}.owner-float-top{top:28px;left:0}.owner-float-icon{width:19px;height:19px;flex-basis:19px}.owner-float-bottom{right:0;bottom:96px}.owner-name-card{padding:12px 13px}.owner-name-card strong{font-size:12px}.owner-name-kicker{font-size:8px}.owner-name-location{font-size:10px}}
-
-/* 2-3. Homepage sections and carousels ---------------------------------- */
-.home-hero { background: linear-gradient(115deg,#fff8e6 0%,#fff 64%); }
-.home-hero .hero-layout { gap: clamp(28px,5vw,66px); padding-block: clamp(42px,6vw,76px); }
-.home-hero .hero-copy { max-width: 650px; }
-.home-hero h1 { max-width: 700px; font-size: clamp(36px,5vw,61px); }
-.home-hero .hero-intro { max-width: 610px; }
-.hero-location { display:flex; flex-wrap:wrap; gap:9px 18px; margin-top:20px; color:#555660; font-size:13px; }
-.hero-location span { display:inline-flex; align-items:center; gap:7px; }
-.owner-visual { min-width:0; }
-.trust-strip { border-bottom:1px solid #f0e7d3; background:#fff; }
-.trust-strip-inner { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-block:18px; }
-.trust-item { display:flex; gap:11px; align-items:center; min-width:0; }
-.trust-mark { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:12px; background:#fff0ef; color:var(--red); font-weight:900; }
-.trust-item strong { display:block; font-size:13px; line-height:1.35; }
-.trust-item small { display:block; color:var(--muted); font-size:11px; line-height:1.5; margin-top:2px; }
-.home-section { padding-block:clamp(48px,6vw,76px); }
-.home-section.soft { background:#fafafa; }
-.home-section.cream { background:#fff9e9; }
-.section-heading.centered { text-align:center; margin-inline:auto; }
-.section-heading.centered > p:last-child { margin-inline:auto; }
-.home-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.home-card { height:100%; border:1px solid var(--line); border-radius:17px; padding:24px; background:#fff; display:flex; flex-direction:column; align-items:flex-start; transition:transform .2s,box-shadow .2s; }
-.home-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-.home-card .feature-icon { margin-bottom:15px; }
-.home-card h3 { margin:0 0 8px; font-size:18px; line-height:1.3; letter-spacing:-.02em; }
-.home-card p { margin:0 0 17px; color:var(--muted); font-size:13px; }
-.home-card .inline-link { margin-top:auto; }
-.home-card .card-kicker { margin:0 0 9px; color:var(--red); font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-.home-split { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch; }
-.home-panel { border:1px solid var(--line); border-radius:20px; padding:clamp(24px,4vw,36px); background:#fff; }
-.home-panel h2 { margin:0 0 12px; font-size:clamp(25px,3vw,35px); line-height:1.15; letter-spacing:-.04em; }
-.home-panel p { color:var(--muted); font-size:14px; }
-.check-list { list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px; }
-.check-list li { display:flex; gap:10px; align-items:flex-start; font-size:13px; }
-.check-list li span { color:var(--red); font-weight:900; }
-.resource-card { position:relative; overflow:hidden; }
-.resource-card.red { background:var(--red); color:#fff; border-color:var(--red); }
-.resource-card.red p { color:#ffe7e7; }
-.resource-card.red .card-kicker { color:#ffe17c; }
-.resource-card.red .inline-link { color:#fff; }
-.resource-card.yellow { background:#fff8e2; border-color:#f4e4ad; }
-.resource-card.dark { background:#202024; color:#fff; border-color:#202024; }
-.resource-card.dark p { color:#d7d7dc; }
-.resource-card.dark .card-kicker { color:#ffe17c; }
-.resource-card.dark .inline-link { color:#ffe17c; }
-.location-panel { display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; padding:clamp(25px,4vw,40px); border-radius:20px; background:#fff9e9; border:1px solid #f0e4c4; }
-.location-panel h2 { margin:0 0 10px; font-size:clamp(26px,3.5vw,38px); line-height:1.14; letter-spacing:-.04em; }
-.location-panel p { color:#5f5b51; margin:0 0 12px; font-size:14px; }
-.address-lines { display:grid; gap:6px; margin:17px 0 20px; font-size:13px; }
-.address-lines strong { color:#242424; }
-.location-actions { display:flex; flex-wrap:wrap; gap:10px; }
-.map-link-card { border:1px dashed #d7c78d; border-radius:16px; padding:25px; background:rgba(255,255,255,.7); }
-.map-link-card .feature-icon { margin-bottom:14px; }
-.map-link-card h3 { margin:0 0 7px; }
-.map-link-card p { font-size:12px; }
-.home-bottom-cta { padding-bottom:clamp(48px,6vw,76px); }
-@media (max-width:850px) {
-  .home-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .home-split,.location-panel { grid-template-columns:1fr; }
-  .trust-strip-inner { grid-template-columns:1fr; gap:13px; }
-}
-@media (max-width:600px) {
-  .home-hero .hero-layout { grid-template-columns:1fr; padding-block:36px 44px; }
-  .home-hero h1 { font-size:clamp(34px,10vw,46px); }
-  .home-grid { grid-template-columns:1fr; }
-  .home-card { padding:22px; }
-  .hero-location { display:grid; gap:8px; justify-items:start; }
+/* 1. Tokens & shared parts ------------------------------------------------- */
+:root{
+  --kh-ink:#1d1d1f;
+  --kh-muted:#6e6e73;
+  --kh-soft:#f5f5f7;
+  --kh-line:rgba(0,0,0,.08);
+  --kh-ease:cubic-bezier(.22,.61,.36,1);
+  --kh-spring:cubic-bezier(.16,1,.3,1);
+  --kh-radius:28px;
+  --kh-glass:rgba(255,255,255,.86);
+  --kh-shadow:0 1px 2px rgba(0,0,0,.04),0 22px 48px -22px rgba(40,20,10,.32);
 }
 
-.product-preview-image { height:170px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f7f1e7; }
-.product-preview-card .product-preview-image img { display:block; width:100%; height:100%; object-fit:contain; background:#fff; }
-.product-preview-placeholder { display:grid; place-items:center; width:100%; height:100%; color:#b91c1c; font-size:40px; background:#f7f1e7; }
-.product-availability { margin-top:9px !important; font-size:12px !important; color:#6b6258 !important; }
-.carousel-empty { align-self:stretch; min-width:100%; padding:24px; border:1px dashed #d9c8b5; border-radius:14px; color:#6b6258; background:#fff; }
-@media (max-width:640px) { .product-preview-image { height:190px; } }
+.kh{color:var(--kh-ink)}
+.kh h1,.kh h2,.kh h3,.kh h4{color:inherit}
 
-/* Horizontal product and blog carousels */
-.carousel-section { margin-top: 34px; }
-.carousel-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:16px; }
-.carousel-heading h3 { margin:4px 0 0; font-size:clamp(21px,2.6vw,28px); }
-.carousel-heading .section-heading { margin:0; text-align:left; max-width:720px; }
-.carousel-heading .section-heading h2 { margin-bottom:8px; }
-.carousel-heading .section-heading > p:last-child { margin-bottom:0; }
-/* scroll-padding-inline matches the 2px padding: the first card is already in its snap
-   position at load, so the browser does not scroll (a load-time snap scroll made Chrome
-   stop recording Largest Contentful Paint for the homepage). */
-.product-carousel, .blog-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px, 24%); gap:16px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-padding-inline:2px; scroll-behavior:smooth; padding:2px 2px 16px; scrollbar-width:thin; scrollbar-color:#d9c8b5 transparent; }
-.product-preview-card, .blog-preview-card { min-width:0; overflow:hidden; background:#fff; border:1px solid #eee4d8; border-radius:16px; scroll-snap-align:start; box-shadow:0 5px 18px rgba(55,35,15,.045); }
-.product-preview-card img { display:block; width:100%; height:170px; object-fit:cover; background:#f7f1e7; }
-.product-preview-copy { padding:15px 16px 17px; }
-.product-preview-copy h4 { font-size:17px; margin:0 0 7px; }
-.product-preview-copy p, .blog-preview-copy p { margin:0; color:#626262; font-size:14px; line-height:1.55; }
-.carousel-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:5px; }
-.carousel-footer > span { color:#69645f; font-size:13px; }
-.blog-carousel { grid-auto-columns:minmax(255px, 31%); }
-.blog-preview-card img { display:block; width:100%; height:180px; object-fit:cover; background:#f7f1e7; }
-.blog-preview-copy { padding:17px; }
-.blog-preview-copy .card-kicker { margin:0 0 8px; font-size:11px; letter-spacing:.08em; color:#b91c1c; font-weight:700; }
-.blog-preview-copy h3 { margin:0 0 9px; font-size:19px; line-height:1.35; }
-.blog-preview-copy .inline-link { display:inline-block; margin-top:13px; }
-.blog-carousel-heading { align-items:end; }
-@media (max-width:760px) {
-  .product-carousel { grid-auto-columns:minmax(72%, 1fr); }
-  .blog-carousel { grid-auto-columns:minmax(82%, 1fr); }
-  .carousel-heading { align-items:center; }
-  .carousel-heading .section-heading { text-align:left; }
-  .carousel-footer { align-items:flex-start; flex-direction:column; }
-  .product-preview-card img { height:190px; }
+/* Pill buttons */
+.kh .button{min-height:48px;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.kh .button:hover{transform:none}
+.kh .button-primary{box-shadow:none}
+.kh .button-light{border-color:var(--kh-line);background:#fff;color:var(--kh-ink)}
+.kh .button-light:hover{border-color:rgba(0,0,0,.2)}
+.kh .button-ghost{border-color:rgba(255,255,255,.35)}
+.kh .button-ghost:hover{border-color:#fff}
+
+/* Text link with an arrow ("Learn more →") */
+.kh-link{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.kh-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+.kh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px}
+.kh-actions-center{justify-content:center}
+
+.kh-eyebrow{margin:0 0 14px;color:var(--red);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kh-eyebrow-light{color:var(--yellow)}
+
+.kh-ico{width:18px;height:18px;flex:0 0 18px}
+
+/* 2. Hero ------------------------------------------------------------------ */
+.kh-hero{position:relative;isolation:isolate;overflow:clip;padding-top:clamp(44px,7vw,92px);padding-bottom:clamp(40px,5vw,64px);background:#fff;text-align:center}
+.kh-hero-glow{position:absolute;z-index:-1;top:-30%;left:50%;width:min(1200px,140vw);aspect-ratio:1.6;translate:-50% 0;background:radial-gradient(closest-side at 35% 50%,rgba(255,212,59,.28),transparent 70%),radial-gradient(closest-side at 68% 55%,rgba(185,28,28,.12),transparent 70%);pointer-events:none}
+.kh-hero-copy{display:flex;flex-direction:column;align-items:center}
+.kh-pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 15px 7px 13px;border-radius:999px;background:rgba(185,28,28,.07);color:var(--red);font-size:14px;font-weight:600;letter-spacing:-.005em}
+.kh-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.kh-hero h1{max-width:1000px;margin:22px auto 0;font-size:clamp(42px,6.4vw,84px);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.kh-hero-intro{max-width:700px;margin:24px auto 0;color:var(--kh-muted);font-size:clamp(17px,1.55vw,21px);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.kh-hero .kh-actions{justify-content:center}
+
+/* The stage: the owner photo on a lit, rounded panel with soft discs behind. */
+.kh-stage-wrap{margin-top:clamp(40px,6vw,72px)}
+.kh-stage{position:relative;isolation:isolate;height:clamp(440px,50vw,640px);overflow:hidden;border-radius:clamp(28px,3.4vw,48px);background:radial-gradient(120% 90% at 50% 100%,#fff1c7 0%,#fbf3e4 45%,#f5f5f7 100%)}
+.kh-stage-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.kh-stage-art>span{position:absolute;left:50%;bottom:0;aspect-ratio:1;border-radius:50%}
+.kh-disc{height:82%;translate:-50% 22%;background:linear-gradient(160deg,#dc2f2f 0%,var(--red) 55%,#8f1414 100%);box-shadow:0 40px 80px -30px rgba(185,28,28,.55)}
+.kh-ring-1{height:98%;translate:-50% 24%;background:var(--yellow)}
+.kh-ring-2{height:150%;translate:-50% 34%;border:1px solid rgba(185,28,28,.14);background:radial-gradient(closest-side,rgba(255,255,255,0) 70%,rgba(255,255,255,.55))}
+.kh-stage-photo{position:absolute;left:50%;bottom:0;height:96%;aspect-ratio:2/3;translate:-50% 0}
+.kh-stage-photo picture{display:contents}
+.kh-stage-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 24px rgba(40,10,10,.18))}
+
+/* Glass chips over the stage */
+.kh-chip,.kh-name-card{position:absolute;z-index:2;background:var(--kh-glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:var(--kh-shadow);text-align:left}
+.kh-chip{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 12px;border-radius:999px;color:var(--kh-ink);font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.kh-chip-top{top:16%;left:clamp(16px,7%,96px)}
+.kh-chip-bottom{top:30%;right:clamp(16px,7%,96px)}
+.kh-chip-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff}
+.kh-chip-icon svg{width:14px;height:14px}
+.kh-live{position:relative;width:10px;height:10px;margin-left:6px;border-radius:50%;background:#1f9d55}
+.kh-name-card{right:clamp(16px,6%,80px);bottom:clamp(16px,8%,64px);display:flex;flex-direction:column;gap:5px;max-width:320px;padding:18px 20px;border-radius:22px}
+.kh-name-kicker{color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em}
+.kh-name-card strong{font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.015em}
+.kh-name-location{color:var(--kh-muted);font-size:13px}
+
+.kh-hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:26px;color:#424245;font-size:14px}
+.kh-hero-meta>span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border-radius:999px;background:var(--kh-soft)}
+.kh-hero-meta .kh-ico{color:var(--red)}
+.kh-hero-note{max-width:620px;margin:14px auto 0;color:var(--kh-muted);font-size:12.5px;line-height:1.5}
+
+@media (max-width:800px){
+  .kh-stage{height:clamp(420px,112vw,560px)}
+  .kh-stage-photo{height:84%;bottom:0}
+  .kh-disc{height:66%;translate:-50% 18%}
+  .kh-ring-1{height:80%;translate:-50% 20%}
+  .kh-ring-2{height:120%;translate:-50% 30%}
+  .kh-chip{padding:9px 14px 9px 10px;font-size:13px}
+  .kh-chip-top{top:5%;left:14px}
+  .kh-chip-bottom{top:auto;right:14px;bottom:118px}
+  .kh-name-card{left:14px;right:14px;bottom:14px;max-width:none;padding:14px 16px;border-radius:20px}
+  .kh-name-card strong{font-size:15px}
 }
-@media (prefers-reduced-motion:reduce) {
-  .product-carousel, .blog-carousel { scroll-behavior:auto; }
+@media (max-width:540px){
+  .kh-hero h1{font-size:clamp(38px,11vw,48px)}
+  .kh-hero .kh-actions{flex-direction:column;gap:16px;width:100%}
+  .kh-hero .kh-actions .button{width:100%}
+  .kh-stage{border-radius:28px}
+  .kh-chip-icon{width:22px;height:22px}
 }
 
-/* Announcement banner (Pages CMS "Homepage" > Announcement Banner; built from a featured Store Update). */
-.home-announcement {
-  background: var(--red);
-  color: #fff;
+/* 3. Highlights ------------------------------------------------------------ */
+.kh-highlights{background:#fff}
+.kh-highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:clamp(28px,4vw,44px);border-top:1px solid var(--kh-line);border-bottom:1px solid var(--kh-line)}
+.kh-highlight{display:flex;align-items:center;gap:16px;min-width:0;padding:8px clamp(12px,2.4vw,32px)}
+.kh-highlight+.kh-highlight{border-left:1px solid var(--kh-line)}
+.kh-highlight-icon{display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:var(--kh-soft);color:var(--red)}
+.kh-highlight-icon svg{width:26px;height:26px}
+.kh-highlight strong{display:block;font-size:17px;font-weight:650;letter-spacing:-.015em;line-height:1.3}
+.kh-highlight small{display:block;margin-top:3px;color:var(--kh-muted);font-size:14px;line-height:1.45}
+@media (max-width:800px){
+  .kh-highlights-grid{grid-template-columns:1fr;gap:6px;padding-block:20px}
+  .kh-highlight{padding:12px 0}
+  .kh-highlight+.kh-highlight{border-left:0;border-top:1px solid var(--kh-line)}
 }
 
-.home-announcement-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  align-items: center;
-  justify-content: center;
-  padding-block: 10px;
-  text-align: center;
-}
+/* 4. Sections & headings ---------------------------------------------------- */
+.kh-section{padding-block:clamp(72px,10vw,140px);overflow-x:clip;background:#fff}
+.kh-section.kh-soft{background:var(--kh-soft)}
+.kh-head{max-width:780px;margin-bottom:clamp(36px,5vw,60px)}
+.kh-head h2{margin:0;font-size:clamp(34px,5.2vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.kh-head>p:last-child:not(.kh-eyebrow){max-width:640px;margin:18px 0 0;color:var(--kh-muted);font-size:clamp(17px,1.5vw,21px);line-height:1.5;letter-spacing:-.01em}
+.kh-head-center{margin-inline:auto;text-align:center}
+.kh-head-center>p:last-child:not(.kh-eyebrow){margin-inline:auto}
 
-.home-announcement p {
-  margin: 0;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.45;
-}
+/* 5. Card galleries --------------------------------------------------------
+   The strip runs to the right edge of the screen; the last card lines up with
+   the content edge when scrolled to the end. scroll-padding matches the padding,
+   so the first card is in its snap position at load and the browser does not
+   scroll (a load-time snap scroll stopped Chrome recording the LCP). */
+.kh-rail+.kh-rail{margin-top:clamp(56px,7vw,96px)}
+.kh-rail-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.kh-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(36px,5vw,60px)}
+.kh-head-row .kh-head{margin-bottom:0}
+.kh-rail-head h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em}
 
-.home-announcement .inline-link {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: underline;
-}
+.product-carousel,.blog-carousel,.reviews-carousel{display:grid;grid-auto-flow:column;gap:20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-inline:4px;margin:-12px calc(50% - 50vw) 0 -4px;padding:12px calc(50vw - 50% + 4px) 28px 4px;scrollbar-width:none}
+.product-carousel::-webkit-scrollbar,.blog-carousel::-webkit-scrollbar,.reviews-carousel::-webkit-scrollbar{display:none}
+.product-carousel{grid-auto-columns:clamp(256px,27vw,330px)}
+.blog-carousel{grid-auto-columns:clamp(280px,32vw,400px)}
+.reviews-carousel{grid-auto-columns:clamp(280px,32vw,380px)}
 
-
-/* =========================================================================
-   5. Design refresh: calmer surfaces, larger headings, softer cards.
-   Everything that affects layout or the first paint is here; hover, reveal and
-   scroll effects load later from home-motion.css (it never blocks the first paint).
-   ========================================================================= */
-:root{--home-ease:cubic-bezier(.2,.7,.2,1);--home-soft:#f5f5f7;--home-ring:0 0 0 1px rgba(0,0,0,.055)}
-
-/* Hero: warm light; the two glow layers sit behind the content. */
-.home-hero.owner-hero{position:relative;isolation:isolate;border-bottom:0;background:linear-gradient(180deg,#fffaf0 0%,#fffdf9 60%,#fff 100%)}
-.owner-hero::before,.owner-hero::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none}
-.owner-hero::before{top:-26%;left:-14%;width:min(640px,85vw);background:radial-gradient(closest-side,rgba(255,212,59,.32),rgba(255,212,59,0))}
-.owner-hero::after{right:-16%;bottom:-34%;width:min(760px,95vw);background:radial-gradient(closest-side,rgba(185,28,28,.1),rgba(185,28,28,0))}
-.home-hero h1{letter-spacing:-.05em;line-height:1.03}
-.owner-eyebrow{position:relative;background:rgba(185,28,28,.07);box-shadow:inset 0 0 0 1px rgba(185,28,28,.1)}
-.hero-location>span{padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:var(--home-ring)}
-.owner-float-card,.owner-name-card{border:0;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -14px rgba(60,30,10,.3)}
-.owner-float-card{border-radius:14px}
-.owner-name-card{border-left:4px solid var(--yellow);border-radius:16px}
-
-/* Trust strip, section rhythm and headings */
-.trust-strip{border-bottom:1px solid #f1ede4}
-.trust-mark{border-radius:50%;background:linear-gradient(145deg,#fff3f1,#ffe4e0)}
-.home-section{padding-block:clamp(56px,7.5vw,104px)}
-.home-section.soft,.customer-reviews{background:var(--home-soft)}
-.home-section .section-heading h2,.customer-reviews .reviews-heading h2,.top-brands h2{color:var(--ink);font-size:clamp(28px,4.2vw,46px);font-weight:900;line-height:1.08;letter-spacing:-.045em}
-.home-section .section-heading>p:last-child,.customer-reviews .reviews-heading p:last-child{font-size:15px;line-height:1.65}
-.carousel-heading h3{letter-spacing:-.03em}
-
-/* Product and guide cards: borderless, equal height, the photo on a soft surface. */
-.product-carousel,.blog-carousel{gap:18px;padding:4px 4px 20px;scroll-padding-inline:4px}
-.product-preview-card,.blog-preview-card{display:flex;flex-direction:column;border:0;border-radius:22px;box-shadow:var(--home-ring)}
-.product-preview-image{height:190px;background:var(--home-soft)}
-.product-preview-card .product-preview-image img{padding:14px;background:transparent;mix-blend-mode:multiply}
-.product-preview-copy,.blog-preview-copy{position:relative;display:flex;flex:1;flex-direction:column;padding:18px 20px 20px;background:#fff}
-.product-preview-copy h4{letter-spacing:-.02em}
-.blog-preview-copy h3{letter-spacing:-.025em}
+.product-preview-card,.blog-preview-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:0;border-radius:var(--kh-radius);background:var(--kh-soft);box-shadow:none;scroll-snap-align:start}
+.kh-soft .product-preview-card,.kh-soft .blog-preview-card{background:#fff}
+.product-preview-image{display:flex;align-items:center;justify-content:center;height:230px;overflow:hidden;background:transparent}
+.product-preview-card .product-preview-image img{display:block;width:100%;height:100%;padding:22px 22px 4px;object-fit:contain;background:transparent;mix-blend-mode:multiply}
+.product-preview-placeholder{display:grid;place-items:center;width:100%;height:100%;color:var(--red);font-size:40px;background:transparent}
+.product-preview-copy,.blog-preview-copy{display:flex;flex:1;flex-direction:column;padding:18px 24px 26px;background:transparent}
+.product-preview-copy .card-kicker,.blog-preview-copy .card-kicker{margin:0 0 8px;color:var(--red);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.product-preview-copy h4,.blog-preview-copy h3{margin:0 0 8px;font-size:21px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
+.product-preview-copy p,.blog-preview-copy p{margin:0;color:var(--kh-muted);font-size:15px;line-height:1.5}
 .product-preview-copy h4+p,.blog-preview-copy h3+p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.product-preview-copy .inline-link,.blog-preview-copy .inline-link{align-self:flex-start;margin-top:auto;padding-top:14px}
-/* "N products shown from the CMS catalogue" is for screen readers only. */
-#plumbing-carousel-status,#blog-carousel-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.carousel-footer{justify-content:flex-start;margin-top:10px}
+.product-availability{margin-top:10px!important;color:#86868b!important;font-size:13px!important}
+.product-preview-copy .inline-link,.blog-preview-copy .inline-link{align-self:flex-start;margin-top:auto;padding-top:16px;color:var(--red);font-size:15px;font-weight:600}
+/* The whole card opens its link. */
+.product-preview-copy .inline-link::after,.blog-preview-copy .inline-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.blog-preview-card img{display:block;width:100%;height:220px;object-fit:cover;background:#e8e8ed}
+.carousel-empty{align-self:stretch;min-width:min(100%,560px);margin:0;padding:28px;border-radius:var(--kh-radius);background:var(--kh-soft);color:var(--kh-muted)}
 
-/* Carousel arrows (added by home-motion.js when the cards do not all fit). */
-.carousel-controls{display:flex;flex-shrink:0;gap:10px}
-.carousel-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#1d1d1f;cursor:pointer}
+/* Under each gallery: scroll progress and previous/next (home-motion.js). */
+.kh-rail-foot{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:44px;margin-top:4px}
+.kh-rail-progress{flex:0 1 160px;height:3px;margin-right:auto;overflow:hidden;border-radius:3px;background:rgba(0,0,0,.08)}
+.kh-rail-progress>span{display:block;height:100%;border-radius:inherit;background:var(--kh-ink);transform:scaleX(var(--p,0));transform-origin:0 50%}
+.kh-rail-controls{display:flex;gap:12px}
+.carousel-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.07);color:var(--kh-ink);cursor:pointer}
+.kh-soft .carousel-arrow{background:rgba(0,0,0,.08)}
 .carousel-arrow svg{width:20px;height:20px}
 .carousel-arrow-next svg{transform:scaleX(-1)}
-.carousel-arrow[aria-disabled="true"]{opacity:.35;cursor:default}
+.carousel-arrow[aria-disabled="true"]{opacity:.32;cursor:default}
 
-/* Keyboard focus on the scrollable strips (carousels; brands with reduced motion) */
-.product-carousel:focus-visible,.blog-carousel:focus-visible,.reviews-carousel:focus-visible,.brand-marquee:focus-visible{outline:3px solid #2563eb;outline-offset:4px;border-radius:24px}
+.product-carousel:focus-visible,.blog-carousel:focus-visible,.reviews-carousel:focus-visible,.brand-marquee:focus-visible{outline:3px solid #2563eb;outline-offset:-3px;border-radius:12px}
 
-/* Brands, reviews, panels and cards */
-.top-brands-subtitle{color:var(--muted)}
-.brand-item img{border:0;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 18px -10px rgba(0,0,0,.25)}
-.customer-reviews .review-card{border:0;border-radius:20px;box-shadow:var(--home-ring)}
-.home-split,.home-grid{gap:20px}
-.home-panel,.home-card,.map-link-card{position:relative;isolation:isolate;overflow:hidden}
-.home-panel{border:0;border-radius:28px;box-shadow:var(--home-ring)}
-.home-card{padding:28px;border:0;border-radius:24px;box-shadow:var(--home-ring)}
-.location-panel{border:0;border-radius:28px;box-shadow:inset 0 0 0 1px #f0e4c4}
-.map-link-card{border-radius:20px}
-.home-bottom-cta .cta-card{isolation:isolate;border-radius:28px}
-/* A faint light in the corner: kept at 5% so the yellow and pink text keep 4.5:1 contrast. */
-.home-bottom-cta .cta-card::after{top:-55%;right:-12%;z-index:-1;width:min(560px,90vw);height:auto;aspect-ratio:1;border:0;background:radial-gradient(closest-side,rgba(255,255,255,.05),rgba(255,255,255,0))}
+@media (max-width:760px){
+  .product-carousel{grid-auto-columns:76%}
+  .blog-carousel,.reviews-carousel{grid-auto-columns:84%}
+  .product-carousel,.blog-carousel,.reviews-carousel{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .product-carousel,.blog-carousel,.reviews-carousel{scroll-behavior:auto}
+}
 
-/* =========================================================================
-   6. Hero entrance and ambient motion (runs from the first paint).
-   Only transform and opacity are animated, one animation per property, so the
-   graphics card runs it all. The headline, intro and owner photo only move and
-   never fade: they are painted at once, so Largest Contentful Paint is not delayed.
-   Off with "reduce motion" (also see style.css section 19).
-   ========================================================================= */
+/* 6. Brands ----------------------------------------------------------------- */
+.kh .top-brands{padding-block:clamp(72px,9vw,120px);background:var(--kh-soft)}
+.kh .top-brands h2{margin:0;font-size:clamp(34px,5.2vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.04em;text-align:center}
+.kh .top-brands-subtitle{margin:16px auto 0;color:var(--kh-muted);font-size:clamp(17px,1.5vw,21px)}
+.kh .top-brands-subtitle::before{display:none}
+.kh .brand-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.kh .brand-item{flex-basis:168px;width:168px;gap:12px;padding:0 14px}
+.kh .brand-item img{width:120px;height:120px;padding:20px;border:0;border-radius:30px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 30px -18px rgba(0,0,0,.25)}
+.kh .brand-item span{color:#424245;font-size:14px;font-weight:600}
+@media (max-width:600px){
+  .kh .brand-item{flex-basis:128px;width:128px;padding:0 10px}
+  .kh .brand-item img{width:96px;height:96px;padding:16px;border-radius:24px}
+}
+
+/* 7. Statement --------------------------------------------------------------- */
+.kh-statement{padding-block:clamp(96px,14vw,200px);background:#fff;text-align:center}
+.kh-statement-title{max-width:1040px;margin:0 auto;font-size:clamp(36px,6vw,80px);font-weight:700;line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+/* With motion, home-motion.js fills the words in as the heading scrolls past
+   (.is-fill-ready, --fill). Without it the heading is plain ink. */
+.kh-statement-text{max-width:720px;margin:30px auto 0;color:var(--kh-muted);font-size:clamp(17px,1.6vw,21px);line-height:1.55}
+.kh-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:clamp(44px,6vw,72px) auto 0;padding:0;list-style:none;counter-reset:none;text-align:left}
+.kh-step{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:var(--kh-radius);background:var(--kh-soft);font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.015em}
+.kh-step-num{color:var(--red);font-size:13px;font-weight:700;letter-spacing:.08em}
+.kh-statement .kh-actions{margin-top:clamp(36px,5vw,52px)}
+@media (max-width:800px){.kh-steps{grid-template-columns:1fr;gap:12px}.kh-step{padding:22px 24px}}
+
+/* 8. Bento tiles ------------------------------------------------------------- */
+.kh-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.kh-tile{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:360px;overflow:hidden;padding:clamp(28px,3.4vw,44px);border-radius:32px;background:#fff}
+.kh-tile-trade{grid-column:span 4;background:var(--kh-ink);color:#fff}
+.kh-tile-guides{grid-column:span 2}
+.kh-tile-gallery{grid-column:span 3;background:var(--red);color:#fff}
+.kh-tile-updates{grid-column:span 3}
+.kh-tile-art{width:clamp(56px,5vw,72px);margin-bottom:32px;color:var(--red);pointer-events:none}
+.kh-tile-art svg{display:block;width:100%;height:auto}
+.kh-tile-trade .kh-tile-art{width:clamp(64px,6vw,88px);color:var(--yellow)}
+.kh-tile-gallery .kh-tile-art{color:rgba(255,255,255,.9)}
+.kh-tile-kicker{margin:auto 0 12px;color:var(--red);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kh-tile h3{max-width:560px;margin:0 0 12px;font-size:clamp(24px,2.5vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.03em}
+.kh-tile p{max-width:560px;margin:0;color:var(--kh-muted);font-size:16px;line-height:1.55}
+.kh-tile-link{margin-top:22px}
+.kh-tile-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.kh-tile-trade .kh-tile-kicker,.kh-tile-trade .kh-link{color:var(--yellow)}
+.kh-tile-trade p{color:#a1a1a6}
+/* On red: yellow and pink text keep at least 4.5:1 contrast. */
+.kh-tile-gallery .kh-tile-kicker{color:#ffe17c}
+.kh-tile-gallery p{color:#ffe7e7}
+.kh-tile-gallery .kh-link{color:#fff}
+.kh-tile:focus-within{outline:3px solid #2563eb;outline-offset:3px}
+.kh-tile .kh-link:focus-visible{outline:0}
+@media (max-width:980px){
+  .kh-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kh-tile-trade,.kh-tile-updates{grid-column:span 2}
+  .kh-tile-guides,.kh-tile-gallery{grid-column:span 1}
+}
+@media (max-width:640px){
+  .kh-bento{grid-template-columns:1fr;gap:14px}
+  .kh-tile,.kh-tile-trade,.kh-tile-guides,.kh-tile-gallery,.kh-tile-updates{grid-column:auto;min-height:0}
+  .kh-tile{border-radius:28px}
+}
+
+/* 9. Reviews ----------------------------------------------------------------- */
+.kh .customer-reviews{padding-block:clamp(72px,10vw,140px);background:#fff}
+.kh .reviews-heading{max-width:780px;margin:0 auto clamp(36px,5vw,60px)}
+.kh .reviews-heading h2{margin:0;font-size:clamp(34px,5.2vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.04em}
+.kh .reviews-heading p:last-child{font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.kh .review-card{padding:28px;border:0;border-radius:var(--kh-radius);background:var(--kh-soft);box-shadow:none}
+.kh .review-empty{grid-column:1/-1;margin:0;padding:28px;border:0;border-radius:var(--kh-radius);background:var(--kh-soft)}
+.kh .review-write-area{max-width:760px;margin:clamp(32px,4vw,48px) auto 0;text-align:center}
+.kh .review-write-area>p{color:var(--kh-muted);font-size:17px}
+.kh .review-write-area .kh-actions{margin-top:18px}
+.kh .review-form-details{margin-top:18px;border:0;border-radius:var(--kh-radius);background:var(--kh-soft);text-align:left}
+.kh .review-form-details summary{border-radius:var(--kh-radius);font-weight:600}
+
+/* 10. Visit ------------------------------------------------------------------ */
+.kh-visit{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.kh-visit h2{margin:0;font-size:clamp(32px,4.4vw,56px);font-weight:700;line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.kh-visit-copy>p:not(.kh-eyebrow){max-width:560px;margin:18px 0 0;color:var(--kh-muted);font-size:17px;line-height:1.55}
+.kh-facts{display:grid;margin:28px 0 0}
+.kh-facts>div{padding:14px 0;border-top:1px solid var(--kh-line)}
+.kh-facts>div:last-child{border-bottom:1px solid var(--kh-line)}
+.kh-facts dt{color:var(--kh-muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kh-facts dd{margin:4px 0 0;font-size:17px;font-weight:500;line-height:1.45}
+.kh-facts a{color:var(--red);font-weight:600}
+.kh-map{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;background:var(--kh-soft)}
+.kh-map-art{position:relative;height:clamp(220px,24vw,300px);overflow:hidden;background:#ebe7dd}
+.kh-map-art svg{position:absolute;inset:0;width:100%;height:100%}
+.kh-map-road{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round}
+.kh-map-road-main{stroke:var(--yellow);stroke-width:20}
+.kh-map-route{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round}
+.kh-map-pin{position:absolute;left:60%;top:43%;width:30px;height:30px;margin:-30px 0 0 -15px;border-radius:50% 50% 50% 0;background:var(--red);box-shadow:0 10px 20px -6px rgba(120,10,10,.5);transform:rotate(-45deg)}
+.kh-map-pin::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.kh-map-pulse{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(185,28,28,.25);opacity:0;pointer-events:none}
+.kh-map-copy{padding:clamp(24px,3vw,36px)}
+.kh-map-copy h3{margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-.025em}
+.kh-map-copy p{margin:0;color:var(--kh-muted);font-size:15px;line-height:1.55}
+.kh-map:focus-within{outline:3px solid #2563eb;outline-offset:3px}
+.kh-map .kh-link:focus-visible{outline:0}
+@media (max-width:860px){.kh-visit{grid-template-columns:1fr}}
+
+/* 11. Closing CTA ------------------------------------------------------------ */
+.kh-cta{padding-bottom:clamp(56px,8vw,110px);background:#fff}
+.kh-cta-card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,9vw,120px) clamp(22px,5vw,64px);border-radius:clamp(28px,3.6vw,48px);background:#121214;color:#fff;text-align:center}
+.kh-cta-glow{position:absolute;z-index:-1;left:50%;top:-40%;width:min(1100px,150%);aspect-ratio:1.5;translate:-50% 0;background:radial-gradient(closest-side at 38% 55%,rgba(185,28,28,.55),transparent 70%),radial-gradient(closest-side at 64% 45%,rgba(255,212,59,.22),transparent 70%);pointer-events:none}
+.kh-cta-card h2{max-width:860px;margin:0 auto;font-size:clamp(38px,6.4vw,84px);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.kh-cta-card>p:not(.kh-eyebrow){max-width:620px;margin:22px auto 0;color:#c7c7cc;font-size:clamp(17px,1.6vw,21px);line-height:1.5}
+.kh-cta-card .kh-actions{margin-top:36px}
+.kh-cta .button-yellow:hover{background:#ffe066}
+@media (max-width:540px){.kh-cta-card .kh-actions{flex-direction:column;align-items:stretch}}
+
+/* 12. Announcement banner (Pages CMS "Homepage" > Announcement Banner) ------- */
+.home-announcement{background:var(--red);color:#fff}
+.home-announcement-inner{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding-block:10px;text-align:center}
+.home-announcement p{margin:0;font-size:15px;font-weight:600;line-height:1.45}
+.home-announcement .inline-link{color:#fff;font-weight:700;text-decoration:underline}
+
+/* 13. Header on the homepage: lighter glass, flat over the hero ------------- */
+.site-header::before{background:rgba(255,255,255,.72)}
+@supports (animation-timeline:scroll()){.site-header{border-bottom-color:transparent;box-shadow:none}}
+
+/* 14. Hindi: Devanagari needs more line height and no tight tracking -------- */
+html[lang="hi"] .kh h1,html[lang="hi"] .kh h2,html[lang="hi"] .kh h3,html[lang="hi"] .kh h4,html[lang="hi"] .kh-step{letter-spacing:0;line-height:1.3}
+html[lang="hi"] .kh-eyebrow,html[lang="hi"] .kh-tile-kicker,html[lang="hi"] .kh-name-kicker{letter-spacing:0}
+
+/* 15. First-paint motion -----------------------------------------------------
+   Only transform and opacity, one animation per property, so the graphics card
+   runs it. The headline, intro and owner photo only move and never fade: they
+   are painted at once, so Largest Contentful Paint is not delayed. The ambient
+   loops stop after about half a minute and pause off screen (is-paused), so an
+   idle tab goes quiet. Off with "reduce motion" (style.css section 19). */
 @media (prefers-reduced-motion:no-preference){
-  @keyframes home-rise{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
-  @keyframes home-settle{from{transform:translate3d(0,18px,0)}to{transform:none}}
-  @keyframes home-photo-in{from{transform:translate3d(0,28px,0) scale(.96)}to{transform:none}}
-  @keyframes home-shape-in{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
-  @keyframes home-card-in{from{opacity:0;transform:translate3d(0,14px,0) scale(.94)}to{opacity:1;transform:none}}
-  @keyframes home-fade{from{opacity:0}to{opacity:1}}
-  @keyframes home-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
-  @keyframes home-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(7%,9%,0) scale(1.14)}}
-  @keyframes home-drift-back{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,-8%,0) scale(1.1)}}
-  @keyframes home-ping{0%{opacity:.5;transform:scale(1)}75%,100%{opacity:0;transform:scale(2.8)}}
+  @keyframes kh-rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+  @keyframes kh-settle{from{transform:translate3d(0,26px,0)}to{transform:none}}
+  @keyframes kh-photo{from{transform:translate3d(0,8%,0) scale(.94)}to{transform:none}}
+  @keyframes kh-grow{from{transform:scale(.6)}to{transform:none}}
+  @keyframes kh-pop{from{opacity:0;transform:translate3d(0,16px,0) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes kh-fade{from{opacity:0}to{opacity:1}}
+  @keyframes kh-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
+  @keyframes kh-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,6%,0) scale(1.12)}}
+  @keyframes kh-ping{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.6)}}
+  @keyframes kh-pulse{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
 
-  .owner-eyebrow{animation:home-rise .7s var(--home-ease) both}
-  .home-hero h1{animation:home-settle .9s var(--home-ease) both}
-  .home-hero .hero-intro{animation:home-settle .9s .05s var(--home-ease) both}
-  .home-hero .hero-actions{animation:home-rise .7s .12s var(--home-ease) both}
-  .home-hero .hero-location{animation:home-rise .7s .18s var(--home-ease) both}
-  .home-hero .hero-note{animation:home-rise .7s .22s var(--home-ease) both}
-  .owner-photo-frame{animation:home-photo-in 1.1s var(--home-ease) both}
-  .owner-shape-red{animation:home-shape-in 1s var(--home-ease) both}
-  .owner-shape-yellow{animation:home-shape-in 1s .1s var(--home-ease) both}
-  .owner-name-card{animation:home-card-in .8s .3s var(--home-ease) both}
-  /* Ambient loops: the two small cards fade in (opacity) and float (transform), the
-     light drifts and the eyebrow dot pulses. Each loop runs about half a minute on
-     screen and ends on its resting frame: a running CSS animation keeps the browser
-     drawing frames, so an open, idle tab would otherwise never go quiet. */
-  .owner-float-top{animation:home-fade .6s .4s ease-out both,home-bob 6s .4s ease-in-out 5}
-  .owner-float-bottom{animation:home-fade .6s .5s ease-out both,home-bob 7s .5s ease-in-out 4}
-  .owner-hero::before{animation:home-drift 16s ease-in-out 2 alternate}
-  .owner-hero::after{animation:home-drift-back 13s ease-in-out 2 alternate}
-  .owner-eyebrow::after{content:"";position:absolute;top:50%;left:12px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--red);opacity:0;animation:home-ping 2.4s 1s cubic-bezier(0,0,.2,1) 10;pointer-events:none}
-  .home-bottom-cta .cta-card::after{animation:home-drift 14s ease-in-out 2 alternate}
-  /* Off screen the loops pause and resume where they were (home-motion.js sets is-paused). */
-  .owner-hero.is-paused .owner-visual>*,.owner-hero.is-paused .owner-eyebrow::after,.owner-hero.is-paused::before,.owner-hero.is-paused::after,.home-bottom-cta.is-paused .cta-card::after{animation-play-state:paused}
+  .kh-pill{animation:kh-rise .8s var(--kh-spring) both}
+  .kh-hero h1{animation:kh-settle 1s var(--kh-spring) both}
+  .kh-hero-intro{animation:kh-settle 1s .06s var(--kh-spring) both}
+  .kh-hero .kh-actions{animation:kh-rise .9s .14s var(--kh-spring) both}
+  .kh-stage-photo img{animation:kh-photo 1.3s .1s var(--kh-spring) both}
+  .kh-disc,.kh-ring-1,.kh-ring-2{transform-origin:50% 100%}
+  .kh-disc{animation:kh-grow 1.3s var(--kh-spring) both}
+  .kh-ring-1{animation:kh-grow 1.4s .05s var(--kh-spring) both}
+  .kh-ring-2{animation:kh-grow 1.6s .1s var(--kh-spring) both}
+  .kh-chip-top{animation:kh-pop .8s .45s var(--kh-spring) both,kh-float 6s 1.3s ease-in-out 5}
+  .kh-chip-bottom{animation:kh-pop .8s .6s var(--kh-spring) both,kh-float 7s 1.4s ease-in-out 4}
+  .kh-name-card{animation:kh-pop .9s .75s var(--kh-spring) both}
+  .kh-hero-meta{animation:kh-fade .8s .5s ease-out both}
+  .kh-hero-glow{animation:kh-drift 14s ease-in-out 2 alternate}
+  .kh-live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1f9d55;animation:kh-ping 2s 1.2s cubic-bezier(0,0,.2,1) 12}
+  .kh-map-pulse{animation:kh-pulse 2.2s ease-out 12}
+  .kh-cta-glow{animation:kh-drift 12s ease-in-out 2 alternate}
 
-  /* The header is flat over the hero; home-motion.css adds its shadow on scroll. */
-  @supports (animation-timeline:scroll()){.site-header{border-bottom-color:transparent;box-shadow:none}}
+  /* Off screen the loops pause and resume where they were (home-motion.js). */
+  .kh-hero.is-paused *,.kh-hero.is-paused *::after,.kh-map.is-paused *,.kh-cta.is-paused *{animation-play-state:paused}
 }
