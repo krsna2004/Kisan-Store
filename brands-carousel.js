@@ -108,8 +108,26 @@
     visible = true;
   }
 
+  // With reduced motion the strip becomes a scroll area (style.css section 17):
+  // keyboard users must be able to focus it to scroll it.
+  const marquee = section.querySelector(".brand-marquee");
+  function syncScrollArea() {
+    if (!marquee) return;
+    if (reducedMotion.matches) {
+      marquee.tabIndex = 0;
+      marquee.setAttribute("role", "region");
+      marquee.setAttribute("aria-labelledby", "top-brands-title");
+    } else {
+      ["tabindex", "role", "aria-labelledby"].forEach(name => marquee.removeAttribute(name));
+    }
+  }
+  syncScrollArea();
+
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-  reducedMotion.addEventListener?.("change", () => (reducedMotion.matches ? stop() : start()));
+  reducedMotion.addEventListener?.("change", () => {
+    syncScrollArea();
+    if (reducedMotion.matches) stop(); else start();
+  });
   window.addEventListener("resize", measureFirst, { passive: true });
 
   loadBrands();

@@ -1,0 +1,76 @@
+/* =========================================================================
+   Homepage interaction layer (index.html only), loaded without blocking the
+   first paint (see the <link media="print" onload> in index.html).
+   Nothing here changes layout: hover and press feedback, the card spotlight,
+   scroll reveal, hero depth and scroll-linked effects. home-motion.js sets the
+   classes and values used here. Static design and the hero entrance: home.css.
+   Only transform and opacity are animated, so the graphics card runs it.
+   ========================================================================= */
+:root{--home-lift:0 24px 48px -18px rgba(40,24,10,.28),0 0 0 1px rgba(0,0,0,.04)}
+
+/* 1. Hover and press feedback ---------------------------------------------- */
+.product-preview-card,.blog-preview-card,.home-card,.map-link-card{transition:transform .5s var(--home-ease),box-shadow .5s var(--home-ease)}
+.product-preview-card .product-preview-image img,.blog-preview-card img{transition:transform .8s var(--home-ease)}
+.home-card .feature-icon,.brand-item img{transition:transform .5s var(--home-ease)}
+.carousel-arrow{transition:background-color .2s,transform .2s var(--home-ease),opacity .2s}
+.carousel-arrow:hover{background:rgba(0,0,0,.1)}
+.carousel-arrow:active{transform:scale(.9)}
+.carousel-arrow[aria-disabled="true"]:active{transform:none}
+main .button{transition:transform .25s var(--home-ease),background-color .2s,border-color .2s,box-shadow .25s var(--home-ease)}
+main .button:active{transform:scale(.97)}
+main .button>span[aria-hidden="true"],main .inline-link>span[aria-hidden="true"]{display:inline-block;transition:transform .25s var(--home-ease)}
+
+/* Only where a mouse can hover (no "stuck" hover states on phones). */
+@media (hover:hover) and (pointer:fine){
+  .product-preview-card:hover,.blog-preview-card:hover,.home-card:hover,.map-link-card:hover{transform:translateY(-6px);box-shadow:var(--home-lift)}
+  .product-preview-card:hover .product-preview-image img,.blog-preview-card:hover img{transform:scale(1.05)}
+  .home-card:hover .feature-icon{transform:scale(1.08) rotate(-4deg)}
+  .brand-item:hover img{transform:scale(1.08)}
+  main .button-primary:hover{box-shadow:0 12px 26px -10px rgba(185,28,28,.6)}
+  main .button:hover>span[aria-hidden="true"],main .inline-link:hover>span[aria-hidden="true"]{transform:translateX(3px)}
+
+  /* 2. Spotlight: a soft light under the mouse (position from home-motion.js). */
+  .home-card::before,.home-panel::before,.map-link-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(185,28,28,.07),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+  /* On red the light stays at 5% so the yellow and pink text keep 4.5:1 contrast. */
+  .resource-card.red::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.05),transparent 60%)}
+  .resource-card.dark::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),transparent 60%)}
+  .home-card:hover::before,.home-panel:hover::before,.map-link-card:hover::before{opacity:1}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* 3. Scroll reveal: blocks below the screen rise into place as they arrive. */
+  .reveal{opacity:0;transform:translate3d(0,36px,0)}
+  .reveal.is-revealed{opacity:1;transform:none;transition:opacity .9s var(--home-ease) var(--reveal-delay,0ms),transform 1.1s var(--home-ease) var(--reveal-delay,0ms)}
+
+  /* 4. Hero depth: each layer follows the mouse by a different amount. */
+  @media (hover:hover) and (pointer:fine){
+    .owner-visual>*{transition:translate .8s var(--home-ease)}
+    .owner-shape-red{translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-6px)}
+    .owner-shape-yellow{translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-11px)}
+    .owner-photo-frame{translate:calc(var(--px,0)*7px) calc(var(--py,0)*4px)}
+    .owner-name-card{translate:calc(var(--px,0)*12px) calc(var(--py,0)*8px)}
+    .owner-float-top{translate:calc(var(--px,0)*20px) calc(var(--py,0)*14px)}
+    .owner-float-bottom{translate:calc(var(--px,0)*24px) calc(var(--py,0)*16px)}
+  }
+
+  /* 5. Scroll-linked effects where supported (Chrome, Edge, Safari 26);
+     other browsers show the page without them. */
+  @supports (animation-timeline:scroll()){
+    @keyframes home-progress{to{transform:scaleX(1)}}
+    @keyframes home-shadow-in{to{opacity:1}}
+    @keyframes home-copy-out{to{opacity:.2;transform:translate3d(0,-40px,0)}}
+    @keyframes home-visual-out{to{transform:translate3d(0,50px,0) scale(.95)}}
+
+    /* Reading progress along the top edge */
+    body::after{content:"";position:fixed;top:0;right:0;left:0;z-index:1001;height:2px;background:linear-gradient(90deg,var(--red),#f59e0b);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;animation:home-progress linear both;animation-timeline:scroll(root)}
+    /* The header (flat over the hero, home.css) lifts once the page scrolls. */
+    .site-header::after{content:"";position:absolute;inset:0;z-index:-2;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 24px rgba(0,0,0,.06);opacity:0;pointer-events:none;animation:home-shadow-in linear both;animation-timeline:scroll(root);animation-range:0 120px}
+    /* Large screens: the hero text fades back and the photo sinks as the page scrolls. */
+    @media (min-width:801px){
+      .owner-hero-copy{animation:home-copy-out linear both;animation-timeline:scroll(root);animation-range:80px 680px}
+      .owner-visual{animation:home-visual-out linear both;animation-timeline:scroll(root);animation-range:0 680px}
+    }
+  }
+}
+
+@media print{.reveal{opacity:1!important;transform:none!important}}
