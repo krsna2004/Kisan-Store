@@ -27,12 +27,26 @@ const WHATSAPP_URL = settings.whatsapp.url;
 const escapeHtml = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeText = (v, n = 240) => String(v == null ? "" : v).trim().slice(0, n);
 const safeImage = p => p && !/^(?:[a-z]+:|\/\/|\/)/i.test(p) && !p.split("/").includes("..");
+// Product descriptions are Markdown; cards show a plain excerpt (same as home.js).
+function plainExcerpt(value, maxLength) {
+  const lines = String(value == null ? "" : value).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const body = lines.filter(line => !/^#{1,6}\s/.test(line));
+  const text = (body.length ? body : lines)
+    .map(line => line.replace(/^#{1,6}\s+/, "").replace(/^(?:[-*+]|\d+[.)])\s+/, "").replace(/^>\s?/, ""))
+    .join(" ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ");
+  return safeText(text, maxLength);
+}
 
 // ------------------------------------------------------------------ products (same as home.js)
 function productCard(product) {
   const name = safeText(product.name, 140);
   const category = safeText(product.category, 80);
-  const description = safeText(product.description, 220);
+  const description = plainExcerpt(product.description, 220);
   const rawImage = safeText(product.image, 300);
   const available = product.available === true || product.available === "true";
   const imageMarkup = safeImage(rawImage)
@@ -112,6 +126,17 @@ html = html.replace(/<div class="blog-carousel" id="blog-carousel"[^>]*>/, tag =
   .replace(/>$/, ` data-featured='${escapeHtml(JSON.stringify(home.guides.featured || []))}'>`));
 html = fillRegion(html, "home-guides", guideList.length ? guideList.map(guideCard).join("") : EMPTY.guides);
 summary.push(`guides: ${guideList.length}`);
+
+// Fixed photos in the homepage design (hero): <img data-kisan-srcset="sizes"> gets the
+// smaller versions made by build-images.mjs when they exist for its current file,
+// otherwise only its original src (same rule as every other photo on the site).
+let fixedPhotos = 0;
+html = html.replace(/<img\b[^>]*\sdata-kisan-srcset="([^"]*)"[^>]*>/g, (tag, sizes) => {
+  const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1] || "";
+  fixedPhotos++;
+  return tag.replace(/\s(srcset|sizes)="[^"]*"/g, "").replace(/\sdata-kisan-srcset=/, srcsetAttributes(src, sizes) + " data-kisan-srcset=");
+});
+if (fixedPhotos) summary.push(`fixed photos: ${fixedPhotos}`);
 
 const updates = fs.existsSync("content/updates") ? fs.readdirSync("content/updates").filter(f => f.endsWith(".json")).map(f => readJsonFile(`content/updates/${f}`)) : [];
 const update = home.announcement?.show === true ? announcementUpdate(updates) : null;

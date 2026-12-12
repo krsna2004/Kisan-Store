@@ -76,27 +76,49 @@ If the banner is on but no update qualifies, nothing is shown and the content ch
     - the X/Twitter title and description of the homepage and Trade Partners page now follow the share title and text.
   - **`--reverse`:** removes the bindings again.
 
-## Motion and effects
+## Design, images and motion
 
-Nothing to change in Pages CMS: the effects work with whatever text and products are saved.
+Nothing to change in Pages CMS: the design works with whatever text and products are saved.
 
-The homepage layout (2026-12 redesign): a centred hero with the owner on a lit stage, highlights, product galleries, brands, a "personal help" statement, bento tiles (trade partners, guides, gallery, updates), reviews, buying guides, visit details with a map card, and a dark closing call to action.
+The homepage layout (2026-12 premium redesign), top to bottom:
+1. Hero: headline, intro and buttons on the left. On the right, two real shop photos (engine oil, hose pipes) carrying the two hero badges, and the owner on a red panel with the name card.
+2. Facts band: three hairline-separated facts (service, location, hours).
+3. Product galleries (hardware, sanitary & plumbing) on a warm tint, then the brand strip.
+4. "Personal help" statement with three numbered steps.
+5. Trade partners on a dark band with a real photo.
+6. "More from Kisan Store": an editorial index of guides, gallery and updates.
+7. Reviews (skeleton cards while loading), buying guides, visit details with a road diagram (Kumher – Astawan – Nadbai), and a red closing call to action.
+
+The site header, its glass effect and the footer are not part of this design: they are unchanged.
 
 | What | Where |
 |---|---|
-| Layout, typography, hero entrance (headline settles, discs grow, glass cards pop in and float), pulsing "open" dot and map pin | `home.css` (loaded first) |
-| Sections rising into place while scrolling, hero stage opening up as it scrolls in, statement heading filling in word by word, card lift, tile spotlight, owner photo and cards following the mouse, header hairline on scroll | `home-motion.css` (loaded after the first paint) and `home-motion.js` |
+| Layout, type, spacing scale and colour tokens, the hero entrance (moves only, no fade), review skeletons | `home.css` (loaded first) |
+| Hover and press feedback, sections rising into place while scrolling, statement heading filling in on scroll, owner photo sinking and trade photo panning with the scroll, review skeleton shimmer | `home-motion.css` (loaded after the first paint) and `home-motion.js` |
 | Scroll progress line and previous/next arrows under the product, guide and review galleries (only when the cards do not all fit) | `home-motion.js` |
+
+Fonts and images:
+- **Headings:** Fraunces (SIL Open Font License, `assets/fonts/OFL-Fraunces.txt`). The file is a 17 KB static weight-400 Latin subset, preloaded. A size-matched fallback (`"Fraunces Fallback"`) keeps the text from jumping when the font arrives. Hindi headings use the body font.
+- **Hero photos:** the two shop photos are marked `data-kisan-srcset="<sizes>"`. The build (`scripts/build-homepage.mjs`) writes their `srcset` and `sizes` from `assets/resized/manifest.json`, so they are served at the right size. They load at low priority so the owner photo comes first.
+- **Trade partners photo:** `assets/home/trade-partners-760.webp` and `-480.webp`, a crop of `share-partners.jpg` without the banner text.
+- **Product card text:** product descriptions are Markdown. Cards show a plain excerpt: heading lines are dropped and list, link and emphasis marks removed. `plainExcerpt()` does this in both `scripts/build-homepage.mjs` and `home.js`, and the two must stay the same.
 
 Rules that keep the page fast:
 - Only `transform` and `opacity` are animated (the graphics card does the work). The one exception, the statement fill, is set from script on scroll, not a CSS animation.
-- The headline, intro and owner photo only move, they never fade in: they are painted at once, so the Largest Contentful Paint is not delayed.
+- The headline, intro, note and owner photo only move, they never fade in: they are painted at once, so the Largest Contentful Paint is not delayed and contrast checks never see half-faded text.
 - Only blocks that start below the screen are hidden for the scroll reveal; without JavaScript nothing is hidden.
-- The looping effects run about half a minute while on screen, pause off screen, and then stop, so an idle tab uses no CPU.
+- The design adds no looping effect except the review skeleton shimmer while reviews load. The brand strip keeps its existing marquee.
 - Scroll-linked effects use CSS scroll timelines (Chrome, Edge, Safari 26); other browsers show the page without them.
 - "Reduce motion" in the phone or computer settings turns every effect off; the brand strip then becomes a strip you can scroll by touch or keyboard.
 
-Measured before the 2026-12 redesign: Lighthouse mobile performance 98, layout shift 0.001; axe: no WCAG A/AA violations. Re-measure after the redesign with `tests/perf-baseline.mjs` and `tests/a11y-baseline.mjs`.
+Measured after the redesign (Lighthouse 12, local server, same machine as the `main` comparison):
+
+| | Mobile performance | LCP | CLS | Desktop performance |
+|---|---|---|---|---|
+| Before (`main`) | 96 | 2.7 s | 0.001 | 100 |
+| After | 98 | 2.3 s | 0.001 | 100 |
+
+axe (WCAG 2.0/2.1 A and AA, 26 page/language runs): no violations. Re-measure with `tests/perf-baseline.mjs` and `tests/a11y-baseline.mjs`.
 
 ## Tests
 

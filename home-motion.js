@@ -1,6 +1,5 @@
 /* Homepage motion and interaction (index.html only).
-   1. Scroll reveal   2. Card galleries   3. Statement fill   4. Hero depth
-   5. Tile spotlight  6. Pause loops off screen
+   1. Scroll reveal   2. Card galleries   3. Statement fill
 
    Progressive enhancement: the page is complete without this file. It changes no
    text and no layout; everything it animates is transform or opacity, except the
@@ -11,24 +10,24 @@
 
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const motionAllowed = () => !reduceMotion.matches;
+    const motionAllowed = () => !reduceMotion.matches;
 
   /* 1. Scroll reveal ---------------------------------------------------
      Only blocks that start below the visible screen are hidden, so nothing the
      visitor has already seen disappears, and the first paint is unchanged. */
   const REVEAL = [
-    ".kh-highlight",
+    ".kh-facts-list > li",
     ".kh-head",
     ".kh-rail",
-    ".kh-brands .brand-marquee",
-    ".kh-statement .kh-eyebrow", ".kh-statement-text", ".kh-step", ".kh-statement .kh-actions",
-    ".kh-tile",
+    ".kh-brands-head", ".kh-brands .brand-marquee",
+    ".kh-statement .kh-eyebrow", ".kh-statement-text", ".kh-steps > li", ".kh-statement .kh-actions",
+    ".kh-trade-photo", ".kh-trade-copy",
+    ".kh-index-row",
     ".reviews-carousel", ".review-write-area",
-    ".kh-visit-copy", ".kh-map",
-    ".kh-cta-card"
+    ".kh-visit-copy", ".kh-visit-card",
+    ".kh-cta .container > *"
   ].join(",");
-  const STAGGER_MS = 110;
+  const STAGGER_MS = 90;
 
   function setupReveal() {
     if (!motionAllowed() || !("IntersectionObserver" in window)) return;
@@ -165,82 +164,7 @@
     reduceMotion.addEventListener?.("change", () => section.classList.toggle("is-fill-ready", motionAllowed()));
   }
 
-  /* 4. Hero depth --------------------------------------------------------
-     The discs, photo and cards follow the mouse by a few pixels, each by a
-     different amount, which reads as depth. Mouse only. */
-  function setupHero() {
-    const hero = document.querySelector(".kh-hero");
-    const stage = hero && hero.querySelector(".kh-stage");
-    if (!hero || !stage) return;
-
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    function apply() {
-      frame = 0;
-      stage.style.setProperty("--px", x.toFixed(3));
-      stage.style.setProperty("--py", y.toFixed(3));
-    }
-
-    hero.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || !finePointer.matches || !motionAllowed()) return;
-      // Position on the screen, -1 to 1 on each axis: no layout reads needed.
-      x = (event.clientX / window.innerWidth) * 2 - 1;
-      y = (event.clientY / window.innerHeight) * 2 - 1;
-      if (!frame) frame = requestAnimationFrame(apply);
-    }, { passive: true });
-
-    hero.addEventListener("pointerleave", () => {
-      x = 0;
-      y = 0;
-      if (!frame) frame = requestAnimationFrame(apply);
-    });
-  }
-
-  /* 5. Tile spotlight -----------------------------------------------------
-     A soft light follows the mouse across the bento tiles and the map card. */
-  const SPOTLIGHT = ".kh-tile, .kh-map";
-
-  function setupSpotlight() {
-    const main = document.querySelector("main");
-    if (!main) return;
-
-    let frame = 0;
-    let card = null;
-    let pointerX = 0;
-    let pointerY = 0;
-    function apply() {
-      frame = 0;
-      if (!card) return;
-      const box = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${Math.round(pointerX - box.left)}px`);
-      card.style.setProperty("--my", `${Math.round(pointerY - box.top)}px`);
-    }
-
-    main.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || !finePointer.matches || !motionAllowed()) return;
-      card = event.target.closest(SPOTLIGHT);
-      if (!card) return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!frame) frame = requestAnimationFrame(apply);
-    }, { passive: true });
-  }
-
-  /* 6. Ambient loops (home.css section 15) pause while their section is off
-     screen and resume where they were. */
-  function setupPausing() {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.target.classList.toggle("is-paused", !entry.isIntersecting));
-    });
-    document.querySelectorAll(".kh-hero, .kh-map, .kh-cta").forEach(section => observer.observe(section));
-  }
-
   document.querySelectorAll(".kh-rail-foot[data-rail-for]").forEach(setupGallery);
   setupReveal();
   setupStatement();
-  setupHero();
-  setupSpotlight();
-  setupPausing();
 })();

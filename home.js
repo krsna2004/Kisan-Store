@@ -11,6 +11,23 @@
     return String(value == null ? "" : value).trim().slice(0, maxLength);
   }
 
+  // Product descriptions are Markdown (product pages render it). A card shows a
+  // plain excerpt: heading lines dropped, list, link and emphasis marks removed.
+  // Same as plainExcerpt() in scripts/build-homepage.mjs.
+  function plainExcerpt(value, maxLength) {
+    const lines = String(value == null ? "" : value).split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+    const body = lines.filter(function (line) { return !/^#{1,6}\s/.test(line); });
+    const text = (body.length ? body : lines).map(function (line) {
+      return line.replace(/^#{1,6}\s+/, "").replace(/^(?:[-*+]|\d+[.)])\s+/, "").replace(/^>\s?/, "");
+    }).join(" ")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/(\*\*|__)(.+?)\1/g, "$2")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\s+/g, " ");
+    return safeText(text, maxLength);
+  }
+
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
       return ({
@@ -44,7 +61,7 @@
   function productCard(product) {
     const name = safeText(isHindi() ? (product.name_hi || product.name) : product.name, 140);
     const category = safeText(isHindi() ? (product.category_hi || product.category) : product.category, 80);
-    const description = safeText(isHindi() ? (product.description_hi || product.description) : product.description, 220);
+    const description = plainExcerpt(isHindi() ? (product.description_hi || product.description) : product.description, 220);
     const rawImage = safeText(product.image, 300);
     const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
     const available = product.available === true || product.available === "true";
