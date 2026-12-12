@@ -1596,25 +1596,35 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .product-description > :first-child { margin-top: 0; }
 
+/* Description headings come from CMS Markdown at any level; they share one
+   look (sans, semibold) so every product page reads the same. */
 .product-description h2,
 .product-description h3,
 .product-description h4,
 .product-description h5,
 .product-description h6 {
-  margin: 1.5em 0 .5em;
+  margin: 1.75em 0 .5em;
   color: var(--k-ink);
-  line-height: 1.25;
+  font-family: var(--k-sans);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
-.product-description h2 { font-size: 1.5rem; }
-.product-description h3,
-.product-description [data-look="3"] { font-size: 1.1875rem; }
-.product-description h4,
-.product-description h5,
-.product-description h6,
-.product-description [data-look="4"],
-.product-description [data-look="5"],
-.product-description [data-look="6"] { font-size: 1.0625rem; }
+.product-description h2 { font-size: 1.1875rem; }
+
+/* A heading that opens the description restates the name: shown as a tagline. */
+.product-description .product-tagline {
+  margin: 0 0 1.1em;
+  color: var(--k-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.product-description .product-tagline strong { font-weight: inherit; }
 
 .product-description p { margin: 0 0 1em; }
 

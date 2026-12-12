@@ -59,11 +59,17 @@ function markdownInline(value = "") {
 
 function markdownToHtml(markdown = "") {
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+  // A description that opens with a heading usually restates the product name
+  // ("Water Hose Pipes – Flexible & Durable…"). It is shown as a tagline under
+  // the page's <h1> rather than as a second title.
+  const firstIndex = lines.findIndex(l => l.trim());
+  const tagline = firstIndex >= 0 ? lines[firstIndex].trim().match(/^#{1,6}\s+(.+)$/) : null;
+  if (tagline) lines.splice(firstIndex, 1);
   // The highest heading level used in the description becomes <h2>, so headings
   // follow the page's <h1> without skipping a level (Lighthouse "heading-order").
   const levels = lines.map(l => (l.trim().match(/^(#{1,6})\s+/) || [])[1]).filter(Boolean).map(h => h.length);
   const top = levels.length ? Math.min(...levels) : 1;
-  const output = [];
+  const output = tagline ? [`<p class="product-tagline">${markdownInline(tagline[1])}</p>`] : [];
   let paragraph = [];
   let listType = "";
 
@@ -97,14 +103,11 @@ function markdownToHtml(markdown = "") {
       closeList();
 
       // The product name is already the page's H1, so description
-      // headings begin at H2. data-look keeps the size they had before
-      // (one level below the Markdown level), so nothing changes visually.
+      // headings begin at H2 (style.css 10b gives them one look).
       const level = Math.min(6, 2 + heading[1].length - top);
-      const look = Math.min(6, heading[1].length + 1);
-      const lookAttr = look !== level ? ` data-look="${look}"` : "";
 
       output.push(
-        `<h${level}${lookAttr}>${markdownInline(heading[2])}</h${level}>`
+        `<h${level}>${markdownInline(heading[2])}</h${level}>`
       );
 
       continue;
