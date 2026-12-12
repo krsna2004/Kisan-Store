@@ -2358,16 +2358,21 @@ body.media-lightbox-active {
   overflow-wrap: anywhere;
 }
 
+/* Phone, WhatsApp and email: red and underlined so they read as tappable
+   on touch screens, where there is no hover. */
 .contact-facts a {
-  color: var(--k-ink);
+  color: var(--red);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 28, 28, .35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
 }
 
 .contact-facts a:hover {
-  color: var(--red);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--k-red-deep);
+  text-decoration-color: currentColor;
 }
 
 .contact-actions {

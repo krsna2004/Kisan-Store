@@ -184,6 +184,13 @@
 .kh .brand-item{flex-basis:148px;width:148px;gap:12px;padding:0 14px}
 .kh .brand-item img{width:96px;height:96px;padding:16px;border:1px solid var(--k-line);border-radius:22px;background:#fff;box-shadow:none}
 .kh .brand-item span{color:var(--k-ink-2);font-size:13px;font-weight:500}
+/* Pause / Play for the moving strip (brands-carousel.js). */
+.brand-marquee-controls{display:flex;justify-content:center;margin-top:clamp(18px,2vw,24px)}
+.brand-marquee-control{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:999px;background:#fff;color:var(--k-ink-2);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.brand-marquee-control [aria-hidden]{font-size:10px;letter-spacing:-1px;line-height:1}
+.brand-marquee-control:hover{border-color:var(--k-ink-2);color:var(--k-ink)}
+.brand-marquee-control:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.brand-marquee-control[hidden]{display:none}
 @media (max-width:600px){
   .kh .brand-marquee{min-height:112px}
   .kh .brand-item{flex-basis:120px;width:120px;padding:0 10px}
