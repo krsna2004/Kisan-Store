@@ -19,11 +19,12 @@ export const WIDTHS = [320, 640, 960];
 
 // Display widths measured in the browser (390/768/1280 px screens).
 export const SIZES = {
-  catalogue: "150px",
+  catalogue: "(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px",
   card: "300px",
-  blogCard: "(max-width: 600px) 92vw, 760px",
-  productPage: "(max-width: 540px) 70vw, 320px",
-  cover: "(max-width: 1240px) 92vw, 1160px",
+  blogCard: "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px",
+  articleCard: "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px",
+  productPage: "(max-width: 860px) 84vw, 480px",
+  cover: "(max-width: 1080px) 92vw, 1000px",
   gallery: "(max-width: 540px) 45vw, 280px"
 };
 

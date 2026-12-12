@@ -51,14 +51,12 @@ function card(post) {
     : "";
   return `
       <article class="article-card">
-        <div class="blog-card-media">
-          ${image}
-          <span class="blog-category-badge">${escapeHtml(post.category || "Guide")}</span>
-        </div>
+        <div class="blog-card-media">${image}</div>
         <div class="article-body">
+          <p class="card-kicker">${escapeHtml(post.category || "Guide")}</p>
           <h3><a href="${urlOf(post)}">${bilingualText("span", post.title, post.title_hi)}</a></h3>
           ${bilingualText("p", post.description || "", post.description_hi)}
-          <p><a href="${urlOf(post)}">${bilingual("span", "Read article →", "पूरा लेख पढ़ें →")}</a></p>
+          <p class="article-more"><a class="inline-link" href="${urlOf(post)}">${bilingual("span", "Read article →", "पूरा लेख पढ़ें →")}</a></p>
         </div>
       </article>`;
 }
@@ -73,12 +71,14 @@ function relatedSection(post, posts, products) {
     ? `<section class="article-related">${bilingual("h2", "Related products", "संबंधित उत्पाद")}<ul class="article-related-list">${relatedProducts.map(p => `<li><a href="/products/${encodeURIComponent(p.slug)}/">${bilingualText("span", p.name, p.name_hi)}</a></li>`).join("")}</ul></section>`
     : "";
   const cards = picked.map(p => `
-        <article class="article-card">
+        <article class="article-card article-card-text">
           <div class="article-body">
+            <p class="card-kicker">${escapeHtml(p.category || "Guide")}</p>
             <h3><a href="${urlOf(p)}">${bilingualText("span", p.title, p.title_hi)}</a></h3>
             ${bilingualText("p", p.description || "", p.description_hi)}
           </div>
         </article>`).join("");
+  if (!picked.length) return productList; // no heading over an empty list
   return `${productList}
       <section class="related-posts">
         <h2 data-en="Related articles" data-hi="संबंधित लेख">Related articles</h2>
@@ -106,6 +106,7 @@ function buildArticlePage(post, { header, footer, posts, products }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b91c1c">
 ${headTags({ settings: SETTINGS, title, description, canonical, image: post.image, imageAlt: post.image_alt, article: post, section: post.category })}
+  <link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog.css">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -119,7 +120,7 @@ ${breadcrumbStructuredData(crumbs)}
 ${header}
 
 <main>
-  <section class="page-hero">
+  <section class="page-hero page-hero-article">
     <div class="container">
       <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="/" data-en="Home" data-hi="होम">Home</a> / <a href="/blog.html" data-en="Buying Guides" data-hi="खरीदारी गाइड">Buying Guides</a></nav>
       ${bilingualText("p", post.category || "Guide", post.category_hi, 'class="eyebrow"')}
@@ -129,14 +130,14 @@ ${header}
     </div>
   </section>
 
-  <section class="section">
+  <section class="section article-section">
     <div class="container">
       ${cover}
       ${articleBody(post, "post-content")}
       ${sourcesBlock(post, "article-sources post-content")}
 ${relatedSection(post, posts, products)}
 
-      <p><a class="inline-link" href="/blog.html" data-en="← Back to all guides" data-hi="← सभी लेखों पर वापस जाएँ">← Back to all guides</a></p>
+      <p class="post-back"><a class="inline-link" href="/blog.html" data-en="← Back to all guides" data-hi="← सभी लेखों पर वापस जाएँ">← Back to all guides</a></p>
     </div>
   </section>
 </main>
@@ -215,7 +216,7 @@ const rest = posts.filter(p => p !== featured);
 let list = fs.readFileSync(LIST_PAGE, "utf8");
 list = fillRegion(list, "blog-featured", featured ? `${bilingual("h2", "Featured article", "विशेष लेख")}${card(featured)}` : "");
 list = fillRegion(list, "blog-list", rest.length ? rest.map(card).join("") : bilingual("p", "No articles found.", "कोई लेख नहीं मिला।"));
-list = fillRegion(list, "blog-status", bilingual("span", `${posts.length} articles`, `${posts.length} लेख`));
+list = fillRegion(list, "blog-status", bilingual("span", `${posts.length} ${posts.length === 1 ? "article" : "articles"}`, `${posts.length} लेख`));
 fs.writeFileSync(LIST_PAGE, list, "utf8");
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), blogFolderIndex(list), "utf8");

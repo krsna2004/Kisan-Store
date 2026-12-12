@@ -80,7 +80,7 @@
     const image = safeImage
       ? `<img
           class="catalog-product-image"
-          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"${srcset(product.image_srcset, "150px")}
+          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"${srcset(product.image_srcset, "(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px")}
           alt="${escapeHtml(
             isHindi()
               ? product.image_alt_hi || product.image_alt || name

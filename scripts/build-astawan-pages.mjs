@@ -56,21 +56,27 @@ function buildArticlePage(post, { header, footer, articles, products }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b91c1c">
 ${headTags({ settings: SETTINGS, title, description, canonical, image: post.image, imageAlt: post.image_alt, article: post, section: post.category })}
+<link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/astawan.css"><link rel="icon" href="/favicon.png"><script src="/script.js" defer></script><script src="/website-search.js" defer></script>
 ${articleStructuredData({ settings: SETTINGS, article: post, canonical, schemaType: type.schema, section: post.category, description })}
 ${breadcrumbStructuredData(crumbs)}
 </head><body>
 ${header}
-<main class="astawan-post"><nav class="astawan-breadcrumb" aria-label="Breadcrumb"><a href="/" data-en="Home" data-hi="होम">Home</a> / <a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a> / ${bilingualText("span", post.title, post.title_hi)}</nav>
+<main class="astawan-post">
+<section class="page-hero page-hero-article"><div class="container">
+<nav class="post-breadcrumb astawan-breadcrumb" aria-label="Breadcrumb"><a href="/" data-en="Home" data-hi="होम">Home</a> / <a href="/astawan/" data-en="Astawan" data-hi="अस्तावन">Astawan</a></nav>
 ${bilingualText("p", post.category || "Astawan", post.category_hi, 'class="eyebrow"')}
 ${bilingualText("h1", post.title, post.title_hi)}
 ${bilingualText("p", post.description || "", post.description_hi, 'class="astawan-post-description"')}
 ${metaLine(post, { cls: "astawan-post-meta", typeLabel: type.label })}
+</div></section>
+<section class="section article-section"><div class="container">
 ${image}
 ${articleBody(post, "astawan-post-content")}
 ${sourcesBlock(post, "article-sources")}
 ${relatedBlock(post, { articles, products, urlPrefix: "/astawan/", cls: "article-related", heading: { en: "More from Astawan", hi: "अस्तावन से और" } })}
-<section class="astawan-related"><h2>Explore more about Astawan</h2><p>Discover local information, community updates and businesses.</p><a class="button button-primary" href="/astawan/">Back to Astawan Local Hub</a></section>
+<section class="astawan-related"><h2 data-en="Explore more about Astawan" data-hi="अस्तावन के बारे में और जानें">Explore more about Astawan</h2><p data-en="Discover local information, community updates and businesses." data-hi="स्थानीय जानकारी, सामुदायिक खबरें और व्यवसाय देखें।">Discover local information, community updates and businesses.</p><a class="button button-primary" href="/astawan/" data-en="Back to Astawan Local Hub" data-hi="अस्तावन लोकल हब पर वापस जाएँ">Back to Astawan Local Hub</a></section>
+</div></section>
 </main>${footer}</body></html>`;
 }
 
@@ -87,10 +93,18 @@ function topicGrid(topics) {
 function listCards(articles) {
   if (!articles.length) return '<p class="astawan-empty">Astawan articles will appear here after you publish them in Pages CMS.</p>';
   return articles.map(post => {
-    const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.card)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
+    const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.articleCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
     const meta = `<span>${escapeHtml(formatDate(post.date, "en"))}</span>${post.author ? `<span>${escapeHtml(post.author)}</span>` : ""}`;
     return `<article class="astawan-article-card">${image}<div class="astawan-article-copy">${bilingualText("p", post.category || "Astawan", post.category_hi, 'class="astawan-article-category"')}<h3><a href="/astawan/${encodeURIComponent(post.slug)}/">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<div class="astawan-article-meta">${meta}</div></div></article>`;
   }).join("");
+}
+
+/** The featured story, as astawan.js draws it (so the page is the same before and after the script runs). */
+function featuredCard(post) {
+  if (!post) return "";
+  const url = `/astawan/${encodeURIComponent(post.slug)}/`;
+  const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.blogCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
+  return `<article class="astawan-featured">${image}<div class="astawan-featured-copy"><p class="astawan-article-category">${bilingual("span", "Featured · ", "विशेष · ")}${bilingualText("span", post.category || "Astawan", post.category_hi)}</p><h3><a href="${url}">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<p class="article-more"><a class="inline-link" href="${url}">${bilingual("span", "Read the story →", "पूरी खबर पढ़ें →")}</a></p></div></article>`;
 }
 
 // ------------------------------------------------------------------ build
@@ -108,7 +122,9 @@ if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html land
 const topics = readCategories("astawan").sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.name).localeCompare(String(b.name)));
 let landing = fs.readFileSync(LANDING_TEMPLATE, "utf8");
 if (topics.length) landing = fillRegion(landing, "astawan-topics", topicGrid(topics));
-landing = fillRegion(landing, "astawan-list", listCards(articles));
+const lead = articles.find(post => post.featured);
+landing = fillRegion(landing, "astawan-featured", featuredCard(lead));
+landing = fillRegion(landing, "astawan-list", lead && articles.length === 1 ? "" : listCards(articles.filter(post => post !== lead)));
 fs.writeFileSync(LANDING_TEMPLATE, landing);
 
 const header = renderHeader("astawan");

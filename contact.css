@@ -1,94 +1,149 @@
-/* Contact page: product enquiry form (contact.html) */
-.ks-enquiry-section { background:#fffaf0; }
+/* =========================================================================
+   Contact page: product enquiry form (contact.html, sent by contact.js).
+   Heading at left, the form at right on wide screens. Contact facts and the
+   road diagram are in style.css (section 14).
+   ========================================================================= */
+.ks-enquiry-section {
+  background: var(--k-tint);
+  scroll-margin-top: var(--header-height);
+}
+
 .ks-enquiry-card {
-  max-width:850px; margin:auto; padding:clamp(22px,5vw,42px);
-  background:#fff; border:1px solid #f0e5d4; border-radius:22px;
-  box-shadow:0 14px 40px rgba(60,30,10,.07);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: var(--k-r-lg);
+  background: #fff;
 }
-.ks-enquiry-heading { margin-bottom:25px; }
+
+@media (min-width: 961px) {
+  .ks-enquiry-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(48px, 6vw, 96px); }
+}
+
 .ks-enquiry-heading h2 {
-  margin:8px 0 10px; color:#991b1b;
-  font-size:clamp(26px,4vw,36px); line-height:1.15;
+  margin: 0;
+  color: var(--k-ink);
+  font-size: clamp(2rem, 1.45rem + 2vw, 3rem);
+  line-height: 1.06;
 }
-.ks-enquiry-heading > p:last-child { color:#62626b; line-height:1.7; }
+
+.ks-enquiry-heading > p:last-child {
+  max-width: 40ch;
+  margin: 18px 0 0;
+  color: var(--k-muted);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
 .ks-form-grid {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
 }
-#ks-contact-form .ks-field { display:block; margin-bottom:17px; }
+
+#ks-contact-form .ks-field {
+  display: block;
+  margin-bottom: 18px;
+}
+
 #ks-contact-form .ks-field > span {
-  display:block; margin-bottom:7px; font-size:13px;
-  font-weight:750; color:#333;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--k-ink);
+  font-size: 13.5px;
+  font-weight: 600;
 }
+
 #ks-contact-form .ks-field input {
-  box-sizing:border-box; width:100%; min-height:48px; padding:12px;
-  border:1px solid #dedee3; border-radius:10px; background:#fff;
-  color:#171717; font:inherit; font-size:14px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-r-sm);
+  background: #fff;
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
+
+#ks-contact-form .ks-field input::placeholder { color: #8a837a; }
+
 #ks-contact-form .ks-field input:focus {
-  outline:2px solid #b91c1c; outline-offset:1px;
+  border-color: var(--k-ink);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(26, 23, 20, .07);
 }
+
 #ks-contact-form .ks-consent {
-  display:flex; align-items:flex-start; gap:10px; margin:15px 0;
-  color:#55555e; font-size:12px; line-height:1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 14px 0;
+  color: var(--k-ink-2);
+  font-size: 13.5px;
+  line-height: 1.55;
 }
+
 #ks-contact-form .ks-consent input {
-  flex:0 0 auto; width:17px; height:17px; margin-top:2px;
-  accent-color:#b91c1c;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--red);
 }
 
 #ks-contact-form .ks-submit {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 54px;
-  padding: 15px 24px;
-  margin-top: 12px;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 13px 28px;
   border: 0;
-  border-bottom: 4px solid #e4ae16;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #c81e1e, #991b1b);
+  border-radius: 999px;
+  background: var(--red);
   color: #fff;
   font: inherit;
-  font-size: 15px;
-  font-weight: 850;
-  letter-spacing: .02em;
+  font-size: 15.5px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 7px 18px rgba(185, 28, 28, .18);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: background-color .2s ease;
 }
 
-#ks-contact-form .ks-submit:hover {
-  background: linear-gradient(135deg, #b91c1c, #7f1717);
-  box-shadow: 0 10px 24px rgba(185, 28, 28, .25);
-  transform: translateY(-2px);
-}
+#ks-contact-form .ks-submit:hover { background: var(--k-red-deep); }
 
-#ks-contact-form .ks-submit:active {
-  transform: translateY(0);
+#ks-contact-form .ks-submit:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }
 
 #ks-contact-form .ks-submit:disabled {
   opacity: .7;
   cursor: wait;
-  transform: none;
 }
 
 #ks-contact-form .ks-submit span[aria-hidden="true"] {
-  font-size: 21px;
-  transition: transform .2s ease;
+  display: inline-block;
+  transition: transform .25s var(--k-ease-out);
 }
 
-#ks-contact-form .ks-submit:hover span[aria-hidden="true"] {
-  transform: translateX(4px);
-}
-@media(max-width:600px) {
-  .ks-form-grid { grid-template-columns:1fr; }
-  .ks-enquiry-card { border-radius:16px; }
+#ks-contact-form .ks-submit:hover span[aria-hidden="true"] { transform: translateX(3px); }
+
+#ks-contact-form .ks-popup-footnote {
+  margin: 16px 0 0;
+  color: var(--k-muted);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
-/* 16px inputs stop iOS Safari from zooming the page on focus. */
 @media (max-width: 600px) {
+  .ks-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ks-enquiry-card { border-radius: var(--k-r-md); }
+  #ks-contact-form .ks-submit { width: 100%; }
+  /* 16px inputs stop iOS Safari from zooming the page on focus. */
   #ks-contact-form .ks-field input { font-size: 16px; }
 }

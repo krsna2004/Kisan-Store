@@ -1,83 +1,79 @@
 /* =========================================================================
    Homepage interaction layer (index.html only), loaded without blocking the
    first paint (see the <link media="print" onload> in index.html).
-   Nothing here changes layout: hover and press feedback, the tile spotlight,
-   scroll reveal, the statement fill, hero depth and scroll-linked effects.
-   home-motion.js sets the classes and values used here. Static design and the
-   hero entrance: home.css. Only transform and opacity are animated.
+   Nothing here changes layout: hover and press feedback, scroll reveal, the
+   statement fill, loading placeholders and scroll-linked depth. home-motion.js
+   sets the classes and values used here. Static design and the hero entrance:
+   home.css. Only transform and opacity are animated.
+
+   Timing: 200–350 ms for feedback, 0.9–1.2 s for entrances, one easing family
+   (--k-ease for feedback, --k-ease-out for entrances).
    ========================================================================= */
-:root{--kh-lift:0 2px 4px rgba(0,0,0,.04),0 30px 60px -28px rgba(40,20,10,.35)}
+:root{--k-lift:0 1px 2px rgba(26,23,20,.05),0 24px 48px -24px rgba(40,25,10,.38)}
 
 /* 1. Hover and press feedback ---------------------------------------------- */
-.product-preview-card,.blog-preview-card,.kh-tile,.kh-map,.kh-step,.kh .review-card{transition:transform .6s var(--kh-spring),box-shadow .6s var(--kh-spring)}
-.product-preview-card .product-preview-image img,.blog-preview-card img,.kh-tile-art,.kh .brand-item img{transition:transform .8s var(--kh-spring)}
-.carousel-arrow{transition:background-color .2s,transform .3s var(--kh-spring),opacity .2s}
-.carousel-arrow:active{transform:scale(.88)}
+.product-preview-card,.blog-preview-card,.kh .review-card{transition:transform .5s var(--k-ease-out),box-shadow .5s var(--k-ease-out)}
+.product-preview-card .product-preview-image img,.blog-preview-card img,.kh-shot img,.kh .brand-item img{transition:transform .9s var(--k-ease-out)}
+.kh-link>span:first-child{transition:background-size .35s var(--k-ease)}
+.kh .button{transition:transform .3s var(--k-ease-out),background-color .25s,border-color .25s,box-shadow .3s var(--k-ease-out)}
+.kh .button:active{transform:scale(.97)}
+.kh .button>span[aria-hidden="true"],.kh-link>span[aria-hidden="true"]{display:inline-block;transition:transform .35s var(--k-ease-out)}
+.carousel-arrow{transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--k-ease-out),opacity .25s}
+.carousel-arrow:active{transform:scale(.9)}
 .carousel-arrow[aria-disabled="true"]:active{transform:none}
-.kh-rail-progress>span{transition:transform .35s var(--kh-ease)}
-.kh .button{transition:transform .3s var(--kh-spring),background-color .2s,border-color .2s,box-shadow .3s var(--kh-spring)}
-.kh .button:active{transform:scale(.96)}
-.kh .button>span[aria-hidden="true"],.kh-link>span[aria-hidden="true"],.kh .inline-link{transition:transform .3s var(--kh-spring)}
-.kh .button>span[aria-hidden="true"],.kh-link>span[aria-hidden="true"]{display:inline-block}
+.kh-rail-progress>span{transition:transform .4s var(--k-ease)}
+.kh-index-row h3{transition:transform .5s var(--k-ease-out)}
+.kh-index-arrow{transition:background-color .3s,border-color .3s,color .3s,transform .5s var(--k-ease-out)}
 
 /* Only where a mouse can hover (no "stuck" hover states on phones). */
 @media (hover:hover) and (pointer:fine){
-  .carousel-arrow:not([aria-disabled="true"]):hover{background:rgba(0,0,0,.13)}
-  .product-preview-card:hover,.blog-preview-card:hover,.kh .review-card:hover{transform:translateY(-6px);box-shadow:var(--kh-lift)}
-  .product-preview-card:hover .product-preview-image img{transform:scale(1.07)}
-  .blog-preview-card:hover img{transform:scale(1.05)}
-  .kh-tile:hover,.kh-map:hover{transform:scale(1.012);box-shadow:var(--kh-lift)}
-  .kh-tile:hover .kh-tile-art{transform:scale(1.1) rotate(-4deg)}
-  .kh-step:hover{transform:translateY(-4px)}
-  .kh .brand-item:hover img{transform:translateY(-4px) scale(1.06)}
-  .kh .button-primary:hover{box-shadow:0 14px 28px -12px rgba(185,28,28,.7)}
-  .kh .button:hover>span[aria-hidden="true"],.kh-link:hover>span[aria-hidden="true"],.kh-tile:hover .kh-link>span[aria-hidden="true"],.kh-map:hover .kh-link>span[aria-hidden="true"]{transform:translateX(4px)}
+  .product-preview-card:hover,.blog-preview-card:hover,.kh .review-card:hover{transform:translateY(-4px);box-shadow:var(--k-lift)}
+  .product-preview-card:hover .product-preview-image img,.blog-preview-card:hover img{transform:scale(1.05)}
+  .kh-shot:hover img{transform:scale(1.05)}
+  .kh .brand-item:hover img{transform:translateY(-3px)}
+  .carousel-arrow:not([aria-disabled="true"]):hover{border-color:var(--k-ink);background:var(--k-ink);color:#fff}
+  .kh .button:hover>span[aria-hidden="true"],.kh-link:hover>span[aria-hidden="true"]{transform:translateX(4px)}
+  .kh .button-primary:hover{box-shadow:0 12px 24px -12px rgba(143,20,20,.7)}
 
-  /* 2. Spotlight: a soft light under the mouse (position from home-motion.js). */
-  .kh-tile::before,.kh-map::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(185,28,28,.08),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
-  .kh-tile-trade::before{background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,212,59,.16),transparent 60%)}
-  /* On red the light stays at 6% so the yellow and pink text keep 4.5:1 contrast. */
-  .kh-tile-gallery::before{background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.06),transparent 60%)}
-  .kh-tile:hover::before,.kh-map:hover::before{opacity:1}
+  /* Index rows: the title steps in and the arrow fills with red. */
+  .kh-index-row::before{content:"";position:absolute;inset:0 calc(-1 * clamp(12px,2vw,28px));z-index:-1;border-radius:var(--k-r-md);background:var(--k-tint);opacity:0;transition:opacity .4s var(--k-ease)}
+  .kh-index-row:hover::before{opacity:1}
+  .kh-index-row:hover h3{transform:translateX(8px)}
+  .kh-index-row:hover .kh-index-arrow{border-color:var(--red);background:var(--red);color:#fff;transform:translateX(4px)}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  /* 3. Scroll reveal: blocks below the screen rise into place as they arrive. */
-  .reveal{opacity:0;transform:translate3d(0,48px,0) scale(.98)}
-  .reveal.is-revealed{opacity:1;transform:none;transition:opacity 1s var(--kh-ease) var(--reveal-delay,0ms),transform 1.2s var(--kh-spring) var(--reveal-delay,0ms)}
+  /* 2. Scroll reveal: blocks below the screen rise into place as they arrive. */
+  .reveal{opacity:0;transform:translate3d(0,40px,0)}
+  .reveal.is-revealed{opacity:1;transform:none;transition:opacity .9s var(--k-ease) var(--reveal-delay,0ms),transform 1.1s var(--k-ease-out) var(--reveal-delay,0ms)}
 
-  /* 4. Statement: the heading fills in word by word while it scrolls past.
+  /* 3. Statement: the heading fills in word by word while it scrolls past.
      One inline element: its background runs along the lines in reading order,
      so a growing background width fills line after line. */
-  .kh-statement.is-fill-ready .kh-fill{color:transparent;background-image:linear-gradient(90deg,var(--kh-ink),var(--kh-ink)),linear-gradient(90deg,#d2d2d7,#d2d2d7);background-repeat:no-repeat;background-size:var(--fill,0%) 100%,100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+  .kh-statement.is-fill-ready .kh-fill{color:transparent;background-image:linear-gradient(90deg,var(--k-ink),var(--k-ink)),linear-gradient(90deg,#d5cfc6,#d5cfc6);background-repeat:no-repeat;background-size:var(--fill,0%) 100%,100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:slice;box-decoration-break:slice}
 
-  /* 5. Hero depth: each layer follows the mouse by a different amount. */
-  @media (hover:hover) and (pointer:fine){
-    .kh-stage>*{transition:translate .9s var(--kh-spring)}
-    .kh-stage-art{translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-6px)}
-    .kh-stage-photo{translate:calc(-50% + var(--px,0)*8px) calc(var(--py,0)*4px)}
-    .kh-chip-top{translate:calc(var(--px,0)*22px) calc(var(--py,0)*14px)}
-    .kh-chip-bottom{translate:calc(var(--px,0)*28px) calc(var(--py,0)*18px)}
-    .kh-name-card{translate:calc(var(--px,0)*16px) calc(var(--py,0)*10px)}
-  }
+  /* 4. Loading placeholders for reviews: a soft light passes over them. */
+  @keyframes kh-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .review-skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:kh-shimmer 1.6s ease-in-out infinite}
 
-  /* 6. Scroll-linked effects where supported (Chrome, Edge, Safari 26);
-     other browsers show the page without them. */
+  /* 5. Scroll-linked depth where supported (Chrome, Edge, Safari 26);
+     other browsers show the page without it. */
   @supports (animation-timeline:view()){
-    @keyframes kh-stage-open{from{transform:scale(.9)}to{transform:none}}
-    @keyframes kh-sink{to{transform:translate3d(0,14%,0)}}
+    @keyframes kh-sink{from{translate:0 0}to{translate:0 7%}}
+    @keyframes kh-pan{from{transform:translate3d(0,-5%,0) scale(1.1)}to{transform:translate3d(0,5%,0) scale(1.1)}}
     @keyframes kh-shadow-in{to{opacity:1}}
-    @keyframes kh-cta-open{from{transform:scale(.92)}to{transform:none}}
 
-    /* The hero stage opens up to full size as it scrolls into view. */
-    .kh-stage{view-timeline:--kh-stage block;animation:kh-stage-open linear both;animation-timeline:--kh-stage;animation-range:entry 10% cover 45%}
-    /* The discs behind the owner sink a little slower than the page: depth. */
-    .kh-stage-art{animation:kh-sink linear both;animation-timeline:--kh-stage;animation-range:cover 50% exit 100%}
-    .kh-cta-card{animation:kh-cta-open linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    /* Hero: as the page scrolls on, the owner sinks a little inside the red
+       panel, slower than the page: depth without moving the layout. */
+    .kh-portrait{view-timeline:--kh-portrait block}
+    .kh-portrait-photo{animation:kh-sink linear both;animation-timeline:--kh-portrait;animation-range:exit 0% exit 100%}
+    /* Trade partners: the photo pans slowly inside its frame. */
+    .kh-trade-photo{view-timeline:--kh-trade block}
+    .kh-trade-photo img{animation:kh-pan linear both;animation-timeline:--kh-trade;animation-range:cover 0% cover 100%}
 
     /* The header lifts once the page scrolls (flat over the hero, home.css). */
     .site-header::after{content:"";position:absolute;inset:0;z-index:-2;box-shadow:0 1px 0 rgba(0,0,0,.08);opacity:0;pointer-events:none;animation:kh-shadow-in linear both;animation-timeline:scroll(root);animation-range:0 80px}
   }
 }
 
-@media print{.reveal{opacity:1!important;transform:none!important}.kh-statement .kh-fill{color:inherit!important;background:none!important}}
+@media print{.reveal{opacity:1!important;transform:none!important}.kh-statement .kh-fill{color:inherit!important;background:none!important}.review-skeleton{display:none}}

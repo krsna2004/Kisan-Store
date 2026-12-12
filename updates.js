@@ -45,7 +45,7 @@
     if (!featured) {
       latest.innerHTML = `<div class="updates-empty"><h2>${language === "hi" ? "अभी कोई नया अपडेट नहीं है" : "No new updates yet"}</h2><p>${language === "hi" ? "दुकान से जुड़ी नई जानकारी यहाँ साझा की जाएगी।" : "New information from the store will appear here."}</p></div>`;
       recent.innerHTML = "";
-      if (status) status.textContent = "0 updates";
+      if (status) status.textContent = language === "hi" ? "0 अपडेट" : "0 updates";
       return;
     }
 
@@ -59,9 +59,9 @@
     const rest = updates.filter(item => item !== featured);
     recent.innerHTML = rest.length
       ? rest.map(card).join("")
-      : `<p>${language === "hi" ? "अभी कोई अन्य अपडेट नहीं है।" : "There are no other updates yet."}`;
+      : `<p class="updates-none">${language === "hi" ? "अभी कोई अन्य अपडेट नहीं है।" : "There are no other updates yet."}</p>`;
 
-    if (status) status.textContent = `${updates.length} ${language === "hi" ? "अपडेट" : "updates"}`;
+    if (status) status.textContent = `${updates.length} ${language === "hi" ? "अपडेट" : updates.length === 1 ? "update" : "updates"}`;
   }
 
   async function init() {
