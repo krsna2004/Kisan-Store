@@ -67,6 +67,14 @@ function productCard(product) {
 }
 
 
+// The last card of each product row opens the catalogue, so a short row does
+// not end in empty space (same markup as home.js).
+const MORE_PRODUCTS_CARD = '<a class="product-preview-more" href="/products.html">' +
+  '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+  '<strong data-en="See all products" data-hi="सभी उत्पाद देखें">See all products</strong>' +
+  '<span data-en="Browse the full catalogue by category, or search it." data-hi="पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।">Browse the full catalogue by category, or search it.</span>' +
+  '</a>';
+
 // ------------------------------------------------------------------ guides (same as home.js)
 function guideCard(post) {
   const image = safeImage(safeText(post.image, 300))
@@ -117,7 +125,7 @@ for (const [n, id] of [[1, "hardware-carousel"], [2, "plumbing-carousel"]]) {
   html = html.replace(tagRe, tag => tag
     .replace(/\sdata-(categories|featured)='[^']*'/g, "")
     .replace(/>$/, ` data-categories='${escapeHtml(JSON.stringify(names))}' data-featured='${escapeHtml(JSON.stringify(featured))}'>`));
-  html = fillRegion(html, `home-carousel-${n}`, list.length ? list.map(productCard).join("") : EMPTY[n]);
+  html = fillRegion(html, `home-carousel-${n}`, list.length ? list.map(productCard).join("") + MORE_PRODUCTS_CARD : EMPTY[n]);
   summary.push(`carousel ${n}: ${list.length} products`);
 }
 

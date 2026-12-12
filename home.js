@@ -82,6 +82,17 @@
       '</div></article>';
   }
 
+  // The last card of each product row opens the catalogue (same markup as
+  // scripts/build-homepage.mjs), so a short row does not end in empty space.
+  function moreProductsCard() {
+    const title = ["See all products", "सभी उत्पाद देखें"];
+    const text = ["Browse the full catalogue by category, or search it.", "पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।"];
+    const span = (tag, pair) => '<' + tag + ' data-en="' + pair[0] + '" data-hi="' + pair[1] + '">' + localized(pair[0], pair[1]) + '</' + tag + '>';
+    return '<a class="product-preview-more" href="/products.html">' +
+      '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+      span("strong", title) + span("span", text) + '</a>';
+  }
+
   // Carousel settings written by the build (Pages CMS "Homepage" > Products Section):
   // data-categories = category names, data-featured = product slugs shown first.
   function carouselSetting(target, name) {
@@ -113,7 +124,7 @@
       return;
     }
 
-    target.innerHTML = matching.map(productCard).join("");
+    target.innerHTML = matching.map(productCard).join("") + moreProductsCard();
     if (status) status.textContent = localized(
       matching.length + (matching.length === 1 ? " product shown from the CMS catalogue." : " products shown from the CMS catalogue."),
       " CMS कैटलॉग से उत्पाद दिखाए जा रहे हैं।"
