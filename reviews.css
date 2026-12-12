@@ -6,7 +6,7 @@
 /* Customer Reviews Carousel */
 .customer-reviews {
   padding: clamp(48px, 6vw, 76px) 0;
-  background: #fafafa;
+  background: var(--k-tint);
 }
 
 .reviews-heading {
@@ -22,7 +22,7 @@
 }
 
 .reviews-heading p:last-child {
-  color: var(--muted);
+  color: var(--k-muted);
   font-size: 14px;
 }
 
@@ -44,7 +44,7 @@
   min-width: 0;
   padding: 23px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid var(--k-line);
   border-radius: 16px;
   scroll-snap-align: start;
   box-shadow: 0 5px 18px rgba(55,35,15,.045);
@@ -63,13 +63,13 @@
 }
 
 .review-location {
-  color: var(--muted);
+  color: var(--k-muted);
   font-size: 12px;
 }
 
 .review-message {
   margin: 13px 0 0;
-  color: #555;
+  color: var(--k-ink-2);
   font-size: 13px;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -79,9 +79,9 @@
   min-width: 100%;
   padding: 28px;
   text-align: center;
-  color: var(--muted);
+  color: var(--k-muted);
   background: #fff;
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--k-line);
   border-radius: 14px;
   font-size: 13px;
 }

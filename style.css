@@ -705,7 +705,7 @@ html.nav-open {
 .button-light {
   background: #fff;
   border-color: #e5e1d7;
-  color: #272727;
+  color: var(--k-ink);
 }
 
 .button-light:hover {
@@ -2430,7 +2430,7 @@ body.media-lightbox-active {
 }
 
 .ks-form-status[hidden] { display: none; }
-.ks-form-status.error { background: #fff0ef; color: #991b1b; }
+.ks-form-status.error { background: #fff0ef; color: var(--red-dark); }
 .ks-form-status.success { background: #effaf2; color: #176b35; }
 
 .ks-honeypot {
@@ -2817,7 +2817,7 @@ body.ks-search-open {
 
 .top-brands-subtitle {
   margin: 8px 0 28px;
-  color: #6b7280;
+  color: var(--k-muted);
   font-size: .95rem;
   line-height: 1.5;
   text-align: center;
@@ -2863,13 +2863,13 @@ body.ks-search-open {
   height: 84px;
   padding: 10px;
   object-fit: contain;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--k-line);
   border-radius: 50%;
   background: #fff;
 }
 
 .brand-item span {
-  color: #374151;
+  color: var(--k-ink-2);
   font-size: .82rem;
   font-weight: 700;
   text-align: center;
