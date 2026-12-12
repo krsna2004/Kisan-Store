@@ -97,7 +97,7 @@
   .home-hero h1 { font-size:clamp(34px,10vw,46px); }
   .home-grid { grid-template-columns:1fr; }
   .home-card { padding:22px; }
-  .hero-location { display:grid; gap:8px; }
+  .hero-location { display:grid; gap:8px; justify-items:start; }
 }
 
 .product-preview-image { height:170px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f7f1e7; }
@@ -171,4 +171,117 @@
   color: #fff;
   font-weight: 700;
   text-decoration: underline;
+}
+
+
+/* =========================================================================
+   5. Design refresh: calmer surfaces, larger headings, softer cards.
+   Everything that affects layout or the first paint is here; hover, reveal and
+   scroll effects load later from home-motion.css (it never blocks the first paint).
+   ========================================================================= */
+:root{--home-ease:cubic-bezier(.2,.7,.2,1);--home-soft:#f5f5f7;--home-ring:0 0 0 1px rgba(0,0,0,.055)}
+
+/* Hero: warm light; the two glow layers sit behind the content. */
+.home-hero.owner-hero{position:relative;isolation:isolate;border-bottom:0;background:linear-gradient(180deg,#fffaf0 0%,#fffdf9 60%,#fff 100%)}
+.owner-hero::before,.owner-hero::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none}
+.owner-hero::before{top:-26%;left:-14%;width:min(640px,85vw);background:radial-gradient(closest-side,rgba(255,212,59,.32),rgba(255,212,59,0))}
+.owner-hero::after{right:-16%;bottom:-34%;width:min(760px,95vw);background:radial-gradient(closest-side,rgba(185,28,28,.1),rgba(185,28,28,0))}
+.home-hero h1{letter-spacing:-.05em;line-height:1.03}
+.owner-eyebrow{position:relative;background:rgba(185,28,28,.07);box-shadow:inset 0 0 0 1px rgba(185,28,28,.1)}
+.hero-location>span{padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:var(--home-ring)}
+.owner-float-card,.owner-name-card{border:0;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -14px rgba(60,30,10,.3)}
+.owner-float-card{border-radius:14px}
+.owner-name-card{border-left:4px solid var(--yellow);border-radius:16px}
+
+/* Trust strip, section rhythm and headings */
+.trust-strip{border-bottom:1px solid #f1ede4}
+.trust-mark{border-radius:50%;background:linear-gradient(145deg,#fff3f1,#ffe4e0)}
+.home-section{padding-block:clamp(56px,7.5vw,104px)}
+.home-section.soft,.customer-reviews{background:var(--home-soft)}
+.home-section .section-heading h2,.customer-reviews .reviews-heading h2,.top-brands h2{color:var(--ink);font-size:clamp(28px,4.2vw,46px);font-weight:900;line-height:1.08;letter-spacing:-.045em}
+.home-section .section-heading>p:last-child,.customer-reviews .reviews-heading p:last-child{font-size:15px;line-height:1.65}
+.carousel-heading h3{letter-spacing:-.03em}
+
+/* Product and guide cards: borderless, equal height, the photo on a soft surface. */
+.product-carousel,.blog-carousel{gap:18px;padding:4px 4px 20px;scroll-padding-inline:4px}
+.product-preview-card,.blog-preview-card{display:flex;flex-direction:column;border:0;border-radius:22px;box-shadow:var(--home-ring)}
+.product-preview-image{height:190px;background:var(--home-soft)}
+.product-preview-card .product-preview-image img{padding:14px;background:transparent;mix-blend-mode:multiply}
+.product-preview-copy,.blog-preview-copy{position:relative;display:flex;flex:1;flex-direction:column;padding:18px 20px 20px;background:#fff}
+.product-preview-copy h4{letter-spacing:-.02em}
+.blog-preview-copy h3{letter-spacing:-.025em}
+.product-preview-copy h4+p,.blog-preview-copy h3+p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.product-preview-copy .inline-link,.blog-preview-copy .inline-link{align-self:flex-start;margin-top:auto;padding-top:14px}
+/* "N products shown from the CMS catalogue" is for screen readers only. */
+#plumbing-carousel-status,#blog-carousel-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.carousel-footer{justify-content:flex-start;margin-top:10px}
+
+/* Carousel arrows (added by home-motion.js when the cards do not all fit). */
+.carousel-controls{display:flex;flex-shrink:0;gap:10px}
+.carousel-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#1d1d1f;cursor:pointer}
+.carousel-arrow svg{width:20px;height:20px}
+.carousel-arrow-next svg{transform:scaleX(-1)}
+.carousel-arrow[aria-disabled="true"]{opacity:.35;cursor:default}
+
+/* Keyboard focus on the scrollable strips (carousels; brands with reduced motion) */
+.product-carousel:focus-visible,.blog-carousel:focus-visible,.reviews-carousel:focus-visible,.brand-marquee:focus-visible{outline:3px solid #2563eb;outline-offset:4px;border-radius:24px}
+
+/* Brands, reviews, panels and cards */
+.top-brands-subtitle{color:var(--muted)}
+.brand-item img{border:0;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 18px -10px rgba(0,0,0,.25)}
+.customer-reviews .review-card{border:0;border-radius:20px;box-shadow:var(--home-ring)}
+.home-split,.home-grid{gap:20px}
+.home-panel,.home-card,.map-link-card{position:relative;isolation:isolate;overflow:hidden}
+.home-panel{border:0;border-radius:28px;box-shadow:var(--home-ring)}
+.home-card{padding:28px;border:0;border-radius:24px;box-shadow:var(--home-ring)}
+.location-panel{border:0;border-radius:28px;box-shadow:inset 0 0 0 1px #f0e4c4}
+.map-link-card{border-radius:20px}
+.home-bottom-cta .cta-card{isolation:isolate;border-radius:28px}
+/* A faint light in the corner: kept at 5% so the yellow and pink text keep 4.5:1 contrast. */
+.home-bottom-cta .cta-card::after{top:-55%;right:-12%;z-index:-1;width:min(560px,90vw);height:auto;aspect-ratio:1;border:0;background:radial-gradient(closest-side,rgba(255,255,255,.05),rgba(255,255,255,0))}
+
+/* =========================================================================
+   6. Hero entrance and ambient motion (runs from the first paint).
+   Only transform and opacity are animated, one animation per property, so the
+   graphics card runs it all. The headline, intro and owner photo only move and
+   never fade: they are painted at once, so Largest Contentful Paint is not delayed.
+   Off with "reduce motion" (also see style.css section 19).
+   ========================================================================= */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes home-rise{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
+  @keyframes home-settle{from{transform:translate3d(0,18px,0)}to{transform:none}}
+  @keyframes home-photo-in{from{transform:translate3d(0,28px,0) scale(.96)}to{transform:none}}
+  @keyframes home-shape-in{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+  @keyframes home-card-in{from{opacity:0;transform:translate3d(0,14px,0) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes home-fade{from{opacity:0}to{opacity:1}}
+  @keyframes home-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+  @keyframes home-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(7%,9%,0) scale(1.14)}}
+  @keyframes home-drift-back{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,-8%,0) scale(1.1)}}
+  @keyframes home-ping{0%{opacity:.5;transform:scale(1)}75%,100%{opacity:0;transform:scale(2.8)}}
+
+  .owner-eyebrow{animation:home-rise .7s var(--home-ease) both}
+  .home-hero h1{animation:home-settle .9s var(--home-ease) both}
+  .home-hero .hero-intro{animation:home-settle .9s .05s var(--home-ease) both}
+  .home-hero .hero-actions{animation:home-rise .7s .12s var(--home-ease) both}
+  .home-hero .hero-location{animation:home-rise .7s .18s var(--home-ease) both}
+  .home-hero .hero-note{animation:home-rise .7s .22s var(--home-ease) both}
+  .owner-photo-frame{animation:home-photo-in 1.1s var(--home-ease) both}
+  .owner-shape-red{animation:home-shape-in 1s var(--home-ease) both}
+  .owner-shape-yellow{animation:home-shape-in 1s .1s var(--home-ease) both}
+  .owner-name-card{animation:home-card-in .8s .3s var(--home-ease) both}
+  /* Ambient loops: the two small cards fade in (opacity) and float (transform), the
+     light drifts and the eyebrow dot pulses. Each loop runs about half a minute on
+     screen and ends on its resting frame: a running CSS animation keeps the browser
+     drawing frames, so an open, idle tab would otherwise never go quiet. */
+  .owner-float-top{animation:home-fade .6s .4s ease-out both,home-bob 6s .4s ease-in-out 5}
+  .owner-float-bottom{animation:home-fade .6s .5s ease-out both,home-bob 7s .5s ease-in-out 4}
+  .owner-hero::before{animation:home-drift 16s ease-in-out 2 alternate}
+  .owner-hero::after{animation:home-drift-back 13s ease-in-out 2 alternate}
+  .owner-eyebrow::after{content:"";position:absolute;top:50%;left:12px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--red);opacity:0;animation:home-ping 2.4s 1s cubic-bezier(0,0,.2,1) 10;pointer-events:none}
+  .home-bottom-cta .cta-card::after{animation:home-drift 14s ease-in-out 2 alternate}
+  /* Off screen the loops pause and resume where they were (home-motion.js sets is-paused). */
+  .owner-hero.is-paused .owner-visual>*,.owner-hero.is-paused .owner-eyebrow::after,.owner-hero.is-paused::before,.owner-hero.is-paused::after,.home-bottom-cta.is-paused .cta-card::after{animation-play-state:paused}
+
+  /* The header is flat over the hero; home-motion.css adds its shadow on scroll. */
+  @supports (animation-timeline:scroll()){.site-header{border-bottom-color:transparent;box-shadow:none}}
 }
