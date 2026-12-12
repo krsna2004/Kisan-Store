@@ -20,9 +20,15 @@
     "Content-Type": "application/json"
   };
 
-  function setMessage(message, isError) {
+  // Messages follow the site language (script.js sets <html lang>).
+  const isHindi = () => document.documentElement.lang === "hi";
+  const tr = (en, hi) => (isHindi() ? hi : en);
+  let lastMessage = null;
+
+  function setMessage(en, hi, isError) {
     if (!statusMessage) return;
-    statusMessage.textContent = message;
+    lastMessage = { en, hi, isError };
+    statusMessage.textContent = tr(en, hi);
     statusMessage.style.color = isError ? "#b91c1c" : "#267342";
   }
 
@@ -96,10 +102,21 @@
     }
   });
 
+  function selectedLabel() {
+    const option = options.find(item => item.dataset.value === valueInput.value);
+    if (!option) return tr("Select your rating", "अपनी रेटिंग चुनें");
+    const label = option.querySelectorAll("span")[1];
+    return option.querySelector("span:first-child").textContent + " - " + (label ? label.textContent.trim() : "");
+  }
+  valueLabel.textContent = selectedLabel();
+  document.addEventListener("kisan:language-change", function () {
+    valueLabel.textContent = selectedLabel();
+  });
+
   // Reset the custom dropdown when the form is reset.
   form.addEventListener("reset", function () {
     valueInput.value = "";
-    valueLabel.textContent = "Select your rating";
+    valueLabel.textContent = tr("Select your rating", "अपनी रेटिंग चुनें");
 
     options.forEach(function (option) {
       option.classList.remove("is-selected");
@@ -122,7 +139,7 @@
       "☆".repeat(5 - review.rating);
     stars.setAttribute(
       "aria-label",
-      review.rating + " out of 5 stars"
+      tr(review.rating + " out of 5 stars", "5 में से " + review.rating + " स्टार")
     );
 
     const name = document.createElement("h3");
@@ -130,7 +147,7 @@
 
     const location = document.createElement("div");
     location.className = "review-location";
-    location.textContent = review.location || "Customer";
+    location.textContent = review.location || tr("Customer", "ग्राहक");
 
     const message = document.createElement("p");
     message.className = "review-message";
@@ -166,8 +183,9 @@
       if (!reviews.length) {
         const empty = document.createElement("p");
         empty.className = "review-empty";
-        empty.textContent =
-          "Customer reviews will appear here as they are approved.";
+        empty.dataset.en = "Customer reviews will appear here as they are approved.";
+        empty.dataset.hi = "ग्राहक समीक्षाएँ स्वीकृत होने के बाद यहाँ दिखाई देंगी।";
+        empty.textContent = tr(empty.dataset.en, empty.dataset.hi);
         carousel.appendChild(empty);
         return;
       }
@@ -181,8 +199,9 @@
 
       const empty = document.createElement("p");
       empty.className = "review-empty";
-      empty.textContent =
-        "Reviews could not load right now. Please try again later.";
+      empty.dataset.en = "Reviews could not load right now. Please try again later.";
+      empty.dataset.hi = "अभी समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में फिर से देखें।";
+      empty.textContent = tr(empty.dataset.en, empty.dataset.hi);
       carousel.replaceChildren(empty);
 
     } finally {
@@ -225,23 +244,23 @@
       reviewText.length > 1000 ||
       location.length > 100
     ) {
-      setMessage("Please check your details and try again.", true);
+      setMessage("Please check your details and try again.", "कृपया अपनी जानकारी जाँचें और फिर से कोशिश करें।", true);
       return;
     }
 
     if (!turnstileToken) {
       window.kisanTurnstile?.load();
-      setMessage("Please complete the security verification.", true);
+      setMessage("Please complete the security verification.", "कृपया सुरक्षा जाँच पूरी करें।", true);
       return;
     }
 
     if (WORKER_URL === "PASTE_YOUR_WORKER_URL_HERE") {
-      setMessage("Review submission is not configured yet.", true);
+      setMessage("Review submission is not configured yet.", "समीक्षा भेजने की सुविधा अभी जुड़ी नहीं है।", true);
       return;
     }
 
     submitButton.disabled = true;
-    setMessage("Submitting your review...", false);
+    setMessage("Submitting your review…", "आपकी समीक्षा भेजी जा रही है…", false);
 
     try {
       const response = await fetch(WORKER_URL, {
@@ -271,14 +290,17 @@
 
       setMessage(
         "Thank you! Your review has been submitted and is awaiting approval.",
+        "धन्यवाद! आपकी समीक्षा भेज दी गई है और स्वीकृति के बाद दिखाई देगी।",
         false
       );
 
     } catch (error) {
       console.error("Review submission error:", error);
 
+      // The worker's own error text is English; Hindi readers get the general message.
       setMessage(
         error.message || "Sorry, your review could not be submitted. Please try again.",
+        "माफ़ कीजिए, आपकी समीक्षा नहीं भेजी जा सकी। कृपया फिर से कोशिश करें।",
         true
       );
 
@@ -287,6 +309,16 @@
     } finally {
       submitButton.disabled = false;
     }
+  });
+
+  // Language switch: refresh the texts this script wrote.
+  document.addEventListener("kisan:language-change", function () {
+    if (lastMessage && statusMessage && statusMessage.textContent) {
+      statusMessage.textContent = tr(lastMessage.en, lastMessage.hi);
+    }
+    carousel.querySelectorAll(".review-empty[data-en]").forEach(function (el) {
+      el.textContent = tr(el.dataset.en, el.dataset.hi);
+    });
   });
 
   loadReviews();

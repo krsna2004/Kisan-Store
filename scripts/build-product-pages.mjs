@@ -381,9 +381,9 @@ ${siteLayout.header}
 
 <div class="product-detail-bar">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="/">Home</a> /
-  <a href="/products.html">Products</a> /
-  <span aria-current="page">${escapeHtml(name)}</span>
+  <a href="/" data-en="Home" data-hi="होम">Home</a> /
+  <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a> /
+  <span aria-current="page" data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</span>
 </nav>
 
 <div class="product-language" role="group" aria-label="Choose language">

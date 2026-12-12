@@ -35,10 +35,17 @@
   let loading = false;
   let finished = false;
 
-  function setFormMessage(message, isError) {
+  // Texts follow the site language (script.js sets <html lang> and fires
+  // "kisan:language-change"; the handler at the end re-renders).
+  const isHindi = () => document.documentElement.lang === "hi";
+  const tr = (en, hi) => (isHindi() ? hi : en);
+  let lastFormMessage = null;
+
+  function setFormMessage(en, hi, isError) {
     if (!formStatus) return;
 
-    formStatus.textContent = message;
+    lastFormMessage = { en, hi, isError };
+    formStatus.textContent = tr(en, hi);
     formStatus.style.color = isError ? "#b91c1c" : "#267342";
   }
 
@@ -76,7 +83,7 @@
 
   function chooseRating(value, option) {
     selectedRating = value;
-    filterValue.textContent = option.textContent.trim();
+    filterValue.textContent = option.textContent.replace(/\s+/g, " ").trim();
 
     filterOptions.forEach(function (item) {
       const active = item.dataset.value === value;
@@ -175,7 +182,7 @@
     options.forEach(function (option) {
       option.addEventListener("click", function () {
         valueInput.value = option.dataset.value;
-        valueLabel.textContent = option.textContent.trim();
+        valueLabel.textContent = option.textContent.replace(/\s+/g, " ").trim();
 
         options.forEach(function (item) {
           item.classList.remove("is-selected");
@@ -201,12 +208,21 @@
       }
     });
 
+    function syncLabel() {
+      const chosen = menu.querySelector('button[data-value="' + valueInput.value + '"]');
+      valueLabel.textContent = chosen
+        ? chosen.textContent.replace(/\s+/g, " ").trim()
+        : tr("Select your rating", "अपनी रेटिंग चुनें");
+    }
+    syncLabel();
+    document.addEventListener("kisan:language-change", syncLabel);
+
     const reviewForm = document.getElementById("customer-review-form");
 
     if (reviewForm) {
       reviewForm.addEventListener("reset", function () {
         valueInput.value = "";
-        valueLabel.textContent = "Select your rating";
+        valueLabel.textContent = tr("Select your rating", "अपनी रेटिंग चुनें");
 
         options.forEach(function (option) {
           option.classList.remove("is-selected");
@@ -236,7 +252,7 @@
 
     const name = document.createElement("h3");
     name.className = "review-card-name";
-    name.textContent = review.customer_name || "Customer";
+    name.textContent = review.customer_name || tr("Customer", "ग्राहक");
 
     identity.appendChild(name);
 
@@ -256,7 +272,7 @@
 
     stars.setAttribute(
       "aria-label",
-      rating + " out of 5 stars"
+      tr(rating + " out of 5 stars", "5 में से " + rating + " स्टार")
     );
 
     header.append(identity, stars);
@@ -339,10 +355,10 @@
     }
 
     if (totalEl) {
-      totalEl.textContent =
-        total +
-        " approved customer " +
-        (total === 1 ? "review" : "reviews");
+      totalEl.textContent = tr(
+        total + " approved customer " + (total === 1 ? "review" : "reviews"),
+        total + " स्वीकृत ग्राहक " + (total === 1 ? "समीक्षा" : "समीक्षाएँ")
+      );
     }
 
     if (breakdownEl) {
@@ -353,7 +369,7 @@
         row.className = "rating-row";
 
         const label = document.createElement("span");
-        label.textContent = rating + " star";
+        label.textContent = tr(rating + " star", rating + " स्टार");
 
         const track = document.createElement("div");
         track.className = "rating-track";
@@ -361,7 +377,7 @@
 
         track.setAttribute(
           "aria-label",
-          counts[rating] + " of " + total + " reviews"
+          tr(counts[rating] + " of " + total + " reviews", total + " में से " + counts[rating] + " समीक्षाएँ")
         );
 
         const fill = document.createElement("div");
@@ -403,11 +419,11 @@
 
     if (moreButton) {
       moreButton.disabled = true;
-      moreButton.textContent = "Loading…";
+      moreButton.textContent = tr("Loading…", "लोड हो रहा है…");
     }
 
     if (status) {
-      status.textContent = "Loading approved reviews…";
+      status.textContent = tr("Loading approved reviews…", "स्वीकृत समीक्षाएँ लोड हो रही हैं…");
     }
 
     try {
@@ -440,8 +456,8 @@
 
         empty.textContent =
           selectedRating === "all"
-            ? "No approved customer reviews have been published yet."
-            : "There are no approved reviews with this star rating yet.";
+            ? tr("No approved customer reviews have been published yet.", "अभी तक कोई स्वीकृत ग्राहक समीक्षा प्रकाशित नहीं हुई है।")
+            : tr("There are no approved reviews with this star rating yet.", "इस स्टार रेटिंग की कोई स्वीकृत समीक्षा अभी नहीं है।");
 
         grid.appendChild(empty);
 
@@ -461,17 +477,16 @@
       if (resultsLabel) {
         resultsLabel.textContent =
           selectedRating === "all"
-            ? "Latest approved reviews"
-            : "Showing " + selectedRating + "-star reviews";
+            ? tr("Latest approved reviews", "नवीनतम स्वीकृत समीक्षाएँ")
+            : tr("Showing " + selectedRating + "-star reviews", selectedRating + "-स्टार समीक्षाएँ");
       }
 
       if (status) {
         status.textContent = reviews.length
-          ? "Showing " +
-            offset +
-            " review" +
-            (offset === 1 ? "" : "s") +
-            " in this view."
+          ? tr(
+              "Showing " + offset + " review" + (offset === 1 ? "" : "s") + " in this view.",
+              offset + (offset === 1 ? " समीक्षा दिखाई जा रही है।" : " समीक्षाएँ दिखाई जा रही हैं।")
+            )
           : "";
       }
 
@@ -482,14 +497,16 @@
         const empty = document.createElement("p");
         empty.className = "review-empty";
 
-        empty.textContent =
-          "Reviews could not load right now. Please refresh the page and try again.";
+        empty.textContent = tr(
+          "Reviews could not load right now. Please refresh the page and try again.",
+          "अभी समीक्षाएँ लोड नहीं हो सकीं। कृपया पेज दोबारा खोलें।"
+        );
 
         grid.replaceChildren(empty);
       }
 
       if (status) {
-        status.textContent = "Unable to load reviews at the moment.";
+        status.textContent = tr("Unable to load reviews at the moment.", "अभी समीक्षाएँ लोड नहीं हो पा रही हैं।");
       }
 
     } finally {
@@ -498,7 +515,7 @@
 
       if (moreButton) {
         moreButton.disabled = false;
-        moreButton.textContent = "Load more reviews";
+        moreButton.textContent = tr("Load more reviews", "और समीक्षाएँ देखें");
       }
     }
   }
@@ -547,6 +564,7 @@
       ) {
         setFormMessage(
           "Please check your details and try again.",
+          "कृपया अपनी जानकारी जाँचें और फिर से कोशिश करें।",
           true
         );
         return;
@@ -556,6 +574,7 @@
         window.kisanTurnstile?.load();
         setFormMessage(
           "Please complete the security verification.",
+          "कृपया सुरक्षा जाँच पूरी करें।",
           true
         );
         return;
@@ -563,7 +582,7 @@
 
       submitButton.disabled = true;
 
-      setFormMessage("Submitting your review...", false);
+      setFormMessage("Submitting your review…", "आपकी समीक्षा भेजी जा रही है…", false);
 
       try {
         const response = await fetch(WORKER_URL, {
@@ -595,15 +614,18 @@
 
         setFormMessage(
           "Thank you! Your review has been submitted and is awaiting approval.",
+          "धन्यवाद! आपकी समीक्षा भेज दी गई है और स्वीकृति के बाद दिखाई देगी।",
           false
         );
 
       } catch (error) {
         console.error("Review submission error:", error);
 
+        // The worker's own error text is English; Hindi readers get the general message.
         setFormMessage(
           error.message ||
             "Sorry, your review could not be submitted. Please try again.",
+          "माफ़ कीजिए, आपकी समीक्षा नहीं भेजी जा सकी। कृपया फिर से कोशिश करें।",
           true
         );
 
@@ -625,24 +647,47 @@
   // Initialize the page.
   setupReviewForm();
 
-  loadSummary().catch(function (error) {
+  function summaryError(error) {
     console.error("Review summary error:", error);
 
     if (averageEl) averageEl.textContent = "—";
     if (averageStarsEl) averageStarsEl.textContent = "☆☆☆☆☆";
 
     if (totalEl) {
-      totalEl.textContent =
-        "Rating summary is temporarily unavailable.";
+      totalEl.textContent = tr(
+        "Rating summary is temporarily unavailable.",
+        "रेटिंग का सारांश अभी उपलब्ध नहीं है।"
+      );
     }
 
     if (breakdownEl) {
-      breakdownEl.textContent =
-        "Rating breakdown is temporarily unavailable.";
+      breakdownEl.textContent = tr(
+        "Rating breakdown is temporarily unavailable.",
+        "रेटिंग का विवरण अभी उपलब्ध नहीं है।"
+      );
     }
-  });
+  }
 
+  loadSummary().catch(summaryError);
   loadReviews(true);
+
+  // The filter button shows the selected option's (translated) text.
+  function syncFilterLabel() {
+    const selected = filterOptions.find(item => item.dataset.value === selectedRating);
+    if (selected && filterValue) filterValue.textContent = selected.textContent.replace(/\s+/g, " ").trim();
+  }
+  syncFilterLabel();
+
+  // Language switch: everything this script wrote is redrawn in the new
+  // language (the filter label is copied from the selected, translated option).
+  document.addEventListener("kisan:language-change", function () {
+    syncFilterLabel();
+    if (lastFormMessage && formStatus && formStatus.textContent) {
+      formStatus.textContent = tr(lastFormMessage.en, lastFormMessage.hi);
+    }
+    loadSummary().catch(summaryError);
+    loadReviews(true);
+  });
 
 })();
           
