@@ -39,7 +39,7 @@
   };
 
   function card(post) {
-    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '"' + srcsetAttr(post.image_srcset, "300px") + ' alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
+    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '"' + srcsetAttr(post.image_srcset, "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px") + ' alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
     return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(pick(post, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(pick(post, "title")) + '</a></h3><p>' + escapeHTML(pick(post, "description")) + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
   }
 
@@ -83,13 +83,16 @@
 
     const lead = filtered.find(post => post.featured);
     featured.innerHTML = lead
-      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '" alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '<div></div>') + '<div class="astawan-featured-copy"><p class="astawan-article-category">' + t("FEATURED · ", "विशेष · ") + escapeHTML(pick(lead, "category") || t("ASTAWAN", "अस्तावन")) + '</p><h3>' + escapeHTML(pick(lead, "title")) + '</h3><p>' + escapeHTML(pick(lead, "description")) + '</p><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + t("Read the story →", "पूरी खबर पढ़ें →") + '</a></div></article>'
+      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '"' + srcsetAttr(lead.image_srcset, "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px") + ' alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '') + '<div class="astawan-featured-copy"><p class="astawan-article-category">' + t("Featured · ", "विशेष · ") + escapeHTML(pick(lead, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + escapeHTML(pick(lead, "title")) + '</a></h3><p>' + escapeHTML(pick(lead, "description")) + '</p><p class="article-more"><a class="inline-link" href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + t("Read the story →", "पूरी खबर पढ़ें →") + '</a></p></div></article>'
       : "";
 
+    // Only say "no articles" when nothing matches: a lone featured story leaves the list empty.
     const rest = filtered.filter(post => post !== lead);
     list.innerHTML = rest.length
       ? rest.map(card).join("")
-      : '<p class="astawan-empty">' + (articles.length ? t("No articles match your search. Try another keyword or category.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।") : t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")) + '</p>';
+      : filtered.length
+        ? ""
+        : '<p class="astawan-empty">' + (articles.length ? t("No articles match your search. Try another keyword or category.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।") : t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")) + '</p>';
 
     if (status) status.textContent = isHindi() ? filtered.length + " प्रकाशित लेख" : filtered.length + (filtered.length === 1 ? " published article" : " published articles");
   }

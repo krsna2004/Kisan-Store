@@ -159,7 +159,7 @@
 
     let imageIndex = 0;
     if (!filtered.length) {
-      gallery.innerHTML = `<p>${language === "hi" ? "अभी कोई फोटो या वीडियो उपलब्ध नहीं है।" : "No photos or videos have been published yet."}</p>`;
+      gallery.innerHTML = `<p class="list-empty">${language === "hi" ? "अभी कोई फोटो या वीडियो उपलब्ध नहीं है।" : "No photos or videos have been published yet."}</p>`;
     } else {
       gallery.innerHTML = filtered.map(item => {
         const text = caption(item);
@@ -204,7 +204,7 @@
     }
 
     if (status) {
-      status.textContent = `${filtered.length} ${language === "hi" ? "मीडिया आइटम" : "items"}`;
+      status.textContent = `${filtered.length} ${language === "hi" ? "मीडिया आइटम" : filtered.length === 1 ? "item" : "items"}`;
     }
   }
 

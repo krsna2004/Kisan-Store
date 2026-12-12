@@ -127,14 +127,14 @@ html = html.replace(/<div class="blog-carousel" id="blog-carousel"[^>]*>/, tag =
 html = fillRegion(html, "home-guides", guideList.length ? guideList.map(guideCard).join("") : EMPTY.guides);
 summary.push(`guides: ${guideList.length}`);
 
-// Fixed photos in the homepage design (hero): <img data-kisan-srcset="sizes"> gets the
+// Fixed photos in the homepage design (hero): <img data-kisan-sizes="sizes"> gets the
 // smaller versions made by build-images.mjs when they exist for its current file,
 // otherwise only its original src (same rule as every other photo on the site).
 let fixedPhotos = 0;
-html = html.replace(/<img\b[^>]*\sdata-kisan-srcset="([^"]*)"[^>]*>/g, (tag, sizes) => {
+html = html.replace(/<img\b[^>]*\sdata-kisan-sizes="([^"]*)"[^>]*>/g, (tag, sizes) => {
   const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1] || "";
   fixedPhotos++;
-  return tag.replace(/\s(srcset|sizes)="[^"]*"/g, "").replace(/\sdata-kisan-srcset=/, srcsetAttributes(src, sizes) + " data-kisan-srcset=");
+  return tag.replace(/\s(srcset|sizes)="[^"]*"/g, "").replace(/\sdata-kisan-sizes=/, srcsetAttributes(src, sizes) + " data-kisan-sizes=");
 });
 if (fixedPhotos) summary.push(`fixed photos: ${fixedPhotos}`);
 

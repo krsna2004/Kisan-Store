@@ -44,30 +44,19 @@
     const image = post.image
       ? `<img class="blog-card-image" src="${escapeHTML(post.image)}"${
           typeof post.image_srcset === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(post.image_srcset)
-            ? ` srcset="${post.image_srcset}" sizes="(max-width: 600px) 92vw, 760px"`
+            ? ` srcset="${post.image_srcset}" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px"`
             : ""}
           alt="${escapeHTML(post.image_alt || title)}" loading="lazy">`
       : "";
 
-    const badge = `
-      <span class="blog-category-badge">
-        ${escapeHTML(post.category || "Guide")}
-      </span>`;
-
     return `
       <article class="article-card">
-        <div class="blog-card-media">
-          ${image}
-          ${badge}
-        </div>
+        <div class="blog-card-media">${image}</div>
         <div class="article-body">
+          <p class="card-kicker">${escapeHTML(post.category || "Guide")}</p>
           <h3><a href="${postURL(post)}">${escapeHTML(title)}</a></h3>
           <p>${escapeHTML(description)}</p>
-          <p>
-            <a href="${postURL(post)}">
-              ${language === "hi" ? "पूरा लेख पढ़ें →" : "Read article →"}
-            </a>
-          </p>
+          <p class="article-more"><a class="inline-link" href="${postURL(post)}">${language === "hi" ? "पूरा लेख पढ़ें →" : "Read article →"}</a></p>
         </div>
       </article>`;
   }
@@ -136,12 +125,14 @@
 
     list.innerHTML = remaining.length
       ? remaining.map(card).join("")
-      : `<p>${language === "hi" ? "कोई लेख नहीं मिला।" : "No articles found."}</p>`;
+      : filtered.length
+        ? ""
+        : `<p class="list-empty">${language === "hi" ? "कोई लेख नहीं मिला।" : "No articles found."}</p>`;
 
     if (status) {
-      status.textContent = `${filtered.length} ${
-        language === "hi" ? "लेख" : "articles"
-      }`;
+      status.textContent = language === "hi"
+        ? `${filtered.length} लेख`
+        : `${filtered.length} ${filtered.length === 1 ? "article" : "articles"}`;
     }
   }
 

@@ -13,6 +13,7 @@
   <meta property="og:title" content="Astawan Local Hub | News, Businesses &amp; Community">
   <meta property="og:description" content="A useful local information hub for Astawan, Kumher, Bharatpur, Rajasthan.">
   <meta property="og:url" content="https://thekisanstore.in/astawan/">
+  <link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/astawan.css">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -80,21 +81,21 @@
     </div>
   </header>
 <main>
-  <section class="astawan-hero">
-    <div class="container astawan-hero-inner">
+  <section class="page-hero astawan-hero">
+    <div class="container">
       <p class="eyebrow" data-en="LOCAL INFORMATION • ASTAWAN, RAJASTHAN" data-hi="स्थानीय जानकारी • अस्तावन, राजस्थान">LOCAL INFORMATION • ASTAWAN, RAJASTHAN</p>
       <h1 data-en="Discover what's happening in Astawan." data-hi="अस्तावन में क्या हो रहा है, जानें।">Discover what's happening in Astawan.</h1>
       <p class="astawan-hero-intro" data-en="Local updates, useful information, nearby businesses and community stories — brought together in one place." data-hi="स्थानीय खबरें, उपयोगी जानकारी, आसपास के व्यवसाय और सामुदायिक गतिविधियाँ — सब एक जगह।">Local updates, useful information, nearby businesses and community stories — brought together in one place.</p>
-      <div class="astawan-hero-meta"><span data-kisan-text="locality-line">Astawan, Kumher</span><span data-kisan-text="region-line">Bharatpur, Rajasthan 321201</span></div>
+      <p class="astawan-hero-meta"><span data-kisan-text="locality-line">Astawan, Kumher</span><span data-kisan-text="region-line">Bharatpur, Rajasthan 321201</span></p>
     </div>
   </section>
-  <section class="section">
+  <section class="section astawan-hub">
     <div class="container">
       <div class="astawan-intro-grid">
-        <div><p class="eyebrow" data-en="THE LOCAL HUB" data-hi="स्थानीय जानकारी केंद्र">THE LOCAL HUB</p><h2 data-en="A useful digital guide to Astawan" data-hi="अस्तावन के लिए एक उपयोगी डिजिटल गाइड">A useful digital guide to Astawan</h2><p data-en="Find community information, local services, events, development updates and practical resources. Articles are published as information is verified and becomes available." data-hi="गाँव की जानकारी, स्थानीय सेवाएँ, कार्यक्रम, विकास से जुड़ी खबरें और उपयोगी संसाधन यहाँ देखें। लेखों को जानकारी की पुष्टि के बाद प्रकाशित किया जाएगा।">Find community information, local services, events, development updates and practical resources. Articles are published as information is verified and becomes available.</p></div>
-        <aside class="astawan-local-note"><strong data-en="Know something happening in Astawan?" data-hi="अस्तावन में कुछ हो रहा है?">Know something happening in Astawan?</strong><p data-en="Share a useful update, event or local business detail with us. Information may be checked before publication." data-hi="कोई उपयोगी खबर, कार्यक्रम या स्थानीय व्यवसाय की जानकारी साझा करें। प्रकाशित करने से पहले जानकारी की जाँच की जा सकती है।">Share a useful update, event or local business detail with us. Information may be checked before publication.</p><a class="inline-link" data-kisan-href="email" href="mailto:thekisanstore.in@gmail.com?subject=Astawan%20Local%20Update">Send a local update →</a></aside>
+        <div class="section-heading"><p class="eyebrow" data-en="THE LOCAL HUB" data-hi="स्थानीय जानकारी केंद्र">THE LOCAL HUB</p><h2 data-en="A useful digital guide to Astawan" data-hi="अस्तावन के लिए एक उपयोगी डिजिटल गाइड">A useful digital guide to Astawan</h2><p data-en="Find community information, local services, events, development updates and practical resources. Articles are published as information is verified and becomes available." data-hi="गाँव की जानकारी, स्थानीय सेवाएँ, कार्यक्रम, विकास से जुड़ी खबरें और उपयोगी संसाधन यहाँ देखें। लेखों को जानकारी की पुष्टि के बाद प्रकाशित किया जाएगा।">Find community information, local services, events, development updates and practical resources. Articles are published as information is verified and becomes available.</p></div>
+        <aside class="astawan-local-note"><strong data-en="Know something happening in Astawan?" data-hi="अस्तावन में कुछ हो रहा है?">Know something happening in Astawan?</strong><p data-en="Share a useful update, event or local business detail with us. Information may be checked before publication." data-hi="कोई उपयोगी खबर, कार्यक्रम या स्थानीय व्यवसाय की जानकारी साझा करें। प्रकाशित करने से पहले जानकारी की जाँच की जा सकती है।">Share a useful update, event or local business detail with us. Information may be checked before publication.</p><a class="inline-link" data-kisan-href="email" href="mailto:thekisanstore.in@gmail.com?subject=Astawan%20Local%20Update" data-en="Send a local update →" data-hi="स्थानीय जानकारी भेजें →">Send a local update →</a></aside>
       </div>
-      <div class="astawan-category-grid" aria-label="Astawan topics"><!-- kisan:astawan-topics -->
+      <nav class="astawan-category-grid" aria-label="Astawan topics"><!-- kisan:astawan-topics -->
         <a href="#astawanArticles" data-category-link="Local News &amp; Updates"><span>01</span><strong>Local News &amp; Updates</strong><small>Village news and announcements</small></a>
         <a href="#astawanArticles" data-category-link="Businesses &amp; Shops"><span>02</span><strong>Businesses &amp; Shops</strong><small>Local shops and useful services</small></a>
         <a href="#astawanArticles" data-category-link="Development &amp; Infrastructure"><span>03</span><strong>Development &amp; Infrastructure</strong><small>Roads and public facilities</small></a>
@@ -105,9 +106,14 @@
         <a href="#astawanArticles" data-category-link="History &amp; Places"><span>08</span><strong>History &amp; Places</strong><small>Local heritage and places</small></a>
         <a href="#astawanArticles" data-category-link="Government Schemes &amp; Notices"><span>09</span><strong>Government Schemes &amp; Notices</strong><small>Official schemes and notices, with sources</small></a>
         <a href="#astawanArticles" data-category-link="Markets &amp; Mandi Prices"><span>10</span><strong>Markets &amp; Mandi Prices</strong><small>Local market and mandi price updates</small></a>
-      <!-- /kisan:astawan-topics --></div>
-      <div class="astawan-list-heading" id="astawanArticles"><div><p class="eyebrow">FROM AROUND THE VILLAGE</p><h2>Latest Astawan articles</h2><p>Browse published local information and updates.</p></div></div>
-      <div class="astawan-toolbar">
+      <!-- /kisan:astawan-topics --></nav>
+    </div>
+  </section>
+  <section class="section section-tint astawan-articles" id="astawanArticles" aria-labelledby="astawan-articles-title">
+    <div class="container">
+      <div class="astawan-list-head">
+        <div class="astawan-list-heading"><div><p class="eyebrow" data-en="FROM AROUND THE VILLAGE" data-hi="गाँव से जुड़ी जानकारी">FROM AROUND THE VILLAGE</p><h2 id="astawan-articles-title" data-en="Latest Astawan articles" data-hi="अस्तावन के नए लेख">Latest Astawan articles</h2><p data-en="Browse published local information and updates." data-hi="प्रकाशित स्थानीय जानकारी और खबरें देखें।">Browse published local information and updates.</p></div></div>
+        <div class="astawan-toolbar">
         <label class="visually-hidden" for="astawanSearch">Search Astawan articles</label>
         <input id="astawanSearch" type="search" placeholder="Search Astawan articles..." autocomplete="off">
         <div class="catalog-category-picker astawan-category-picker" id="astawanCategoryPicker">
@@ -120,14 +126,19 @@
           </div>
         </div>
       </div>
-      <div id="astawanFeatured"></div>
-      <div id="astawanList" class="astawan-article-grid" aria-live="polite"><!-- kisan:astawan-list --><article class="astawan-article-card"><img src="/assets/images/1000090537.webp" srcset="/assets/resized/1000090537-a848d261-320.webp 320w, /assets/resized/1000090537-a848d261-640.webp 640w, /assets/resized/1000090537-a848d261-960.webp 960w, /assets/resized/1000090537-a848d261-1280.webp 1280w" sizes="300px" alt="Delayed mustard sowing in Astawan village after heavy rainfall, increasing farming costs and raising concerns about lower crop yields." loading="lazy"><div class="astawan-article-copy"><p class="astawan-article-category">Agriculture &amp; Farming</p><h3><a href="/astawan/mustard-sowing-delay-astawan-farmers/"><span><span data-language-content="en">Mustard Sowing Delayed in Astawan After Heavy Rain, Farmers Face Higher Costs and Lower Yield Concerns</span><span data-language-content="hi" lang="hi" hidden>अस्तावन में सरसों की दोबारा बुवाई से बढ़ी किसानों की लागत, कम पैदावार की आशंका</span></span></a></h3><p><span data-language-content="en">Heavy rainfall disrupted the first round of mustard sowing in Astawan, forcing most farmers to re-sow their fields in mid-October. This has increased cultivation costs and raised concerns about lower mustard yields. Meanwhile, farmers remain optimistic about this season&#39;s wheat crop and expect better production.</span><span data-language-content="hi" lang="hi" hidden>अस्तावन में इस बार तेज बारिश के कारण सितंबर में बोई गई सरसों की पहली फसल प्रभावित हो गई। इसके चलते ज्यादातर किसानों को अक्टूबर के मध्य में दोबारा बुवाई करनी पड़ी, जिससे खेती की लागत बढ़ गई है। अब किसानों को सरसों की कम पैदावार की चिंता सता रही है, जबकि गेहूं की फसल से बेहतर उत्पादन की उम्मीद है।</span></p><div class="astawan-article-meta"><span>12 Nov 2026</span><span>Hitendra Yadav</span></div></div></article><!-- /kisan:astawan-list --></div>
-      <p id="astawanStatus" class="astawan-status" role="status"></p>
-      <div class="astawan-business-panel">
-        <div><p class="eyebrow">LOCAL BUSINESS</p><h2>Looking for hardware, plumbing or sanitary products in Astawan?</h2><p>The Kisan Store is located on RJ SH 44, Kumher–Nadbai Road, Astawan. Contact the shop to ask about product availability, brands and sizes before visiting.</p><div class="astawan-business-actions"><a class="button button-primary" href="/products.html">Explore products</a><a class="button" data-kisan-href="whatsapp" href="https://wa.me/919667540112" target="_blank" rel="noopener noreferrer">WhatsApp the shop</a></div></div>
-        <div class="astawan-business-details"><strong data-kisan-text="name">The Kisan Store</strong><span data-kisan-text="street">RJ SH 44, Kumher–Nadbai Road</span><span data-kisan-text="area">Astawan, Kumher, Bharatpur, Rajasthan 321201</span><a data-kisan-href="phone" data-kisan-text="phone" href="tel:+919667540112">+91 96675 40112</a><a data-kisan-href="map" href="https://maps.app.goo.gl/wCw8dX34yxGYktPF6" target="_blank" rel="noopener noreferrer">Find the shop on Google Maps ↗</a></div>
       </div>
-      <p class="astawan-editorial-note">Editorial note: Local information is shared for public awareness. Dates, claims, weather information and announcements should be checked against reliable sources before publication. Corrections can be sent to the store by email.</p>
+      <div id="astawanFeatured"><!-- kisan:astawan-featured --><article class="astawan-featured"><img src="/assets/images/1000090537.webp" srcset="/assets/resized/1000090537-a848d261-320.webp 320w, /assets/resized/1000090537-a848d261-640.webp 640w, /assets/resized/1000090537-a848d261-960.webp 960w, /assets/resized/1000090537-a848d261-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px" alt="Delayed mustard sowing in Astawan village after heavy rainfall, increasing farming costs and raising concerns about lower crop yields." loading="lazy"><div class="astawan-featured-copy"><p class="astawan-article-category"><span><span data-language-content="en">Featured · </span><span data-language-content="hi" lang="hi" hidden>विशेष · </span></span><span>Agriculture &amp; Farming</span></p><h3><a href="/astawan/mustard-sowing-delay-astawan-farmers/"><span><span data-language-content="en">Mustard Sowing Delayed in Astawan After Heavy Rain, Farmers Face Higher Costs and Lower Yield Concerns</span><span data-language-content="hi" lang="hi" hidden>अस्तावन में सरसों की दोबारा बुवाई से बढ़ी किसानों की लागत, कम पैदावार की आशंका</span></span></a></h3><p><span data-language-content="en">Heavy rainfall disrupted the first round of mustard sowing in Astawan, forcing most farmers to re-sow their fields in mid-October. This has increased cultivation costs and raised concerns about lower mustard yields. Meanwhile, farmers remain optimistic about this season&#39;s wheat crop and expect better production.</span><span data-language-content="hi" lang="hi" hidden>अस्तावन में इस बार तेज बारिश के कारण सितंबर में बोई गई सरसों की पहली फसल प्रभावित हो गई। इसके चलते ज्यादातर किसानों को अक्टूबर के मध्य में दोबारा बुवाई करनी पड़ी, जिससे खेती की लागत बढ़ गई है। अब किसानों को सरसों की कम पैदावार की चिंता सता रही है, जबकि गेहूं की फसल से बेहतर उत्पादन की उम्मीद है।</span></p><p class="article-more"><a class="inline-link" href="/astawan/mustard-sowing-delay-astawan-farmers/"><span><span data-language-content="en">Read the story →</span><span data-language-content="hi" lang="hi" hidden>पूरी खबर पढ़ें →</span></span></a></p></div></article><!-- /kisan:astawan-featured --></div>
+      <div id="astawanList" class="astawan-article-grid" aria-live="polite"><!-- kisan:astawan-list --><!-- /kisan:astawan-list --></div>
+      <p id="astawanStatus" class="astawan-status" role="status"></p>
+    </div>
+  </section>
+  <section class="section astawan-business">
+    <div class="container">
+      <div class="astawan-business-panel">
+        <div><p class="eyebrow" data-en="LOCAL BUSINESS" data-hi="स्थानीय दुकान">LOCAL BUSINESS</p><h2 data-en="Looking for hardware, plumbing or sanitary products in Astawan?" data-hi="अस्तावन में हार्डवेयर, प्लंबिंग या सैनिटरी का सामान चाहिए?">Looking for hardware, plumbing or sanitary products in Astawan?</h2><p data-en="The Kisan Store is located on RJ SH 44, Kumher–Nadbai Road, Astawan. Contact the shop to ask about product availability, brands and sizes before visiting." data-hi="द किसान स्टोर RJ SH 44, कुम्हेर–नदबई रोड, अस्तावन पर है। आने से पहले सामान की उपलब्धता, ब्रांड और साइज़ के बारे में दुकान से पूछ लें।">The Kisan Store is located on RJ SH 44, Kumher–Nadbai Road, Astawan. Contact the shop to ask about product availability, brands and sizes before visiting.</p><div class="astawan-business-actions"><a class="button button-primary" href="/products.html" data-en="Explore products" data-hi="उत्पाद देखें">Explore products</a><a class="button button-light" data-kisan-href="whatsapp" href="https://wa.me/919667540112" target="_blank" rel="noopener noreferrer" data-en="WhatsApp the shop" data-hi="दुकान को व्हाट्सऐप करें">WhatsApp the shop</a></div></div>
+        <div class="astawan-business-details"><strong data-kisan-text="name">The Kisan Store</strong><span data-kisan-text="street">RJ SH 44, Kumher–Nadbai Road</span><span data-kisan-text="area">Astawan, Kumher, Bharatpur, Rajasthan 321201</span><a data-kisan-href="phone" data-kisan-text="phone" href="tel:+919667540112">+91 96675 40112</a><a data-kisan-href="map" href="https://maps.app.goo.gl/wCw8dX34yxGYktPF6" target="_blank" rel="noopener noreferrer" data-en="Find the shop on Google Maps ↗" data-hi="Google Maps पर दुकान देखें ↗">Find the shop on Google Maps ↗</a></div>
+      </div>
+      <p class="astawan-editorial-note" data-en="Editorial note: Local information is shared for public awareness. Dates, claims, weather information and announcements should be checked against reliable sources before publication. Corrections can be sent to the store by email." data-hi="संपादकीय नोट: स्थानीय जानकारी जन-जागरूकता के लिए साझा की जाती है। प्रकाशन से पहले तारीख, दावे, मौसम की जानकारी और घोषणाएँ भरोसेमंद स्रोतों से जाँची जानी चाहिए। सुधार के लिए दुकान को ईमेल करें।">Editorial note: Local information is shared for public awareness. Dates, claims, weather information and announcements should be checked against reliable sources before publication. Corrections can be sent to the store by email.</p>
     </div>
   </section>
 </main>

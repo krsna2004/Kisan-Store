@@ -360,6 +360,7 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
 ${keywordsMarkup}
 
+<link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <script src="/script.js" defer></script>
@@ -368,305 +369,6 @@ ${keywordsMarkup}
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")}</script>
 
-<style>
-.product-detail {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px 20px 44px;
-}
-
-.breadcrumbs {
-  font-size: .9rem;
-  margin: 0 0 20px;
-  color: #64748b;
-}
-
-.breadcrumbs a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.breadcrumbs a:hover {
-  color: #b91c1c;
-}
-
-.product-language {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: 3px;
-  padding: 4px;
-  margin: 0 auto 22px;
-  border: 1px solid #e5e7eb;
-  border-radius: 999px;
-  background: #fff;
-}
-
-.product-language button {
-  border: 0;
-  border-radius: 999px;
-  padding: 8px 14px;
-  background: transparent;
-  color: #4b5563;
-  font: inherit;
-  font-size: .88rem;
-  cursor: pointer;
-}
-
-.product-language button[aria-pressed="true"] {
-  background: #fff0f0;
-  color: #b91c1c;
-  font-weight: 700;
-}
-
-.product-detail-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-}
-
-.product-image-wrap {
-  width: min(100%, 300px);
-  aspect-ratio: 1 / 1;
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
-  border-radius: 22px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.product-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 14px;
-  box-sizing: border-box;
-  object-fit: contain;
-}
-
-.product-detail-grid > section {
-  width: 100%;
-  max-width: 660px;
-  text-align: center;
-}
-
-.product-category {
-  color: #b91c1c;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  font-size: .8rem;
-  margin: 0 0 8px;
-}
-
-.product-detail h1 {
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  margin: 0 0 14px;
-  line-height: 1.15;
-  letter-spacing: -.03em;
-}
-
-.product-stock {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  padding: 8px 16px;
-  background: #fee2e2;
-  color: #991b1b;
-  font-size: .9rem;
-  font-weight: 600;
-  margin: 0 0 14px;
-}
-
-.product-stock.available {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.product-price {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 14px;
-}
-
-.product-brand {
-  margin: 0 0 12px;
-  color: #4b5563;
-  font-size: .95rem;
-}
-
-.product-brand strong {
-  color: var(--ink, #1f2937);
-}
-
-.product-specs {
-  width: 100%;
-  max-width: 600px;
-  margin: 18px auto 0;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: .95rem;
-}
-
-.product-specs caption {
-  text-align: left;
-  font-weight: 700;
-  color: var(--ink, #1f2937);
-  margin-bottom: 8px;
-}
-
-.product-specs th,
-.product-specs td {
-  padding: 9px 10px;
-  border-top: 1px solid #e5e7eb;
-  vertical-align: top;
-}
-
-.product-specs th {
-  width: 40%;
-  color: #4b5563;
-  font-weight: 600;
-}
-
-.product-description {
-  max-width: 600px;
-  margin: 8px auto 0;
-  color: #4b5563;
-  line-height: 1.8;
-  font-size: 1rem;
-}
-
-.product-description {
-  text-align: left;
-}
-
-.product-description h2,
-.product-description h3,
-.product-description h4,
-.product-description h5,
-.product-description h6 {
-  color: var(--ink, #1f2937);
-  line-height: 1.35;
-  margin: 1.35em 0 .55em;
-}
-
-.product-description h2 { font-size: 1.35rem; }
-.product-description h3 { font-size: 1.15rem; }
-.product-description h4,
-.product-description h5,
-.product-description h6 { font-size: 1.05rem; }
-.product-description [data-look="3"] { font-size: 1.15rem; }
-.product-description [data-look="4"],
-.product-description [data-look="5"],
-.product-description [data-look="6"] { font-size: 1.05rem; }
-
-.product-description p {
-  margin: 0 0 1em;
-}
-
-.product-description ul,
-.product-description ol {
-  margin: .5em 0 1.1em;
-  padding-left: 1.5em;
-}
-
-.product-description li {
-  margin: .35em 0;
-  padding-left: .15em;
-}
-
-.product-description a {
-  color: #b91c1c;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.product-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
-
-.product-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  border-radius: 12px;
-  padding: 12px 18px;
-}
-
-.product-actions .button-primary {
-  box-shadow: 0 5px 14px rgba(185, 28, 28, .12);
-}
-
-.product-copy[hidden] {
-  display: none !important;
-}
-
-.back-link {
-  display: inline-block;
-  margin-top: 26px;
-  color: #b91c1c;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.product-footer {
-  border-top: 1px solid #e5e7eb;
-  padding: 20px;
-  text-align: center;
-  color: #64748b;
-  font-size: .88rem;
-  line-height: 1.7;
-}
-
-@media (min-width: 701px) {
-  .product-image-wrap {
-    width: 320px;
-  }
-}
-
-@media (max-width: 700px) {
-  .product-detail {
-    padding: 20px 16px 34px;
-  }
-
-  .product-image-wrap {
-    width: min(100%, 270px);
-    border-radius: 18px;
-  }
-
-  .product-detail h1 {
-    font-size: 2rem;
-  }
-
-  .product-description {
-    font-size: .98rem;
-  }
-
-  .product-actions {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .product-actions a {
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-</style>
 </head>
 
 <body>
@@ -674,10 +376,11 @@ ${siteLayout.header}
 
 <main class="product-detail">
 
+<div class="product-detail-bar">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="/">Home</a> /
   <a href="/products.html">Products</a> /
-  <span>${escapeHtml(name)}</span>
+  <span aria-current="page">${escapeHtml(name)}</span>
 </nav>
 
 <div class="product-language" role="group" aria-label="Choose language">
@@ -695,8 +398,9 @@ ${siteLayout.header}
     aria-pressed="false"
   >हिन्दी</button>
 </div>
+</div>
 
-<div class="product-detail-grid">
+<div class="product-detail-grid${imageMarkup ? "" : " no-image"}">
 
 ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
@@ -708,13 +412,12 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
   <div class="product-copy" data-copy="en">
 
-    <p class="product-stock ${available ? "available" : ""}">
-      ${escapeHtml(stockLabel)}
-    </p>
+    <div class="product-meta">
+      <p class="product-stock ${available ? "available" : ""}">${escapeHtml(stockLabel)}</p>
+      ${brandLine("Brand", brandName)}
+    </div>
 
     ${visiblePrice}
-
-    ${brandLine("Brand", brandName)}
 
     <div class="product-description">${markdownToHtml(description)}</div>
 ${specsTable("Specifications", false)}
@@ -727,19 +430,18 @@ ${specsTable("Specifications", false)}
         rel="noopener noreferrer"
       >Ask for Price on WhatsApp</a>
 
-      <a class="button" href="/products.html">Browse all products</a>
+      <a class="button button-light" href="/products.html">Browse all products</a>
     </div>
   </div>
 
   <div class="product-copy" data-copy="hi" lang="hi" hidden>
 
-    <p class="product-stock ${available ? "available" : ""}">
-      ${escapeHtml(stockLabelHi)}
-    </p>
+    <div class="product-meta">
+      <p class="product-stock ${available ? "available" : ""}">${escapeHtml(stockLabelHi)}</p>
+      ${brandLine("ब्रांड", brandNameHi)}
+    </div>
 
     ${visiblePrice}
-
-    ${brandLine("ब्रांड", brandNameHi)}
 
     <div class="product-description">${markdownToHtml(descriptionHi)}</div>
 ${specsTable("विशेषताएँ", true)}
@@ -752,13 +454,11 @@ ${specsTable("विशेषताएँ", true)}
         rel="noopener noreferrer"
       >WhatsApp पर कीमत पूछें</a>
 
-      <a class="button" href="/products.html">सभी उत्पाद देखें</a>
+      <a class="button button-light" href="/products.html">सभी उत्पाद देखें</a>
     </div>
   </div>
 
-  <a class="back-link" href="/products.html" data-back-link>
-    ← Back to product catalogue
-  </a>
+  <a class="back-link" href="/products.html" data-back-link>← Back to product catalogue</a>
 
 </section>
 </div>

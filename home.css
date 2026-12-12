@@ -5,12 +5,12 @@
    for the store's voice, the system sans for information, warm neutral surfaces,
    real product and store photography, hairline rules instead of boxes.
 
-    1. Fonts          2. Tokens          3. Shared parts (type, buttons, links)
+    1-3. Font, tokens and shared parts: in style.css (shared by every page)
     4. Hero           5. Facts band      6. Sections & headings
     7. Galleries (products, guides, reviews)                 8. Brands
     9. Statement     10. Trade partners  11. Index of pages  12. Reviews
    13. Header on the homepage (kept exactly as it was)       14. Visit
-   15. Closing call to action            16. Banner          17. Hindi
+   15. Closing call to action (style.css) 16. Banner         17. Hindi
    18. First-paint motion
 
    Layout and the first paint live here. Hover, scroll reveal and scroll-linked
@@ -18,77 +18,12 @@
    Pages CMS writes the texts: nothing here depends on their length.
    ========================================================================= */
 
-/* 1. Fonts -------------------------------------------------------------------
-   Fraunces (SIL Open Font License, assets/fonts/OFL-Fraunces.txt), Latin only,
-   one variable file (36 KB) preloaded in index.html. Devanagari is not in its
-   range, so Hindi headings use the system font. The fallback face is Times
-   scaled to Fraunces' width, so the swap moves almost nothing. */
-@font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A}
-@font-face{font-family:"Fraunces Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Tinos");size-adjust:118%;ascent-override:83%;descent-override:21.6%;line-gap-override:0%}
-
-/* 2. Tokens -------------------------------------------------------------------- */
-:root{
-  /* colour: warm neutrals around the brand red and yellow */
-  --k-ink:#1a1714;
-  --k-ink-2:#45403a;
-  --k-muted:#6b645c;
-  --k-tint:#f6f3ee;
-  --k-stone:#eeeae3;
-  --k-line:rgba(26,23,20,.11);
-  --k-line-strong:rgba(26,23,20,.22);
-  --k-red-deep:#8f1414;
-  --k-dark:#171411;
-
-  /* type */
-  --k-serif:"Fraunces","Fraunces Fallback",Georgia,serif;
-  --k-sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --k-t-display:clamp(2.6rem,1.25rem + 3.7vw,4.75rem);
-  --k-t-h2:clamp(2rem,1.45rem + 2.2vw,3.375rem);
-  --k-t-h3:clamp(1.375rem,1.15rem + .8vw,1.875rem);
-  --k-t-lead:clamp(1.0625rem,1rem + .3vw,1.25rem);
-
-  /* space: one rhythm for every section */
-  --k-section:clamp(80px,9.5vw,136px);
-  --k-section-sm:clamp(56px,6.5vw,88px);
-  --k-head-gap:clamp(40px,4.5vw,64px);
-  --k-gap:clamp(14px,1.6vw,22px);
-
-  /* shape */
-  --k-r-sm:12px;
-  --k-r-md:18px;
-  --k-r-lg:24px;
-
-  /* motion */
-  --k-ease:cubic-bezier(.2,.7,.2,1);
-  --k-ease-out:cubic-bezier(.16,1,.3,1);
-}
-
-/* 3. Shared parts ------------------------------------------------------------- */
+/* 1-3. The Fraunces face, the colour/type/space tokens and the shared parts
+   (serif headings, pill buttons, eyebrows, text links) live in style.css, so
+   every page shares them. */
 .kh{color:var(--k-ink)}
 .kh h1,.kh h2{font-family:var(--k-serif);font-weight:400;color:inherit;text-wrap:balance}
 .kh h3,.kh h4{color:inherit}
-
-.kh-eyebrow{margin:0 0 18px;color:var(--red);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.14em;text-transform:uppercase}
-
-/* Pill buttons */
-.kh .button{min-height:48px;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.005em}
-.kh .button:hover{transform:none}
-.kh .button-primary{box-shadow:none}
-.kh .button-primary:hover{background:var(--k-red-deep)}
-.kh .button-light{border-color:var(--k-line-strong);background:#fff;color:var(--k-ink)}
-.kh .button-light:hover{border-color:var(--k-ink)}
-.kh .button-yellow:hover{background:#ffe066}
-.kh .button-ghost{border-color:rgba(255,255,255,.5)}
-.kh .button-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-
-/* Text link with an arrow; the underline draws in on hover (home-motion.css). */
-.kh-link{display:inline-flex;align-items:center;gap:7px;color:var(--red);font-size:16px;font-weight:600;letter-spacing:-.005em}
-.kh-link:hover{text-decoration:none}
-.kh-link>span:first-child{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px}
-.kh-link:hover>span:first-child,.kh-link:focus-visible>span:first-child{background-size:100% 1px}
-
-.kh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
-.kh-actions-center{justify-content:center}
 
 /* 4. Hero -------------------------------------------------------------------- */
 .kh-hero{padding:clamp(32px,4.5vw,64px) 0 clamp(56px,6.5vw,96px);background:#fff}
@@ -335,28 +270,12 @@
 .kh-visit-facts dd{margin:0;font-size:16px;line-height:1.5}
 .kh-visit-facts a{color:var(--red);font-weight:600}
 /* Where the shop is: a plain diagram of the road the address names. */
-.kh-route{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;padding:44px 0 0}
-.kh-route-line{position:absolute;top:56px;left:16.66%;right:16.66%;height:3px;border-radius:3px;background:var(--k-ink-2)}
-.kh-route-stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:26px;color:var(--k-muted);font-size:13px;text-align:center}
-.kh-route-stop::before{content:"";position:absolute;top:6px;left:50%;width:12px;height:12px;margin-left:-6px;border:3px solid var(--k-ink-2);border-radius:50%;background:#fff}
-.kh-route-shop{color:var(--k-ink);font-weight:700}
-.kh-route-shop::before{border-color:var(--red);background:var(--red)}
-.kh-route-pin{position:absolute;top:-34px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50% 50% 50% 0;background:var(--red);transform:rotate(-45deg);box-shadow:0 8px 16px -6px rgba(120,10,10,.5)}
-.kh-route-pin::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
-.kh-route-road{position:absolute;top:22px;left:66%;padding:2px 7px;border-radius:5px;background:var(--k-stone);color:var(--k-ink-2);font-size:11px;font-weight:700;letter-spacing:.04em}
+/* .kh-route (the road diagram) is shared with the contact page: style.css, section 14. */
 .kh-visit-map h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .kh-visit-map p{margin:0 0 16px;color:var(--k-muted);font-size:14.5px;line-height:1.55}
 @media (max-width:860px){.kh-visit{grid-template-columns:1fr}}
 
-/* 15. Closing call to action ----------------------------------------------------- */
-.kh-cta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(88px,11vw,152px) 0;border-bottom:6px solid var(--yellow);background:radial-gradient(90% 70% at 50% 0%,#cd2a2a 0%,rgba(205,42,42,0) 70%),var(--red);color:#fff;text-align:center}
-/* A fine grain so the red reads as a material, not a flat fill. */
-.kh-cta::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
-.kh-cta .kh-eyebrow{color:#ffe17c}
-.kh-cta h2{max-width:900px;margin:0 auto;font-size:clamp(2.5rem,1.5rem + 4vw,5rem);line-height:1.02;letter-spacing:-.025em}
-.kh-cta-text{max-width:48ch;margin:24px auto 0;color:#ffe4e4;font-size:var(--k-t-lead);line-height:1.6}
-.kh-cta .kh-actions{margin-top:40px}
-@media (max-width:540px){.kh-cta .kh-actions{flex-direction:column;align-items:stretch}}
+/* 15. Closing call to action: shared with the other pages, in style.css (section 8). */
 
 /* 16. Announcement banner (Pages CMS "Homepage" > Announcement Banner) ------- */
 .home-announcement{background:var(--red);color:#fff}
