@@ -16,7 +16,6 @@
 .product-preview-card .product-preview-image img,.blog-preview-card img,.kh-shot img,.kh .brand-item img{transition:transform .9s var(--k-ease-out)}
 .kh-link>span:first-child{transition:background-size .35s var(--k-ease)}
 .kh .button{transition:transform .3s var(--k-ease-out),background-color .25s,border-color .25s,box-shadow .3s var(--k-ease-out)}
-.kh .button:active{transform:scale(.97)}
 .kh .button>span[aria-hidden="true"],.kh-link>span[aria-hidden="true"]{display:inline-block;transition:transform .35s var(--k-ease-out)}
 .carousel-arrow{transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--k-ease-out),opacity .25s}
 .carousel-arrow:active{transform:scale(.9)}

@@ -142,7 +142,14 @@
 .product-preview-copy .product-availability{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--k-muted);font-size:12.5px}
 .product-availability::before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#6b8f3a}
 .product-preview-copy .inline-link,.blog-preview-copy .inline-link{align-self:flex-start;margin-top:auto;padding-top:18px;color:var(--red);font-size:14.5px;font-weight:600}
-.product-preview-copy .inline-link::after,.blog-preview-copy .inline-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+/* Product cards open the product page (the name link covers the card); the
+   WhatsApp question stays a separate link on top. Guide cards open the guide. */
+.product-preview-link::after,.blog-preview-copy .inline-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.product-preview-copy .inline-link{position:relative;z-index:1}
+.product-preview-card:hover .product-preview-link{color:var(--red)}
+.product-preview-link:focus-visible{outline:none}
+.product-preview-card:has(.product-preview-link:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.product-availability.is-unavailable::before{background:#b45309}
 .blog-preview-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--k-stone)}
 .carousel-empty{align-self:stretch;min-width:min(100%,560px);margin:0;padding:28px;border-radius:var(--k-r-lg);background:#fff;color:var(--k-muted)}
 

@@ -65,6 +65,7 @@
     const rawImage = safeText(product.image, 300);
     const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
     const available = product.available === true || product.available === "true";
+    const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
     const imageMarkup = safeImage
       ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttr(product.image_srcset) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
       : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
@@ -73,11 +74,11 @@
       '<div class="product-preview-image">' + imageMarkup + '</div>' +
       '<div class="product-preview-copy">' +
       (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
-      '<h4>' + escapeHtml(name) + '</h4>' +
+      '<h4>' + (slug ? '<a class="product-preview-link" href="/products/' + escapeHtml(slug) + '/">' + escapeHtml(name) + '</a>' : escapeHtml(name)) + '</h4>' +
       (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
-      '<p class="product-availability">' + escapeHtml(available ? localized("Listed in catalogue", "कैटलॉग में सूचीबद्ध") : localized("Availability to be confirmed", "उपलब्धता की पुष्टि करें")) + '</p>' +
+      '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? localized("Available", "उपलब्ध है") : localized("Currently unavailable", "फिलहाल उपलब्ध नहीं")) + '</p>' +
       '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(localized("Ask on WhatsApp", "WhatsApp पर पूछें")) + ' ↗</a>' +
+      escapeHtml(localized("Ask for price", "कीमत पूछें")) + ' ↗</a>' +
       '</div></article>';
   }
 

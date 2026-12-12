@@ -103,7 +103,8 @@
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/${escapeHtml(slug)}/"
-           aria-label="${escapeHtml(name)}">
+           tabindex="-1"
+           aria-hidden="true">
           ${image}
         </a>
 
@@ -119,7 +120,7 @@
 
           <span class="stock-pill ${available ? "in-stock" : "out-stock"}">
             ${available
-              ? text("Available", "उपलब्ध")
+              ? text("Available", "उपलब्ध है")
               : text("Currently unavailable", "फिलहाल उपलब्ध नहीं")}
           </span>
 
@@ -127,7 +128,7 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}">
-            ${text("Ask for Price ↗", "कीमत पूछें ↗")}
+            ${text("Ask for price ↗", "कीमत पूछें ↗")}
           </a>
         </div>
       </article>`;
@@ -228,24 +229,58 @@
     const start = (currentPage - 1) * PAGE_SIZE;
     const visibleProducts = filtered.slice(start, start + PAGE_SIZE);
 
-    grid.innerHTML = visibleProducts.map(makeCard).join("");
+    grid.innerHTML = visibleProducts.length
+      ? visibleProducts.map(makeCard).join("")
+      : emptyState();
 
-    status.textContent = filtered.length
-      ? text(
-          `${filtered.length} product(s) found. Showing ${
-            start + 1
-          }–${Math.min(start + PAGE_SIZE, filtered.length)}.`,
-          `${filtered.length} उत्पाद मिले। ${
-            start + 1
-          }–${Math.min(start + PAGE_SIZE, filtered.length)} दिखाए जा रहे हैं।`
-        )
-      : text(
-          "No products match your search.",
-          "आपकी खोज से कोई उत्पाद नहीं मिला।"
-        );
+    const total = filtered.length;
+    const end = Math.min(start + PAGE_SIZE, total);
+
+    // Same wording as the build (scripts/build-catalogue-page.mjs statusText).
+    status.textContent = !total
+      ? text("No products found", "कोई उत्पाद नहीं मिला")
+      : total <= PAGE_SIZE
+        ? text(`${total} ${total === 1 ? "product" : "products"}`, `${total} उत्पाद`)
+        : text(`Showing ${start + 1}–${end} of ${total} products`, `${total} में से ${start + 1}–${end} उत्पाद`);
 
     renderPagination(totalPages);
   }
+
+  // No match: most stock is not listed online, so the next step is to ask the store.
+  function emptyState() {
+    const query = String(searchInput?.value || "").trim();
+    const subject = query || (selectedCategory ? selectedCategory : "");
+    const message = encodeURIComponent(
+      subject
+        ? text(`Namaste, do you have ${subject}?`, `नमस्ते, क्या आपके पास ${subject} है?`)
+        : text("Namaste, I am looking for a product.", "नमस्ते, मुझे एक सामान चाहिए।")
+    );
+
+    return `
+      <div class="catalog-empty">
+        <p class="catalog-empty-title">${escapeHtml(query
+          ? text(`Nothing listed online for “${query}”.`, `“${query}” ऑनलाइन सूची में नहीं है।`)
+          : text("No products listed in this category yet.", "इस श्रेणी में अभी कोई उत्पाद सूची में नहीं है।"))}</p>
+        <p>${text(
+          "Not every item in the shop is listed online. Ask the store and we will check for you.",
+          "दुकान का हर सामान ऑनलाइन नहीं है। दुकान से पूछें, हम देखकर बताएँगे।"
+        )}</p>
+        <div class="catalog-empty-actions">
+          <a class="button button-primary" href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}" target="_blank" rel="noopener noreferrer">${text("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")} <span aria-hidden="true">↗</span></a>
+          <button class="button button-light" type="button" data-catalog-reset>${text("Show all products", "सभी उत्पाद देखें")}</button>
+        </div>
+      </div>`;
+  }
+
+  grid.addEventListener("click", event => {
+    if (!event.target.closest("[data-catalog-reset]")) return;
+    if (searchInput) searchInput.value = "";
+    selectedCategory = "";
+    currentPage = 1;
+    populateCategories();
+    renderProducts();
+    searchInput?.focus();
+  });
 
   function populateCategories() {
     if (!categoryPicker || !categoryMenu || !categoryLabel) return;

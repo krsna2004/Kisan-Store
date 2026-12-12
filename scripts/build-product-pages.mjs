@@ -327,8 +327,11 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
         fetchpriority="high">`
     : "";
 
-  const stockLabel = available ? "Available" : "Unavailable";
-  const stockLabelHi = available ? "उपलब्ध है" : "उपलब्ध नहीं है";
+  const stockLabel = available ? "Available" : "Currently unavailable";
+  const stockLabelHi = available ? "उपलब्ध है" : "फिलहाल उपलब्ध नहीं";
+  // The enquiry buttons sit above the description; a long description gets
+  // the WhatsApp button again at its end.
+  const longDescription = plainDescription.length > 600 || plainDescriptionHi.length > 600;
 
   const visiblePrice = validPrice
     ? `<p class="product-price">₹${price.toLocaleString("en-IN")}</p>`
@@ -422,19 +425,28 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
-    <div class="product-description">${markdownToHtml(description)}</div>
-${specsTable("Specifications", false)}
-
     <div class="product-actions">
       <a
         class="button button-primary"
         href="${escapeHtml(whatsappUrl)}"
         target="_blank"
         rel="noopener noreferrer"
-      >Ask for Price on WhatsApp</a>
+      >Ask for price on WhatsApp</a>
 
       <a class="button button-light" href="/products.html">Browse all products</a>
     </div>
+
+    <div class="product-description">${markdownToHtml(description)}</div>
+${specsTable("Specifications", false)}
+${longDescription ? `
+    <div class="product-actions product-actions-end">
+      <a
+        class="button button-primary"
+        href="${escapeHtml(whatsappUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Ask for price on WhatsApp</a>
+    </div>` : ""}
   </div>
 
   <div class="product-copy" data-copy="hi" lang="hi" hidden>
@@ -446,9 +458,6 @@ ${specsTable("Specifications", false)}
 
     ${visiblePrice}
 
-    <div class="product-description">${markdownToHtml(descriptionHi)}</div>
-${specsTable("विशेषताएँ", true)}
-
     <div class="product-actions">
       <a
         class="button button-primary"
@@ -459,6 +468,18 @@ ${specsTable("विशेषताएँ", true)}
 
       <a class="button button-light" href="/products.html">सभी उत्पाद देखें</a>
     </div>
+
+    <div class="product-description">${markdownToHtml(descriptionHi)}</div>
+${specsTable("विशेषताएँ", true)}
+${longDescription ? `
+    <div class="product-actions product-actions-end">
+      <a
+        class="button button-primary"
+        href="${escapeHtml(hindiWhatsappUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >WhatsApp पर कीमत पूछें</a>
+    </div>` : ""}
   </div>
 
   <a class="back-link" href="/products.html" data-back-link>← Back to product catalogue</a>

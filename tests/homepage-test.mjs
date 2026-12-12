@@ -113,14 +113,14 @@ await test("Carousel categories and featured products change the pre-rendered ca
   build(dir);
   const html = read(dir, "index.html");
   assert(/id="hardware-carousel"[^>]*data-categories='\[&quot;Other&quot;\]' data-featured='\[&quot;valve&quot;\]'/.test(html), "data attributes not written");
-  const names = [...between(html, "home-carousel-1").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
+  const names = [...between(html, "home-carousel-1").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
   assert(names[0] === "Valve" && names.includes("Boring Pipes") && !names.includes("Fasteners"), "carousel 1 products: " + names.join(", "));
 });
 
 await test("With no featured items the carousels are automatic, as before (categories and newest 8 guides)", () => {
   const html = read(SRC, "index.html");
-  const c1 = [...between(html, "home-carousel-1").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
-  const c2 = [...between(html, "home-carousel-2").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
+  const c1 = [...between(html, "home-carousel-1").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
+  const c2 = [...between(html, "home-carousel-2").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
   const products = json(SRC, "content/products.json").filter(p => p.available);
   const want1 = products.filter(p => /hardware|tools?|paint/i.test(p.category)).map(p => p.name);
   const want2 = products.filter(p => /plumb|sanitary/i.test(p.category)).map(p => p.name);

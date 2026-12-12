@@ -49,6 +49,7 @@ function productCard(product) {
   const description = plainExcerpt(product.description, 220);
   const rawImage = safeText(product.image, 300);
   const available = product.available === true || product.available === "true";
+  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
   const imageMarkup = safeImage(rawImage)
     ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttributes(rawImage, SIZES.card) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
     : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
@@ -57,11 +58,11 @@ function productCard(product) {
     '<div class="product-preview-image">' + imageMarkup + '</div>' +
     '<div class="product-preview-copy">' +
     (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
-    '<h4>' + escapeHtml(name) + '</h4>' +
+    '<h4>' + (slug ? '<a class="product-preview-link" href="/products/' + escapeHtml(slug) + '/">' + escapeHtml(name) + '</a>' : escapeHtml(name)) + '</h4>' +
     (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
-    '<p class="product-availability">' + escapeHtml(available ? "Listed in catalogue" : "Availability to be confirmed") + '</p>' +
+    '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? "Available" : "Currently unavailable") + '</p>' +
     '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-    escapeHtml("Ask on WhatsApp") + ' ↗</a>' +
+    escapeHtml("Ask for price") + ' ↗</a>' +
     '</div></article>';
 }
 

@@ -772,6 +772,8 @@ main .button {
 }
 
 main .button:hover { transform: none; }
+/* Press feedback on every page (the homepage had it alone). */
+main .button:active:not(:disabled) { transform: scale(.97); }
 main .button-primary { box-shadow: none; }
 main .button-primary:hover { background: var(--k-red-deep); }
 main .button-light { border-color: var(--k-line-strong); background: #fff; color: var(--k-ink); }
@@ -1111,30 +1113,26 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
    products.html (copied to /products/index.html). The first page of cards is
    pre-rendered by scripts/build-catalogue-page.mjs; products-catalog.js renders
    the same markup for search, filters and pages. */
+/* One page head (the hero) and then a single toolbar: the result count on
+   the left, search and category on the right. */
+.section.catalog {
+  padding-top: clamp(28px, 3.5vw, 44px);
+}
+
 .catalog-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px clamp(24px, 4vw, 64px);
-  margin-bottom: clamp(28px, 3.5vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: clamp(20px, 2.5vw, 28px);
 }
 
-.catalog-head-copy {
-  max-width: 40rem;
-}
-
-.catalog-head h2 {
+.catalog-head .catalog-status {
   margin: 0;
-  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.625rem);
-  line-height: 1.08;
-}
-
-.catalog-intro {
-  max-width: 46ch;
-  margin: 14px 0 0;
   color: var(--k-muted);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 
 .catalog-controls {
@@ -1181,7 +1179,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 }
 
 @media (max-width: 860px) {
-  .catalog-head { grid-template-columns: minmax(0, 1fr); }
+  .catalog-controls { flex: 1 1 100%; order: -1; }
 }
 
 /* Product cards: the photo on a warm ground, then category, name, status and
@@ -1270,7 +1268,18 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   transition: color .2s;
 }
 
-.catalog-name-link:hover {
+/* The whole card answers the pointer, like the article cards: the photo
+   eases in and the name turns red. */
+.catalog-image-wrap .catalog-product-image {
+  transition: transform .6s var(--k-ease-out);
+}
+
+.catalog-product-card:hover .catalog-product-image {
+  transform: scale(1.04);
+}
+
+.catalog-name-link:hover,
+.catalog-product-card:hover .catalog-name-link {
   color: var(--red);
 }
 
@@ -1313,10 +1322,36 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   .catalog-product-card .inline-link { font-size: 13.5px; }
 }
 
-.catalog-status {
-  margin: 28px 0 0;
+/* Nothing found: a next step instead of a dead end. */
+.catalog-empty {
+  grid-column: 1 / -1;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--k-r-lg);
+  background: var(--k-tint);
+}
+
+.catalog-empty-title {
+  margin: 0 0 8px;
+  color: var(--k-ink);
+  font-family: var(--k-serif);
+  font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.catalog-empty-title:lang(hi) { font-family: var(--k-sans); font-weight: 600; }
+
+.catalog-empty p:not(.catalog-empty-title) {
+  max-width: 52ch;
+  margin: 0;
   color: var(--k-muted);
-  font-size: 14px;
+  line-height: 1.55;
+}
+
+.catalog-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .catalog-pagination {
@@ -1680,11 +1715,23 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .product-specs td { color: var(--k-ink); font-weight: 500; }
 
+/* The enquiry buttons follow the stock line; long descriptions repeat the
+   WhatsApp button at their end. */
 .product-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 24px;
+}
+
+.product-actions + .product-description {
+  margin-top: 36px;
+}
+
+.product-actions-end {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--k-line);
 }
 
 .back-link {
