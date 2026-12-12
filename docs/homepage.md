@@ -80,21 +80,23 @@ If the banner is on but no update qualifies, nothing is shown and the content ch
 
 Nothing to change in Pages CMS: the effects work with whatever text and products are saved.
 
+The homepage layout (2026-12 redesign): a centred hero with the owner on a lit stage, highlights, product galleries, brands, a "personal help" statement, bento tiles (trade partners, guides, gallery, updates), reviews, buying guides, visit details with a map card, and a dark closing call to action.
+
 | What | Where |
 |---|---|
-| Hero entrance (text settles, buttons and cards fade in), light drifting in the hero, floating cards, pulsing dot, header that is flat at the top | `home.css` sections 5–6 (loaded first) |
-| Sections rising into place while scrolling, card hover lift and mouse spotlight, owner photo and cards following the mouse, reading-progress line, hero fading back on scroll (large screens) | `home-motion.css` (loaded after the first paint) and `home-motion.js` |
-| Previous/next arrows on the product and guide carousels (only when the cards do not all fit) | `home-motion.js` |
+| Layout, typography, hero entrance (headline settles, discs grow, glass cards pop in and float), pulsing "open" dot and map pin | `home.css` (loaded first) |
+| Sections rising into place while scrolling, hero stage opening up as it scrolls in, statement heading filling in word by word, card lift, tile spotlight, owner photo and cards following the mouse, header hairline on scroll | `home-motion.css` (loaded after the first paint) and `home-motion.js` |
+| Scroll progress line and previous/next arrows under the product, guide and review galleries (only when the cards do not all fit) | `home-motion.js` |
 
 Rules that keep the page fast:
-- Only `transform` and `opacity` are animated (the graphics card does the work); Lighthouse reports no non-composited animations.
+- Only `transform` and `opacity` are animated (the graphics card does the work). The one exception, the statement fill, is set from script on scroll, not a CSS animation.
 - The headline, intro and owner photo only move, they never fade in: they are painted at once, so the Largest Contentful Paint is not delayed.
 - Only blocks that start below the screen are hidden for the scroll reveal; without JavaScript nothing is hidden.
 - The looping effects run about half a minute while on screen, pause off screen, and then stop, so an idle tab uses no CPU.
 - Scroll-linked effects use CSS scroll timelines (Chrome, Edge, Safari 26); other browsers show the page without them.
 - "Reduce motion" in the phone or computer settings turns every effect off; the brand strip then becomes a strip you can scroll by touch or keyboard.
 
-Measured on the local copy (Lighthouse mobile, median of 5): performance 98 (before: 97), first paint 902 ms (903), layout shift 0.001 (0.001); axe: no WCAG A/AA violations in English or Hindi.
+Measured before the 2026-12 redesign: Lighthouse mobile performance 98, layout shift 0.001; axe: no WCAG A/AA violations. Re-measure after the redesign with `tests/perf-baseline.mjs` and `tests/a11y-baseline.mjs`.
 
 ## Tests
 
