@@ -834,6 +834,22 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   justify-content: center;
 }
 
+/* Phones: every group of page actions stacks at full width, so buttons line
+   up the same way on every page. Buttons inside cards keep their width. */
+@media (max-width: 540px) {
+  .kh-actions,
+  .product-actions,
+  .contact-actions,
+  .astawan-business-actions { flex-direction: column; align-items: stretch; }
+
+  .kh-actions .button,
+  .product-actions .button,
+  .contact-actions .button,
+  .astawan-business-actions .button { width: 100%; }
+
+  .kh-actions .kh-link { align-self: center; }
+}
+
 /* Page head: eyebrow, serif title on the left, the introduction on the right,
    then a hairline. Stacks below 860px. */
 .page-hero {
@@ -979,10 +995,6 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 }
 
 .kh-cta .kh-actions { margin-top: 40px; }
-
-@media (max-width: 540px) {
-  .kh-cta .kh-actions { flex-direction: column; align-items: stretch; }
-}
 
 /* 9. Footer -------------------------------------------------------------- */
 .site-footer {
@@ -1766,8 +1778,6 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 @media (max-width: 540px) {
   .product-detail-bar { flex-direction: column-reverse; align-items: flex-start; }
   .product-image-wrap { border-radius: var(--k-r-md); }
-  .product-actions { flex-direction: column; }
-  .product-actions .button { width: 100%; }
 }
 
 /* 11. Filter dropdowns ---------------------------------------------------
@@ -2395,7 +2405,6 @@ body.media-lightbox-active {
 @media (max-width: 560px) {
   .contact-facts > div { grid-template-columns: minmax(0, 1fr); }
   .contact-facts dt { padding-top: 0; }
-  .contact-actions .button { width: 100%; }
 }
 
 /* Route diagram: the shop between Kumher and Nadbai on RJ SH 44
