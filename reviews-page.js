@@ -342,23 +342,32 @@
 
     const average = total ? weightedTotal / total : 0;
 
+    // With no reviews, "—" above five empty stars reads like a zero rating:
+    // say there are none yet and point to the form instead.
     if (averageEl) {
-      averageEl.textContent = total ? average.toFixed(1) : "—";
+      averageEl.textContent = total ? average.toFixed(1) : tr("No reviews yet", "अभी कोई समीक्षा नहीं");
+      averageEl.classList.toggle("is-empty", !total);
     }
 
     if (averageStarsEl) {
       const rounded = Math.round(average);
 
-      averageStarsEl.textContent = total
-        ? "★".repeat(rounded) + "☆".repeat(5 - rounded)
-        : "☆☆☆☆☆";
+      averageStarsEl.hidden = !total;
+      averageStarsEl.textContent = "★".repeat(rounded) + "☆".repeat(5 - rounded);
     }
 
     if (totalEl) {
-      totalEl.textContent = tr(
-        total + " approved customer " + (total === 1 ? "review" : "reviews"),
-        total + " स्वीकृत ग्राहक " + (total === 1 ? "समीक्षा" : "समीक्षाएँ")
-      );
+      if (total) {
+        totalEl.textContent = tr(
+          total + " approved customer " + (total === 1 ? "review" : "reviews"),
+          total + " स्वीकृत ग्राहक " + (total === 1 ? "समीक्षा" : "समीक्षाएँ")
+        );
+      } else {
+        const link = document.createElement("a");
+        link.href = "#write-a-review";
+        link.textContent = tr("Be the first to write one", "पहली समीक्षा आप लिखें");
+        totalEl.replaceChildren(link);
+      }
     }
 
     if (breakdownEl) {
@@ -398,6 +407,41 @@
     }
   }
 
+  // Grey placeholder cards shown while the first page of reviews loads.
+  // Hidden from screen readers: the status line announces the loading.
+  function placeholderCards() {
+    return [1, 2, 3].map(function () {
+      const card = document.createElement("div");
+      card.className = "review-card review-placeholder";
+      card.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 5; i += 1) card.appendChild(document.createElement("span"));
+      return card;
+    });
+  }
+
+  function emptyState() {
+    const box = document.createElement("div");
+    box.className = "review-empty";
+
+    const text = document.createElement("p");
+
+    if (selectedRating !== "all") {
+      text.textContent = tr("There are no approved reviews with this star rating yet.", "इस स्टार रेटिंग की कोई स्वीकृत समीक्षा अभी नहीं है।");
+      box.appendChild(text);
+      return box;
+    }
+
+    text.textContent = tr("No reviews yet. Be the first to share your experience.", "अभी कोई समीक्षा नहीं है। अपना अनुभव लिखने वाले पहले ग्राहक बनें।");
+
+    const link = document.createElement("a");
+    link.className = "button button-primary";
+    link.href = "#write-a-review";
+    link.textContent = tr("Write a review", "समीक्षा लिखें");
+
+    box.append(text, link);
+    return box;
+  }
+
   // Load approved reviews with rating filters and pagination.
   async function loadReviews(reset) {
     if (!grid || loading || (finished && !reset)) {
@@ -407,7 +451,7 @@
     if (reset) {
       offset = 0;
       finished = false;
-      grid.replaceChildren();
+      grid.replaceChildren(...placeholderCards());
 
       if (moreButton) {
         moreButton.hidden = true;
@@ -450,16 +494,10 @@
 
       const reviews = await response.json();
 
+      if (reset) grid.replaceChildren();
+
       if (reset && reviews.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "review-empty";
-
-        empty.textContent =
-          selectedRating === "all"
-            ? tr("No approved customer reviews have been published yet.", "अभी तक कोई स्वीकृत ग्राहक समीक्षा प्रकाशित नहीं हुई है।")
-            : tr("There are no approved reviews with this star rating yet.", "इस स्टार रेटिंग की कोई स्वीकृत समीक्षा अभी नहीं है।");
-
-        grid.appendChild(empty);
+        grid.appendChild(emptyState());
 
       } else {
         reviews.forEach(function (review) {
@@ -650,8 +688,11 @@
   function summaryError(error) {
     console.error("Review summary error:", error);
 
-    if (averageEl) averageEl.textContent = "—";
-    if (averageStarsEl) averageStarsEl.textContent = "☆☆☆☆☆";
+    if (averageEl) {
+      averageEl.textContent = "—";
+      averageEl.classList.remove("is-empty");
+    }
+    if (averageStarsEl) averageStarsEl.hidden = true;
 
     if (totalEl) {
       totalEl.textContent = tr(
@@ -661,10 +702,13 @@
     }
 
     if (breakdownEl) {
-      breakdownEl.textContent = tr(
+      const note = document.createElement("p");
+      note.className = "reviews-muted";
+      note.textContent = tr(
         "Rating breakdown is temporarily unavailable.",
         "रेटिंग का विवरण अभी उपलब्ध नहीं है।"
       );
+      breakdownEl.replaceChildren(note);
     }
   }
 

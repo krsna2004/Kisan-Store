@@ -92,7 +92,11 @@
       ? rest.map(card).join("")
       : filtered.length
         ? ""
-        : '<p class="astawan-empty">' + (articles.length ? t("No articles match your search. Try another keyword or category.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।") : t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")) + '</p>';
+        : '<p class="astawan-empty">' + (!articles.length
+            ? t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")
+            : q
+              ? t("No articles match your search. Try another keyword or topic.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।")
+              : t("No articles in this topic yet.", "इस विषय में अभी कोई लेख नहीं है।")) + '</p>';
 
     if (status) status.textContent = isHindi() ? filtered.length + " प्रकाशित लेख" : filtered.length + (filtered.length === 1 ? " published article" : " published articles");
   }

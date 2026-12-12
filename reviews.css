@@ -540,6 +540,8 @@
 
 @media (min-width: 641px) {
   .reviews-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Even card heights in the multi-column grid; on phones cards fit their text. */
+  .reviews-page-grid .review-card { min-height: 240px; }
 }
 
 @media (min-width: 1001px) {
@@ -549,7 +551,6 @@
 .reviews-page-grid .review-card {
   display: flex;
   flex-direction: column;
-  min-height: 240px;
   padding: 28px;
   border: 0;
   border-radius: var(--k-r-lg);
@@ -612,6 +613,45 @@
   color: var(--k-muted);
   font-size: 15px;
   text-align: center;
+}
+
+.reviews-page-grid .review-empty p { margin: 0; }
+.reviews-page-grid .review-empty .button { margin-top: 18px; }
+
+/* Loading placeholders: grey bars in the shape of a review card. */
+.reviews-page-grid .review-placeholder { gap: 12px; }
+
+.review-placeholder span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--k-tint);
+}
+
+.review-placeholder span:nth-child(1) { width: 38%; height: 14px; margin-bottom: 6px; }
+.review-placeholder span:nth-child(2) { width: 100%; }
+.review-placeholder span:nth-child(3) { width: 92%; }
+.review-placeholder span:nth-child(4) { width: 64%; }
+.review-placeholder span:nth-child(5) { width: 30%; margin-top: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .review-placeholder { animation: review-placeholder-pulse 1.2s ease-in-out infinite alternate; }
+}
+
+@keyframes review-placeholder-pulse { to { opacity: .55; } }
+
+/* No reviews yet: a smaller line in place of the large average. */
+.reviews-big-rating.is-empty {
+  margin: 10px 0 8px;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  letter-spacing: -.02em;
+}
+
+#reviews-total a {
+  color: var(--k-red-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .reviews-page-status {
