@@ -17,6 +17,10 @@
 //   (scripts/migrate/upvc-tables.mjs): C1 three empty cells removed; C2/C2b the two
 //   Hindi HTML tables and C5 the English section-7 lines turned into Markdown
 //   tables with the same cells.
+// - Owner-requested corrections after the design audit (OWNER_FIXES below): the
+//   lower-case blog title in title case (and its Hindi title without the stray
+//   full stop), and "Champा" -> "Champa" in the mustard-sowing Astawan report.
+//   Each is applied to the old text before comparing, so any other change still fails.
 //
 // Usage: node tests/content-integrity-check.mjs [--ref f8121f9]
 import fs from "node:fs";
@@ -36,6 +40,16 @@ const UNCHANGED = ["title", "title_hi", "description", "description_hi", "conten
   "date", "updated_date", "slug", "seo_title", "meta_description", "status", "featured", "source_name", "source_url"];
 const ALLOWED_NEW = { astawan: ["content_type"], blog: [] };
 
+const OWNER_FIXES = {
+  "content/blogs/how-to-choose-the-right-plumbing-path.json": old => ({
+    ...old,
+    title: old.title === "how to choose the right plumbing path" ? "How to Choose the Right Plumbing Path" : old.title,
+    title_hi: String(old.title_hi).replace(/\s*।$/, ""),
+  }),
+  "content/astawan/mustard-sowing-delayed-in-astawan-after-heavy-rain-farmers-face-higher-costs-and-lower-yield-concerns.json":
+    old => ({ ...old, content: String(old.content).replace("Champा", "Champa") }),
+};
+
 for (const [section, dir] of [["blog", "content/blogs"], ["astawan", "content/astawan"]]) {
   const before = git("ls-tree", "--name-only", `${REF}:${dir}`).split("\n").filter(f => f.endsWith(".json"));
   const resolved = new Map(resolveArticles(section).articles.map(a => [a.sourceFile, a]));
@@ -43,6 +57,7 @@ for (const [section, dir] of [["blog", "content/blogs"], ["astawan", "content/as
     let old = JSON.parse(git("show", `${REF}:${dir}/${file}`));
     // The only approved wording-level change: 4E on the UPVC guide.
     if (`${dir}/${file}` === UPVC_FILE) old = applyFixes(old);
+    if (OWNER_FIXES[`${dir}/${file}`]) old = OWNER_FIXES[`${dir}/${file}`](old);
     const cur = path.join(dir, file);
     expect(fs.existsSync(cur), `${cur}: article file missing (renamed or deleted)`);
     if (!fs.existsSync(cur)) continue;

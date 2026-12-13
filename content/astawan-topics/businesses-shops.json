@@ -1,6 +1,8 @@
 {
   "name": "Businesses & Shops",
+  "name_hi": "व्यवसाय और दुकानें",
   "slug": "businesses-shops",
   "description": "Local shops and useful services",
+  "description_hi": "स्थानीय दुकानें और उपयोगी सेवाएँ",
   "order": 2
 }

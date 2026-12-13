@@ -705,7 +705,7 @@ html.nav-open {
 .button-light {
   background: #fff;
   border-color: #e5e1d7;
-  color: #272727;
+  color: var(--k-ink);
 }
 
 .button-light:hover {
@@ -772,6 +772,8 @@ main .button {
 }
 
 main .button:hover { transform: none; }
+/* Press feedback on every page (the homepage had it alone). */
+main .button:active:not(:disabled) { transform: scale(.97); }
 main .button-primary { box-shadow: none; }
 main .button-primary:hover { background: var(--k-red-deep); }
 main .button-light { border-color: var(--k-line-strong); background: #fff; color: var(--k-ink); }
@@ -830,6 +832,22 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .kh-actions-center {
   justify-content: center;
+}
+
+/* Phones: every group of page actions stacks at full width, so buttons line
+   up the same way on every page. Buttons inside cards keep their width. */
+@media (max-width: 540px) {
+  .kh-actions,
+  .product-actions,
+  .contact-actions,
+  .astawan-business-actions { flex-direction: column; align-items: stretch; }
+
+  .kh-actions .button,
+  .product-actions .button,
+  .contact-actions .button,
+  .astawan-business-actions .button { width: 100%; }
+
+  .kh-actions .kh-link { align-self: center; }
 }
 
 /* Page head: eyebrow, serif title on the left, the introduction on the right,
@@ -978,10 +996,6 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .kh-cta .kh-actions { margin-top: 40px; }
 
-@media (max-width: 540px) {
-  .kh-cta .kh-actions { flex-direction: column; align-items: stretch; }
-}
-
 /* 9. Footer -------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1111,30 +1125,26 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
    products.html (copied to /products/index.html). The first page of cards is
    pre-rendered by scripts/build-catalogue-page.mjs; products-catalog.js renders
    the same markup for search, filters and pages. */
+/* One page head (the hero) and then a single toolbar: the result count on
+   the left, search and category on the right. */
+.section.catalog {
+  padding-top: clamp(28px, 3.5vw, 44px);
+}
+
 .catalog-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px clamp(24px, 4vw, 64px);
-  margin-bottom: clamp(28px, 3.5vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: clamp(20px, 2.5vw, 28px);
 }
 
-.catalog-head-copy {
-  max-width: 40rem;
-}
-
-.catalog-head h2 {
+.catalog-head .catalog-status {
   margin: 0;
-  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.625rem);
-  line-height: 1.08;
-}
-
-.catalog-intro {
-  max-width: 46ch;
-  margin: 14px 0 0;
   color: var(--k-muted);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 
 .catalog-controls {
@@ -1181,7 +1191,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 }
 
 @media (max-width: 860px) {
-  .catalog-head { grid-template-columns: minmax(0, 1fr); }
+  .catalog-controls { flex: 1 1 100%; order: -1; }
 }
 
 /* Product cards: the photo on a warm ground, then category, name, status and
@@ -1192,6 +1202,9 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   gap: var(--k-gap);
 }
 
+/* The one step outside the 540 / 860 / 1100 breakpoints: three catalogue
+   columns from 700px. At 861px tablets would get two very large cards per row;
+   below 700px three columns are too narrow for the longer product names. */
 @media (min-width: 700px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -1270,7 +1283,18 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   transition: color .2s;
 }
 
-.catalog-name-link:hover {
+/* The whole card answers the pointer, like the article cards: the photo
+   eases in and the name turns red. */
+.catalog-image-wrap .catalog-product-image {
+  transition: transform .6s var(--k-ease-out);
+}
+
+.catalog-product-card:hover .catalog-product-image {
+  transform: scale(1.04);
+}
+
+.catalog-name-link:hover,
+.catalog-product-card:hover .catalog-name-link {
   color: var(--red);
 }
 
@@ -1313,10 +1337,36 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   .catalog-product-card .inline-link { font-size: 13.5px; }
 }
 
-.catalog-status {
-  margin: 28px 0 0;
+/* Nothing found: a next step instead of a dead end. */
+.catalog-empty {
+  grid-column: 1 / -1;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--k-r-lg);
+  background: var(--k-tint);
+}
+
+.catalog-empty-title {
+  margin: 0 0 8px;
+  color: var(--k-ink);
+  font-family: var(--k-serif);
+  font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.catalog-empty-title:lang(hi) { font-family: var(--k-sans); font-weight: 600; }
+
+.catalog-empty p:not(.catalog-empty-title) {
+  max-width: 52ch;
+  margin: 0;
   color: var(--k-muted);
-  font-size: 14px;
+  line-height: 1.55;
+}
+
+.catalog-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .catalog-pagination {
@@ -1413,11 +1463,11 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   font-size: 15px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .catalog-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 540px) {
   .catalog-cats { grid-template-columns: minmax(0, 1fr); }
   .catalog-cat { padding: 22px 0 26px; }
 }
@@ -1596,25 +1646,35 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .product-description > :first-child { margin-top: 0; }
 
+/* Description headings come from CMS Markdown at any level; they share one
+   look (sans, semibold) so every product page reads the same. */
 .product-description h2,
 .product-description h3,
 .product-description h4,
 .product-description h5,
 .product-description h6 {
-  margin: 1.5em 0 .5em;
+  margin: 1.75em 0 .5em;
   color: var(--k-ink);
-  line-height: 1.25;
+  font-family: var(--k-sans);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
-.product-description h2 { font-size: 1.5rem; }
-.product-description h3,
-.product-description [data-look="3"] { font-size: 1.1875rem; }
-.product-description h4,
-.product-description h5,
-.product-description h6,
-.product-description [data-look="4"],
-.product-description [data-look="5"],
-.product-description [data-look="6"] { font-size: 1.0625rem; }
+.product-description h2 { font-size: 1.1875rem; }
+
+/* A heading that opens the description restates the name: shown as a tagline. */
+.product-description .product-tagline {
+  margin: 0 0 1.1em;
+  color: var(--k-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.product-description .product-tagline strong { font-weight: inherit; }
 
 .product-description p { margin: 0 0 1em; }
 
@@ -1670,11 +1730,23 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 
 .product-specs td { color: var(--k-ink); font-weight: 500; }
 
+/* The enquiry buttons follow the stock line; long descriptions repeat the
+   WhatsApp button at their end. */
 .product-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 24px;
+}
+
+.product-actions + .product-description {
+  margin-top: 36px;
+}
+
+.product-actions-end {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--k-line);
 }
 
 .back-link {
@@ -1709,8 +1781,6 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
 @media (max-width: 540px) {
   .product-detail-bar { flex-direction: column-reverse; align-items: flex-start; }
   .product-image-wrap { border-radius: var(--k-r-md); }
-  .product-actions { flex-direction: column; }
-  .product-actions .button { width: 100%; }
 }
 
 /* 11. Filter dropdowns ---------------------------------------------------
@@ -1834,7 +1904,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   text-align: center;
 }
 
-@media (min-width: 601px) {
+@media (min-width: 541px) {
   .catalog-category-picker,
   .blog-category-filter { flex: 0 0 auto; width: 240px; }
   .catalog-category-menu { top: calc(100% + 10px); }
@@ -1854,7 +1924,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   gap: 10px;
 }
 
-@media (min-width: 761px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-gap); } }
+@media (min-width: 861px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-gap); } }
 @media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .gallery-item {
@@ -1865,7 +1935,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   background: var(--k-tint);
 }
 
-@media (min-width: 761px) { .gallery-item { border-radius: var(--k-r-lg); } }
+@media (min-width: 861px) { .gallery-item { border-radius: var(--k-r-lg); } }
 
 .gallery-item-media {
   position: relative;
@@ -2109,7 +2179,7 @@ body.media-lightbox-active {
   background: var(--red);
 }
 
-@media (min-width: 761px) {
+@media (min-width: 861px) {
   .media-lightbox { padding: 68px 64px 34px; }
   .media-lightbox-figure img { max-height: calc(100% - 38px); }
   .media-lightbox-nav { top: 50%; bottom: auto; width: 44px; height: 56px; transform: translateY(-50%); }
@@ -2301,16 +2371,21 @@ body.media-lightbox-active {
   overflow-wrap: anywhere;
 }
 
+/* Phone, WhatsApp and email: red and underlined so they read as tappable
+   on touch screens, where there is no hover. */
 .contact-facts a {
-  color: var(--k-ink);
+  color: var(--red);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 28, 28, .35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
 }
 
 .contact-facts a:hover {
-  color: var(--red);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--k-red-deep);
+  text-decoration-color: currentColor;
 }
 
 .contact-actions {
@@ -2330,10 +2405,9 @@ body.media-lightbox-active {
   line-height: 1.55;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 540px) {
   .contact-facts > div { grid-template-columns: minmax(0, 1fr); }
   .contact-facts dt { padding-top: 0; }
-  .contact-actions .button { width: 100%; }
 }
 
 /* Route diagram: the shop between Kumher and Nadbai on RJ SH 44
@@ -2359,7 +2433,7 @@ body.media-lightbox-active {
 }
 
 .ks-form-status[hidden] { display: none; }
-.ks-form-status.error { background: #fff0ef; color: #991b1b; }
+.ks-form-status.error { background: #fff0ef; color: var(--red-dark); }
 .ks-form-status.success { background: #effaf2; color: #176b35; }
 
 .ks-honeypot {
@@ -2746,7 +2820,7 @@ body.ks-search-open {
 
 .top-brands-subtitle {
   margin: 8px 0 28px;
-  color: #6b7280;
+  color: var(--k-muted);
   font-size: .95rem;
   line-height: 1.5;
   text-align: center;
@@ -2792,13 +2866,13 @@ body.ks-search-open {
   height: 84px;
   padding: 10px;
   object-fit: contain;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--k-line);
   border-radius: 50%;
   background: #fff;
 }
 
 .brand-item span {
-  color: #374151;
+  color: var(--k-ink-2);
   font-size: .82rem;
   font-weight: 700;
   text-align: center;
@@ -2810,7 +2884,7 @@ body.ks-search-open {
   .brand-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
-@media (min-width: 601px) {
+@media (min-width: 541px) {
   .top-brands { padding: 44px 0; }
   .brand-item { flex-basis: 150px; width: 150px; padding: 0 15px; }
   .brand-item img { width: 100px; height: 100px; padding: 12px; }
@@ -2905,7 +2979,7 @@ body.ks-search-open {
   outline-offset: 4px;
 }
 
-@media (min-width: 701px) {
+@media (min-width: 861px) {
   .homepage-promo-track { aspect-ratio: 16 / 5; min-height: 190px; max-height: 520px; }
   .homepage-promo-dots { bottom: 13px; gap: 9px; }
   .homepage-promo-dot { width: 9px; height: 9px; }
@@ -2922,12 +2996,12 @@ body.ks-search-open {
   gap: clamp(16px, 2vw, 24px);
 }
 
-@media (min-width: 641px) {
+@media (min-width: 541px) {
   .article-grid,
   .astawan-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1001px) {
+@media (min-width: 861px) {
   .article-grid,
   .astawan-article-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -49,6 +49,7 @@ function productCard(product) {
   const description = plainExcerpt(product.description, 220);
   const rawImage = safeText(product.image, 300);
   const available = product.available === true || product.available === "true";
+  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
   const imageMarkup = safeImage(rawImage)
     ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttributes(rawImage, SIZES.card) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
     : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
@@ -57,14 +58,22 @@ function productCard(product) {
     '<div class="product-preview-image">' + imageMarkup + '</div>' +
     '<div class="product-preview-copy">' +
     (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
-    '<h4>' + escapeHtml(name) + '</h4>' +
+    '<h4>' + (slug ? '<a class="product-preview-link" href="/products/' + escapeHtml(slug) + '/">' + escapeHtml(name) + '</a>' : escapeHtml(name)) + '</h4>' +
     (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
-    '<p class="product-availability">' + escapeHtml(available ? "Listed in catalogue" : "Availability to be confirmed") + '</p>' +
+    '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? "Available" : "Currently unavailable") + '</p>' +
     '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-    escapeHtml("Ask on WhatsApp") + ' ↗</a>' +
+    escapeHtml("Ask for price") + ' ↗</a>' +
     '</div></article>';
 }
 
+
+// The last card of each product row opens the catalogue, so a short row does
+// not end in empty space (same markup as home.js).
+const MORE_PRODUCTS_CARD = '<a class="product-preview-more" href="/products.html">' +
+  '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+  '<strong data-en="See all products" data-hi="सभी उत्पाद देखें">See all products</strong>' +
+  '<span data-en="Browse the full catalogue by category, or search it." data-hi="पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।">Browse the full catalogue by category, or search it.</span>' +
+  '</a>';
 
 // ------------------------------------------------------------------ guides (same as home.js)
 function guideCard(post) {
@@ -116,7 +125,7 @@ for (const [n, id] of [[1, "hardware-carousel"], [2, "plumbing-carousel"]]) {
   html = html.replace(tagRe, tag => tag
     .replace(/\sdata-(categories|featured)='[^']*'/g, "")
     .replace(/>$/, ` data-categories='${escapeHtml(JSON.stringify(names))}' data-featured='${escapeHtml(JSON.stringify(featured))}'>`));
-  html = fillRegion(html, `home-carousel-${n}`, list.length ? list.map(productCard).join("") : EMPTY[n]);
+  html = fillRegion(html, `home-carousel-${n}`, list.length ? list.map(productCard).join("") + MORE_PRODUCTS_CARD : EMPTY[n]);
   summary.push(`carousel ${n}: ${list.length} products`);
 }
 

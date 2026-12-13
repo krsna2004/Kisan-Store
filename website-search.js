@@ -125,12 +125,25 @@
     return "";
   }
 
-  function addItem({ title, description = "", type = "pages", url, keywords = "" }) {
+  // CMS descriptions are Markdown. Results show plain body text without the
+  // headings (same rules as plainExcerpt() in home.js).
+  function plainText(value) {
+    const lines = String(value || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const body = lines.filter(line => !/^#{1,6}\s/.test(line));
+    return (body.length ? body : lines)
+      .map(line => line.replace(/^#{1,6}\s+/, "").replace(/^(?:[-*+]|\d+[.)])\s+/, "").replace(/^>\s?/, ""))
+      .join(" ")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/`([^`]+)`/g, "$1")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function addItem({ title, description = "", type = "pages", url, keywords = "", titleHi = "", descriptionHi = "" }) {
     if (!title || !url) return;
     const key = `${url}|${title}`.toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
-    searchItems.push({ title, description, type, url, text: `${title} ${description} ${keywords}`.toLowerCase() });
+    searchItems.push({ title, description, titleHi, descriptionHi, type, url, text: `${title} ${description} ${keywords}`.toLowerCase() });
   }
 
   function addStaticPage(url, html) {
@@ -168,14 +181,17 @@
     const tags = Array.isArray(item.tags) ? item.tags.join(" ") : firstString(item, ["tags"]);
     const keywords = Array.isArray(item.search_keywords) ? item.search_keywords.join(" ") : firstString(item, ["search_keywords"]);
 
+    const descriptionHi = plainText(firstString(item, ["description_hi", "message_hi", "caption_hi"]));
     addItem({
       title: title || titleHi,
-      description: firstString(item, ["description", "message", "caption", "image_alt"]),
+      description: plainText(firstString(item, ["description", "message", "caption", "image_alt"])),
+      titleHi,
+      descriptionHi,
       type,
       url,
       keywords: [
         titleHi,
-        firstString(item, ["description_hi", "message_hi", "caption_hi"]),
+        descriptionHi,
         firstString(item, ["category"]), firstString(item, ["category_hi"]),
         firstString(item, ["brand"]), tags, keywords
       ].filter(Boolean).join(" ")
@@ -220,10 +236,12 @@
 
   function resultMarkup(item) {
     const w = words();
-    const desc = item.description.slice(0, 180);
+    const hindi = lang() === "hi";
+    const title = (hindi && item.titleHi) || item.title;
+    const desc = ((hindi && item.descriptionHi) || item.description).slice(0, 180);
     return `<a class="ks-result" href="${escapeHtml(item.url)}">
       <span class="ks-result-icon" aria-hidden="true">${ICONS[item.type] || "⌕"}</span>
-      <span class="ks-result-copy"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(w[item.type] || w.pages)}${desc ? " · " + escapeHtml(desc) : ""}</small></span>
+      <span class="ks-result-copy"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(w[item.type] || w.pages)}${desc ? " · " + escapeHtml(desc) : ""}</small></span>
       <span class="ks-result-arrow" aria-hidden="true">↗</span>
     </a>`;
   }

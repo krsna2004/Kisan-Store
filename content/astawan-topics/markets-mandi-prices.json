@@ -1,6 +1,8 @@
 {
   "name": "Markets & Mandi Prices",
+  "name_hi": "बाज़ार और मंडी भाव",
   "slug": "markets-mandi-prices",
   "description": "Local market and mandi price updates",
+  "description_hi": "स्थानीय बाज़ार और मंडी भाव की जानकारी",
   "order": 10
 }

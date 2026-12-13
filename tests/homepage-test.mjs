@@ -104,23 +104,31 @@ await test("Page Titles & Descriptions change each page's head (and the /product
   for (const f of ["blog.html", "blog/index.html"]) assert(read(dir, f).includes('<meta property="og:title" content="Guides to share">'), `${f}: share title not applied`);
 });
 
+// Carousel settings used below: a category outside the default first carousel
+// (Plumbing) and a featured product from another category (Fasteners, Hardware).
+// The expected names come from the catalogue, so editing products keeps the test valid.
+const catalogue = json(SRC, "content/products.json").filter(p => p.available);
+const plumbingNames = catalogue.filter(p => p.category === "Plumbing").map(p => p.name);
+const otherHardware = catalogue.find(p => p.category === "Hardware" && p.slug !== "fasteners");
+
 await test("Carousel categories and featured products change the pre-rendered carousels; featured first", () => {
+  assert(plumbingNames.length && otherHardware, "fixture: needs available Plumbing products and a second Hardware product");
   const dir = copy();
   editHome(dir, h => {
-    h.products.carousel_1_categories = ["other"];
-    h.products.carousel_1_featured = ["valve"];
+    h.products.carousel_1_categories = ["plumbing"];
+    h.products.carousel_1_featured = ["fasteners"];
   });
   build(dir);
   const html = read(dir, "index.html");
-  assert(/id="hardware-carousel"[^>]*data-categories='\[&quot;Other&quot;\]' data-featured='\[&quot;valve&quot;\]'/.test(html), "data attributes not written");
-  const names = [...between(html, "home-carousel-1").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
-  assert(names[0] === "Valve" && names.includes("Boring Pipes") && !names.includes("Fasteners"), "carousel 1 products: " + names.join(", "));
+  assert(/id="hardware-carousel"[^>]*data-categories='\[&quot;Plumbing&quot;\]' data-featured='\[&quot;fasteners&quot;\]'/.test(html), "data attributes not written");
+  const names = [...between(html, "home-carousel-1").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
+  assert(names[0] === "Fasteners" && plumbingNames.every(n => names.includes(n)) && !names.includes(otherHardware.name), "carousel 1 products: " + names.join(", "));
 });
 
 await test("With no featured items the carousels are automatic, as before (categories and newest 8 guides)", () => {
   const html = read(SRC, "index.html");
-  const c1 = [...between(html, "home-carousel-1").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
-  const c2 = [...between(html, "home-carousel-2").matchAll(/<h4>([^<]*)<\/h4>/g)].map(m => m[1]);
+  const c1 = [...between(html, "home-carousel-1").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
+  const c2 = [...between(html, "home-carousel-2").matchAll(/<h4>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/h4>/g)].map(m => m[1]);
   const products = json(SRC, "content/products.json").filter(p => p.available);
   const want1 = products.filter(p => /hardware|tools?|paint/i.test(p.category)).map(p => p.name);
   const want2 = products.filter(p => /plumb|sanitary/i.test(p.category)).map(p => p.name);
@@ -178,7 +186,7 @@ await test("Announcement banner: only when switched on and a featured update has
 await test("In the browser: carousels follow the settings after JavaScript runs; an expired banner is hidden; arrows survive a language switch", async () => {
   const dir = copy();
   editHome(dir, h => {
-    h.products.carousel_1_categories = ["other"]; h.products.carousel_1_featured = ["valve"];
+    h.products.carousel_1_categories = ["plumbing"]; h.products.carousel_1_featured = ["fasteners"];
     h.announcement.show = true;
   });
   writeJson(dir, "content/updates/test-holiday.json", { title: "Test Holiday", slug: "test-holiday", message: "Closed.", date: dateFrom(0), featured: true, status: "Published", expiry_date: dateFrom(2) });
@@ -197,14 +205,14 @@ await test("In the browser: carousels follow the settings after JavaScript runs;
     await p.goto(server.origin + "/", { waitUntil: "networkidle" });
     assert(await p.$eval("#home-announcement", e => e.hidden), "expired banner visible");
     const names = await p.$$eval("#hardware-carousel h4", n => n.map(x => x.textContent));
-    assert(names[0] === "Valve" && names.includes("Boring Pipes"), "carousel after JavaScript: " + names.join(", "));
+    assert(names[0] === "Fasteners" && names.includes(plumbingNames[0]), "carousel after JavaScript: " + names.join(", "));
     await p.click("#langBtn");
     await p.waitForTimeout(200);
     const arrows = await p.$$eval('[data-kisan-home] + span[aria-hidden="true"]', n => n.filter(e => e.getClientRects().length).length);
     assert(arrows >= 10, `only ${arrows} arrows visible in Hindi`);
-    const valve = JSON.parse(read(dir, "content/products.json")).find(x => x.slug === "valve");
+    const featured = JSON.parse(read(dir, "content/products.json")).find(x => x.slug === "fasteners");
     const hiName = await p.$eval("#hardware-carousel h4", e => e.textContent);
-    assert(hiName === (valve.name_hi || valve.name), `Hindi carousel shows "${hiName}"`);
+    assert(hiName === (featured.name_hi || featured.name), `Hindi carousel shows "${hiName}"`);
   } finally {
     await browser.close();
     server.close();

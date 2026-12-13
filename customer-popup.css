@@ -61,6 +61,9 @@
   letter-spacing: .12em;
 }
 
+/* Devanagari breaks apart with letter-spacing and needs a larger size. */
+.ks-popup-brand small:lang(hi) { font-size: 11px; letter-spacing: 0; }
+
 #ks-customer-dialog h2 {
   margin: 0 36px 10px 0;
   font-family: var(--k-serif, Georgia, serif);

@@ -1,6 +1,8 @@
 {
   "name": "Development & Infrastructure",
+  "name_hi": "विकास और बुनियादी ढाँचा",
   "slug": "development-infrastructure",
   "description": "Roads and public facilities",
+  "description_hi": "सड़कें और सार्वजनिक सुविधाएँ",
   "order": 3
 }

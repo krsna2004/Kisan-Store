@@ -1,6 +1,8 @@
 {
   "name": "History & Places",
+  "name_hi": "इतिहास और स्थान",
   "slug": "history-places",
   "description": "Local heritage and places",
+  "description_hi": "स्थानीय धरोहर और स्थान",
   "order": 8
 }

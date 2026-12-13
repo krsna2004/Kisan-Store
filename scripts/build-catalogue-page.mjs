@@ -25,6 +25,13 @@ const getSlug = product => {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 };
 
+/** English result line, same wording as renderProducts() in products-catalog.js. */
+export function statusText(total) {
+  if (!total) return "No products found";
+  if (total <= PAGE_SIZE) return `${total} ${total === 1 ? "product" : "products"}`;
+  return `Showing 1–${PAGE_SIZE} of ${total} products`;
+}
+
 /** English card, same markup as makeCard() in products-catalog.js. */
 export function catalogueCard(product, imageAttributes = src => srcsetAttributes(src, SIZES.catalogue)) {
   const name = String(product.name).trim();
@@ -49,7 +56,8 @@ export function catalogueCard(product, imageAttributes = src => srcsetAttributes
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/${escapeHtml(slug)}/"
-           aria-label="${escapeHtml(name)}">
+           tabindex="-1"
+           aria-hidden="true">
           ${image}
         </a>
 
@@ -71,7 +79,7 @@ export function catalogueCard(product, imageAttributes = src => srcsetAttributes
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}">
-            ${"Ask for Price ↗"}
+            ${"Ask for price ↗"}
           </a>
         </div>
       </article>`;
@@ -83,9 +91,7 @@ export function buildCataloguePage({ imageAttributes } = {}) {
   const pages = Math.ceil(products.length / PAGE_SIZE);
   let html = fs.readFileSync(PAGE, "utf8");
   html = fillRegion(html, "catalogue-cards", first.map(p => catalogueCard(p, imageAttributes || undefined)).join(""));
-  html = fillRegion(html, "catalogue-status", products.length
-    ? escapeHtml(`${products.length} product(s) found. Showing 1–${Math.min(PAGE_SIZE, products.length)}.`)
-    : "No products match your search.");
+  html = fillRegion(html, "catalogue-status", escapeHtml(statusText(products.length)));
   html = fillRegion(html, "catalogue-pagination", pages > 1
     ? `<nav id="catalog-pagination" class="catalog-pagination" aria-label="Product pages">
       <button type="button"

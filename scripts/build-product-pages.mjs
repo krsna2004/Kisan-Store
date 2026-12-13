@@ -59,11 +59,17 @@ function markdownInline(value = "") {
 
 function markdownToHtml(markdown = "") {
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+  // A description that opens with a heading usually restates the product name
+  // ("Water Hose Pipes – Flexible & Durable…"). It is shown as a tagline under
+  // the page's <h1> rather than as a second title.
+  const firstIndex = lines.findIndex(l => l.trim());
+  const tagline = firstIndex >= 0 ? lines[firstIndex].trim().match(/^#{1,6}\s+(.+)$/) : null;
+  if (tagline) lines.splice(firstIndex, 1);
   // The highest heading level used in the description becomes <h2>, so headings
   // follow the page's <h1> without skipping a level (Lighthouse "heading-order").
   const levels = lines.map(l => (l.trim().match(/^(#{1,6})\s+/) || [])[1]).filter(Boolean).map(h => h.length);
   const top = levels.length ? Math.min(...levels) : 1;
-  const output = [];
+  const output = tagline ? [`<p class="product-tagline">${markdownInline(tagline[1])}</p>`] : [];
   let paragraph = [];
   let listType = "";
 
@@ -97,14 +103,11 @@ function markdownToHtml(markdown = "") {
       closeList();
 
       // The product name is already the page's H1, so description
-      // headings begin at H2. data-look keeps the size they had before
-      // (one level below the Markdown level), so nothing changes visually.
+      // headings begin at H2 (style.css 10b gives them one look).
       const level = Math.min(6, 2 + heading[1].length - top);
-      const look = Math.min(6, heading[1].length + 1);
-      const lookAttr = look !== level ? ` data-look="${look}"` : "";
 
       output.push(
-        `<h${level}${lookAttr}>${markdownInline(heading[2])}</h${level}>`
+        `<h${level}>${markdownInline(heading[2])}</h${level}>`
       );
 
       continue;
@@ -324,8 +327,11 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
         fetchpriority="high">`
     : "";
 
-  const stockLabel = available ? "Available" : "Unavailable";
-  const stockLabelHi = available ? "उपलब्ध है" : "उपलब्ध नहीं है";
+  const stockLabel = available ? "Available" : "Currently unavailable";
+  const stockLabelHi = available ? "उपलब्ध है" : "फिलहाल उपलब्ध नहीं";
+  // The enquiry buttons sit above the description; a long description gets
+  // the WhatsApp button again at its end.
+  const longDescription = plainDescription.length > 600 || plainDescriptionHi.length > 600;
 
   const visiblePrice = validPrice
     ? `<p class="product-price">₹${price.toLocaleString("en-IN")}</p>`
@@ -378,9 +384,9 @@ ${siteLayout.header}
 
 <div class="product-detail-bar">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="/">Home</a> /
-  <a href="/products.html">Products</a> /
-  <span aria-current="page">${escapeHtml(name)}</span>
+  <a href="/" data-en="Home" data-hi="होम">Home</a> /
+  <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a> /
+  <span aria-current="page" data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</span>
 </nav>
 
 <div class="product-language" role="group" aria-label="Choose language">
@@ -419,19 +425,28 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
-    <div class="product-description">${markdownToHtml(description)}</div>
-${specsTable("Specifications", false)}
-
     <div class="product-actions">
       <a
         class="button button-primary"
         href="${escapeHtml(whatsappUrl)}"
         target="_blank"
         rel="noopener noreferrer"
-      >Ask for Price on WhatsApp</a>
+      >Ask for price on WhatsApp</a>
 
       <a class="button button-light" href="/products.html">Browse all products</a>
     </div>
+
+    <div class="product-description">${markdownToHtml(description)}</div>
+${specsTable("Specifications", false)}
+${longDescription ? `
+    <div class="product-actions product-actions-end">
+      <a
+        class="button button-primary"
+        href="${escapeHtml(whatsappUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Ask for price on WhatsApp</a>
+    </div>` : ""}
   </div>
 
   <div class="product-copy" data-copy="hi" lang="hi" hidden>
@@ -443,9 +458,6 @@ ${specsTable("Specifications", false)}
 
     ${visiblePrice}
 
-    <div class="product-description">${markdownToHtml(descriptionHi)}</div>
-${specsTable("विशेषताएँ", true)}
-
     <div class="product-actions">
       <a
         class="button button-primary"
@@ -456,6 +468,18 @@ ${specsTable("विशेषताएँ", true)}
 
       <a class="button button-light" href="/products.html">सभी उत्पाद देखें</a>
     </div>
+
+    <div class="product-description">${markdownToHtml(descriptionHi)}</div>
+${specsTable("विशेषताएँ", true)}
+${longDescription ? `
+    <div class="product-actions product-actions-end">
+      <a
+        class="button button-primary"
+        href="${escapeHtml(hindiWhatsappUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >WhatsApp पर कीमत पूछें</a>
+    </div>` : ""}
   </div>
 
   <a class="back-link" href="/products.html" data-back-link>← Back to product catalogue</a>

@@ -62,19 +62,16 @@
 <main><section class="page-hero"><div class="container"><p class="eyebrow" data-en="Product catalogue" data-hi="उत्पाद सूची">Product catalogue</p><h1 data-en="Essentials for home, repair and construction." data-hi="घर, मरम्मत और निर्माण के लिए ज़रूरी सामान।">Essentials for home, repair and construction.</h1><p data-en="Explore the main categories. Contact us to confirm current brands, sizes, stock and prices." data-hi="मुख्य श्रेणियाँ देखें। मौजूदा ब्रांड, साइज़, स्टॉक और कीमत की पुष्टि के लिए संपर्क करें।">Explore the main categories. Contact us to confirm current brands, sizes, stock and prices.</p></div></section>
 <section class="section catalog" aria-labelledby="catalog-title"><div class="container">
 <div class="catalog-head">
-  <div class="catalog-head-copy">
-  <p class="eyebrow" data-en="AVAILABLE PRODUCTS" data-hi="उपलब्ध उत्पाद">AVAILABLE PRODUCTS</p>
-  <h2 id="catalog-title" data-en="Products from our store" data-hi="हमारी दुकान के उत्पाद">Products from our store</h2>
-  <p class="catalog-intro" data-en="Products added by the store owner appear here. Confirm prices and stock with us before visiting." data-hi="दुकान के मालिक द्वारा जोड़े गए उत्पाद यहाँ दिखेंगे। आने से पहले कीमत और स्टॉक की पुष्टि करें।">Products added by the store owner appear here. Confirm prices and stock with us before visiting.</p>
-  </div>
+  <h2 id="catalog-title" class="visually-hidden" data-en="Products from our store" data-hi="हमारी दुकान के उत्पाद">Products from our store</h2>
+  <p id="catalog-status" class="catalog-status" role="status"><!-- kisan:catalogue-status -->9 products<!-- /kisan:catalogue-status --></p>
 <div class="catalog-controls" role="search">
-  <label class="visually-hidden" for="product-search">
-    Search products
-  </label>
+  <label class="visually-hidden" for="product-search" data-en="Search products" data-hi="उत्पाद खोजें">Search products</label>
   <input
     id="product-search"
     type="search"
-    placeholder="Search by product name, Hindi name or keyword"
+    placeholder="Search products"
+    data-placeholder-en="Search products"
+    data-placeholder-hi="उत्पाद खोजें"
     autocomplete="off"
   >
 
@@ -112,7 +109,8 @@
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/valve/"
-           aria-label="Valve">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000088404.jpg" srcset="/assets/resized/1000088404-81c54a90-320.webp 320w, /assets/resized/1000088404-81c54a90-500.webp 500w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -142,14 +140,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Valve.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/high-pressure-shower/"
-           aria-label="High Pressure Shower">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000088558.jpg" srcset="/assets/resized/1000088558-88899327-320.webp 320w, /assets/resized/1000088558-88899327-640.webp 640w, /assets/resized/1000088558-88899327-736.webp 736w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -179,14 +178,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20High%20Pressure%20Shower.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/water-tank/"
-           aria-label="Water Tank">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/home-water-tank.jpg" srcset="/assets/resized/home-water-tank-4ae930dc-320.webp 320w, /assets/resized/home-water-tank-4ae930dc-500.webp 500w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -216,14 +216,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Water%20Tank.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/fasteners/"
-           aria-label="Fasteners">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/home-hardware-fasteners.jpg" srcset="/assets/resized/home-hardware-fasteners-4edeb7df-320.webp 320w, /assets/resized/home-hardware-fasteners-4edeb7df-640.webp 640w, /assets/resized/home-hardware-fasteners-4edeb7df-736.webp 736w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -253,14 +254,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Fasteners.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/boring-pipes/"
-           aria-label="Boring Pipes">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000089802.jpg" srcset="/assets/resized/1000089802-d2375e90-320.webp 320w, /assets/resized/1000089802-d2375e90-640.webp 640w, /assets/resized/1000089802-d2375e90-960.webp 960w, /assets/resized/1000089802-d2375e90-1000.webp 1000w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -273,7 +275,7 @@
         </a>
 
         <div class="product-content">
-          <p class="product-kicker">Other</p>
+          <p class="product-kicker">Plumbing</p>
 
           <h3>
             <a class="catalog-name-link"
@@ -290,14 +292,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Boring%20Pipes.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/water-hose-pipes/"
-           aria-label="Water Hose Pipes">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000090065.jpg" srcset="/assets/resized/1000090065-208768be-320.webp 320w, /assets/resized/1000090065-208768be-640.webp 640w, /assets/resized/1000090065-208768be-960.webp 960w, /assets/resized/1000090065-208768be-1000.webp 1000w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -310,7 +313,7 @@
         </a>
 
         <div class="product-content">
-          <p class="product-kicker">Other</p>
+          <p class="product-kicker">Plumbing</p>
 
           <h3>
             <a class="catalog-name-link"
@@ -327,14 +330,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Water%20Hose%20Pipes.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/astral-vega-quick-instant-adhesive/"
-           aria-label="Astral Vega Quick (Instant Adhesive)">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000090118.webp" srcset="/assets/resized/1000090118-c72c3739-320.webp 320w, /assets/resized/1000090118-c72c3739-500.webp 500w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -364,14 +368,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Astral%20Vega%20Quick%20(Instant%20Adhesive).">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/"
-           aria-label="Laal Ghoda Diesel Engine Oil 20W-40">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000090191.jpg" srcset="/assets/resized/1000090191-4f3f65b7-320.webp 320w, /assets/resized/1000090191-4f3f65b7-640.webp 640w, /assets/resized/1000090191-4f3f65b7-960.webp 960w, /assets/resized/1000090191-4f3f65b7-1000.webp 1000w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -384,7 +389,7 @@
         </a>
 
         <div class="product-content">
-          <p class="product-kicker">Other</p>
+          <p class="product-kicker">Lubricants</p>
 
           <h3>
             <a class="catalog-name-link"
@@ -401,14 +406,15 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Laal%20Ghoda%20Diesel%20Engine%20Oil%2020W-40.">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article>
       <article class="product-card catalog-product-card">
         <a class="catalog-image-wrap"
            href="/products/apollo-biroja-rosin/"
-           aria-label="Biroja (Rosin)">
+           tabindex="-1"
+           aria-hidden="true">
           <img
           class="catalog-product-image"
           src="/assets/images/1000090399.webp" srcset="/assets/resized/1000090399-33389b5b-320.webp 320w, /assets/resized/1000090399-33389b5b-500.webp 500w" sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px"
@@ -438,12 +444,11 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/919667540112?text=Namaste%2C%20please%20share%20the%20price%20and%20details%20for%20Biroja%20(Rosin).">
-            Ask for Price ↗
+            Ask for price ↗
           </a>
         </div>
       </article><!-- /kisan:catalogue-cards --></div><!-- kisan:catalogue-pagination --><!-- /kisan:catalogue-pagination -->
   
-<p id="catalog-status" class="catalog-status" role="status"><!-- kisan:catalogue-status -->9 product(s) found. Showing 1–9.<!-- /kisan:catalogue-status --></p>
 </div></section>
 <section class="section section-tint catalog-categories" aria-labelledby="catalog-categories-title"><div class="container">
 <div class="section-heading">

@@ -15,6 +15,8 @@
   let offset = 0;
   let firstWidth = 0; // cached width of the first logo (avoids layout reads every frame)
   let visible = false;
+  let paused = false;   // the visitor pressed Pause
+  let hovering = false; // a mouse is over the logos
 
   function measureFirst() {
     const first = track.firstElementChild;
@@ -37,7 +39,7 @@
   }
 
   function start() {
-    if (frame || !visible || document.hidden || reducedMotion.matches || !track.children.length) return;
+    if (frame || paused || hovering || !visible || document.hidden || reducedMotion.matches || !track.children.length) return;
     previousTime = 0;
     frame = requestAnimationFrame(step);
   }
@@ -71,6 +73,7 @@
 
     track.replaceChildren(fragment);
     section.hidden = false;
+    syncControl();
     requestAnimationFrame(() => { measureFirst(); start(); });
   }
 
@@ -123,9 +126,55 @@
   }
   syncScrollArea();
 
+  // Moving content must be pausable (WCAG 2.2.2): the strip stops while a mouse
+  // is over it, and a Pause / Play button stops it for keyboard and touch users.
+  const isHindi = () => document.documentElement.lang === "hi";
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "brand-marquee-control";
+  control.hidden = true;
+  const controlWrap = document.createElement("div");
+  controlWrap.className = "brand-marquee-controls container";
+  controlWrap.appendChild(control);
+  marquee?.after(controlWrap);
+
+  const controlIcon = document.createElement("span");
+  controlIcon.setAttribute("aria-hidden", "true");
+  const controlText = document.createElement("span");
+  control.append(controlIcon, controlText);
+
+  function syncControl() {
+    control.hidden = reducedMotion.matches || !track.children.length;
+    controlIcon.textContent = paused ? "▶" : "❚❚";
+    controlText.textContent = paused ? (isHindi() ? "चलाएँ" : "Play") : (isHindi() ? "रोकें" : "Pause");
+    // The name keeps the visible word and says what it controls.
+    control.setAttribute("aria-label", paused
+      ? (isHindi() ? "ब्रांड लोगो चलाएँ" : "Play brand logos")
+      : (isHindi() ? "ब्रांड लोगो रोकें" : "Pause brand logos"));
+  }
+
+  control.addEventListener("click", () => {
+    paused = !paused;
+    if (paused) stop(); else start();
+    syncControl();
+  });
+
+  marquee?.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    hovering = true;
+    stop();
+  });
+  marquee?.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
+    hovering = false;
+    start();
+  });
+
+  document.addEventListener("kisan:language-change", syncControl);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   reducedMotion.addEventListener?.("change", () => {
     syncScrollArea();
+    syncControl();
     if (reducedMotion.matches) stop(); else start();
   });
   window.addEventListener("resize", measureFirst, { passive: true });

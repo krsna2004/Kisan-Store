@@ -14,7 +14,7 @@
   margin-bottom: clamp(32px, 4vw, 48px);
 }
 
-@media (min-width: 601px) {
+@media (min-width: 541px) {
   #blogSearch { flex: 0 1 340px; font-size: 15px; }
 }
 

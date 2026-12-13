@@ -57,11 +57,15 @@ test("Adding a category, a brand and a product in the CMS creates the page, cata
 test("Renaming a brand or category updates every product that uses it", () => {
   const dir = copy();
   const brand = json(dir, "content/brands/tirupati.json"); brand.name = "Tirupati Renamed"; writeJson(dir, "content/brands/tirupati.json", brand);
-  const cat = json(dir, "content/categories/other.json"); cat.name = "Other Items"; writeJson(dir, "content/categories/other.json", cat);
+  const cat = json(dir, "content/categories/plumbing.json"); cat.name = "Plumbing Renamed"; writeJson(dir, "content/categories/plumbing.json", cat);
+  // Every published product filed under this category must show the new name.
+  const using = fs.readdirSync(path.join(dir, "content/products")).filter(f => f.endsWith(".json"))
+    .map(f => json(dir, `content/products/${f}`)).filter(p => p.category === "plumbing" && p.status !== "Draft").length;
+  assert(using >= 2, "fixture: needs at least two Plumbing products, found " + using);
   build(dir);
   const products = json(dir, "content/products.json");
   assert(products.find(p => p.slug === "water-hose-pipes").brand === "Tirupati Renamed", "brand not renamed");
-  assert(products.filter(p => p.category === "Other Items").length === 3, "category not renamed on all 3 products");
+  assert(products.filter(p => p.category === "Plumbing Renamed").length === using, `category not renamed on all ${using} products`);
   assert(read(dir, "products/water-hose-pipes/index.html").includes("Brand: <strong>Tirupati Renamed</strong>"), "product page brand not renamed");
   assert(json(dir, "content/brands.json").some(b => b.name === "Tirupati Renamed"), "carousel label not renamed");
 });

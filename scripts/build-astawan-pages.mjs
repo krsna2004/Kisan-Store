@@ -81,12 +81,21 @@ ${relatedBlock(post, { articles, products, urlPrefix: "/astawan/", cls: "article
 }
 
 // ------------------------------------------------------------------ hub page
-function topicGrid(topics) {
+function topicGrid(topics, articles = []) {
+  // Each topic shows how many articles it has. Topics without articles are not
+  // links: a click used to open an empty list ("No articles match your search").
   return "\n" + topics.map((t, i) => {
     const name = String(t.name).trim();
+    const count = articles.filter(post => String(post.category || "").trim() === name).length;
     const nameHtml = bilingualText("strong", name, t.name_hi);
     const descHtml = String(t.description || "").trim() ? bilingualText("small", t.description, t.description_hi) : "";
-    return `        <a href="#astawanArticles" data-category-link="${escapeHtml(name)}"><span>${String(i + 1).padStart(2, "0")}</span>${nameHtml}${descHtml}</a>`;
+    const countHtml = count
+      ? bilingual("em", `${count} ${count === 1 ? "article" : "articles"}`, `${count} लेख`)
+      : bilingual("em", "Coming soon", "जल्द आएगा");
+    const number = `<span>${String(i + 1).padStart(2, "0")}</span>`;
+    return count
+      ? `        <a href="#astawanArticles" data-category-link="${escapeHtml(name)}">${number}${nameHtml}${descHtml}${countHtml}</a>`
+      : `        <div class="astawan-topic-empty">${number}${nameHtml}${descHtml}${countHtml}</div>`;
   }).join("\n") + "\n      ";
 }
 
@@ -121,7 +130,7 @@ fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + "\n");
 if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html landing template");
 const topics = readCategories("astawan").sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.name).localeCompare(String(b.name)));
 let landing = fs.readFileSync(LANDING_TEMPLATE, "utf8");
-if (topics.length) landing = fillRegion(landing, "astawan-topics", topicGrid(topics));
+if (topics.length) landing = fillRegion(landing, "astawan-topics", topicGrid(topics, articles));
 const lead = articles.find(post => post.featured);
 landing = fillRegion(landing, "astawan-featured", featuredCard(lead));
 landing = fillRegion(landing, "astawan-list", lead && articles.length === 1 ? "" : listCards(articles.filter(post => post !== lead)));

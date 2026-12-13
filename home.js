@@ -65,6 +65,7 @@
     const rawImage = safeText(product.image, 300);
     const safeImage = rawImage && !/^(?:[a-z]+:|\/\/|\/)/i.test(rawImage) && !rawImage.split("/").includes("..");
     const available = product.available === true || product.available === "true";
+    const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
     const imageMarkup = safeImage
       ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttr(product.image_srcset) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
       : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
@@ -73,12 +74,23 @@
       '<div class="product-preview-image">' + imageMarkup + '</div>' +
       '<div class="product-preview-copy">' +
       (category ? '<p class="card-kicker">' + escapeHtml(category) + '</p>' : '') +
-      '<h4>' + escapeHtml(name) + '</h4>' +
+      '<h4>' + (slug ? '<a class="product-preview-link" href="/products/' + escapeHtml(slug) + '/">' + escapeHtml(name) + '</a>' : escapeHtml(name)) + '</h4>' +
       (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
-      '<p class="product-availability">' + escapeHtml(available ? localized("Listed in catalogue", "कैटलॉग में सूचीबद्ध") : localized("Availability to be confirmed", "उपलब्धता की पुष्टि करें")) + '</p>' +
+      '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? localized("Available", "उपलब्ध है") : localized("Currently unavailable", "फिलहाल उपलब्ध नहीं")) + '</p>' +
       '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(localized("Ask on WhatsApp", "WhatsApp पर पूछें")) + ' ↗</a>' +
+      escapeHtml(localized("Ask for price", "कीमत पूछें")) + ' ↗</a>' +
       '</div></article>';
+  }
+
+  // The last card of each product row opens the catalogue (same markup as
+  // scripts/build-homepage.mjs), so a short row does not end in empty space.
+  function moreProductsCard() {
+    const title = ["See all products", "सभी उत्पाद देखें"];
+    const text = ["Browse the full catalogue by category, or search it.", "पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।"];
+    const span = (tag, pair) => '<' + tag + ' data-en="' + pair[0] + '" data-hi="' + pair[1] + '">' + localized(pair[0], pair[1]) + '</' + tag + '>';
+    return '<a class="product-preview-more" href="/products.html">' +
+      '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+      span("strong", title) + span("span", text) + '</a>';
   }
 
   // Carousel settings written by the build (Pages CMS "Homepage" > Products Section):
@@ -112,7 +124,7 @@
       return;
     }
 
-    target.innerHTML = matching.map(productCard).join("");
+    target.innerHTML = matching.map(productCard).join("") + moreProductsCard();
     if (status) status.textContent = localized(
       matching.length + (matching.length === 1 ? " product shown from the CMS catalogue." : " products shown from the CMS catalogue."),
       " CMS कैटलॉग से उत्पाद दिखाए जा रहे हैं।"

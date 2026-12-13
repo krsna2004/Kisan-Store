@@ -1,5 +1,5 @@
 {
-  "status": "The website is up to date. 20 suggestion(s).",
+  "status": "The website is up to date. 19 suggestion(s).",
   "counts": "Published: 9 products · 4 buying guides · 1 Astawan article. Drafts (not on the website): 0.",
   "errors": [],
   "warnings": [
@@ -13,11 +13,10 @@
     "Product \"Water Tank\" is missing its SEO title.",
     "Product \"Water Tank\" is missing its meta description.",
     "Blog article \"How to Choose the Right Pipes for Agriculture, Borewell, Plumbing and Construction\" has a much shorter Hindi article than English (under a quarter of its length). In Hindi mode the page shows the Hindi text with a note that the full article is in English.",
-    "Blog article \"how to choose the right plumbing path\" has a title in all lowercase letters. Titles normally start with a capital letter.",
-    "Blog article \"how to choose the right plumbing path\" is missing its cover image description (alt text).",
-    "Blog article \"how to choose the right plumbing path\" is missing its SEO title.",
-    "Blog article \"how to choose the right plumbing path\" is missing its meta description.",
-    "Blog article \"how to choose the right plumbing path\" has a Hindi title but no Hindi article content. In Hindi mode the page shows the English article with a note.",
+    "Blog article \"How to Choose the Right Plumbing Path\" is missing its cover image description (alt text).",
+    "Blog article \"How to Choose the Right Plumbing Path\" is missing its SEO title.",
+    "Blog article \"How to Choose the Right Plumbing Path\" is missing its meta description.",
+    "Blog article \"How to Choose the Right Plumbing Path\" has a Hindi title but no Hindi article content. In Hindi mode the page shows the English article with a note.",
     "Homepage: 2 text(s) have no Hindi version, so Hindi mode shows English: Top Brands Section › Heading; Top Brands Section › Text under the heading.",
     "Homepage: the page title is 70 characters; Google usually shows about 60.",
     "Page Titles & Descriptions › Trade Partners page: the page title is 70 characters; Google usually shows about 60.",

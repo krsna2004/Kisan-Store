@@ -1,6 +1,8 @@
 {
   "name": "Agriculture & Farming",
+  "name_hi": "कृषि और खेती",
   "slug": "agriculture-farming",
   "description": "Farming and seasonal information",
+  "description_hi": "खेती और मौसमी जानकारी",
   "order": 5
 }
