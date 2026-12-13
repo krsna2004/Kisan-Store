@@ -299,3 +299,27 @@ CMS field names, IDs, `data-` attributes, translations, form integrations, Supab
 2. **Brand strip (H2):** static logo row (recommended), or keep the marquee with pause controls?
 3. **Header search panel (M10):** OK to widen the results panel? The header bar itself stays the same.
 4. **Homepage length (M11)** and **optional items:** which, if any?
+
+---
+
+## Implementation status
+
+Commits 1–6 were approved and are on branch `claude/inspiring-brahmagupta-u4jo30`. Commit 7 waits for the decisions above.
+
+| Commit | What it does | Findings |
+|---|---|---|
+| `5ec5675` | Search results show plain text (no Markdown); product description headings share one style; a leading heading becomes a tagline | C1, H3, M8 |
+| `4fa9866` | Pop-up, review messages, rating and filter labels, search placeholders and product breadcrumbs follow the language switch | C2, H1, M2 |
+| `d71e2bc` | WhatsApp price button above the description (repeated after long ones); one catalogue heading; result count beside the controls; empty search offers WhatsApp and "Show all"; consistent wording; homepage cards open the product page | H4, H6, H7, M1, M4 |
+| `615ac5d` | Astawan topics show article counts; empty topics are muted, not links; review placeholders while loading; "No reviews yet" state with a link to the form; phone review cards fit their text | H5, M6 |
+| `3d4ed16` | Brand strip pauses on hover and has a Pause / Play button; contact phone and email look like links | H2, M3 |
+| `c80bcbb` | Each homepage product row ends with a "See all products" card | M5 |
+| `4274c3e` | Below 540px every group of page actions stacks at full width | M9 |
+| `286cf48` | Remaining page greys moved onto the `--k-*` tokens | M7 |
+| `72c59f8` | Page layouts change only at 540, 860 and 1100px (one documented exception: the catalogue grid at 700px) | M7 |
+
+**Decision taken without waiting (H2):** the marquee was kept and given pause controls, the option that removes nothing. Switching to a static logo row is still a small change if you prefer it.
+
+**Not started (commit 7, needs your decision):** H8 pop-up behaviour, M10 header search panel, M11 homepage length, optional items 1–7.
+
+**Owner content issues** listed above are unchanged: they are CMS content.
