@@ -1202,6 +1202,9 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   gap: var(--k-gap);
 }
 
+/* The one step outside the 540 / 860 / 1100 breakpoints: three catalogue
+   columns from 700px. At 861px tablets would get two very large cards per row;
+   below 700px three columns are too narrow for the longer product names. */
 @media (min-width: 700px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -1460,11 +1463,11 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   font-size: 15px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .catalog-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 540px) {
   .catalog-cats { grid-template-columns: minmax(0, 1fr); }
   .catalog-cat { padding: 22px 0 26px; }
 }
@@ -1901,7 +1904,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   text-align: center;
 }
 
-@media (min-width: 601px) {
+@media (min-width: 541px) {
   .catalog-category-picker,
   .blog-category-filter { flex: 0 0 auto; width: 240px; }
   .catalog-category-menu { top: calc(100% + 10px); }
@@ -1921,7 +1924,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   gap: 10px;
 }
 
-@media (min-width: 761px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-gap); } }
+@media (min-width: 861px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-gap); } }
 @media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .gallery-item {
@@ -1932,7 +1935,7 @@ main .button-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .
   background: var(--k-tint);
 }
 
-@media (min-width: 761px) { .gallery-item { border-radius: var(--k-r-lg); } }
+@media (min-width: 861px) { .gallery-item { border-radius: var(--k-r-lg); } }
 
 .gallery-item-media {
   position: relative;
@@ -2176,7 +2179,7 @@ body.media-lightbox-active {
   background: var(--red);
 }
 
-@media (min-width: 761px) {
+@media (min-width: 861px) {
   .media-lightbox { padding: 68px 64px 34px; }
   .media-lightbox-figure img { max-height: calc(100% - 38px); }
   .media-lightbox-nav { top: 50%; bottom: auto; width: 44px; height: 56px; transform: translateY(-50%); }
@@ -2402,7 +2405,7 @@ body.media-lightbox-active {
   line-height: 1.55;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 540px) {
   .contact-facts > div { grid-template-columns: minmax(0, 1fr); }
   .contact-facts dt { padding-top: 0; }
 }
@@ -2881,7 +2884,7 @@ body.ks-search-open {
   .brand-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
-@media (min-width: 601px) {
+@media (min-width: 541px) {
   .top-brands { padding: 44px 0; }
   .brand-item { flex-basis: 150px; width: 150px; padding: 0 15px; }
   .brand-item img { width: 100px; height: 100px; padding: 12px; }
@@ -2976,7 +2979,7 @@ body.ks-search-open {
   outline-offset: 4px;
 }
 
-@media (min-width: 701px) {
+@media (min-width: 861px) {
   .homepage-promo-track { aspect-ratio: 16 / 5; min-height: 190px; max-height: 520px; }
   .homepage-promo-dots { bottom: 13px; gap: 9px; }
   .homepage-promo-dot { width: 9px; height: 9px; }
@@ -2993,12 +2996,12 @@ body.ks-search-open {
   gap: clamp(16px, 2vw, 24px);
 }
 
-@media (min-width: 641px) {
+@media (min-width: 541px) {
   .article-grid,
   .astawan-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1001px) {
+@media (min-width: 861px) {
   .article-grid,
   .astawan-article-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

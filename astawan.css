@@ -66,8 +66,12 @@
   border-top: 1px solid var(--k-line);
 }
 
-@media (min-width: 701px) {
-  .astawan-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Two columns once each can be 340px wide, never more than two: no breakpoint
+   needed (the column minimum is at least half the row). */
+@media (min-width: 541px) {
+  .astawan-category-grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(340px, calc((100% - 64px) / 2)), 1fr));
+  }
 }
 
 .astawan-category-grid a,
@@ -302,7 +306,7 @@
   line-height: 1.55;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1099px) {
   .astawan-list-head { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -311,7 +315,7 @@
   .astawan-business-panel { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 540px) {
   .astawan-toolbar { flex-direction: column; align-items: stretch; }
   #astawanSearch { flex: none; width: 100%; font-size: 16px; }
   .astawan-category-picker { width: 100%; flex: none; }
