@@ -7,6 +7,7 @@
 //   JavaScript. astawan.js then adds search, filters and the language switch.
 // - content/astawan-index.json for astawan.js and site search (no article text).
 import fs from "node:fs";
+import { icon } from "./lib/icons.mjs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { loadSettings } from "./lib/settings.mjs";
@@ -54,9 +55,9 @@ function buildArticlePage(post, { header, footer, articles, products }) {
     { name: post.title, url: canonical }
   ];
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#b91c1c">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 ${headTags({ settings: SETTINGS, title, description, canonical, image: post.image, imageAlt: post.image_alt, article: post, section: post.category })}
-<link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/astawan.css"><link rel="icon" href="/favicon.png"><script src="/script.js" defer></script><script src="/website-search.js" defer></script>
 ${articleStructuredData({ settings: SETTINGS, article: post, canonical, schemaType: type.schema, section: post.category, description })}
 ${breadcrumbStructuredData(crumbs)}
@@ -113,7 +114,7 @@ function featuredCard(post) {
   if (!post) return "";
   const url = `/astawan/${encodeURIComponent(post.slug)}/`;
   const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.blogCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
-  return `<article class="astawan-featured">${image}<div class="astawan-featured-copy"><p class="astawan-article-category">${bilingual("span", "Featured · ", "विशेष · ")}${bilingualText("span", post.category || "Astawan", post.category_hi)}</p><h3><a href="${url}">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<p class="article-more"><a class="inline-link" href="${url}">${bilingual("span", "Read the story →", "पूरी खबर पढ़ें →")}</a></p></div></article>`;
+  return `<article class="astawan-featured">${image}<div class="astawan-featured-copy"><p class="astawan-article-category">${bilingual("span", "Featured · ", "विशेष · ")}${bilingualText("span", post.category || "Astawan", post.category_hi)}</p><h3><a href="${url}">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<p class="article-more"><a class="inline-link" href="${url}">${bilingual("span", "Read the story", "पूरी खबर पढ़ें")}${icon("arrow-right")}</a></p></div></article>`;
 }
 
 // ------------------------------------------------------------------ build

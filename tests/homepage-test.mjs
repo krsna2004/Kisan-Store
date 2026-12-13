@@ -67,7 +67,8 @@ await test("Changing homepage texts (English and Hindi) changes the built homepa
   build(dir);
   const html = read(dir, "index.html");
   assert(html.includes('<h1 data-kisan-home="hero.heading" data-en="Test Heading &amp; More" data-hi="परीक्षण शीर्षक">Test Heading &amp; More</h1>'), "hero heading not applied");
-  assert(/<span data-kisan-home="cta.button" data-en="Ask Us"\s*data-hi="Ask Us">Ask Us<\/span> <span aria-hidden="true">→<\/span>/.test(html), "button label / arrow / Hindi fallback wrong");
+  // The arrow is a sprite icon beside the CMS text (docs/design.md › Icons), so a language switch cannot remove it.
+  assert(/<span data-kisan-home="cta.button" data-en="Ask Us"\s*data-hi="Ask Us">Ask Us<\/span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="\/assets\/icons\/sprite.svg#i-arrow-right"><\/use><\/svg>/.test(html), "button label / arrow / Hindi fallback wrong");
   assert(/<a class="button button-primary" data-kisan-home-href="hero.button_link" href="contact.html"/.test(html), "hero button link not applied");
   assert(html.includes('alt="Test photo description"'), "photo description not applied");
 });
@@ -208,7 +209,8 @@ await test("In the browser: carousels follow the settings after JavaScript runs;
     assert(names[0] === "Fasteners" && names.includes(plumbingNames[0]), "carousel after JavaScript: " + names.join(", "));
     await p.click("#langBtn");
     await p.waitForTimeout(200);
-    const arrows = await p.$$eval('[data-kisan-home] + span[aria-hidden="true"]', n => n.filter(e => e.getClientRects().length).length);
+    // Arrows and WhatsApp marks are icons beside the CMS texts (or, in the index rows, inside a round arrow span).
+    const arrows = await p.$$eval('[data-kisan-home] + span[aria-hidden="true"], [data-kisan-home] + svg.icon, svg.icon + [data-kisan-home]', n => n.filter(e => e.getClientRects().length).length);
     assert(arrows >= 10, `only ${arrows} arrows visible in Hindi`);
     const featured = JSON.parse(read(dir, "content/products.json")).find(x => x.slug === "fasteners");
     const hiName = await p.$eval("#hardware-carousel h4", e => e.textContent);

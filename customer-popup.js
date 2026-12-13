@@ -50,8 +50,8 @@
     const overlay = document.createElement('div');
     overlay.id = 'ks-customer-overlay'; overlay.hidden = true;
     overlay.innerHTML = `
-      <section id="ks-customer-dialog" role="dialog" aria-modal="true" aria-labelledby="ks-popup-title" aria-describedby="ks-popup-description">
-        <button class="ks-popup-close" type="button" data-t-label="close">&times;</button>
+      <section id="ks-customer-dialog" role="dialog" aria-modal="true" aria-labelledby="ks-popup-title" aria-describedby="ks-popup-description" tabindex="-1">
+        <button class="ks-popup-close" type="button" data-t-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-close"></use></svg></button>
         <div class="ks-popup-head"><div class="ks-popup-brand"><span class="ks-popup-mark" aria-hidden="true">KH</span><span><strong data-t="brandTop"></strong><small data-t="brandBottom"></small></span></div>
           <h2 id="ks-popup-title" data-t="title"></h2><p class="ks-popup-intro" id="ks-popup-description" data-t="intro"></p></div>
         <div class="ks-popup-body"><p class="ks-form-status" id="ks-popup-status" role="status" aria-live="polite" hidden></p>
@@ -63,7 +63,7 @@
             <label class="ks-consent"><input type="checkbox" name="enquiryConsent" value="yes" required><span><span data-t="consent"></span> <a href="/privacy.html" target="_blank" rel="noopener" data-t="privacy"></a></span></label>
             <label class="ks-consent"><input type="checkbox" name="marketingConsent" value="yes"><span data-t="marketing"></span></label>
             <label class="ks-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
-            <button class="ks-submit" type="submit"><span class="ks-submit-label" data-t="submit"></span> <span aria-hidden="true">→</span></button><p class="ks-popup-footnote" data-t="footnote"></p>
+            <button class="ks-submit" type="submit"><span class="ks-submit-label" data-t="submit"></span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></button><p class="ks-popup-footnote" data-t="footnote"></p>
           </form></div></section>`;
     document.body.appendChild(overlay);
     const dialog = overlay.querySelector('#ks-customer-dialog'), closeButton = overlay.querySelector('.ks-popup-close'), form = overlay.querySelector('#ks-customer-form'), status = overlay.querySelector('#ks-popup-status'), submitButton = form.querySelector('button[type="submit"]'), submitLabel = submitButton.querySelector('.ks-submit-label');
@@ -86,10 +86,10 @@
     document.addEventListener('kisan:language-change', applyText);
 
     function closePopup() { overlay.hidden = true; document.body.style.overflow = ''; if (previousFocus && previousFocus.focus) previousFocus.focus(); }
-    function openPopup() { if (!overlay.hidden) return; applyText(); previousFocus = document.activeElement; overlay.hidden = false; document.body.style.overflow = 'hidden'; closeButton.focus(); try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {} }
+    function openPopup() { if (!overlay.hidden) return; applyText(); previousFocus = document.activeElement; overlay.hidden = false; document.body.style.overflow = 'hidden'; dialog.focus({ preventScroll: true }); try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {} }
     closeButton.addEventListener('click', closePopup);
     overlay.addEventListener('click', e => { if (e.target === overlay) closePopup(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closePopup(); if (e.key === 'Tab' && !overlay.hidden) { const f = [...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')].filter(x => x.offsetParent !== null); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); } } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closePopup(); if (e.key === 'Tab' && !overlay.hidden) { const f = [...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')].filter(x => x.offsetParent !== null); if (!f.length) return; if (document.activeElement === dialog) { e.preventDefault(); (e.shiftKey ? f[f.length-1] : f[0]).focus(); } else if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); } } });
     form.addEventListener('submit', async e => {
       e.preventDefault(); status.hidden = true; statusKey = '';
       if (form.elements.website.value) return;

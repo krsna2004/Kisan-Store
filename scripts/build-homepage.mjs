@@ -15,6 +15,7 @@ import { loadSettings } from "./lib/settings.mjs";
 import { readJsonFile } from "./lib/content.mjs";
 import { fillRegion } from "./lib/article-page.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
+import { icon } from "./lib/icons.mjs";
 
 const PAGE = "index.html";
 const home = loadHomepage();
@@ -52,7 +53,7 @@ function productCard(product) {
   const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
   const imageMarkup = safeImage(rawImage)
     ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttributes(rawImage, SIZES.card) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
-    : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
+    : '<div class="product-preview-placeholder" aria-hidden="true">' + icon("package") + '</div>';
   const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
   return '<article class="product-preview-card">' +
     '<div class="product-preview-image">' + imageMarkup + '</div>' +
@@ -62,7 +63,7 @@ function productCard(product) {
     (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
     '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? "Available" : "Currently unavailable") + '</p>' +
     '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-    escapeHtml("Ask for price") + ' ↗</a>' +
+    icon("whatsapp") + '<span>' + escapeHtml("Ask for price") + '</span></a>' +
     '</div></article>';
 }
 
@@ -70,7 +71,7 @@ function productCard(product) {
 // The last card of each product row opens the catalogue, so a short row does
 // not end in empty space (same markup as home.js).
 const MORE_PRODUCTS_CARD = '<a class="product-preview-more" href="/products.html">' +
-  '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+  '<span class="product-preview-more-icon" aria-hidden="true">' + icon("arrow-right") + '</span>' +
   '<strong data-en="See all products" data-hi="सभी उत्पाद देखें">See all products</strong>' +
   '<span data-en="Browse the full catalogue by category, or search it." data-hi="पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।">Browse the full catalogue by category, or search it.</span>' +
   '</a>';
@@ -85,7 +86,7 @@ function guideCard(post) {
     `<p class="card-kicker">${escapeHtml(safeText(post.category || "BUYING GUIDE", 60))}</p>` +
     `<h3>${escapeHtml(safeText(post.title || "Buying guide", 140))}</h3>` +
     `<p>${escapeHtml(safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220))}</p>` +
-    `<a class="inline-link" href="${escapeHtml(url)}">Read article →</a></div></article>`;
+    `<a class="inline-link" href="${escapeHtml(url)}"><span>Read article</span>${icon("arrow-right")}</a></div></article>`;
 }
 
 

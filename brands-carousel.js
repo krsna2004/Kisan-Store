@@ -145,6 +145,7 @@
 
   function syncControl() {
     control.hidden = reducedMotion.matches || !track.children.length;
+    control.classList.toggle("is-paused", paused);
     controlIcon.textContent = paused ? "▶" : "❚❚";
     controlText.textContent = paused ? (isHindi() ? "चलाएँ" : "Play") : (isHindi() ? "रोकें" : "Pause");
     // The name keeps the visible word and says what it controls.

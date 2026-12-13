@@ -82,24 +82,24 @@ Nothing to change in Pages CMS: the design works with whatever text and products
 
 The homepage layout (2026-12 premium redesign), top to bottom:
 1. Hero: headline, intro and buttons on the left. On the right, two real shop photos (engine oil, hose pipes) carrying the two hero badges, and the owner on a red panel with the name card.
-2. Facts band: three hairline-separated facts (service, location, hours).
-3. Product galleries (hardware, sanitary & plumbing) on a warm tint, then the brand strip.
+2. Facts band: three grey tiles, each with an icon in a white well (service, location, hours).
+3. Product galleries (hardware, sanitary & plumbing) on the grey band, each ending in a "See all products" card, then the brand strip (Pause / Play under it).
 4. "Personal help" statement with three numbered steps.
-5. Trade partners on a dark band with a real photo.
+5. Trade partners on a black band with a real photo.
 6. "More from Kisan Store": an editorial index of guides, gallery and updates.
 7. Reviews (skeleton cards while loading), buying guides, visit details with a road diagram (Kumher – Astawan – Nadbai, shared with the contact page), and a red closing call to action.
 
-The site header, its glass effect and the footer are not part of this design: they are unchanged.
+The header (frosted bar, "Explore" card, full-screen phone menu) and the footer follow the same design; see `docs/design.md` › Components.
 
 | What | Where |
 |---|---|
-| Colour, type and spacing tokens, the display font, buttons, eyebrows, text links and the red closing band (shared with every page; see `docs/design.md`) | `style.css` |
+| Colour, type and spacing tokens, the Inter font, buttons, eyebrows, text links and the red closing band (shared with every page; see `docs/design.md`) | `style.css` |
 | Homepage layout, the hero entrance (moves only, no fade), review skeletons | `home.css` (loaded after `style.css`) |
 | Hover and press feedback, sections rising into place while scrolling, statement heading filling in on scroll, owner photo sinking and trade photo panning with the scroll, review skeleton shimmer | `home-motion.css` (loaded after the first paint) and `home-motion.js` |
 | Scroll progress line and previous/next arrows under the product, guide and review galleries (only when the cards do not all fit) | `home-motion.js` |
 
 Fonts and images:
-- **Headings:** Fraunces (SIL Open Font License, `assets/fonts/OFL-Fraunces.txt`). The file is a 17 KB static weight-400 Latin subset, preloaded. A size-matched fallback (`"Fraunces Fallback"`) keeps the text from jumping when the font arrives. Hindi headings use the body font.
+- **Type:** one family for headings and text: SF Pro on Apple devices, elsewhere Inter (SIL Open Font License, `assets/fonts/OFL-Inter.txt`), a 43 KB variable subset (weights 400–700, optical sizes), preloaded. Hindi falls through to the system Devanagari font. See `docs/design.md` › Typography.
 - **Hero photos:** the two shop photos are marked `data-kisan-sizes="<sizes>"`. The build (`scripts/build-homepage.mjs`) writes their `srcset` and `sizes` from `assets/resized/manifest.json`, so they are served at the right size. They load at low priority so the owner photo comes first.
 - **Trade partners photo:** `assets/home/trade-partners-760.webp` and `-480.webp`, a crop of `share-partners.jpg` without the banner text.
 - **Product card text:** product descriptions are Markdown. Cards show a plain excerpt: heading lines are dropped and list, link and emphasis marks removed. `plainExcerpt()` does this in both `scripts/build-homepage.mjs` and `home.js`, and the two must stay the same.

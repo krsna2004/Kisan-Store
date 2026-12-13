@@ -8,6 +8,7 @@
 // links for crawlers that do not run JavaScript. products-catalog.js still
 // renders the cards again for search, filters, paging and the language switch.
 import fs from "node:fs";
+import { icon } from "./lib/icons.mjs";
 import { readJsonFile } from "./lib/content.mjs";
 import { loadSettings } from "./lib/settings.mjs";
 import { fillRegion } from "./lib/article-page.mjs";
@@ -79,7 +80,7 @@ export function catalogueCard(product, imageAttributes = src => srcsetAttributes
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}">
-            ${"Ask for price ↗"}
+            ${icon("whatsapp")}<span>Ask for price</span>
           </a>
         </div>
       </article>`;
@@ -97,7 +98,7 @@ export function buildCataloguePage({ imageAttributes } = {}) {
       <button type="button"
         data-page="0"
         disabled>
-        ← Previous
+        ${icon("chevron-left")}<span>Previous</span>
       </button>
 
       <span class="catalog-page-number">
@@ -108,7 +109,7 @@ export function buildCataloguePage({ imageAttributes } = {}) {
       <button type="button"
         data-page="2"
         >
-        Next →
+        <span>Next</span>${icon("chevron-right")}
       </button></nav>`
     : "");
   fs.writeFileSync(PAGE, html, "utf8");

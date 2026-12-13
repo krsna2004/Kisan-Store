@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const WA_ICON = '<svg class="icon icon-wa" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-whatsapp"></use></svg>';
+  const CHEVRON = side => `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-chevron-${side}"></use></svg>`;
+
   const INDEX_URL = "/content/products-index.json";
   const PAGE_SIZE = 12;
   const WHATSAPP_NUMBER = "919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
@@ -128,7 +131,7 @@
              target="_blank"
              rel="noopener noreferrer"
              href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}">
-            ${text("Ask for price ↗", "कीमत पूछें ↗")}
+            ${WA_ICON}<span>${text("Ask for price", "कीमत पूछें")}</span>
           </a>
         </div>
       </article>`;
@@ -201,7 +204,7 @@
       <button type="button"
         data-page="${currentPage - 1}"
         ${previousDisabled ? "disabled" : ""}>
-        ${text("← Previous", "← पिछला")}
+        ${CHEVRON("left")}<span>${text("Previous", "पिछला")}</span>
       </button>
 
       <span class="catalog-page-number">
@@ -212,7 +215,7 @@
       <button type="button"
         data-page="${currentPage + 1}"
         ${nextDisabled ? "disabled" : ""}>
-        ${text("Next →", "अगला →")}
+        <span>${text("Next", "अगला")}</span>${CHEVRON("right")}
       </button>`;
   }
 
@@ -266,7 +269,7 @@
           "दुकान का हर सामान ऑनलाइन नहीं है। दुकान से पूछें, हम देखकर बताएँगे।"
         )}</p>
         <div class="catalog-empty-actions">
-          <a class="button button-primary" href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}" target="_blank" rel="noopener noreferrer">${text("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")} <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="https://wa.me/${WHATSAPP_NUMBER}?text=${message}" target="_blank" rel="noopener noreferrer">${WA_ICON}<span>${text("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")}</span></a>
           <button class="button button-light" type="button" data-catalog-reset>${text("Show all products", "सभी उत्पाद देखें")}</button>
         </div>
       </div>`;

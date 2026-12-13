@@ -3,6 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "kisan-hardware-language";
+  const GLOBE_ICON = '<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-globe"></use></svg>';
   const root = document.documentElement;
   const languageButton = document.getElementById("langBtn");
   let currentLanguage = root.lang === "hi" ? "hi" : "en";
@@ -32,9 +33,9 @@
     if (languageButton) {
       const toHindi = currentLanguage === "en";
       // "English" gets a compact "EN" label on narrow phones (see style.css).
-      languageButton.innerHTML = toHindi
-        ? "हिन्दी"
-        : '<span class="lang-label-full">English</span><span class="lang-label-short" aria-hidden="true">EN</span>';
+      languageButton.innerHTML = GLOBE_ICON + (toHindi
+        ? "<span>हिन्दी</span>"
+        : '<span class="lang-label-full">English</span><span class="lang-label-short" aria-hidden="true">EN</span>');
       languageButton.lang = toHindi ? "hi" : "en";
       // The accessible name starts with the visible label (WCAG 2.5.3 "label in name").
       languageButton.setAttribute("aria-label", toHindi ? "हिन्दी – Switch website to Hindi" : "EN – English – Switch website to English");
@@ -245,6 +246,37 @@
 
   window.addEventListener("resize", setHeaderHeight, { passive: true });
   setHeaderHeight();
+
+  /* ---------------------------------------------------------------------
+   * Scroll-linked chrome
+   * - the header shows its hairline once the page has scrolled;
+   * - product pages: the WhatsApp/call bar ([data-sticky-cta]) appears on
+   *   phones after the price card ([data-sticky-anchor]) has scrolled away,
+   *   and hides again while the footer is on screen.
+   * One passive listener, one layout read per frame.
+   * ------------------------------------------------------------------- */
+  const stickyBar = document.querySelector("[data-sticky-cta]");
+  const stickyAnchors = stickyBar ? [...document.querySelectorAll("[data-sticky-anchor]")] : [];
+  const footer = document.querySelector(".site-footer");
+  let scrollFrame = 0;
+
+  function updateScrollState() {
+    scrollFrame = 0;
+    header?.classList.toggle("is-scrolled", window.scrollY > 2);
+    if (!stickyBar) return;
+    const anchor = stickyAnchors.find(element => element.getClientRects().length > 0);
+    const passed = anchor ? anchor.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
+    const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+    const show = passed && !footerInView && !isDrawerOpen();
+    stickyBar.classList.toggle("is-visible", show);
+    stickyBar.toggleAttribute("inert", !show);
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
+  }, { passive: true });
+  document.addEventListener("kisan:language-change", () => requestAnimationFrame(updateScrollState));
+  updateScrollState();
 
   /* ---------------------------------------------------------------------
    * Footer year + saved language

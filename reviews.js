@@ -72,9 +72,7 @@
     option.addEventListener("click", function () {
       valueInput.value = option.dataset.value;
 
-      const label = option.querySelectorAll("span")[1];
-      valueLabel.textContent = option.querySelector("span:first-child").textContent
-        + " - " + (label ? label.textContent.trim() : "");
+      showChoice(option);
 
       options.forEach(function (item) {
         const selected = item === option;
@@ -102,16 +100,23 @@
     }
   });
 
-  function selectedLabel() {
-    const option = options.find(item => item.dataset.value === valueInput.value);
-    if (!option) return tr("Select your rating", "अपनी रेटिंग चुनें");
+  // The trigger shows the chosen option: its drawn stars (reviews.css), then its label.
+  function showChoice(option) {
+    valueLabel.textContent = "";
+    if (!option) {
+      valueLabel.textContent = tr("Select your rating", "अपनी रेटिंग चुनें");
+      return;
+    }
+    const starsEl = option.querySelector(".rating-stars");
     const label = option.querySelectorAll("span")[1];
-    return option.querySelector("span:first-child").textContent + " - " + (label ? label.textContent.trim() : "");
+    if (starsEl) valueLabel.append(starsEl.cloneNode(true), " ");
+    valueLabel.append(label ? label.textContent.trim() : "");
   }
-  valueLabel.textContent = selectedLabel();
-  document.addEventListener("kisan:language-change", function () {
-    valueLabel.textContent = selectedLabel();
-  });
+  function showSelected() {
+    showChoice(options.find(item => item.dataset.value === valueInput.value));
+  }
+  showSelected();
+  document.addEventListener("kisan:language-change", showSelected);
 
   // Reset the custom dropdown when the form is reset.
   form.addEventListener("reset", function () {
@@ -132,14 +137,15 @@
     const card = document.createElement("article");
     card.className = "review-card";
 
+    // Five drawn stars (reviews.css); --r is how many are filled.
+    const rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
     const stars = document.createElement("div");
     stars.className = "review-stars";
-    stars.textContent =
-      "★".repeat(review.rating) +
-      "☆".repeat(5 - review.rating);
+    stars.setAttribute("role", "img");
+    stars.style.setProperty("--r", String(rating));
     stars.setAttribute(
       "aria-label",
-      tr(review.rating + " out of 5 stars", "5 में से " + review.rating + " स्टार")
+      tr(rating + " out of 5 stars", "5 में से " + rating + " स्टार")
     );
 
     const name = document.createElement("h3");
@@ -153,7 +159,21 @@
     message.className = "review-message";
     message.textContent = review.review_text;
 
-    card.append(stars, name, location, message);
+    // Initial in a circle beside the name and place.
+    const avatar = document.createElement("span");
+    avatar.className = "review-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = (Array.from(String(review.customer_name || "").trim())[0] || "•").toLocaleUpperCase();
+
+    const who = document.createElement("div");
+    who.className = "review-who";
+    who.append(name, location);
+
+    const identity = document.createElement("div");
+    identity.className = "review-identity";
+    identity.append(avatar, who);
+
+    card.append(stars, message, identity);
     return card;
   }
 
