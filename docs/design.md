@@ -157,7 +157,7 @@ full-screen sheet with an iOS-style field and "Cancel" (Android's Back closes
 it). Before typing: recent searches, category and brand chips, and quick links.
 Results: filter pills with counts (ink when on), groups with photo tiles or
 red icon wells, a larger "Top hit" card when one result clearly leads,
-matched words underlined in logo yellow, and a link that opens the catalogue
+each matched word (to its end) on a soft logo-yellow highlight, and a link that opens the catalogue
 filtered (`/products.html?q=`). No results: a "Did you mean" fix when one
 exists and a red "Ask the shop on WhatsApp" pill. ↑ ↓ move, Enter opens,
 Esc clears then closes. Matching forgives typos (not in short Hindi words),

@@ -506,7 +506,8 @@
   function highlighter(terms) {
     const unique = [...new Set(terms.filter(term => term.length >= 2))].sort((a, b) => b.length - a.length);
     if (!unique.length) return text => escapeHtml(text);
-    const pattern = new RegExp(`(${unique.map(escapeRegExp).join("|")})`, "giu");
+    // The mark runs on to the end of the word: "pipe" marks all of "Pipes".
+    const pattern = new RegExp(`((?:${unique.map(escapeRegExp).join("|")})[\\p{L}\\p{N}\\p{M}]*)`, "giu");
     return text => String(text).split(pattern).map((part, i) => (i % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part))).join("");
   }
 
