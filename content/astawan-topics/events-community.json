@@ -1,6 +1,8 @@
 {
   "name": "Events & Community",
+  "name_hi": "कार्यक्रम और समुदाय",
   "slug": "events-community",
   "description": "Programs, festivals and people",
+  "description_hi": "कार्यक्रम, त्योहार और लोग",
   "order": 4
 }

@@ -1,6 +1,8 @@
 {
   "name": "Weather & Climate",
+  "name_hi": "मौसम और जलवायु",
   "slug": "weather-climate",
   "description": "Weather and seasonal updates",
+  "description_hi": "मौसम और मौसमी अपडेट",
   "order": 7
 }

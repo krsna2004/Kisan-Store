@@ -1,6 +1,8 @@
 {
   "name": "Local News & Updates",
+  "name_hi": "स्थानीय खबरें और अपडेट",
   "slug": "local-news-updates",
   "description": "Village news and announcements",
+  "description_hi": "गाँव की खबरें और घोषणाएँ",
   "order": 1
 }

@@ -1,6 +1,8 @@
 {
   "name": "Education & Opportunities",
+  "name_hi": "शिक्षा और अवसर",
   "slug": "education-opportunities",
   "description": "Schools, learning and jobs",
+  "description_hi": "स्कूल, पढ़ाई और रोज़गार",
   "order": 6
 }
