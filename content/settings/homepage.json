@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "The Kisan Store | Hardware, Sanitary & Pipes Shop in Kumher, Bharatpur",
+    "title": "Hardware, Sanitary & Pipes Shop, Kumher | The Kisan Store",
     "description": "Hardware, sanitaryware, plumbing and boring pipes on Kumher–Nadbai Road, Astawan. Serving Kumher, Nadbai & Bharatpur. Open daily 7 AM–7 PM.",
     "share_title": "The Kisan Store | Hardware, Sanitary & Pipes Store | Kumher, Bharatpur",
     "share_description": "Hardware, plumbing, sanitary and boring pipes products on Astawan, Kumher–Nadbai Road, Kumher, Bharatpur 321201.",
@@ -8,9 +8,7 @@
     "share_image_alt": "Kisan Hardware & Sanitary Store homepage preview"
   },
   "announcement": {
-    "show": false,
-    "text": "",
-    "text_hi": ""
+    "show": false
   },
   "hero": {
     "eyebrow": "Your local hardware & sanitary store",
@@ -21,6 +19,7 @@
     "intro_hi": "किसान हार्डवेयर एंड सैनिटरी स्टोर में आपका स्वागत है। घर की मरम्मत और निर्माण के लिए हार्डवेयर, प्लंबिंग का सामान, पानी की टंकियाँ और सैनिटरी उत्पाद देखें। हमसे RJ SH 44, कुम्हेर–नदबई रोड, अस्तावन पर मिलें।",
     "button": "Explore Products",
     "button_hi": "उत्पाद देखें",
+    "button_link": "products.html",
     "whatsapp_button": "Ask on WhatsApp",
     "whatsapp_button_hi": "व्हाट्सऐप पर पूछें",
     "note": "Product catalogue only. Please contact us to confirm current availability, brands and prices.",
@@ -33,7 +32,6 @@
     "name_text_hi": "आपके अगले काम में मदद के लिए तैयार।",
     "badge_bottom": "Open every day",
     "badge_bottom_hi": "हर दिन खुला",
-    "button_link": "products.html",
     "photo_alt": "Owner of Kisan Hardware & Sanitary Store in Astawan, Kumher, Bharatpur"
   },
   "trust": {
@@ -57,27 +55,27 @@
     "carousel_1_heading_hi": "हार्डवेयर का ज़रूरी सामान",
     "carousel_1_button": "View all products",
     "carousel_1_button_hi": "सभी उत्पाद देखें",
-    "carousel_2_heading": "Sanitary & plumbing",
-    "carousel_2_heading_hi": "सैनिटरी और प्लंबिंग",
-    "carousel_2_button": "Explore sanitary & plumbing",
-    "carousel_2_button_hi": "सैनिटरी और प्लंबिंग देखें",
     "carousel_1_categories": [
       "hardware",
       "paint",
       "tools"
     ],
-    "carousel_1_featured": [],
+    "carousel_2_heading": "Sanitary & plumbing",
+    "carousel_2_heading_hi": "सैनिटरी और प्लंबिंग",
+    "carousel_2_button": "Explore sanitary & plumbing",
+    "carousel_2_button_hi": "सैनिटरी और प्लंबिंग देखें",
     "carousel_2_categories": [
       "sanitary",
       "plumbing"
     ],
+    "carousel_1_featured": [],
     "carousel_2_featured": []
   },
   "brands": {
     "heading": "Top Brands",
-    "heading_hi": "",
+    "heading_hi": "प्रमुख ब्रांड",
     "subtitle": "Trusted brands available at The Kisan Store",
-    "subtitle_hi": ""
+    "subtitle_hi": "द किसान स्टोर पर उपलब्ध भरोसेमंद ब्रांड"
   },
   "reviews": {
     "eyebrow": "CUSTOMER FEEDBACK",
