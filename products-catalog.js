@@ -171,7 +171,8 @@
         .join(" ")
         .toLocaleLowerCase();
 
-      return !query || searchable.includes(query);
+      // Every word must appear, in any order ("pipe boring" finds Boring Pipes).
+      return !query || query.split(/\s+/).every(word => searchable.includes(word));
     });
   }
 
@@ -372,6 +373,10 @@
       console.error("Product catalogue error:", error);
     }
   }
+
+  // /products.html?q=… (from the website search) opens the catalogue filtered.
+  const initialQuery = new URLSearchParams(location.search).get("q");
+  if (searchInput && initialQuery) searchInput.value = initialQuery.trim().slice(0, 80);
 
   searchInput?.addEventListener("input", () => {
     currentPage = 1;

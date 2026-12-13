@@ -149,6 +149,21 @@ tablets and phones). No results: a white card with the next steps (ask on
 WhatsApp, show all products) instead of a dead end. Homepage product rails end
 in a "See all products" card.
 
+**Website search** (`website-search.js`, `style.css` §16) — one search for
+the whole site, opened from the header (a grey pill with a ⌘K / Ctrl K hint
+from 1280px, a 44px search icon below), with ⌘K / Ctrl K or with "/".
+Wide screens get a 720px frosted sheet over a blurred page; phones get a
+full-screen sheet with an iOS-style field and "Cancel" (Android's Back closes
+it). Before typing: recent searches, category and brand chips, and quick links.
+Results: filter pills with counts (ink when on), groups with photo tiles or
+red icon wells, a larger "Top hit" card when one result clearly leads,
+matched words underlined in logo yellow, and a link that opens the catalogue
+filtered (`/products.html?q=`). No results: a "Did you mean" fix when one
+exists and a red "Ask the shop on WhatsApp" pill. ↑ ↓ move, Enter opens,
+Esc clears then closes. Matching forgives typos (not in short Hindi words),
+knows Hinglish and Hindi words for common items (`SYNONYMS`), and indexes every
+section of the site's pages; nothing loads until a visitor shows intent.
+
 **Product page** — the photo stays in view while the copy scrolls; a
 "Price & availability" card (WhatsApp, Call, hours, place) leads the copy;
 on phones a frosted bar keeps "Ask for price" and Call in reach after that
