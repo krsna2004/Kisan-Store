@@ -56,7 +56,7 @@
           <p class="card-kicker">${escapeHTML(post.category || "Guide")}</p>
           <h3><a href="${postURL(post)}">${escapeHTML(title)}</a></h3>
           <p>${escapeHTML(description)}</p>
-          <p class="article-more"><a class="inline-link" href="${postURL(post)}">${language === "hi" ? "पूरा लेख पढ़ें →" : "Read article →"}</a></p>
+          <p class="article-more"><a class="inline-link" href="${postURL(post)}"><span>${language === "hi" ? "पूरा लेख पढ़ें" : "Read article"}</span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a></p>
         </div>
       </article>`;
   }

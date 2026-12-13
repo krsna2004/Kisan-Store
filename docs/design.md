@@ -1,34 +1,211 @@
 # Site design
 
-Every page uses one design, introduced with the homepage redesign (2026-12) and
-applied to the whole site afterwards. This page says where its parts live and
-the rules that keep it consistent. The homepage has its own notes in
-`docs/homepage.md`.
+The site's look, written down. Every page uses this one system; every value
+here exists as a CSS variable in `style.css` (section 1), and pages use the
+names, never raw values. The homepage has its own notes in `docs/homepage.md`.
 
-## What is shared (`style.css`)
+**Direction: Apple-grade clarity in the store's own colours.** One sans family set
+large and tight, white and grey bands, real product photography on rounded
+tiles, frosted labels, hairlines instead of boxes, and one red for every action.
+Warmth comes from the photographs and the owner, not from decoration.
 
-| Section | What |
+**References studied (December 2026):** apple.com and the Apple Store — their
+production CSS for the global navigation, type scale, buttons, store cards and
+focus rings; stripe.com for the arrow that nudges on hover. Values taken from
+them are marked *(Apple)* or *(Stripe)*. Patterns were learned, not copied:
+no logos, copy, images or layouts were taken.
+
+---
+
+## 1. Colour
+
+| Token | Value | Role |
+|---|---|---|
+| `--c-ink` | `#1d1d1f` | Headings and body text *(Apple)* |
+| `--c-ink-2` | `#424245` | Strong secondary text, footer links |
+| `--c-muted` | `#6e6e73` | Secondary text — 5.0:1 on white *(Apple)* |
+| `--c-subtle` | `#86868b` | Placeholders, quiet icons *(Apple)* |
+| `--c-line` | `#e3e3e8` | Card outlines, dividers |
+| `--c-line-strong` | `#d2d2d7` | Field and button borders *(Apple)* |
+| `--c-fill` / `--c-fill-hover` | `#e8e8ed` / `#dcdce1` | Quiet fills: chips, close buttons |
+| `--c-surface-2` | `#f5f5f7` | Alternate bands, photo tiles *(Apple)* |
+| `--c-dark` | `#000` | The trade-partner band |
+| `--c-brand` | `#b91c1c` | **The one action colour**: buttons, links, accents — the logo red, 6.5:1 on white |
+| `--c-brand-hover` / `-active` | `#c62424` / `#9f1717` | Hover lightens, press darkens *(Apple's pattern)* |
+| `--c-brand-tint` | `#fdf1f1` | Icon wells, avatars |
+| `--c-gold` | `#ffd43b` | Logo yellow — the logo foot, the red band's edge, eyebrows on black. Never a button. |
+| `--c-success` | `#1a7f37` | "Available", "Open" dots |
+| `--c-warning` | `#a35b00` | "Unavailable" |
+| `--c-error` | `#d70015` | Field errors |
+| `--c-star` | `#f5a524` | Rating stars |
+| `--c-focus` | `#0071e3` | Keyboard focus ring and field focus *(Apple)* |
+
+Rules: one red per view does the asking; everything else is ink or grey.
+Yellow is a signature, not a colour to fill with.
+
+## 2. Typography
+
+**Family:** `-apple-system, BlinkMacSystemFont, "InterVar", …` — Apple devices
+get SF Pro (Apple's own font); everything else gets **Inter** with optical
+sizing, self-hosted (`assets/fonts/inter-var.woff2`, 43 KB: weights 400–700,
+text-to-display optical sizes, Latin). Devanagari falls through to the system
+font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
+
+| Token | Size | Line height | Tracking | Weight | Use |
+|---|---|---|---|---|---|
+| `--t-hero` | 42 → 80px | 1.02 | −0.036em | 600 | Homepage headline |
+| `--t-display` | 38 → 64px | 1.05 | −0.028em | 600 | Page titles |
+| `--t-h2` | 32 → 48px | 1.06 | −0.028em | 600 | Section headings |
+| `--t-h3` | 22 → 28px | 1.18 | −0.024em | 600 | Sub-headings |
+| `--t-title` | 19px | 1.28 | −0.02em | 600 | Card titles |
+| `--t-lead` | 18 → 21px | 1.45 | −0.012em | 400 | Introductions |
+| `--t-body` | 17px | 1.53 | −0.011em | 400 | Body *(Apple: 17px)* |
+| `--t-small` | 15px | 1.5 | −0.01em | 400–500 | Card text, links |
+| `--t-caption` | 13px | 1.5 | — | 400 | Meta, footer |
+| `--t-micro` | 12px | 1.3 | +0.1em, caps | 600 | Eyebrows |
+
+- Headings: `text-wrap: balance`; paragraphs: `text-wrap: pretty`.
+- Numbers that line up (phone, prices, counts): tabular figures, never broken.
+- **Hindi:** letter-spacing is always 0 (tracking breaks the headline bar that
+  joins Devanagari letters), headings get 1.32 line height, uppercase is off,
+  and the hero is set 24% smaller.
+
+## 3. Space and layout
+
+- 4px grid. Gaps: `--gap` 12 → 24px.
+- Content width `--max` 1200px; reading column `--max-text` 720px.
+- Side margins `--gutter` 20 → 40px.
+- Sections `--section` 80 → 144px; compact `--section-sm` 56 → 96px.
+- Header `--header-height`: 56px (phones), 64px (≥1024px).
+- Breakpoints: 540 / 860 / 1100px (phones, tablets, desktops). One exception:
+  three catalogue columns from 700px. Below 541px every group of page actions
+  (`.kh-actions`, `.product-actions`, `.contact-actions`,
+  `.astawan-business-actions`) stacks at full width.
+
+## 4. Shape and depth
+
+| Token | Value | Use |
+|---|---|---|
+| `--r-xs` | 8px | Small chips |
+| `--r-sm` | 12px | Fields, menu items |
+| `--r-md` | 18px | Cards, menus |
+| `--r-lg` | 28px | Tiles, hero photos, panels *(Apple Store: 28px)* |
+| `--r-pill` | 980px | Buttons, search, segmented controls *(Apple)* |
+| `--sh-card` | `2px 4px 12px rgba(0,0,0,.08)` | Resting card *(Apple Store)* |
+| `--sh-card-hover` | `2px 6px 20px rgba(0,0,0,.14)` + `scale(1.01)` | Hovered card *(Apple Store)* |
+| `--sh-pop` | hairline + `0 16px 40px -12px rgba(0,0,0,.22)` | Menus, flyouts, dropdowns |
+| `--sh-modal` | `0 40px 100px -24px rgba(0,0,0,.45)` | Dialogs |
+
+- **Concentric corners:** an inner element's radius = outer radius − inset
+  (the portrait caption: 28 − 12 = 16px).
+- **Hairlines** (`--hairline`): 1px, and a single device pixel (0.5px) on
+  high-density screens.
+- **Glass** (frosted labels, the header, the flyout, the sticky bar):
+  `rgba(255,255,255,.76)` + `saturate(180%) blur(20px)` *(Apple's nav values)*,
+  with a solid fallback where blur is unsupported.
+
+## 5. Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `--ease` / `--dur` | `cubic-bezier(.4,0,.6,1)`, 0.24s | State changes *(Apple nav)* |
+| `--ease-card` | `cubic-bezier(0,0,.5,1)`, 0.3s | Card lift *(Apple Store)* |
+| `--ease-out` | `cubic-bezier(.16,1,.3,1)`, 0.8–1.2s | Entrances, reveals |
+| `--ease-arrow` | `cubic-bezier(.25,1,.5,1)`, 0.3s | Arrow nudge (3px) *(Stripe)* |
+
+Only `transform` and `opacity` animate. Hover effects exist only for a fine
+pointer (no stuck states on phones). "Reduce motion" turns every animation off.
+
+## 6. Components
+
+**Buttons** — pills, flat colour, 16px/500, icon 18px with 8px gap.
+Sizes: `button-sm` 36px · default 44px · `button-lg` 52px.
+Variants: `button-primary` (red), `button-light` (outline, 1px inset border),
+`button-quiet` (grey fill), `button-white` and `button-ghost` (on red or black).
+Press: `scale(.98)`. Disabled: 42% opacity. Focus: 2px blue ring, 3px offset.
+
+**Links** — `inline-link` / `kh-link`: brand red, the underline draws in on
+hover, arrows nudge 3px. External links end in the `arrow-up-right` icon,
+internal ones in `arrow-right`; WhatsApp actions carry the WhatsApp mark.
+
+**Fields** — 50px tall, 12px corners, 1px `--c-line-strong` border, 17px text
+(no iOS zoom). Hover darkens the border; focus is a blue border with a 4px
+soft ring; invalid (after the visitor has typed) is red with a pink fill.
+Checkboxes and radios use the brand colour.
+
+**Cards** — white on the grey band (or grey on white), 18px corners,
+`--sh-card`, lift on hover. Product photos sit on `#f5f5f7` with
+`mix-blend-mode: multiply`, so white studio backgrounds become the tile.
+
+**Navigation** — frosted 56/64px bar; the hairline appears once the page
+scrolls. Desktop: 14px links with a grey pill for hover and the current page;
+"Explore" opens a frosted card with icon wells. Phones: a full-screen menu
+with 26px links that arrive in a 30ms cascade, plus a "Talk to the store"
+card (WhatsApp, Call, opening hours). The menu icon is Apple's two lines.
+
+**Catalogue** — one page head, then one toolbar on the grey shelf: the result
+count on the left, search and category on the right (above the count on
+tablets and phones). No results: a white card with the next steps (ask on
+WhatsApp, show all products) instead of a dead end. Homepage product rails end
+in a "See all products" card.
+
+**Product page** — the photo stays in view while the copy scrolls; a
+"Price & availability" card (WhatsApp, Call, hours, place) leads the copy;
+on phones a frosted bar keeps "Ask for price" and Call in reach after that
+card scrolls away, and steps aside for the footer. Description headings share
+one look at any Markdown level; a heading that opens the description is shown
+as a tagline. Long descriptions repeat the WhatsApp button under a hairline.
+
+**Loading and empty states** — reviews load as grey bars in the shape of a
+card (a light sweep, still when motion is reduced); a missing average is a
+thin grey dash; "no reviews yet" points to the form. The moving brand strip
+pauses under the mouse and has a Pause / Play pill (WCAG 2.2.2).
+
+**Ratings** — five stars drawn by one CSS mask (`.review-stars`,
+`.rating-stars`, `--r` = filled count); no glyphs, so every phone shows the
+same shape. Reviewers get an initial in a circle.
+
+**Footer** — Apple's: grey band, 13px type, monochrome round icons that fill
+with ink on hover, hairline above the legal line.
+
+## 7. Icons and imagery
+
+- One icon set: `assets/icons/sprite.svg` — 24px grid, 1.75 stroke, round caps and
+  joins (WhatsApp, YouTube and the star are filled). Markup:
+  `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-NAME"></use></svg>`;
+  build scripts use `icon()` from `scripts/lib/icons.mjs`. Icons take the text
+  colour and are always decorative: the text names the action.
+- CSS-drawn glyphs (dropdown chevrons, checks, lightbox controls) use the
+  `--i-*` mask images in `style.css`, so no character glyphs are needed.
+- No emoji or text symbols as icons.
+- Photography: real store and product photos only, on rounded tiles.
+
+## 8. Where the parts live
+
+| File | What |
 |---|---|
-| 1. Design tokens | `--k-*` colours (ink, muted, warm tint `#f6f3ee`, stone, hairlines), the type scale (`--k-t-display`, `--k-t-page`, `--k-t-h2` …), spacing, radii and easing. The Fraunces display face (17 KB, weight 400, Latin only) is declared here and preloaded by every page. |
-| 4. Header | **Not part of the redesign.** The glass header, its blur, shadows, position and scroll behaviour are unchanged; do not restyle `.button` without `main`, because the header uses it. |
-| 6. Page content | Serif `h1`/`h2` inside `<main>` (Hindi headings switch to the body font), pill buttons (`main .button`, `.button-primary`, `.button-light`, `.button-yellow`), `.eyebrow`, `.kh-link`, `.kh-actions`, the page head `.page-hero` (title left, introduction right, hairline below), `.section`, `.section-tint`, `.section-heading`. |
-| 7–8 | `.notice` (a footnote under a hairline) and `.kh-cta` (the red closing band). |
-| 10 / 10b | Product catalogue and product pages (the product page styles used to be inside `scripts/build-product-pages.mjs`). |
-| 11 | Pill filter dropdowns (blog, gallery, catalogue, Astawan). |
-| 12–14 | Gallery and lightbox, store updates, the contact page and the road diagram (`.kh-route`, also used on the homepage). |
-| 18b | Article cards, article heads (`.page-hero-article`) and article text for the buying guides and Astawan. |
+| `style.css` | 1 tokens and the Inter font · 4 header (frosted bar, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search, brands, promotions · 18b article cards and article text · Hindi, accessibility and print |
+| Page files | Only what is particular to one page: `home.css` and `home-motion.css`, `blog.css`, `astawan.css`, `contact.css`, `trade-partners.css`, `reviews.css` (also the homepage review form), `customer-popup.css` |
+| `assets/icons/sprite.svg` | The icon set (section 7) |
+| `scripts/site-layout.mjs` | Header and footer markup for every page |
 
-Page files add only what is particular to one page: `home.css`, `blog.css`,
-`astawan.css`, `contact.css` (enquiry form), `trade-partners.css`,
-`reviews.css` (also the homepage review form) and `customer-popup.css`.
+## 9. Rules
 
-## Rules
-
-- **Real content only.** Photos are the store's own (`assets/images`, `assets/home`). No stock photos, invented prices, ratings or claims; decorative glyph icons were removed rather than replaced.
-- **Hindi.** Text switches with `data-en` / `data-hi` on leaf elements. Style Hindi with `:lang(hi)`; Fraunces has no Devanagari, so Hindi headings use the body font at a smaller size.
-- **Motion.** Only `transform` and `opacity` are animated, and "Reduce motion" turns effects off.
-- **Responsive images.** Display widths for `sizes` are in `scripts/lib/images.mjs` (`SIZES`); `blog.js` and `astawan.js` repeat two of them and must match.
-- **Script hooks stay.** Form IDs and names, `data-kisan-*` markers, filter IDs and the review page IDs are read by scripts and the build: restyle around them, do not rename them.
+- **Real content only.** Photos are the store's own (`assets/images`,
+  `assets/home`). No stock photos, invented prices, ratings or claims.
+- **Hindi.** Text switches with `data-en` / `data-hi` on leaf elements: an
+  icon goes beside such an element, never inside it. Style Hindi with
+  `:lang(hi)` (section 2).
+- **Motion.** Only `transform` and `opacity` animate, and "Reduce motion"
+  turns effects off.
+- **Responsive images.** Display widths for `sizes` are in
+  `scripts/lib/images.mjs` (`SIZES`); `blog.js` and `astawan.js` repeat two of
+  them and must match.
+- **Script hooks stay.** Form IDs and names, `data-kisan-*` markers, filter IDs
+  and the review page IDs are read by scripts and the build: restyle around
+  them, do not rename them.
+- New colours, sizes or radii go into section 1 of `style.css` and this file
+  first, then into components.
 
 ## Checking a change
 

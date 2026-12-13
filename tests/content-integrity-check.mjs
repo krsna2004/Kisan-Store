@@ -11,8 +11,8 @@
 //     tags      comma text -> list with the same tags
 //     content_type added to Astawan articles ("Original report")
 // - No file under assets/ was added, changed or deleted (except the generated
-//   smaller versions in assets/resized/, and new design assets in assets/fonts/
-//   and assets/home/).
+//   smaller versions in assets/resized/, and new design assets in assets/fonts/,
+//   assets/home/ and assets/icons/).
 // - The UPVC article differs only by the owner-approved 4E table corrections
 //   (scripts/migrate/upvc-tables.mjs): C1 three empty cells removed; C2/C2b the two
 //   Hindi HTML tables and C5 the English section-7 lines turned into Markdown
@@ -81,10 +81,10 @@ for (const [section, dir] of [["blog", "content/blogs"], ["astawan", "content/as
 
 // No image or other asset changed.
 // assets/resized/ holds generated smaller versions (Phase 9); the originals stay protected.
-// New files in assets/fonts/ and assets/home/ are the site design's own assets (the
-// display font, homepage photos), outside every Pages CMS media folder: adding them is
-// allowed; changing or deleting any existing asset is not.
-const DESIGN_ASSET = /^A\tassets\/(fonts|home)\//;
+// New files in assets/fonts/, assets/home/ and assets/icons/ are the site design's own
+// assets (the text font, homepage photos, the icon sprite), outside every Pages CMS
+// media folder: adding them is allowed; changing or deleting any existing asset is not.
+const DESIGN_ASSET = /^A\tassets\/(fonts|home|icons)\//;
 const assetChanges = git("diff", "--name-status", REF, "--", "assets/", ":(exclude)assets/resized/")
   .split("\n").filter(line => line && !DESIGN_ASSET.test(line)).join("\n");
 expect(!assetChanges, `assets changed since ${REF}:\n${assetChanges}`);

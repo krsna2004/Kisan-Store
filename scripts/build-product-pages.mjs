@@ -4,6 +4,7 @@ import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { readProducts } from "./lib/content.mjs";
 import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
+import { icon } from "./lib/icons.mjs";
 
 // Store name, website address and WhatsApp number come from the business settings.
 const SETTINGS = loadSettings();
@@ -341,6 +342,24 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
     ? `<meta name="keywords" content="${escapeHtml(keywords)}">`
     : "";
 
+  // "Price & availability" card: the first action on the page, in both languages.
+  const phoneHref = `tel:${SETTINGS.phone.e164}`;
+  const buyBox = (hindi, url) => `
+    <div class="product-buybox" data-sticky-anchor>
+      <p class="product-buybox-title">${hindi ? "कीमत और उपलब्धता" : "Price &amp; availability"}</p>
+      <p class="product-buybox-text">${hindi
+        ? "कीमत ब्रांड और साइज़ के हिसाब से बदलती है। दुकान व्हाट्सऐप पर सही कीमत और स्टॉक बताती है।"
+        : "Prices depend on brand and size. Message the shop for today’s price and stock."}</p>
+      <div class="product-buybox-actions">
+        <a class="button button-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("whatsapp")}<span>${hindi ? "WhatsApp पर कीमत पूछें" : "Ask for price on WhatsApp"}</span></a>
+        <a class="button button-light" href="${escapeHtml(phoneHref)}">${icon("phone")}<span>${hindi ? "कॉल करें" : "Call"}</span>&nbsp;<span class="tabular">${escapeHtml(SETTINGS.phone.display)}</span></a>
+      </div>
+      <ul class="product-buybox-meta">
+        <li>${icon("clock")}<span>${escapeHtml(hindi ? SETTINGS.hours.short.hi : SETTINGS.hours.short.en)}</span></li>
+        <li>${icon("map-pin")}<span>${hindi ? "अस्तावन, कुम्हेर–नदबई रोड" : "Astawan, Kumher–Nadbai Road"}</span></li>
+      </ul>
+    </div>`;
+
   const hindiWhatsappUrl =
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       `नमस्ते, कृपया ${nameHi} की कीमत और जानकारी बताएं। उत्पाद: ${canonical}`
@@ -351,7 +370,7 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b91c1c">
+<meta name="theme-color" content="#ffffff">
 
 <title>${escapeHtml(seoTitle)}</title>
 <meta name="description" content="${escapeHtml(metaDescription)}">
@@ -366,7 +385,7 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
 ${keywordsMarkup}
 
-<link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <script src="/script.js" defer></script>
@@ -384,8 +403,8 @@ ${siteLayout.header}
 
 <div class="product-detail-bar">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="/" data-en="Home" data-hi="होम">Home</a> /
-  <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a> /
+  <a href="/" data-en="Home" data-hi="होम">Home</a>${icon("chevron-right")}
+  <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a>${icon("chevron-right")}
   <span aria-current="page" data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</span>
 </nav>
 
@@ -425,16 +444,7 @@ ${imageMarkup ? `<div class="product-image-wrap">${imageMarkup}</div>` : ""}
 
     ${visiblePrice}
 
-    <div class="product-actions">
-      <a
-        class="button button-primary"
-        href="${escapeHtml(whatsappUrl)}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Ask for price on WhatsApp</a>
-
-      <a class="button button-light" href="/products.html">Browse all products</a>
-    </div>
+${buyBox(false, whatsappUrl)}
 
     <div class="product-description">${markdownToHtml(description)}</div>
 ${specsTable("Specifications", false)}
@@ -445,7 +455,7 @@ ${longDescription ? `
         href="${escapeHtml(whatsappUrl)}"
         target="_blank"
         rel="noopener noreferrer"
-      >Ask for price on WhatsApp</a>
+      >${icon("whatsapp")}<span>Ask for price on WhatsApp</span></a>
     </div>` : ""}
   </div>
 
@@ -458,16 +468,7 @@ ${longDescription ? `
 
     ${visiblePrice}
 
-    <div class="product-actions">
-      <a
-        class="button button-primary"
-        href="${escapeHtml(hindiWhatsappUrl)}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >WhatsApp पर कीमत पूछें</a>
-
-      <a class="button button-light" href="/products.html">सभी उत्पाद देखें</a>
-    </div>
+${buyBox(true, hindiWhatsappUrl)}
 
     <div class="product-description">${markdownToHtml(descriptionHi)}</div>
 ${specsTable("विशेषताएँ", true)}
@@ -478,15 +479,20 @@ ${longDescription ? `
         href="${escapeHtml(hindiWhatsappUrl)}"
         target="_blank"
         rel="noopener noreferrer"
-      >WhatsApp पर कीमत पूछें</a>
+      >${icon("whatsapp")}<span>WhatsApp पर कीमत पूछें</span></a>
     </div>` : ""}
   </div>
 
-  <a class="back-link" href="/products.html" data-back-link>← Back to product catalogue</a>
+  <a class="back-link" href="/products.html">${icon("arrow-left")}<span data-back-link>Back to product catalogue</span></a>
 
 </section>
 </div>
 </main>
+
+<div class="sticky-cta" data-sticky-cta inert>
+  <a class="button button-primary" href="${escapeHtml(whatsappUrl)}" data-href-en="${escapeHtml(whatsappUrl)}" data-href-hi="${escapeHtml(hindiWhatsappUrl)}" target="_blank" rel="noopener noreferrer">${icon("whatsapp")}<span data-en="Ask for price" data-hi="कीमत पूछें">Ask for price</span></a>
+  <a class="button button-light button-call" href="${escapeHtml(phoneHref)}" aria-label="Call the shop" data-label-en="Call the shop" data-label-hi="दुकान पर कॉल करें">${icon("phone")}</a>
+</div>
 
 ${siteLayout.footer}
 
@@ -512,9 +518,16 @@ ${siteLayout.footer}
 
     if (backLink) {
       backLink.textContent = selectedLanguage === "hi"
-        ? "← सभी उत्पादों की सूची"
-        : "← Back to product catalogue";
+        ? "सभी उत्पादों की सूची"
+        : "Back to product catalogue";
     }
+
+    document.querySelectorAll("[data-href-en]").forEach(link => {
+      link.href = selectedLanguage === "hi" ? link.dataset.hrefHi : link.dataset.hrefEn;
+    });
+    document.querySelectorAll("[data-label-en]").forEach(el => {
+      el.setAttribute("aria-label", selectedLanguage === "hi" ? el.dataset.labelHi : el.dataset.labelEn);
+    });
 
     // Product switch updates the shared site language. Header changes are
     // received below without calling back into the global controller.

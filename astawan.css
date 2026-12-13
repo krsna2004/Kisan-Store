@@ -184,11 +184,10 @@
 .astawan-featured-copy { padding: clamp(22px, 3.5vw, 48px); }
 
 .astawan-featured-copy h3 {
-  font-family: var(--k-serif);
   font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -.02em;
+  letter-spacing: -.028em;
 }
 
 /* Hindi is shown only when the page language is Hindi, so :lang(hi) covers it. */
@@ -261,10 +260,10 @@
 .astawan-business-details strong {
   margin-bottom: 6px;
   color: var(--k-ink);
-  font-family: var(--k-serif);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -.022em;
 }
 
 .astawan-business-details a {

@@ -29,13 +29,13 @@
     <div class="ks-header-search">
       <form class="ks-desktop-form" role="search">
         <label class="ks-sr-only" for="ksDesktopInput">Search the whole website</label>
-        <span class="ks-search-icon" aria-hidden="true">⌕</span>
+        <svg class="icon ks-search-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
         <input id="ksDesktopInput" type="search" autocomplete="off" placeholder="Search the site…">
-        <button type="submit" aria-label="Search">↵</button>
+        <button type="submit" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
       </form>
       <div class="ks-desktop-results" id="ksDesktopResults" hidden></div>
       <button class="ks-mobile-trigger" type="button" aria-label="Open website search" aria-haspopup="dialog">
-        <span aria-hidden="true">⌕</span>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
       </button>
     </div>
     <section class="ks-search-overlay" id="ksSearchOverlay" aria-hidden="true">
@@ -45,13 +45,13 @@
             <span class="ks-search-brand-mark" aria-hidden="true">KH</span>
             <span><strong id="ksSearchTitle">Search Kisan Store</strong><small>Pages, guides, updates and media</small></span>
           </div>
-          <button class="ks-close" type="button" aria-label="Close search">×</button>
+          <button class="ks-close" type="button" aria-label="Close search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-close"></use></svg></button>
         </div>
         <form class="ks-mobile-form" role="search">
-          <span class="ks-search-icon" aria-hidden="true">⌕</span>
+          <svg class="icon ks-search-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
           <label class="ks-sr-only" for="ksMobileInput">Search the whole website</label>
           <input id="ksMobileInput" type="search" autocomplete="off" placeholder="Search anything on Kisan Store…">
-          <button type="submit" aria-label="Submit search">→</button>
+          <button type="submit" aria-label="Submit search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
         </form>
         <p class="ks-search-hint" id="ksSearchHint">Search across the entire website.</p>
         <div class="ks-results" id="ksOverlayResults" aria-live="polite"></div>
@@ -100,7 +100,8 @@
     }
   };
   const words = () => TEXT[lang()];
-  const ICONS = { blog: "✎", updates: "↗", media: "▧", products: "▦", pages: "⌂", astawan: "⌖" };
+  const ICONS = { blog: "book", updates: "bell", media: "image", products: "package", pages: "home", astawan: "map", reviews: "star" };
+  const iconSvg = name => `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-${name}"></use></svg>`;
 
   function updateLanguageText() {
     const w = words();
@@ -240,9 +241,9 @@
     const title = (hindi && item.titleHi) || item.title;
     const desc = ((hindi && item.descriptionHi) || item.description).slice(0, 180);
     return `<a class="ks-result" href="${escapeHtml(item.url)}">
-      <span class="ks-result-icon" aria-hidden="true">${ICONS[item.type] || "⌕"}</span>
+      <span class="ks-result-icon" aria-hidden="true">${iconSvg(ICONS[item.type] || "search")}</span>
       <span class="ks-result-copy"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(w[item.type] || w.pages)}${desc ? " · " + escapeHtml(desc) : ""}</small></span>
-      <span class="ks-result-arrow" aria-hidden="true">↗</span>
+      <span class="ks-result-arrow" aria-hidden="true">${iconSvg("chevron-right")}</span>
     </a>`;
   }
 

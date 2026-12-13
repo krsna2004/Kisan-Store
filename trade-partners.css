@@ -52,8 +52,8 @@
   height: 8px;
   flex: 0 0 8px;
   border-radius: 50%;
-  background: #6b8f3a;
-  box-shadow: 0 0 0 4px rgba(107, 143, 58, .16);
+  background: var(--c-success);
+  box-shadow: 0 0 0 4px rgba(26, 127, 55, .16);
 }
 
 .tp-hero-photo {
@@ -94,23 +94,31 @@
 }
 
 .tp-programme-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   margin: 0 0 28px;
-  color: var(--red);
-  font-family: var(--k-serif);
-  font-size: 15px;
-  letter-spacing: .02em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 var(--hairline) var(--c-hair);
+  color: var(--c-brand);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .tp-programme h3 {
   margin: 0;
-  font-family: var(--k-serif);
   font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -.02em;
+  letter-spacing: -.028em;
 }
 
-.tp-programme h3:lang(hi) { font-family: var(--k-sans); font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+.tp-programme h3:lang(hi) {
+  font-size: 1.75rem;
+}
 
 .tp-programme-intro {
   margin: 14px 0 0;
@@ -141,13 +149,24 @@
 .tp-benefits li::before {
   content: "";
   position: absolute;
-  top: 19px;
-  left: 4px;
-  width: 11px;
-  height: 6px;
-  border-bottom: 2px solid var(--red);
-  border-left: 2px solid var(--red);
-  transform: rotate(-45deg);
+  top: 15px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c-brand-tint);
+}
+
+.tp-benefits li::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--c-brand);
+  -webkit-mask: var(--i-check) center / 11px no-repeat;
+  mask: var(--i-check) center / 11px no-repeat;
 }
 
 .tp-programme .button { margin-top: auto; }
@@ -192,12 +211,17 @@
 }
 
 .tp-step-num {
-  display: block;
-  margin-bottom: 14px;
-  color: var(--red);
-  font-family: var(--k-serif);
-  font-size: 15px;
-  letter-spacing: .02em;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--c-brand-tint);
+  color: var(--c-brand);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Registration: the copy at left, the form on a white card at right. */
@@ -292,8 +316,8 @@
   background: #fff;
   color: var(--k-ink);
   font: inherit;
-  font-size: 15px;
-  transition: border-color .2s ease, box-shadow .2s ease;
+  font-size: 17px;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .tp-form textarea {
@@ -302,13 +326,16 @@
 }
 
 .tp-form input::placeholder,
-.tp-form textarea::placeholder { color: #8a837a; }
+.tp-form textarea::placeholder { color: var(--c-subtle); }
+
+.tp-form input:not([type="radio"]):hover,
+.tp-form textarea:hover { border-color: #b8b8bf; }
 
 .tp-form input:not([type="radio"]):focus,
 .tp-form textarea:focus {
-  border-color: var(--k-ink);
+  border-color: var(--c-focus);
   outline: none;
-  box-shadow: 0 0 0 4px rgba(26, 23, 20, .07);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, .14);
 }
 
 .tp-form .radio-row {
@@ -335,8 +362,9 @@
 .tp-form .radio-option:hover { border-color: var(--k-ink); }
 
 .tp-form .radio-option:has(input:checked) {
-  border-color: var(--k-ink);
-  background: var(--k-tint);
+  border-color: var(--c-ink);
+  background: var(--c-surface-2);
+  box-shadow: inset 0 0 0 1px var(--c-ink);
 }
 
 .tp-form .radio-option input {

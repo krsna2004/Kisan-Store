@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  // Icons from the shared sprite (/assets/icons/sprite.svg); decorative.
+  const icon = (name, extra = "") =>
+    '<svg class="icon' + (extra ? " " + extra : "") + '" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-' + name + '"></use></svg>';
+
   const PRODUCTS_URL = "content/products.json";
   const BLOGS_URL = "content/blog-index.json";
   const WHATSAPP_URL = "https://wa.me/919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
@@ -68,7 +72,7 @@
     const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
     const imageMarkup = safeImage
       ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttr(product.image_srcset) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
-      : '<div class="product-preview-placeholder" aria-hidden="true">▦</div>';
+      : '<div class="product-preview-placeholder" aria-hidden="true">' + icon("package") + '</div>';
     const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
     return '<article class="product-preview-card">' +
       '<div class="product-preview-image">' + imageMarkup + '</div>' +
@@ -78,7 +82,7 @@
       (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
       '<p class="product-availability' + (available ? '' : ' is-unavailable') + '">' + escapeHtml(available ? localized("Available", "उपलब्ध है") : localized("Currently unavailable", "फिलहाल उपलब्ध नहीं")) + '</p>' +
       '<a class="inline-link" href="' + WHATSAPP_URL + '?text=' + message + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(localized("Ask for price", "कीमत पूछें")) + ' ↗</a>' +
+      icon("whatsapp", "icon-wa") + '<span>' + escapeHtml(localized("Ask for price", "कीमत पूछें")) + '</span></a>' +
       '</div></article>';
   }
 
@@ -89,7 +93,7 @@
     const text = ["Browse the full catalogue by category, or search it.", "पूरा कैटलॉग श्रेणी के अनुसार देखें या खोजें।"];
     const span = (tag, pair) => '<' + tag + ' data-en="' + pair[0] + '" data-hi="' + pair[1] + '">' + localized(pair[0], pair[1]) + '</' + tag + '>';
     return '<a class="product-preview-more" href="/products.html">' +
-      '<span class="product-preview-more-icon" aria-hidden="true">→</span>' +
+      '<span class="product-preview-more-icon" aria-hidden="true">' + icon("arrow-right", "icon-arrow") + '</span>' +
       span("strong", title) + span("span", text) + '</a>';
   }
 
@@ -195,7 +199,7 @@
     link.href = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url)
       ? post.url
       : "/blog/" + encodeURIComponent(safeText(post.slug, 180)) + "/";
-    link.textContent = localized("Read article →", "लेख पढ़ें →");
+    link.innerHTML = '<span>' + escapeHtml(localized("Read article", "लेख पढ़ें")) + '</span>' + icon("arrow-right", "icon-arrow");
     copy.append(kicker, heading, description, link);
     card.appendChild(copy);
     return card;

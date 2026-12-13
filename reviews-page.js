@@ -182,7 +182,7 @@
     options.forEach(function (option) {
       option.addEventListener("click", function () {
         valueInput.value = option.dataset.value;
-        valueLabel.textContent = option.textContent.replace(/\s+/g, " ").trim();
+        showChoice(option);
 
         options.forEach(function (item) {
           item.classList.remove("is-selected");
@@ -208,11 +208,21 @@
       }
     });
 
+    // The trigger shows the chosen option: its drawn stars (reviews.css), then its label.
+    function showChoice(option) {
+      valueLabel.textContent = "";
+      if (!option) {
+        valueLabel.textContent = tr("Select your rating", "अपनी रेटिंग चुनें");
+        return;
+      }
+      const starsEl = option.querySelector(".rating-stars");
+      const label = option.querySelectorAll("span")[1];
+      if (starsEl) valueLabel.append(starsEl.cloneNode(true), " ");
+      valueLabel.append((label || option).textContent.replace(/\s+/g, " ").trim());
+    }
+
     function syncLabel() {
-      const chosen = menu.querySelector('button[data-value="' + valueInput.value + '"]');
-      valueLabel.textContent = chosen
-        ? chosen.textContent.replace(/\s+/g, " ").trim()
-        : tr("Select your rating", "अपनी रेटिंग चुनें");
+      showChoice(menu.querySelector('button[data-value="' + valueInput.value + '"]'));
     }
     syncLabel();
     document.addEventListener("kisan:language-change", syncLabel);
@@ -264,16 +274,22 @@
       identity.appendChild(location);
     }
 
+    // Five drawn stars (reviews.css); --r is how many are filled.
     const stars = document.createElement("div");
     stars.className = "review-stars";
-    stars.textContent =
-      "★".repeat(rating) +
-      "☆".repeat(5 - rating);
+    stars.setAttribute("role", "img");
+    stars.style.setProperty("--r", String(Math.round(rating)));
 
     stars.setAttribute(
       "aria-label",
       tr(rating + " out of 5 stars", "5 में से " + rating + " स्टार")
     );
+
+    const avatar = document.createElement("span");
+    avatar.className = "review-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = (Array.from(String(review.customer_name || "").trim())[0] || "•").toLocaleUpperCase();
+    identity.prepend(avatar);
 
     header.append(identity, stars);
 
@@ -347,13 +363,17 @@
     if (averageEl) {
       averageEl.textContent = total ? average.toFixed(1) : tr("No reviews yet", "अभी कोई समीक्षा नहीं");
       averageEl.classList.toggle("is-empty", !total);
+      averageEl.classList.remove("is-pending");
     }
 
     if (averageStarsEl) {
       const rounded = Math.round(average);
 
       averageStarsEl.hidden = !total;
-      averageStarsEl.textContent = "★".repeat(rounded) + "☆".repeat(5 - rounded);
+      averageStarsEl.textContent = "";
+      averageStarsEl.setAttribute("role", "img");
+      averageStarsEl.style.setProperty("--r", String(rounded));
+      averageStarsEl.setAttribute("aria-label", tr(average.toFixed(1) + " out of 5 stars", "5 में से " + average.toFixed(1) + " स्टार"));
     }
 
     if (totalEl) {
@@ -691,6 +711,7 @@
     if (averageEl) {
       averageEl.textContent = "—";
       averageEl.classList.remove("is-empty");
+      averageEl.classList.add("is-pending");
     }
     if (averageStarsEl) averageStarsEl.hidden = true;
 

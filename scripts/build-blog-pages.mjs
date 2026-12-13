@@ -11,6 +11,7 @@
 //   - content/blog-index.json: article list for blog.js, the homepage and search
 //     (without the article text, which no script needs)
 import fs from "node:fs";
+import { icon } from "./lib/icons.mjs";
 import path from "node:path";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { loadSettings } from "./lib/settings.mjs";
@@ -56,7 +57,7 @@ function card(post) {
           <p class="card-kicker">${escapeHtml(post.category || "Guide")}</p>
           <h3><a href="${urlOf(post)}">${bilingualText("span", post.title, post.title_hi)}</a></h3>
           ${bilingualText("p", post.description || "", post.description_hi)}
-          <p class="article-more"><a class="inline-link" href="${urlOf(post)}">${bilingual("span", "Read article →", "पूरा लेख पढ़ें →")}</a></p>
+          <p class="article-more"><a class="inline-link" href="${urlOf(post)}">${bilingual("span", "Read article", "पूरा लेख पढ़ें")}${icon("arrow-right")}</a></p>
         </div>
       </article>`;
 }
@@ -104,9 +105,9 @@ function buildArticlePage(post, { header, footer, posts, products }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b91c1c">
+  <meta name="theme-color" content="#ffffff">
 ${headTags({ settings: SETTINGS, title, description, canonical, image: post.image, imageAlt: post.image_alt, article: post, section: post.category })}
-  <link rel="preload" href="/assets/fonts/fraunces-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog.css">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -137,7 +138,7 @@ ${header}
       ${sourcesBlock(post, "article-sources post-content")}
 ${relatedSection(post, posts, products)}
 
-      <p class="post-back"><a class="inline-link" href="/blog.html" data-en="← Back to all guides" data-hi="← सभी लेखों पर वापस जाएँ">← Back to all guides</a></p>
+      <p class="post-back"><a class="inline-link" href="/blog.html">${icon("arrow-left")}<span data-en="Back to all guides" data-hi="सभी लेखों पर वापस जाएँ">Back to all guides</span></a></p>
     </div>
   </section>
 </main>
