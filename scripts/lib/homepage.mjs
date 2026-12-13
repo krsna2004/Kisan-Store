@@ -102,7 +102,7 @@ export const GROUP_LABELS = {
   reviews: "Customer Reviews Section",
   help: "\"A Real Local Store\" Panel",
   trade: "Trade Partners Panel",
-  more: "\"More from Kisan Store\" Cards",
+  more: "\"More from The Kisan Store\" Cards",
   guides: "Buying Guides Section",
   location: "Visit Our Shop Section",
   cta: "Bottom Call to Action"

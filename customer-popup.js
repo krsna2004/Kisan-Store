@@ -1,4 +1,4 @@
-/* Kisan Store customer enquiry popup. Configure APPS_SCRIPT_URL before launch.
+/* The Kisan Store customer enquiry popup. Configure APPS_SCRIPT_URL before launch.
    Text follows the site language (English or Hindi) and updates when the
    visitor switches language. Field names, the payload and the once-per-session
    rule are unchanged. */
@@ -18,7 +18,7 @@
       phone: 'Mobile number *', phonePh: 'Enter your mobile number',
       locality: 'Village / locality *', localityPh: 'Your village or locality',
       product: 'Product you need *', productPh: 'e.g. PVC pipes, taps, paint, tools',
-      consent: 'I agree that Kisan Store may use these details to respond to this enquiry.', privacy: 'Privacy details',
+      consent: 'I agree that The Kisan Store may use these details to respond to this enquiry.', privacy: 'Privacy details',
       marketing: 'Yes, I’d also like to receive occasional offers and store updates by phone or WhatsApp. (Optional)',
       submit: 'Send my enquiry', sending: 'Sending…', sent: 'Enquiry sent', retry: 'Try again',
       footnote: 'Your details are used to handle your enquiry. Promotional updates are optional and can be declined.',
@@ -34,7 +34,7 @@
       phone: 'मोबाइल नंबर *', phonePh: 'अपना मोबाइल नंबर लिखें',
       locality: 'गाँव / इलाका *', localityPh: 'अपने गाँव या इलाके का नाम लिखें',
       product: 'ज़रूरी सामान *', productPh: 'जैसे पाइप, नल, पेंट, औज़ार',
-      consent: 'मैं किसान स्टोर को अपनी पूछताछ का जवाब देने के लिए इन जानकारियों का उपयोग करने की अनुमति देता/देती हूँ।', privacy: 'गोपनीयता की जानकारी',
+      consent: 'मैं द किसान स्टोर को अपनी पूछताछ का जवाब देने के लिए इन जानकारियों का उपयोग करने की अनुमति देता/देती हूँ।', privacy: 'गोपनीयता की जानकारी',
       marketing: 'वैकल्पिक: मैं फ़ोन या व्हाट्सऐप पर कभी-कभी ऑफ़र और दुकान के अपडेट पाना चाहता/चाहती हूँ।',
       submit: 'पूछताछ भेजें', sending: 'भेजा जा रहा है…', sent: 'पूछताछ भेज दी गई', retry: 'फिर से कोशिश करें',
       footnote: 'आपकी जानकारी का उपयोग पूछताछ का जवाब देने के लिए किया जाएगा। प्रचार संदेश पाना वैकल्पिक है।',

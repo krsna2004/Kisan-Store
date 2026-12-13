@@ -43,19 +43,19 @@
         <div class="ks-search-panel-head">
           <div class="ks-search-brand">
             <span class="ks-search-brand-mark" aria-hidden="true">KH</span>
-            <span><strong id="ksSearchTitle">Search Kisan Store</strong><small>Pages, guides, updates and media</small></span>
+            <span><strong id="ksSearchTitle">Search The Kisan Store</strong><small>Pages, guides, updates and media</small></span>
           </div>
           <button class="ks-close" type="button" aria-label="Close search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-close"></use></svg></button>
         </div>
         <form class="ks-mobile-form" role="search">
           <svg class="icon ks-search-icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
           <label class="ks-sr-only" for="ksMobileInput">Search the whole website</label>
-          <input id="ksMobileInput" type="search" autocomplete="off" placeholder="Search anything on Kisan Store…">
+          <input id="ksMobileInput" type="search" autocomplete="off" placeholder="Search anything on The Kisan Store…">
           <button type="submit" aria-label="Submit search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></button>
         </form>
         <p class="ks-search-hint" id="ksSearchHint">Search across the entire website.</p>
         <div class="ks-results" id="ksOverlayResults" aria-live="polite"></div>
-        <div class="ks-search-footer"><span class="ks-yellow-dot"></span> Kisan Store · Hardware &amp; Sanitary</div>
+        <div class="ks-search-footer"><span class="ks-yellow-dot"></span> The Kisan Store · Hardware &amp; Sanitary</div>
       </div>
     </section>`;
   document.body.appendChild(root);
@@ -83,16 +83,16 @@
   const lang = () => (document.documentElement.lang === "hi" ? "hi" : "en");
   const TEXT = {
     hi: {
-      desktop: "साइट पर खोजें…", mobile: "किसान स्टोर पर कुछ भी खोजें…",
-      title: "किसान स्टोर खोजें", subtitle: "पेज, जानकारी, अपडेट और मीडिया",
+      desktop: "साइट पर खोजें…", mobile: "द किसान स्टोर पर कुछ भी खोजें…",
+      title: "द किसान स्टोर खोजें", subtitle: "पेज, जानकारी, अपडेट और मीडिया",
       hint: "पूरी वेबसाइट में खोजें।", start: "खोजने के लिए कुछ लिखें।",
       none: "कोई परिणाम नहीं मिला। दूसरे शब्द आज़माएँ।", loading: "वेबसाइट खोज तैयार हो रही है…",
       results: "परिणाम",
       pages: "पेज", blog: "जानकारी", updates: "अपडेट", media: "मीडिया", products: "उत्पाद", astawan: "अस्तावन"
     },
     en: {
-      desktop: "Search the site…", mobile: "Search anything on Kisan Store…",
-      title: "Search Kisan Store", subtitle: "Pages, guides, updates and media",
+      desktop: "Search the site…", mobile: "Search anything on The Kisan Store…",
+      title: "Search The Kisan Store", subtitle: "Pages, guides, updates and media",
       hint: "Search across the entire website.", start: "Start typing to search the website.",
       none: "No results found. Try different words.", loading: "Preparing website search…",
       results: "results",

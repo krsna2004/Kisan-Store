@@ -1242,7 +1242,7 @@ content:
                 type: string
                 description: "Leave empty to show the English text in Hindi mode."
           - name: more
-            label: "\"More from Kisan Store\" Cards"
+            label: "\"More from The Kisan Store\" Cards"
             type: object
             fields:
               - name: eyebrow

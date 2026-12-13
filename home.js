@@ -180,7 +180,7 @@
       const image = document.createElement("img");
       image.src = imagePath;
       if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = "300px"; }
-      image.alt = safeText(post.image_alt || post.title || "Kisan Store buying guide", 180);
+      image.alt = safeText(post.image_alt || post.title || "The Kisan Store buying guide", 180);
       image.loading = "lazy";
       card.appendChild(image);
     }
@@ -230,7 +230,7 @@
 
       carousel.replaceChildren();
       published.forEach(post => carousel.appendChild(blogCard(post)));
-      if (status) status.textContent = localized("Latest published articles from Kisan Store.", "किसान स्टोर के नवीनतम प्रकाशित लेख।");
+      if (status) status.textContent = localized("Latest published articles from The Kisan Store.", "द किसान स्टोर के नवीनतम प्रकाशित लेख।");
     } catch (error) {
       if (status) status.textContent = localized("Visit the blog page to explore published guides.", "प्रकाशित गाइड देखने के लिए ब्लॉग पेज पर जाएँ।");
       console.error("Homepage blog index error:", error);

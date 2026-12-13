@@ -86,7 +86,7 @@ The homepage layout (2026-12 premium redesign), top to bottom:
 3. Product galleries (hardware, sanitary & plumbing) on the grey band, each ending in a "See all products" card, then the brand strip (Pause / Play under it).
 4. "Personal help" statement with three numbered steps.
 5. Trade partners on a black band with a real photo.
-6. "More from Kisan Store": an editorial index of guides, gallery and updates.
+6. "More from The Kisan Store": an editorial index of guides, gallery and updates.
 7. Reviews (skeleton cards while loading), buying guides, visit details with a road diagram (Kumher – Astawan – Nadbai, shared with the contact page), and a red closing call to action.
 
 The header (frosted bar, "Explore" card, full-screen phone menu) and the footer follow the same design; see `docs/design.md` › Components.
