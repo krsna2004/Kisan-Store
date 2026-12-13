@@ -322,4 +322,12 @@ Commits 1–6 were approved and are on branch `claude/inspiring-brahmagupta-u4jo
 
 **Not started (commit 7, needs your decision):** H8 pop-up behaviour, M10 header search panel, M11 homepage length, optional items 1–7.
 
-**Owner content issues** listed above are unchanged: they are CMS content.
+**Owner content issues** (fixed on request, in the content files Pages CMS edits):
+
+| Commit | Fix |
+|---|---|
+| `774770a` | Boring Pipes and Water Hose Pipes moved to Plumbing; new Lubricants category for the engine oil. "Other" is now empty and hidden from the catalogue filter. |
+| `ae4bce6` | Blog title in title case ("How to Choose the Right Plumbing Path"), URL unchanged; "Champा" corrected to "Champa" in the Astawan report. |
+| `a3418eb` | Hindi names and descriptions for all ten Astawan topics. |
+
+The product-description headings (last item in that list) needed no content change: H3 handles them.
