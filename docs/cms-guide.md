@@ -52,7 +52,7 @@ The sidebar buttons **Rebuild website** and **Check the website** are explained 
 
 ## Hindi
 
-Every text has an English field and a **Hindi · …** field.
+Every text has an English field and a **Hindi · …** field, placed right below its English field in the Products, Buying Guides and Astawan forms.
 - Leave a Hindi field empty to show the English text in Hindi mode.
 - Nothing is translated automatically.
 
@@ -61,6 +61,8 @@ Every text has an English field and a **Hindi · …** field.
 Fields marked **SEO · …** are at the bottom of each form.
 - **Web Address (URL Slug)** is set once; never change it after publishing.
 - **SEO title** and **meta description** are optional. Leave them empty to use the name or title and the summary.
+- Google titles are limited to 65 characters and Google descriptions to 160, here and in Homepage and Page Titles & Descriptions; the CMS says so when you save a longer one.
+- A product's **Photo Description (Alt Text)** is required.
 - Good titles and descriptions help, but no setting can guarantee a Google ranking.
 
 ## Website Health

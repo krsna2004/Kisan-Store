@@ -71,6 +71,10 @@ content:
             type: string
             required: true
 
+          - name: name_hi
+            label: Hindi · Product Name
+            type: string
+
           - name: category
             label: Category
             type: reference
@@ -102,6 +106,7 @@ content:
           - name: image_alt
             label: Photo Description (Alt Text)
             type: string
+            required: true
             description: "Describe the photo, e.g. Grey PVC boring pipes stacked together."
 
           - name: available
@@ -116,6 +121,14 @@ content:
 
           - name: description
             label: Description (English)
+            type: rich-text
+            options:
+              media: store_media
+              path: products
+              format: markdown
+
+          - name: description_hi
+            label: Hindi · Description
             type: rich-text
             options:
               media: store_media
@@ -140,18 +153,6 @@ content:
               - name: value_hi
                 label: "Hindi · Value"
                 type: string
-
-          - name: name_hi
-            label: Hindi · Product Name
-            type: string
-
-          - name: description_hi
-            label: Hindi · Description
-            type: rich-text
-            options:
-              media: store_media
-              path: products
-              format: markdown
 
           - name: sku
             label: SKU / Product Code (optional)
@@ -183,11 +184,17 @@ content:
           - name: seo_title
             label: SEO · Title
             type: string
+            pattern:
+              regex: "^.{0,65}$"
+              message: "Keep it to 65 characters or fewer: Google shows about 60."
             description: "Optional. Leave empty to use: Product Name | The Kisan Store"
 
           - name: meta_description
             label: SEO · Meta Description
             type: text
+            pattern:
+              regex: "^[\\s\\S]{0,160}$"
+              message: "Keep it to 160 characters or fewer: Google shows about 155."
             description: "Optional. About 150–160 characters. Leave empty to use the description."
 
           - name: search_keywords
@@ -209,6 +216,7 @@ content:
         view:
           primary: name
           fields: [name, name_hi]
+          search: [name, name_hi]
           sort: [name]
           default:
             sort: name
@@ -245,6 +253,7 @@ content:
         view:
           primary: name
           fields: [name, show_in_carousel]
+          search: [name, name_hi]
           sort: [name]
           default:
             sort: name
@@ -305,6 +314,10 @@ content:
             type: string
             required: true
 
+          - name: title_hi
+            label: Hindi · Title
+            type: string
+
           - name: category
             label: Category
             type: reference
@@ -322,6 +335,10 @@ content:
             required: true
             description: "One or two sentences shown on article cards and in Google (if no SEO description is set)."
 
+          - name: description_hi
+            label: Hindi · Short Summary
+            type: text
+
           - name: image
             label: Cover Image
             type: image
@@ -338,6 +355,15 @@ content:
             label: Article Text
             type: rich-text
             description: "Use headings, lists, tables and links from the editor toolbar."
+            options:
+              media: store_media
+              path: blog
+              format: markdown
+
+          - name: content_hi
+            label: Hindi · Article Text
+            type: rich-text
+            description: "Leave empty if there is no Hindi version; the page then says the article is in English."
             options:
               media: store_media
               path: blog
@@ -425,23 +451,6 @@ content:
                 type: date
                 default: ""
 
-          - name: title_hi
-            label: Hindi · Title
-            type: string
-
-          - name: description_hi
-            label: Hindi · Short Summary
-            type: text
-
-          - name: content_hi
-            label: Hindi · Article Text
-            type: rich-text
-            description: "Leave empty if there is no Hindi version; the page then says the article is in English."
-            options:
-              media: store_media
-              path: blog
-              format: markdown
-
           - name: slug
             label: SEO · Web Address (URL Slug)
             type: string
@@ -454,11 +463,17 @@ content:
           - name: seo_title
             label: SEO · Title
             type: string
+            pattern:
+              regex: "^.{0,65}$"
+              message: "Keep it to 65 characters or fewer: Google shows about 60."
             description: "Optional, about 50–60 characters. Leave empty to use: Title | The Kisan Store"
 
           - name: meta_description
             label: SEO · Meta Description
             type: text
+            pattern:
+              regex: "^[\\s\\S]{0,160}$"
+              message: "Keep it to 160 characters or fewer: Google shows about 155."
             description: "Optional, about 150–160 characters. Leave empty to use the short summary."
 
       - name: astawan_articles
@@ -485,6 +500,10 @@ content:
             label: Title
             type: string
             required: true
+
+          - name: title_hi
+            label: Hindi · Title
+            type: string
 
           - name: category
             label: Topic
@@ -517,6 +536,10 @@ content:
             required: true
             description: "One or two sentences shown on article cards and in Google (if no SEO description is set)."
 
+          - name: description_hi
+            label: Hindi · Short Summary
+            type: text
+
           - name: image
             label: Cover Image
             type: image
@@ -533,6 +556,15 @@ content:
             label: Article Text
             type: rich-text
             description: "Use headings, lists, tables and links from the editor toolbar."
+            options:
+              media: store_media
+              path: astawan
+              format: markdown
+
+          - name: content_hi
+            label: Hindi · Article Text
+            type: rich-text
+            description: "Leave empty if there is no Hindi version; the page then says the article is in English."
             options:
               media: store_media
               path: astawan
@@ -622,23 +654,6 @@ content:
               label: "{fields.name}"
               search: "name,name_hi"
 
-          - name: title_hi
-            label: Hindi · Title
-            type: string
-
-          - name: description_hi
-            label: Hindi · Short Summary
-            type: text
-
-          - name: content_hi
-            label: Hindi · Article Text
-            type: rich-text
-            description: "Leave empty if there is no Hindi version; the page then says the article is in English."
-            options:
-              media: store_media
-              path: astawan
-              format: markdown
-
           - name: slug
             label: SEO · Web Address (URL Slug)
             type: string
@@ -651,11 +666,17 @@ content:
           - name: seo_title
             label: SEO · Title
             type: string
+            pattern:
+              regex: "^.{0,65}$"
+              message: "Keep it to 65 characters or fewer: Google shows about 60."
             description: "Optional, about 50–60 characters. Leave empty to use: Title | The Kisan Store"
 
           - name: meta_description
             label: SEO · Meta Description
             type: text
+            pattern:
+              regex: "^[\\s\\S]{0,160}$"
+              message: "Keep it to 160 characters or fewer: Google shows about 155."
             description: "Optional, about 150–160 characters. Leave empty to use the short summary."
 
       - name: blog_categories
@@ -803,11 +824,17 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
                 description: "Shown in Google results and the browser tab. About 50–60 characters."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
                 description: "One or two sentences, about 150 characters."
               - name: share_title
                 label: "Share title (WhatsApp, Facebook, X)"
@@ -1779,10 +1806,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1799,10 +1832,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1819,10 +1858,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1839,10 +1884,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1859,10 +1910,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1879,10 +1936,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1899,10 +1962,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1919,10 +1988,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
@@ -1939,10 +2014,16 @@ content:
                 label: "Page title (Google)"
                 type: string
                 required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
               - name: description
                 label: "Meta description (Google)"
                 type: text
                 required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
               - name: share_title
                 label: "Share title"
                 type: string
