@@ -93,20 +93,42 @@ test("Language toggle switches to Hindi, translates text and persists across pag
   await page.close();
 });
 
-test("Site search finds a product and a blog article", async ({ open, viewport }) => {
+test("Site search finds products, guides and typos, and opens results from the keyboard", async ({ open, viewport }) => {
   const { page } = await open("/");
-  let input, results;
-  if (viewport === "mobile") {
-    await page.click(".ks-mobile-trigger");
-    input = "#ksMobileInput"; results = "#ksOverlayResults";
-  } else {
-    input = "#ksDesktopInput"; results = "#ksDesktopResults";
-  }
+  // Opens from the header button on every screen size; Ctrl+K and "/" open it too.
+  await page.click(".ks-trigger");
+  await page.waitForSelector("#ksSearchOverlay:not([hidden])", { timeout: 3000 });
+  const input = "#ksInput", results = "#ksResults";
   await page.fill(input, "boring");
   await page.waitForSelector(`${results} a.ks-result[href*="/products/boring-pipes/"]`, { timeout: 5000 });
-  await page.fill(input, "");
   await page.fill(input, "CPVC");
   await page.waitForSelector(`${results} a.ks-result[href="/blog/upvc-vs-cpvc-vs-pvc-pipes/"]`, { timeout: 5000 });
+  await page.fill(input, "borng pipe");   // typo
+  await page.waitForSelector(`${results} a.ks-result[href*="/products/boring-pipes/"]`, { timeout: 5000 });
+  await page.fill(input, "zzqxw");
+  await page.waitForSelector(`${results} .ks-empty a[href^="${WHATSAPP}?text="]`, { timeout: 5000 });
+  await page.keyboard.press("Escape");    // clears
+  assert(await page.inputValue(input) === "", "Escape did not clear the query");
+  await page.keyboard.press("Escape");    // closes
+  await page.waitForSelector("#ksSearchOverlay", { state: "hidden", timeout: 3000 });
+  if (viewport === "desktop") {
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector("#ksSearchOverlay:not([hidden])", { timeout: 3000 });
+  } else {
+    await page.click(".ks-trigger");
+  }
+  await page.keyboard.type("water tank");
+  await page.waitForSelector(`${results} [role="option"][aria-selected="true"]`, { timeout: 5000 });
+  await Promise.all([page.waitForURL(/\/products\/water-tank\/$/, { timeout: 5000 }), page.keyboard.press("Enter")]);
+  await page.close();
+});
+
+test("Catalogue opens filtered from /products.html?q=", async ({ open }) => {
+  const { page } = await open("/products.html?q=boring");
+  await page.waitForSelector("#cms-products-grid a[href*='/products/boring-pipes/']");
+  assert(await page.inputValue("#product-search") === "boring", "search box not prefilled");
+  const shown = await page.$$eval("#cms-products-grid a[href*='/products/']", a => new Set(a.map(x => x.pathname)).size);
+  assert(shown === 1, `expected 1 product for "boring", saw ${shown}`);
   await page.close();
 });
 
