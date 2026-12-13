@@ -79,7 +79,7 @@ const MORE_PRODUCTS_CARD = '<a class="product-preview-more" href="/products.html
 // ------------------------------------------------------------------ guides (same as home.js)
 function guideCard(post) {
   const image = safeImage(safeText(post.image, 300))
-    ? `<img src="${escapeHtml(safeText(post.image, 300))}"${srcsetAttributes(safeText(post.image, 300), SIZES.card)} alt="${escapeHtml(safeText(post.image_alt || post.title || "Kisan Store buying guide", 180))}" loading="lazy">`
+    ? `<img src="${escapeHtml(safeText(post.image, 300))}"${srcsetAttributes(safeText(post.image, 300), SIZES.card)} alt="${escapeHtml(safeText(post.image_alt || post.title || "The Kisan Store buying guide", 180))}" loading="lazy">`
     : "";
   const url = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url) ? post.url : "/blog/" + encodeURIComponent(safeText(post.slug, 180)) + "/";
   return `<article class="blog-preview-card">${image}<div class="blog-preview-copy">` +
