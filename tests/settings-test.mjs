@@ -93,6 +93,12 @@ check("Changing Business Information updates every page, generated page, script 
     time_en: "8:00 AM–6:00 PM", time_hi: "सुबह 8 बजे से शाम 6 बजे तक"
   });
   fs.writeFileSync(file, JSON.stringify(b, null, 2) + "\n");
+  // Every product now has its own SEO title; clear Valve's in this copy so the
+  // automatic "Product Name | Store Name" title is still tested.
+  const valveFile = path.join(dir, "content/products/valve.json");
+  const valve = JSON.parse(fs.readFileSync(valveFile, "utf8"));
+  delete valve.seo_title;
+  fs.writeFileSync(valveFile, JSON.stringify(valve, null, 2) + "\n");
   sh("node", ["scripts/build.mjs"], dir);
   const files = siteFiles(dir);
 

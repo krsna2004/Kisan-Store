@@ -1,12 +1,16 @@
 {
   "name": "Water Tank",
   "category": "sanitary",
-  "available": true,
   "image": "assets/images/home-water-tank.jpg",
+  "image_alt": "Plastic water tanks in orange, blue, white and green",
+  "available": true,
   "description": "Premium-quality, UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.",
   "name_hi": "वॉटर टैंक",
   "description_hi": "उच्च गुणवत्ता और मजबूत प्लास्टिक वॉटर टैंक, जो टिकाऊ, लीक-प्रूफ और पानी को सुरक्षित रखने के लिए सही विकल्प हैं।",
-  "slug": "water-tank",
   "sort_order": 3,
-  "status": "Published"
+  "status": "Published",
+  "slug": "water-tank",
+  "seo_title": "Plastic Water Tanks, UV-Stabilised | The Kisan Store",
+  "meta_description": "UV-stabilised, leak-proof plastic water tanks for safe storage at home or shop. At The Kisan Store, Astawan, Kumher (Bharatpur). Ask for price.",
+  "search_keywords": "Water tank, Plastic water tank, Tanki, Overhead tank, Water storage tank, पानी की टंकी, टंकी"
 }

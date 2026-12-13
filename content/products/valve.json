@@ -1,12 +1,16 @@
 {
   "name": "Valve",
   "category": "plumbing",
-  "available": true,
   "image": "assets/images/1000088404.jpg",
+  "image_alt": "Plastic ball valve with a red handle",
+  "available": true,
   "description": "High-quality bathroom plumbing valve designed for durability and reliable water flow control. Perfect for residential plumbing needs, ensuring a leak-free and long-lasting performance.",
   "name_hi": "वाल्व",
   "description_hi": "टिकाऊ और विश्वसनीय पानी के प्रवाह नियंत्रण के लिए डिज़ाइन किया गया उच्च गुणवत्ता वाला बाथरूम प्लंबिंग वाल्व। यह आवासीय प्लंबिंग की जरूरतों के लिए एकदम सही है, जो रिसाव मुक्त और लंबे समय तक चलने वाला प्रदर्शन सुनिश्चित करता है।",
-  "slug": "valve",
   "sort_order": 1,
-  "status": "Published"
+  "status": "Published",
+  "slug": "valve",
+  "seo_title": "Ball Valve for Water Lines | The Kisan Store",
+  "meta_description": "Durable bathroom and plumbing ball valve for reliable, leak-free water flow control. At The Kisan Store, Astawan, Kumher (Bharatpur). Ask for price.",
+  "search_keywords": "Ball valve, Water valve, Stop valve, Plumbing valve, Bathroom valve, वाल्व, बॉल वाल्व"
 }
