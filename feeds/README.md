@@ -17,3 +17,9 @@ The discovery feed requires a stable item ID, title, factual description, produc
 Products with missing/invalid required values are excluded and listed in `chatgpt-products-report.json`. In particular, the CMS price field is optional, but OpenAI's feed schema requires a positive price. Do not enter estimated prices merely to make a product eligible.
 
 When adding products in Pages CMS, fill in the brand, product image, description, and actual price if you want the product included in the feed. Draft products are already excluded upstream by the existing catalogue generator.
+
+## Current catalogue readiness
+
+The inspected CMS catalogue currently contains 9 published products. None has a numeric price, and 4 have no brand. Since price and brand are required by the discovery schema, these records are excluded until the real values are entered in Pages CMS. The generator never invents prices or brands.
+
+The CMS `available` field is a display/visibility toggle ("Show as Available"), not verified live inventory. The feed therefore uses the schema's explicit `unknown` availability value until the CMS has a separate stock-status field.
