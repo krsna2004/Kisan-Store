@@ -10,9 +10,9 @@
   "market_note": "IN is a market confirmed for this feed.",
   "totals": {
     "published_products": 9,
-    "exported": 0,
+    "exported": 3,
     "ready_but_market_not_enabled": 0,
-    "excluded_missing_required_data": 9
+    "excluded_missing_required_data": 6
   },
   "rules": [
     "Price is optional in Pages CMS. OpenAI's feed requires a positive price, so a product without one is left out of this feed only; its page stays on the website for ChatGPT search and Google.",
@@ -102,10 +102,8 @@
       "slug": "astral-vega-quick-instant-adhesive",
       "name": "Astral Vega Quick (Instant Adhesive)",
       "item_id": "astral-vega-quick-instant-adhesive",
-      "status": "excluded",
-      "reasons": [
-        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
-      ],
+      "status": "exported",
+      "reasons": [],
       "notes": [
         "Stock Status not set: availability is sent as \"unknown\""
       ]
@@ -114,10 +112,8 @@
       "slug": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
       "name": "Laal Ghoda Diesel Engine Oil 20W-40",
       "item_id": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
-      "status": "excluded",
-      "reasons": [
-        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
-      ],
+      "status": "exported",
+      "reasons": [],
       "notes": [
         "Stock Status not set: availability is sent as \"unknown\""
       ]
@@ -126,10 +122,8 @@
       "slug": "apollo-biroja-rosin",
       "name": "Biroja (Rosin)",
       "item_id": "apollo-biroja-rosin",
-      "status": "excluded",
-      "reasons": [
-        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
-      ],
+      "status": "exported",
+      "reasons": [],
       "notes": [
         "Stock Status not set: availability is sent as \"unknown\""
       ]
