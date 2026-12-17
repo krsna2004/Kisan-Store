@@ -5,6 +5,7 @@ import { readProducts } from "./lib/content.mjs";
 import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 import { icon } from "./lib/icons.mjs";
+import { confirmedPrice, stockStatus, productImageUrl } from "./lib/product-data.mjs";
 
 // Store name, website address and WhatsApp number come from the business settings.
 const SETTINGS = loadSettings();
@@ -226,7 +227,8 @@ function makeProductPage(product, slug) {
 
   const canonical = `${SITE_URL}/products/${slug}/`;
   // Social sharing image: the product photo, or the site default when there is none.
-  const shareImage = image ? SITE_URL + image : absoluteUrl(SETTINGS, SETTINGS.seo.defaultShareImage);
+  const imageUrl = productImageUrl(SITE_URL, product.image);
+  const shareImage = imageUrl || absoluteUrl(SETTINGS, SETTINGS.seo.defaultShareImage);
 
   const available =
     product.available === true ||
@@ -242,14 +244,13 @@ function makeProductPage(product, slug) {
   const whatsappUrl =
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`;
 
-  const price =
-    product.price !== undefined &&
-    product.price !== null &&
-    product.price !== ""
-      ? Number(product.price)
-      : null;
-
-  const validPrice = Number.isFinite(price) && price >= 0;
+  // Only a positive price from the CMS is a price. Empty or 0 means "price on
+  // request" (scripts/lib/product-data.mjs), never "free".
+  const price = confirmedPrice(product);
+  const validPrice = price !== null;
+  // Stock is published only from the optional Stock Status field, never from
+  // the "Show as Available" display toggle.
+  const stock = stockStatus(product);
 
   // Specifications entered in Pages CMS (label/value, optional Hindi). Nothing is
   // translated automatically: the Hindi column falls back to the English text.
@@ -262,9 +263,7 @@ function makeProductPage(product, slug) {
     name,
     description: plainDescription,
     url: canonical,
-    image: image
-      ? [`${SITE_URL}${image.startsWith("/") ? image : "/" + image}`]
-      : undefined,
+    image: imageUrl ? [imageUrl] : undefined,
     category,
     // Only a real SKU from the CMS; never made up from the URL.
     sku: String(product.sku || "").trim() || undefined,
@@ -276,13 +275,14 @@ function makeProductPage(product, slug) {
       : undefined,
     // An Offer is only valid with a price. Without a price (the usual case here:
     // prices are given on request) no Offer is published, and availability is
-    // never guessed.
+    // never guessed: it comes only from Stock Status, and is left out when that
+    // is empty, "On request" or "Unknown".
     offers: validPrice ? {
       "@type": "Offer",
       url: canonical,
       priceCurrency: "INR",
       price: price.toFixed(2),
-      availability: available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      ...(stock && stock.schema ? { availability: stock.schema } : {}),
       seller: {
         "@type": SETTINGS.businessType,
         "@id": `${SITE_URL}/#store`,

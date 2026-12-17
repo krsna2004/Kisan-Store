@@ -117,7 +117,19 @@ content:
           - name: price
             label: Price (₹, optional)
             type: number
-            description: "Leave empty unless the price is fixed. A price is shown on the page and to Google."
+            description: "Leave empty unless the price is fixed (empty = price on request; 0 is also treated as price on request, never as free). A price is shown on the page, to Google and in the ChatGPT product feed."
+
+          - name: stock_status
+            label: Stock Status (optional)
+            type: select
+            description: "Optional real stock information for Google and ChatGPT. Leave empty if you are not sure. This does not change the Available badge on the website (that is “Show as Available”)."
+            options:
+              values:
+                - In stock
+                - Out of stock
+                - Pre-order
+                - On request
+                - Unknown
 
           - name: description
             label: Description (English)

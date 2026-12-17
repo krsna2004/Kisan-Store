@@ -12,6 +12,7 @@ Pages CMS save ──► commit on the branch ──► GitHub Actions "Build Co
                                                    │    ├─ apply-settings.mjs        → business details, homepage texts and page titles on hand-written pages and scripts
                                                    │    ├─ build-images.mjs          → smaller WebP versions of published photos (assets/resized/; needs npm ci)
                                                    │    ├─ build-products-json.mjs   → content/products.json from content/products/, categories/, brands/
+                                                   │    ├─ build-chatgpt-feed.mjs    → feeds/chatgpt-products.csv + report (adapter: scripts/integrations/; see feeds/README.md)
                                                    │    ├─ build-blog-index.mjs      → update and gallery indexes
                                                    │    ├─ build-blog-pages.mjs      → blog/<slug>/, blog/index.html, blog.html list, blog-post.html forwarder, blog-index.json
                                                    │    ├─ build-product-catalog.mjs → products-index.json, product-pages/

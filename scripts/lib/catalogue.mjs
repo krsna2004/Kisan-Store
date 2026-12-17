@@ -20,7 +20,7 @@ export const BRANDS_DIR = "content/brands";
 const PRODUCT_KEY_ORDER = [
   "name", "category", "available", "image", "description", "name_hi", "category_hi",
   "description_hi", "slug", "seo_title", "meta_description", "search_keywords", "image_alt",
-  "brand", "sku", "price", "specifications"
+  "brand", "sku", "price", "stock_status", "specifications"
 ];
 // Kept only in the CMS files, never written to content/products.json.
 const INTERNAL_KEYS = new Set(["sort_order", "status"]);
