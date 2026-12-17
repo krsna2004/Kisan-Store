@@ -103,6 +103,7 @@ export function buildChatGptFeed() {
     const price = getPrice(product, currency);
 
     const missing = [];
+    if (!marketSupportedByPublishedStandardSpec) missing.push("store market " + country + " is not enabled by the published standard upload flow");
     if (!id) missing.push("stable item ID (SKU or slug)");
     if (!name) missing.push("product name");
     if (!description) missing.push("description");
@@ -145,7 +146,7 @@ export function buildChatGptFeed() {
   ].join("\n") + "\n";
   fs.writeFileSync(CSV_FILE, "\uFEFF" + csv, "utf8");
 
-  const marketSupportedByPublishedStandardSpec = ["US", "CA", "MX"].includes(country);
+  const marketSupportedByPublishedStandardSpec = country === "US";
   const report = {
     generated_at: new Date().toISOString(),
     source: "content/products.json",
@@ -154,8 +155,9 @@ export function buildChatGptFeed() {
     store_country: country,
     currency,
     market_status: marketSupportedByPublishedStandardSpec
-      ? "country-listed-in-standard-spec; merchant eligibility still requires confirmation"
-      : "not-listed-in-published-standard-upload-spec; confirm India support with OpenAI before submission",
+      ? "US standard upload market; merchant eligibility still requires confirmation"
+      : "blocked: this store country is not the US standard upload market; confirm market enablement with OpenAI before submission",
+    feed_status: marketSupportedByPublishedStandardSpec && rows.length ? "draft-generated; validate and complete merchant onboarding before submission" : "not submission-ready",
     total_source_products: products.length,
     included_products: rows.length,
     availability_source_note: 'CMS "available" is a display toggle, not verified inventory; feed availability is therefore "unknown" until a dedicated stock field exists.',
@@ -166,7 +168,7 @@ export function buildChatGptFeed() {
 
   console.log(`ChatGPT product feed: ${rows.length} included, ${skipped.length} skipped (from ${products.length} products).`);
   if (!marketSupportedByPublishedStandardSpec) {
-    console.warn(`ChatGPT feed market warning: ${country} is not listed in OpenAI's published standard upload markets. Do not submit until OpenAI confirms support.`);
+    console.warn("ChatGPT feed blocked: " + country + " is not the US standard upload market. No products were exported. Confirm market enablement with OpenAI before submission.");
   }
   if (skipped.length) {
     console.warn("Products skipped because required feed data is missing or invalid:");
