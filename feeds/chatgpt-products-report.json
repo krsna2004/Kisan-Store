@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-17T16:20:03.687Z",
+  "source": "content/products.json",
+  "feed_file": "feeds/chatgpt-products.csv",
+  "store_name": "The Kisan Store",
+  "store_country": "IN",
+  "currency": "INR",
+  "market_status": "blocked: this store country is not the US standard upload market; confirm market enablement with OpenAI before submission",
+  "feed_status": "not submission-ready",
+  "total_source_products": 9,
+  "included_products": 0,
+  "availability_source_note": "CMS \"available\" is a display toggle, not verified inventory; feed availability is therefore \"unknown\" until a dedicated stock field exists.",
+  "skipped_products": 9,
+  "skipped": [
+    {
+      "slug": "valve",
+      "name": "Valve",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "brand",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "high-pressure-shower",
+      "name": "High Pressure Shower",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "brand",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "water-tank",
+      "name": "Water Tank",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "brand",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "fasteners",
+      "name": "Fasteners",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "brand",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "boring-pipes",
+      "name": "Boring Pipes",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "water-hose-pipes",
+      "name": "Water Hose Pipes",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "astral-vega-quick-instant-adhesive",
+      "name": "Astral Vega Quick (Instant Adhesive)",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
+      "name": "Laal Ghoda Diesel Engine Oil 20W-40",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "positive price"
+      ]
+    },
+    {
+      "slug": "apollo-biroja-rosin",
+      "name": "Biroja (Rosin)",
+      "reasons": [
+        "store market IN is not enabled by the published standard upload flow",
+        "positive price"
+      ]
+    }
+  ]
+}
