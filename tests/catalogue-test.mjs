@@ -109,8 +109,14 @@ test("Specifications and price: table, structured data and Offer only with a pri
   build(dir);
   html = read(dir, "products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/index.html");
   product = jsonld(html).find(d => d["@type"] === "Product");
-  assert(product.offers?.price === "249.00" && product.offers.priceCurrency === "INR" && product.offers.availability === "https://schema.org/InStock", "Offer wrong: " + JSON.stringify(product.offers));
+  // "Show as Available" is a display toggle, not stock: no availability without a Stock Status.
+  assert(product.offers?.price === "249.00" && product.offers.priceCurrency === "INR" && !("availability" in product.offers), "Offer wrong: " + JSON.stringify(product.offers));
   assert(html.includes('<p class="product-price">₹249</p>'), "price not shown on the page");
+  p.stock_status = "In stock";
+  writeJson(dir, "content/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre.json", p);
+  build(dir);
+  product = jsonld(read(dir, "products/laal-ghoda-diesel-engine-oil-20w-40-1-litre/index.html")).find(d => d["@type"] === "Product");
+  assert(product.offers?.availability === "https://schema.org/InStock", "Stock Status not published: " + JSON.stringify(product.offers));
 });
 
 test("Every product page has one <h1>, a BreadcrumbList and no made-up SKU or Offer", () => {

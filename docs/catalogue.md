@@ -25,7 +25,8 @@ The build turns the three lists into `content/products.json`, in exactly the for
 3. After about 2–3 minutes the product is on the site.
 
 Optional fields:
-- **Price**: only if fixed. It is shown on the page and given to Google.
+- **Price**: only if fixed. It is shown on the page and given to Google and the ChatGPT product feed. Leave it empty for "price on request"; 0 is also treated as price on request, never as free.
+- **Stock Status**: only if you really know it (In stock, Out of stock, Pre-order, On request, Unknown). It is given to Google (with a price) and to the ChatGPT product feed. It does not change the website's Available badge, which still follows **Show as Available**.
 - **Specifications**: only real details from the product or packaging.
 - **Position in Catalogue**: lower numbers are shown first.
 - **SEO** fields.

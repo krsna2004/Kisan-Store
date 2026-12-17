@@ -28,6 +28,7 @@ import { loadHomepage, loadPageSeo, homepageProblems, announcementUpdate, HOMEPA
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
+import { priceProblem, invalidStockStatus } from "./lib/product-data.mjs";
 
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
@@ -116,6 +117,8 @@ export function validate() {
     if (product.image && !String(product.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
     if (product.image && largeImage(product.image)) add("WARNING", `${label} uses a large image (${sizeText(product.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
     if (!String(product.description || "").trim()) add("WARNING", `${label} has no description, so its page and catalogue card show only the name.`);
+    if (priceProblem(product)) add("WARNING", `${label}: the ${priceProblem(product)}. Leave Price empty for products without a fixed price.`);
+    if (invalidStockStatus(product)) add("WARNING", `${label} has the Stock Status "${product.stock_status}", which is not one of the CMS options, so no stock information is published.`);
     if (!String(product.seo_title || "").trim()) add("SEO WARNING", `${label} is missing its SEO title.`);
     if (!String(product.meta_description || "").trim()) add("SEO WARNING", `${label} is missing its meta description.`);
     if (!String(product.category || "").trim()) add("WARNING", `${label} has no category, so it only appears under "All" in the catalogue.`);

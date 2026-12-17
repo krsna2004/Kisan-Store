@@ -57,3 +57,7 @@ jobs:
 
       - name: Pages CMS coverage
         run: node scripts/check-cms-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Builds throwaway copies only; nothing in the checkout is changed.
+      - name: Product discovery (ChatGPT feed, structured data, product add/edit/delete)
+        run: node tests/product-discovery-test.mjs | tee -a "$GITHUB_STEP_SUMMARY"

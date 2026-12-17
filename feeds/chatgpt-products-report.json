@@ -1,91 +1,137 @@
 {
-  "generated_at": "2026-12-17T16:20:03.687Z",
+  "integration": "OpenAI ChatGPT product feed (file upload, Stable schema)",
+  "spec": "https://developers.openai.com/commerce/specs/file-upload/products",
   "source": "content/products.json",
   "feed_file": "feeds/chatgpt-products.csv",
   "store_name": "The Kisan Store",
   "store_country": "IN",
   "currency": "INR",
-  "market_status": "blocked: this store country is not the US standard upload market; confirm market enablement with OpenAI before submission",
-  "feed_status": "not submission-ready",
-  "total_source_products": 9,
-  "included_products": 0,
-  "availability_source_note": "CMS \"available\" is a display toggle, not verified inventory; feed availability is therefore \"unknown\" until a dedicated stock field exists.",
-  "skipped_products": 9,
-  "skipped": [
+  "feed_enabled": false,
+  "market_note": "Disabled: OpenAI's published file-upload schema covers the US only and says other markets need OpenAI's confirmation. IN/INR has not been confirmed, so no rows are exported. The store country and currency are never changed to get around this.",
+  "totals": {
+    "published_products": 9,
+    "exported": 0,
+    "ready_but_market_not_enabled": 0,
+    "excluded_missing_required_data": 9
+  },
+  "rules": [
+    "Price is optional in Pages CMS. OpenAI's feed requires a positive price, so a product without one is left out of this feed only; its page stays on the website for ChatGPT search and Google.",
+    "A price of 0 or an invalid price is treated as 'price on request', never as free.",
+    "Brand is required by OpenAI and is never invented. Products without a brand are left out of this feed only.",
+    "Availability comes only from the optional 'Stock Status' field. 'Show as Available' is a website display setting and is not read as inventory. Without a Stock Status the feed says 'unknown'.",
+    "Adding a real price, brand or photo in Pages CMS updates this feed on the next build."
+  ],
+  "products": [
     {
       "slug": "valve",
       "name": "Valve",
+      "item_id": "valve",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "brand",
-        "positive price"
+        "no brand (required by OpenAI; choose the real brand in Pages CMS if it has one, never a placeholder)",
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "high-pressure-shower",
       "name": "High Pressure Shower",
+      "item_id": "high-pressure-shower",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "brand",
-        "positive price"
+        "no brand (required by OpenAI; choose the real brand in Pages CMS if it has one, never a placeholder)",
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "water-tank",
       "name": "Water Tank",
+      "item_id": "water-tank",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "brand",
-        "positive price"
+        "no brand (required by OpenAI; choose the real brand in Pages CMS if it has one, never a placeholder)",
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "fasteners",
       "name": "Fasteners",
+      "item_id": "fasteners",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "brand",
-        "positive price"
+        "no brand (required by OpenAI; choose the real brand in Pages CMS if it has one, never a placeholder)",
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "boring-pipes",
       "name": "Boring Pipes",
+      "item_id": "boring-pipes",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "positive price"
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "water-hose-pipes",
       "name": "Water Hose Pipes",
+      "item_id": "water-hose-pipes",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "positive price"
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "astral-vega-quick-instant-adhesive",
       "name": "Astral Vega Quick (Instant Adhesive)",
+      "item_id": "astral-vega-quick-instant-adhesive",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "positive price"
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
       "name": "Laal Ghoda Diesel Engine Oil 20W-40",
+      "item_id": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "positive price"
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     },
     {
       "slug": "apollo-biroja-rosin",
       "name": "Biroja (Rosin)",
+      "item_id": "apollo-biroja-rosin",
+      "status": "excluded",
       "reasons": [
-        "store market IN is not enabled by the published standard upload flow",
-        "positive price"
+        "no confirmed price (OpenAI's feed requires a positive price; price-on-request products are not accepted by this schema)"
+      ],
+      "notes": [
+        "Stock Status not set: availability is sent as \"unknown\""
       ]
     }
   ]
