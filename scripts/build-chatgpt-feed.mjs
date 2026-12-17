@@ -126,7 +126,9 @@ export function buildChatGptFeed() {
       brand,
       seller_name: settings.name,
       image_url: imageUrl,
-      availability: product.available === true || product.available === "true" ? "in_stock" : "out_of_stock",
+      // CMS "available" means "Show as Available", not verified live inventory.
+// Do not infer stock from a display toggle.
+      availability: "unknown",
       price,
       target_countries: JSON.stringify([country]),
       store_country: country,
@@ -156,6 +158,7 @@ export function buildChatGptFeed() {
       : "not-listed-in-published-standard-upload-spec; confirm India support with OpenAI before submission",
     total_source_products: products.length,
     included_products: rows.length,
+    availability_source_note: 'CMS "available" is a display toggle, not verified inventory; feed availability is therefore "unknown" until a dedicated stock field exists.',
     skipped_products: skipped.length,
     skipped
   };
