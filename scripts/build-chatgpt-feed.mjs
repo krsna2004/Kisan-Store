@@ -88,6 +88,10 @@ export function buildChatGptFeed() {
   const currency = CURRENCY_BY_COUNTRY[country];
   if (!currency) throw new Error(`No currency mapping configured for store country "${country}".`);
 
+  // Resolve market eligibility before iterating products. The per-product
+  // validation below uses this flag, so it must be initialized first.
+  const marketSupportedByPublishedStandardSpec = country === "US";
+
   const rows = [];
   const skipped = [];
   const usedIds = new Set();
@@ -146,7 +150,6 @@ export function buildChatGptFeed() {
   ].join("\n") + "\n";
   fs.writeFileSync(CSV_FILE, "\uFEFF" + csv, "utf8");
 
-  const marketSupportedByPublishedStandardSpec = country === "US";
   const report = {
     generated_at: new Date().toISOString(),
     source: "content/products.json",
