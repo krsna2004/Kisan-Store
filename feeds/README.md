@@ -22,7 +22,7 @@ Pages CMS (content/products/*.json, categories, brands)
        product pages + JSON-LD         scripts/build-product-pages.mjs     (channel 1, active)
        sitemap.xml, robots.txt, llms.txt  scripts/build-sitemap.mjs, build-llms.mjs
        OpenAI feed                     scripts/integrations/openai-product-feed.mjs
-                                       -> scripts/build-chatgpt-feed.mjs  (channel 2, disabled)
+                                       -> scripts/build-chatgpt-feed.mjs  (channel 2, enabled for India)
 ```
 
 `content/products.json` is the only product database. A new channel gets its
@@ -59,7 +59,7 @@ product rich results (Google requires `offers`, `review` or `aggregateRating`).
 The markup is still valid Schema.org and the page is still indexed normally.
 Google has no price-on-request value, so no `Offer` is invented.
 
-## Channel 2 — OpenAI product feed upload (officially supported, currently disabled)
+## Channel 2 — OpenAI product feed upload (officially supported, enabled for India)
 
 Files: `feeds/chatgpt-products.csv` (the feed) and `feeds/chatgpt-products-report.json`
 (why each product is in or out). Both are rebuilt on every build and change only
@@ -82,22 +82,13 @@ price-on-request value. Products without a confirmed price cannot be valid feed
 rows, so they are left out of this channel only and stay discoverable through
 channel 1. No price is ever invented.
 
-### Market: India is not documented
+### Market: India
 
-The schema says: *"The standard OpenAI-format upload currently targets the US.
-… Use additional markets only after OpenAI confirms the integration and its
-allowed countries and currencies"*, and that the shared format "currently
-represents US, CA, and MX". India (IN, INR) is not listed.
-
-The Business Hub guide says merchants "choose the countries and currencies where
-you sell" after identity verification. Whether India/INR is offered there can
-only be seen inside the store's Business Hub account; it is not published.
-
-Therefore the feed is **disabled**: `CONFIRMED_STORE_COUNTRIES` in
-`scripts/integrations/openai-product-feed.mjs` is `["US"]`, the CSV holds only
-the header row, and the report marks complete products as
-`ready (market not enabled)`. Add `"IN"` to that list only after OpenAI confirms
-in writing that India and INR are enabled for The Kisan Store.
+The published schema documents US/CA/MX only. The merchant confirmed India/INR
+in OpenAI Business Hub, so the feed is enabled for India:
+`CONFIRMED_STORE_COUNTRIES = ["IN"]` in `scripts/integrations/openai-product-feed.mjs`.
+Only products with a real price, brand, photo and English description are exported.
+To pause the feed in code, set the list to `[]`; to pause it in Business Hub, pause the feed there.
 
 ### Product readiness
 
@@ -123,12 +114,9 @@ makes a product ready on the next build; nothing else needs to change.
    (<https://openai.com/business/businesses-in-chatgpt/>) with the real details:
    The Kisan Store, India.
 2. In **Products**, complete identity verification (required before uploading).
-3. Choose countries and currencies. If **India / INR** is not offered, stop here:
-   the feed must stay disabled. Optionally apply at <https://chatgpt.com/merchants/#form>
-   and ask OpenAI about India.
-4. If India/INR is offered and confirmed: set `CONFIRMED_STORE_COUNTRIES` to
-   include `"IN"`, merge, and let the build run. Products with a real price,
-   brand, photo and description will appear in the CSV.
+3. Choose countries and currencies: India / INR (done for this store).
+4. The code gate is already set to `["IN"]`. Products with a real price,
+   brand, photo and description appear in the CSV after the build.
 5. Choose **hosted URL** delivery: `https://thekisanstore.in/feeds/chatgpt-products.csv`
    (rebuilt automatically after every Pages CMS save and daily).
 6. Review the upload result in Business Hub and fix any reported errors in Pages CMS.

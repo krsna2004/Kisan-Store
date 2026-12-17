@@ -136,11 +136,13 @@ test("12. Special characters, quotes, commas and line breaks round-trip through 
   eq(JSON.parse(parsed[1][HEADERS.indexOf("target_countries")]), ["IN"], "JSON array cell");
 });
 
-test("Market gate: India is not exported until OpenAI confirms it; the store country and currency are never changed", () => {
-  const f = buildOpenAiFeed([base()], SETTINGS, { root: SRC });
-  assert(!f.enabled && f.rows.length === 0, "rows exported for an unconfirmed market");
-  eq(entry(f, "test-valve").status, "ready (market not enabled)", "status");
-  eq([f.country, f.currency], ["IN", "INR"], "country/currency");
+test("Market gate: India is exported only when confirmed; the store country and currency are never changed", () => {
+  const off = buildOpenAiFeed([base()], SETTINGS, { root: SRC, confirmedCountries: ["US"] });
+  assert(!off.enabled && off.rows.length === 0, "rows exported for an unconfirmed market");
+  eq(entry(off, "test-valve").status, "ready (market not enabled)", "status");
+  eq([off.country, off.currency], ["IN", "INR"], "country/currency");
+  const def = buildOpenAiFeed([base()], SETTINGS, { root: SRC });
+  assert(def.enabled && def.rows.length === 1, "India is not enabled by default");
   const on = feed([base()]);
   eq([row(on, "test-valve").store_country, row(on, "test-valve").target_countries], ["IN", '["IN"]'], "geo fields");
 });
@@ -193,7 +195,7 @@ test("13. Adding a product in Pages CMS: page, Product/Offer structured data, si
   assert(read(dir, "products/test-tap/index.html").includes('<link rel="canonical" href="https://thekisanstore.in/products/test-tap/">'), "canonical");
   assert(read(dir, "sitemap.xml").includes("<loc>https://thekisanstore.in/products/test-tap/</loc>"), "sitemap");
   eq(json(dir, "content/products.json").find(p => p.slug === "test-tap").stock_status, "In stock", "products.json stock_status");
-  eq(reportEntry(dir, "test-tap").status, "ready (market not enabled)", "feed status");
+  eq(reportEntry(dir, "test-tap").status, "exported", "feed status");
   const check = sh("node", ["tests/cms-config-check.mjs"], dir);
   assert(!/problem|FAIL/i.test(check.split("\n").filter(l => /test-tap/.test(l)).join("\n")), "CMS config check complains about the new product:\n" + check);
 });
@@ -214,7 +216,7 @@ test("14b. Editing in Pages CMS: adding a price later updates the page and the f
   const ld = productLd(dir, "test-tap");
   eq(ld.offers.price, "999.00", "Offer price");
   assert(!("availability" in ld.offers), "availability guessed from 'Show as Available'");
-  eq(reportEntry(dir, "test-tap").status, "ready (market not enabled)", "feed status");
+  eq(reportEntry(dir, "test-tap").status, "exported", "feed status");
 });
 
 test("7/8. Visible (Published) vs hidden (Draft): drafts get no page, sitemap, search, llms.txt or feed entry", () => {

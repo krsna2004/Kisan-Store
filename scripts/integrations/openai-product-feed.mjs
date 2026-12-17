@@ -26,12 +26,12 @@ export const SPEC_URL = "https://developers.openai.com/commerce/specs/file-uploa
 
 /**
  * Store countries for which OpenAI has confirmed this feed's market.
- * The published standard upload covers the US only. Add "IN" here ONLY after
- * OpenAI (Business Hub or your OpenAI contact) confirms in writing that India
- * and INR are enabled for The Kisan Store. Never change the store country or
- * currency to get around this.
+ * India/INR was confirmed by the merchant in OpenAI Business Hub (the country and
+ * currency step when adding the hosted feed). The published standard schema still
+ * documents US/CA/MX only, so keep this list to markets the Business Hub account
+ * actually offers. Never change the store country or currency to get around a gate.
  */
-export const CONFIRMED_STORE_COUNTRIES = ["US"];
+export const CONFIRMED_STORE_COUNTRIES = ["IN"];
 
 export const CURRENCY_BY_COUNTRY = { IN: "INR", US: "USD", CA: "CAD", MX: "MXN" };
 

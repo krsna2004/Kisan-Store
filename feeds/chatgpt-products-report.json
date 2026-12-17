@@ -6,8 +6,8 @@
   "store_name": "The Kisan Store",
   "store_country": "IN",
   "currency": "INR",
-  "feed_enabled": false,
-  "market_note": "Disabled: OpenAI's published file-upload schema covers the US only and says other markets need OpenAI's confirmation. IN/INR has not been confirmed, so no rows are exported. The store country and currency are never changed to get around this.",
+  "feed_enabled": true,
+  "market_note": "IN is a market confirmed for this feed.",
   "totals": {
     "published_products": 9,
     "exported": 0,
