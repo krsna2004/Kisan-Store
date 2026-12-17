@@ -22,6 +22,7 @@ import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
 const STEPS = [
   ["Responsive images", "scripts/build-images.mjs"],
   ["Product list (content/products.json)", "scripts/build-products-json.mjs"],
+  ["ChatGPT product feed", "scripts/build-chatgpt-feed.mjs"],
   ["Update and gallery indexes", "scripts/build-blog-index.mjs"],
   ["Blog article pages and list", "scripts/build-blog-pages.mjs"],
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
