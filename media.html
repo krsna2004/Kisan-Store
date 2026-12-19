@@ -71,33 +71,61 @@
     </div>
   </header>
 <main><section class="page-hero"><div class="container"><p class="eyebrow" data-en="Store gallery" data-hi="दुकान की गैलरी">Store gallery</p><h1 data-en="A closer look at the store." data-hi="दुकान की एक झलक।">A closer look at the store.</h1><p data-en="Photos and videos from our store, products and activities." data-hi="दुकान, सामान और गतिविधियों की तस्वीरें और वीडियो।">Photos and videos from our store, products and activities.</p></div></section>
-<section class="section">
+<section class="section gallery-landing" id="galleryLanding" aria-labelledby="galleryFoldersHeading">
   <div class="container">
-<div class="gallery-toolbar">
-  <div class="blog-category-filter">
-    <button
-      id="mediaCategoryButton"
-      class="blog-category-trigger"
-      type="button"
-      aria-expanded="false"
-      aria-controls="mediaCategoryMenu">
-      <span id="mediaCategoryLabel">All media</span>
-      <span class="blog-category-arrow" aria-hidden="true">⌄</span>
-    </button>
-
-    <div
-      id="mediaCategoryMenu"
-      class="blog-category-menu"
-      role="listbox"
-      aria-label="Filter gallery by category"
-      hidden>
+    <div class="section-heading">
+      <p class="eyebrow" data-en="Folders" data-hi="फ़ोल्डर">Folders</p>
+      <h2 id="galleryFoldersHeading" data-en="Browse by folder." data-hi="फ़ोल्डर से देखें।">Browse by folder.</h2>
+    </div>
+    <div id="galleryAlbums" class="gallery-albums">
+      <p class="list-status" data-en="Loading folders..." data-hi="फ़ोल्डर लोड हो रहे हैं...">Loading folders...</p>
     </div>
   </div>
-</div>
-    <div id="mediaGallery" class="gallery-grid" aria-live="polite">
-      <p>Loading photos and videos...</p>
+</section>
+<section class="section section-tint gallery-landing" id="galleryRecent" aria-labelledby="galleryRecentHeading">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow" data-en="Recent photos" data-hi="नई तस्वीरें">Recent photos</p>
+      <h2 id="galleryRecentHeading" data-en="Latest from the store." data-hi="दुकान से ताज़ा तस्वीरें।">Latest from the store.</h2>
     </div>
+    <div id="galleryRecentGrid" class="gallery-grid" aria-live="polite"></div>
+    <div id="galleryRecentLinks" class="gallery-recent-links"></div>
+  </div>
+</section>
+<section class="section gallery-album-view" id="galleryAlbumView" aria-labelledby="galleryAlbumHeading" hidden>
+  <div class="container">
+    <nav class="gallery-breadcrumb" aria-label="Breadcrumb">
+      <a href="/media.html" data-gallery-home data-en="Gallery" data-hi="गैलरी">Gallery</a>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg>
+      <span id="galleryAlbumCrumb" aria-current="page"></span>
+    </nav>
+    <div class="gallery-album-head">
+      <h2 id="galleryAlbumHeading"></h2>
+      <p id="galleryAlbumDescription"></p>
+    </div>
+    <div class="gallery-toolbar" id="mediaToolbar">
+      <div class="blog-category-filter">
+        <button
+          id="mediaCategoryButton"
+          class="blog-category-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mediaCategoryMenu">
+          <span id="mediaCategoryLabel">All media</span>
+          <span class="blog-category-arrow" aria-hidden="true">⌄</span>
+        </button>
+        <div
+          id="mediaCategoryMenu"
+          class="blog-category-menu"
+          role="listbox"
+          aria-label="Filter gallery by category"
+          hidden>
+        </div>
+      </div>
+    </div>
+    <div id="mediaGallery" class="gallery-grid" aria-live="polite"></div>
     <p id="mediaStatus" class="list-status" role="status"></p>
+    <p class="gallery-back"><a class="kh-link" href="/media.html" data-gallery-home><svg class="icon icon-arrow-back" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg><span data-en="All folders" data-hi="सभी फ़ोल्डर">All folders</span></a></p>
   </div>
 </section></main>
 <footer class="site-footer">

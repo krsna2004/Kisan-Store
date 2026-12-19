@@ -29,6 +29,7 @@ import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
 import { priceProblem, invalidStockStatus } from "./lib/product-data.mjs";
+import { albumIds, readInstagramPosts } from "./lib/gallery.mjs";
 
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
@@ -184,7 +185,9 @@ export function validate() {
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses an image that does not exist: ${item.image}`);
       if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
       if (item.image && largeImage(item.image)) add("WARNING", `${label} uses a large image (${sizeText(item.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
+      if (item.album && !albumIds().includes(item.album)) add("ERROR", `${label} is in the gallery folder "${item.album}", which does not exist. Choose one of: ${albumIds().join(", ")}.`);
     }
+    for (const problem of readInstagramPosts().problems) add("WARNING", problem);
   } catch (error) {
     add("ERROR", error.message);
   }
