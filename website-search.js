@@ -283,8 +283,6 @@
     if (!item || typeof item !== "object") return;
     const status = firstString(item, ["status"]);
     if (status && status.toLowerCase() !== "published") return;
-    // A carousel post is listed once (its first photo), not once per photo.
-    if (type === "media" && Number(item.post_index) > 0) return;
 
     const title = firstString(item, ["title", "name", "caption"]);
     const titleHi = firstString(item, ["title_hi", "name_hi", "caption_hi"]);

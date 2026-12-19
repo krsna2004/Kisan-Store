@@ -19,7 +19,6 @@ const GENERATOR = 2;
 import { resolveCatalogue, catalogueExists, isPublished } from "./lib/catalogue.mjs";
 import { publishedArticles } from "./lib/articles.mjs";
 import { readCollection } from "./lib/content.mjs";
-import { instagramGalleryItems } from "./lib/gallery.mjs";
 
 const clean = p => String(p || "").trim().replace(/^\.?\/+/, "");
 
@@ -29,7 +28,6 @@ export function usedImages() {
   if (catalogueExists()) for (const p of resolveCatalogue().entries.filter(isPublished)) list.push(p.image);
   for (const s of ["blog", "astawan"]) for (const a of publishedArticles(s).articles) list.push(a.image);
   try { for (const m of readCollection("content/media")) list.push(m.image); } catch { /* reported by the content check */ }
-  for (const m of instagramGalleryItems()) if (m.image) list.push(m.image);
   return [...new Set(list.map(clean).filter(p => p && !/^(https?:|data:)/i.test(p) && fs.existsSync(p)))].sort();
 }
 
