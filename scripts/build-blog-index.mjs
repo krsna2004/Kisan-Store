@@ -2,6 +2,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { srcsetFor } from "./lib/images.mjs";
+import {
+  DEFAULT_ALBUM, ALBUMS_INDEX, INSTAGRAM_INDEX,
+  readInstagramPosts, instagramGalleryItems, instagramIndex, albumSummaries
+} from "./lib/gallery.mjs";
 
 function readCollection(directory, options = {}) {
   const {
@@ -56,11 +60,22 @@ writeIndex(
   })
 );
 
-writeIndex(
-  "content/media-index.json",
-  readCollection("content/media").map(item => {
-    const set = item.image ? srcsetFor(item.image) : "";
-    return set ? { ...item, image_srcset: set } : item;
-  })
-);
+// Gallery: Media Gallery entries from Pages CMS (album "Store Images" unless
+// set), then every published Instagram post folder (scripts/lib/gallery.mjs).
+const withSrcset = item => {
+  const set = item.image ? srcsetFor(item.image) : "";
+  return set ? { ...item, image_srcset: set } : item;
+};
+const instagramPosts = readInstagramPosts().posts;
+// "url" is where the website search sends visitors: the item's gallery folder.
+const inAlbum = item => ({ ...item, url: `/media.html?album=${encodeURIComponent(item.album)}` });
+const mediaItems = [
+  ...readCollection("content/media").map(item => withSrcset(inAlbum({ ...item, album: item.album || DEFAULT_ALBUM }))),
+  ...instagramGalleryItems(instagramPosts).map(item => withSrcset(inAlbum(item)))
+];
+writeIndex("content/media-index.json", mediaItems);
+writeIndex(ALBUMS_INDEX, albumSummaries(mediaItems));
+// Public list of Instagram post files with their absolute URLs, read by the
+// Instagram automation to know when a new post is live (docs/cms-guide.md).
+writeIndex(INSTAGRAM_INDEX, instagramIndex(instagramPosts));
 

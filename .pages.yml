@@ -1,10 +1,27 @@
 media:
   - name: store_media
-    label: Store Images
+    label: Website Images
     icon: Image01
     input: assets/images
     output: assets/images
     categories: [image]
+    rename: safe
+  # Gallery folders (assets/gallery/, see scripts/lib/gallery.mjs).
+  - name: gallery_store
+    label: Store Images
+    icon: Store01
+    input: assets/gallery/store-images
+    output: assets/gallery/store-images
+    categories: [image]
+    rename: safe
+  # One folder per post (YYYY-MM-DD-short-name), JPEG photos or an MP4 video.
+  # Files are published as they are, for Instagram to download.
+  - name: instagram_posts
+    label: Instagram Posts
+    icon: Folder01
+    input: assets/gallery/instagram-posts
+    output: assets/gallery/instagram-posts
+    extensions: [jpg, jpeg, mp4, mov, json]
     rename: safe
   - name: brand_logos
     label: Brand Logos
@@ -1740,13 +1757,22 @@ content:
                 - Image
                 - Video URL
 
+          - name: album
+            label: Gallery Folder
+            type: select
+            default: store-images
+            description: "Which folder of the Gallery page this photo or video is shown in. Instagram posts are added as folders in the Instagram Posts media library instead."
+            options:
+              values:
+                - value: store-images
+                  label: Store Images
+
           - name: image
             label: Photo
             type: image
-            description: "For Media Type 'Image'."
+            description: "For Media Type 'Image'. Upload it to the Store Images library."
             options:
-              media: store_media
-              path: gallery
+              media: gallery_store
 
           - name: video_url
             label: Video Link (YouTube or other hosted video)

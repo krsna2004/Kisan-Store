@@ -4,6 +4,8 @@ export const GENERATED_PATHS = [
   "content/blog-index.json",
   "content/updates-index.json",
   "content/media-index.json",
+  "content/gallery-albums.json",
+  "content/instagram-index.json",
   "content/products-index.json",
   "content/products.json",
   "feeds/chatgpt-products.csv",
