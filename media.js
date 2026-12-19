@@ -9,7 +9,6 @@
   const INDEX_URL = "content/media-index.json";
   const ALBUMS_URL = "content/gallery-albums.json";
   const RECENT_COUNT = 8;
-  const INSTAGRAM_ALBUM = "instagram-posts";
 
   const $ = (id) => document.getElementById(id);
   const landing = [$("galleryLanding"), $("galleryRecent")].filter(Boolean);
@@ -57,42 +56,20 @@
   const albumById = (id) => albums.find((a) => a.id === id);
   const isVideo = (item) => {
     const type = String(item.media_type || "Image").toLowerCase();
-    return Boolean(item.video_url || item.video_file) || type === "video" || type === "video url";
+    return Boolean(item.video_url) || type === "video" || type === "video url";
   };
   const isPhoto = (item) => Boolean(item.image) && !isVideo(item);
   const plural = (n, en1, enN, hiWord) => (hi() ? `${n} ${hiWord}` : `${n} ${n === 1 ? en1 : enN}`);
 
   function albumCountText(album) {
-    if (album.id === INSTAGRAM_ALBUM) return plural(album.count, "post", "posts", "पोस्ट");
-    return plural(album.count, "photo", "photos", "फोटो");
+    return plural(album.count, "item", "items", "आइटम");
   }
 
   // ------------------------------------------------------------------ tiles
-  // A tile is one grid cell. An Instagram carousel is one tile (its first file),
-  // and the viewer steps through all its photos.
-  function tilesFor(list) {
-    const tiles = [];
-    const posts = new Map();
-    for (const item of list) {
-      if (item.post) {
-        if (!posts.has(item.post)) {
-          const tile = { item, group: [] };
-          posts.set(item.post, tile);
-          tiles.push(tile);
-        }
-        posts.get(item.post).group.push(item);
-      } else {
-        tiles.push({ item, group: [item] });
-      }
-    }
-    return tiles;
-  }
+  const tilesFor = (list) => list.map((item) => ({ item, group: [item] }));
 
   function sortItems(list) {
-    return list.sort((a, b) =>
-      (b.date || "").localeCompare(a.date || "") ||
-      String(b.post || "").localeCompare(String(a.post || "")) ||
-      (Number(a.post_index) || 0) - (Number(b.post_index) || 0));
+    return list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   }
 
   function tileHtml(tile, firstPhotoIndex, { showAlbum = false } = {}) {
@@ -101,12 +78,9 @@
     let media = "";
 
     if (isVideo(item)) {
-      const file = String(item.video_file || "").trim();
       const url = String(item.video_url || "").trim();
       const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-      if (file && !/^(javascript|data):/i.test(file)) {
-        media = `<video class="gallery-video" src="${esc(assetUrl(file))}" controls playsinline preload="metadata" aria-label="${esc(text || item.title || (hi() ? "दुकान का वीडियो" : "Store video"))}"></video>`;
-      } else if (yt) {
+      if (yt) {
         media = `<div class="gallery-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(yt[1])}" title="${esc(text || item.title || "Store video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
       } else if (/^https:\/\/.+/i.test(url)) {
         media = `<a class="gallery-video-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${hi() ? "वीडियो देखें ↗" : "Watch video ↗"}</a>`;
@@ -121,16 +95,11 @@
     }
 
     const photo = isPhoto(item);
-    const photos = tile.group.filter(isPhoto).length;
     const label = showAlbum ? albumName(albumById(item.album)) : item.category;
-    const badge = photo && photos > 1
-      ? `<span class="gallery-item-count"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-image"></use></svg>${esc(plural(photos, "photo", "photos", "फोटो"))}</span>`
-      : "";
 
     return `<article class="gallery-item">
   <div class="gallery-item-media${photo ? " has-gallery-image" : ""}">
     ${media || `<div class="gallery-media-missing">${hi() ? "मीडिया उपलब्ध नहीं है" : "Media unavailable"}</div>`}
-    ${badge}
     ${photo && (text || label) ? `<span class="gallery-item-overlay">${text ? `<span class="gallery-item-caption">${esc(text)}</span>` : ""}${label ? `<span class="gallery-item-category">${esc(label)}</span>` : ""}</span>` : ""}
   </div>
   ${text && !photo ? `<div class="gallery-item-caption">${esc(text)}</div>` : ""}
@@ -157,7 +126,7 @@
         const description = hi() ? album.description_hi || album.description_en : album.description_en;
         const cover = album.cover
           ? `<img src="${esc(assetUrl(album.cover))}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 540px) 92vw, 560px"` : ""} alt="" loading="lazy">`
-          : `<span class="gallery-album-empty" aria-hidden="true"><svg class="icon" focusable="false"><use href="/assets/icons/sprite.svg#i-${album.id === INSTAGRAM_ALBUM ? "instagram" : "image"}"></use></svg></span>`;
+          : `<span class="gallery-album-empty" aria-hidden="true"><svg class="icon" focusable="false"><use href="/assets/icons/sprite.svg#i-image"></use></svg></span>`;
         return `<a class="gallery-album-card" href="/media.html?album=${encodeURIComponent(album.id)}" data-album="${esc(album.id)}">
   <span class="gallery-album-cover">${cover}</span>
   <span class="gallery-album-body">
@@ -211,9 +180,7 @@
     }
 
     if (status) {
-      status.textContent = currentAlbum === INSTAGRAM_ALBUM
-        ? plural(tiles.length, "post", "posts", "पोस्ट")
-        : plural(tiles.length, "item", "items", "मीडिया आइटम");
+      status.textContent = plural(tiles.length, "item", "items", "मीडिया आइटम");
     }
   }
 

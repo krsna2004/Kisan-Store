@@ -50,40 +50,16 @@ The sidebar buttons **Rebuild website** and **Check the website** are explained 
 - The website automatically makes smaller versions of every published photo for phones (in `assets/resized/`, not shown in the CMS). Your original stays unchanged and is still used on large screens. A replaced photo gets new versions on the next build.
 - Uploaded files stay in the repository even when you remove them from an entry. Deleting files is done separately.
 
-## Gallery folders and Instagram posts
+## Gallery folders
 
-The Gallery page (`/media.html`) opens on folder cards and a row of the latest photos. Each folder has its own address, e.g. `/media.html?album=instagram-posts`. Files live in `assets/gallery/`:
+The Gallery page (`/media.html`) opens on folder cards and the latest photos; each folder has its own address, e.g. `/media.html?album=instagram-posts`. There are two separate things:
 
-| Folder | CMS media library | How things get in |
-|---|---|---|
-| Store Images: `assets/gallery/store-images/` | **Store Images** | Media Gallery → Add photo or video. Gallery Folder: Store Images |
-| Instagram Posts: `assets/gallery/instagram-posts/` | **Instagram Posts** | One folder per post. No CMS entry needed: the build lists every post folder |
+- **Gallery Folders** (Homepage & Pages → Gallery Folders): the folders visitors see. Add one with **Add gallery folder** (name, Hindi name, short description, optional cover photo, short ID, position). Today: *Store Images* and *Instagram Posts*.
+- **Gallery Media** (the media library, `assets/gallery/`): where the photo files are stored. Create sub-folders there to keep uploads tidy. These are for you only; they do not have to match the visitor folders.
 
-The old **Website Images** library (`assets/images/`, used to be called "Store Images") is still used by products, guides and the homepage. Nothing in it moved.
+To add a photo: Media Gallery → Add photo or video → upload the photo (Gallery Media), pick its **Gallery Folder**, add the caption (+ Hindi) and a **Photo Description**, set the date, set status to Published, give it a name, Save.
 
-### An Instagram post
-
-1. Make a folder named `YYYY-MM-DD-short-name`, e.g. `2026-12-20-new-astral-pipes`, in the Instagram Posts library or with a commit.
-2. Put the files in: `01.jpg`, `02.jpg`, … (a carousel is posted in this order, 10 at most) or one `video.mp4`.
-   - Photos: **JPEG only**, at most 8 MB, aspect ratio between 4:5 and 1.91:1. 1080 × 1350 px is ideal.
-   - Video: MP4 (H.264 and AAC), 9:16.
-   - Names in lowercase, no spaces.
-3. Optional `post.json` for the website caption: `{ "caption": "…", "caption_hi": "…", "image_alt": "…", "status": "Published" }`. `"status": "Draft"` hides the post.
-4. Never replace or rename a file after it has been posted: the website caches files for 10 minutes. Put a fix in a new folder.
-
-Website Health warns about a wrong folder name, a non-JPEG photo, a photo over 8 MB or a file name with spaces or capitals.
-
-Every file is public at its path, e.g. `https://thekisanstore.in/assets/gallery/instagram-posts/2026-12-20-new-astral-pipes/01.jpg`. After every build, `https://thekisanstore.in/content/instagram-index.json` lists each published post with the full URL, content type, size and sha256 of each file.
-
-### For the Instagram automation
-
-1. Commit the post folder to `main`. The build bot also pushes to `main`, so use the GitHub Contents/Git Data API or fetch and rebase right before you push.
-2. Wait for the deploy: poll `https://thekisanstore.in/content/instagram-index.json?v=<commit-sha>` every 20 s, for up to about 10 minutes, until the folder is listed. The `?v=` query keeps an early "not found" from being cached on the real address.
-3. `HEAD` each `url` with `?v=<commit-sha>` and expect 200 with the listed `content_type`. Then give Instagram the clean `url` values from the list (`image_url` for photos, `video_url` for Reels).
-
-### Adding a folder later
-
-Add an entry to `ALBUMS` in `scripts/lib/gallery.mjs`, add a media library for it in `.pages.yml` (plus a value in the Media Gallery "Gallery Folder" field if entries should pick it), and create the folder with a `.gitkeep` file.
+A photo with no folder is shown in *Store Images*. A folder with no photos still shows its card. To retire a folder, move its photos to another folder first; a photo pointing at a deleted folder stops the build with a clear message. The old **Website Images** library (`assets/images/`) is still used by products, guides and the homepage.
 
 ## Hindi
 

@@ -6,22 +6,14 @@ media:
     output: assets/images
     categories: [image]
     rename: safe
-  # Gallery folders (assets/gallery/, see scripts/lib/gallery.mjs).
-  - name: gallery_store
-    label: Store Images
-    icon: Store01
-    input: assets/gallery/store-images
-    output: assets/gallery/store-images
-    categories: [image]
-    rename: safe
-  # One folder per post (YYYY-MM-DD-short-name), JPEG photos or an MP4 video.
-  # Files are published as they are, for Instagram to download.
-  - name: instagram_posts
-    label: Instagram Posts
+  # Gallery photos. Create sub-folders here to keep uploads organised; the
+  # folders visitors see on the Gallery page are set up in Gallery Folders.
+  - name: gallery_media
+    label: Gallery Media
     icon: Folder01
-    input: assets/gallery/instagram-posts
-    output: assets/gallery/instagram-posts
-    extensions: [jpg, jpeg, mp4, mov, json]
+    input: assets/gallery
+    output: assets/gallery
+    categories: [image]
     rename: safe
   - name: brand_logos
     label: Brand Logos
@@ -1729,6 +1721,57 @@ content:
               regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               message: "Use only lowercase letters, numbers and single hyphens, e.g. best-pipes-for-borewell"
 
+      # Gallery folders (content/gallery-folders/*.json): the folder cards on the Gallery page.
+      - name: gallery_folders
+        label: Gallery Folders
+        icon: Folder01
+        type: collection
+        path: content/gallery-folders
+        format: json
+        filename:
+          template: "{fields.slug}.json"
+          field: false
+        create:
+          label: Add gallery folder
+        view:
+          primary: name
+          fields: [name, name_hi]
+          sort: [order, name]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: name
+            label: Folder Name (English)
+            type: string
+            required: true
+          - name: name_hi
+            label: "Hindi · Folder Name"
+            type: string
+          - name: description
+            label: Short Description (Optional)
+            type: text
+          - name: description_hi
+            label: "Hindi · Short Description"
+            type: text
+          - name: cover_image
+            label: Cover Photo (Optional)
+            type: image
+            description: "Leave empty to use the newest photo in the folder."
+            options:
+              media: gallery_media
+          - name: slug
+            label: Short ID (Slug)
+            type: string
+            required: true
+            description: "Lowercase words with hyphens, e.g. festival-offers. Set it once; photos use it to find their folder."
+            pattern:
+              regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use only lowercase letters, numbers and single hyphens, e.g. festival-offers"
+          - name: order
+            label: Position on the Gallery Page
+            type: number
+
       # Photos and videos (content/media/*.json): the Gallery page.
       - name: gallery
         label: Media Gallery
@@ -1759,20 +1802,21 @@ content:
 
           - name: album
             label: Gallery Folder
-            type: select
+            type: reference
             default: store-images
-            description: "Which folder of the Gallery page this photo or video is shown in. Instagram posts are added as folders in the Instagram Posts media library instead."
+            description: "Pick the folder this photo is shown in (empty = Store Images). Add a new folder in Gallery Folders first if it is missing."
             options:
-              values:
-                - value: store-images
-                  label: Store Images
+              collection: gallery_folders
+              value: "{fields.slug}"
+              label: "{fields.name} · {fields.name_hi}"
+              search: "name,name_hi"
 
           - name: image
             label: Photo
             type: image
-            description: "For Media Type 'Image'. Upload it to the Store Images library."
+            description: "For Media Type 'Image'. Upload to Gallery Media; you can create sub-folders there."
             options:
-              media: gallery_store
+              media: gallery_media
 
           - name: video_url
             label: Video Link (YouTube or other hosted video)

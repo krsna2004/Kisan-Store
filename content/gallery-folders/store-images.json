@@ -1,0 +1,8 @@
+{
+  "name": "Store Images",
+  "name_hi": "दुकान की तस्वीरें",
+  "description": "The shop, the shelves and the products we stock.",
+  "description_hi": "दुकान, अलमारियाँ और हमारा सामान।",
+  "slug": "store-images",
+  "order": 1
+}

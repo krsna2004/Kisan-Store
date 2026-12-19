@@ -29,7 +29,7 @@ import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
 import { priceProblem, invalidStockStatus } from "./lib/product-data.mjs";
-import { albumIds, readInstagramPosts } from "./lib/gallery.mjs";
+import { albumIds, readFolders } from "./lib/gallery.mjs";
 
 const isLocalAsset = value => value && !/^(https?:|data:|\/\/)/i.test(String(value).trim());
 const assetExists = value => fs.existsSync(String(value).trim().replace(/^\.?\//, "").replace(/^\/+/, ""));
@@ -179,15 +179,19 @@ export function validate() {
       if (item.expiry_date && item.date && item.expiry_date < item.date) add("WARNING", `${label} expires (${item.expiry_date}) before its publication date (${item.date}), so it is never shown.`);
       else if (item.expiry_date && item.expiry_date < today) add("NOTE", `${label} expired on ${item.expiry_date} and is no longer shown.`);
     }
+    const folderIds = albumIds();
+    if (!folderIds.length) add("WARNING", "There are no Gallery Folders, so the Gallery page shows nothing. Add one in Gallery Folders.");
+    for (const folder of readFolders()) {
+      if (folder.cover_image && isLocalAsset(folder.cover_image) && !assetExists(folder.cover_image)) add("ERROR", `Gallery folder "${folder.name}" uses a cover image that does not exist: ${folder.cover_image}`);
+    }
     for (const item of readCollection("content/media", { requirePublished: false })) {
       if (item.status !== "Published") continue;
       const label = `Gallery item "${String(item.title || item.sourceFile).trim()}"`;
       if (item.image && isLocalAsset(item.image) && !assetExists(item.image)) add("ERROR", `${label} uses an image that does not exist: ${item.image}`);
       if (item.image && !String(item.image_alt || "").trim()) add("WARNING", `${label} is missing its image description (alt text).`);
       if (item.image && largeImage(item.image)) add("WARNING", `${label} uses a large image (${sizeText(item.image)}), which loads slowly on phones. Use a photo under 1 MB.`);
-      if (item.album && !albumIds().includes(item.album)) add("ERROR", `${label} is in the gallery folder "${item.album}", which does not exist. Choose one of: ${albumIds().join(", ")}.`);
+      if (item.album && !folderIds.includes(item.album)) add("ERROR", `${label} is in the gallery folder "${item.album}", which does not exist. Pick a folder from Gallery Folders, or add it there first.`);
     }
-    for (const problem of readInstagramPosts().problems) add("WARNING", problem);
   } catch (error) {
     add("ERROR", error.message);
   }
