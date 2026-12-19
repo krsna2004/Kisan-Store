@@ -5,10 +5,10 @@
     "hi": "दुकान की तस्वीरें",
     "description_en": "The shop, the shelves and the products we stock.",
     "description_hi": "दुकान, अलमारियाँ और हमारा सामान।",
-    "count": 1,
-    "cover": "assets/images/1000088145.webp",
-    "cover_srcset": "/assets/resized/1000088145-1e195b0d-320.webp 320w, /assets/resized/1000088145-1e195b0d-640.webp 640w, /assets/resized/1000088145-1e195b0d-960.webp 960w, /assets/resized/1000088145-1e195b0d-1024.webp 1024w",
-    "cover_alt": "owner at gas station "
+    "count": 4,
+    "cover": "assets/gallery/store-images/img-20261108-144712626-hdr.jpg",
+    "cover_srcset": "/assets/resized/img-20261108-144712626-hdr-966d7e0c-320.webp 320w, /assets/resized/img-20261108-144712626-hdr-966d7e0c-640.webp 640w, /assets/resized/img-20261108-144712626-hdr-966d7e0c-960.webp 960w, /assets/gallery/store-images/img-20261108-144712626-hdr.jpg 1600w",
+    "cover_alt": "Kisan Hardware and Sanitary Parts shops on the roadside in Astawan"
   },
   {
     "id": "instagram-posts",
