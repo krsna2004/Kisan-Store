@@ -42,7 +42,7 @@
     }
 
     const message = [
-      "Hello Kisan Hardware & Sanitary Store,",
+      "Hello The Kisan Store team,",
       "",
       "I would like to register my interest in the Trade Partner Programme.",
       "",

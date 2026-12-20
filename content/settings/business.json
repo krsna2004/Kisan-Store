@@ -1,8 +1,9 @@
 {
   "name": "The Kisan Store",
   "alternate_names": [
-    "Kisan Hardware & Sanitary Store",
-    "Kisan Store"
+    "Kisan Store",
+    "द किसान स्टोर",
+    "Kisan Hardware & Sanitary Store"
   ],
   "business_type": "HardwareStore",
   "description": "The Kisan Store offers hardware products, sanitaryware, plumbing supplies, building materials, boring pipes, water tanks and agricultural and farming-related products in Astawan, Kumher, Bharatpur, Rajasthan.",
@@ -24,8 +25,8 @@
     "country": "IN"
   },
   "map_url": "https://maps.app.goo.gl/wCw8dX34yxGYktPF6",
-  "latitude": "",
-  "longitude": "",
+  "latitude": "27.2946024",
+  "longitude": "77.297162",
   "opening_hours": {
     "days": [
       "Monday",
