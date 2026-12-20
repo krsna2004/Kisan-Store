@@ -2287,6 +2287,10 @@ content:
               - name: youtube
                 label: YouTube
                 type: string
+              - name: chatgpt
+                label: ChatGPT assistant
+                type: string
+                description: "Link to The Kisan Store assistant on ChatGPT, shown as a chat icon in the footer. Leave empty to hide it."
           - name: logo
             label: Logo File
             type: string

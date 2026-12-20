@@ -39,7 +39,7 @@ export function settingsProblems(business, seo) {
     if (hours[key] && !/^([01]\d|2[0-3]):[0-5]\d$/.test(hours[key])) problems.push(`Business Information: Opening hours "${key}" time "${hours[key]}" must be in 24-hour form, e.g. 07:00 or 19:00.`);
   }
   for (const day of hours.days || []) if (!DAYS.includes(day)) problems.push(`Business Information: "${day}" is not a weekday name.`);
-  for (const [key, label] of [["map_url", "Google Maps link"], ["social.instagram", "Instagram link"], ["social.youtube", "YouTube link"]]) {
+  for (const [key, label] of [["map_url", "Google Maps link"], ["social.instagram", "Instagram link"], ["social.youtube", "YouTube link"], ["social.chatgpt", "ChatGPT assistant link"]]) {
     const value = key.split(".").reduce((o, k) => o?.[k], business);
     if (value && !/^https:\/\//.test(value)) problems.push(`Business Information: ${label} must start with https://`);
   }
@@ -168,7 +168,8 @@ export function storeStructuredData(s) {
     geo: s.latitude && s.longitude ? { "@type": "GeoCoordinates", latitude: Number(s.latitude), longitude: Number(s.longitude) } : undefined,
     hasMap: s.mapUrl || undefined,
     areaServed: s.areasServed.length ? s.areasServed.map(a => ({ "@type": a.type, name: a.name })) : undefined,
-    sameAs: Object.values(s.social).length ? Object.values(s.social) : undefined,
+    // The ChatGPT assistant is a tool, not a profile of the store, so it is not listed in sameAs.
+    sameAs: (v => v.length ? v : undefined)(Object.entries(s.social).filter(([k]) => k !== "chatgpt").map(([, v]) => v)),
     openingHoursSpecification: s.hours.days.length && s.hours.opens && s.hours.closes ? [{
       "@type": "OpeningHoursSpecification",
       dayOfWeek: s.hours.days,

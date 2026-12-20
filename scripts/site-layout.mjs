@@ -129,6 +129,8 @@ function socialLinks(s) {
           <a href="${escapeHtml(s.social.instagram)}" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${icon("instagram")}</a>`);
   if (s.social.youtube) links.push(`
           <a href="${escapeHtml(s.social.youtube)}" class="social-icon youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">${icon("youtube")}</a>`);
+  if (s.social.chatgpt) links.push(`
+          <a href="${escapeHtml(s.social.chatgpt)}" class="social-icon chatgpt" target="_blank" rel="noopener noreferrer" aria-label="Ask The Kisan Store assistant on ChatGPT" title="Ask our AI assistant on ChatGPT">${icon("chat")}</a>`);
   if (s.whatsapp?.url) links.push(`
           <a href="${escapeHtml(s.whatsapp.url)}" class="social-icon whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${icon("whatsapp")}</a>`);
   if (s.email) links.push(`
