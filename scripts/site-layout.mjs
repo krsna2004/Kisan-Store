@@ -177,7 +177,7 @@ export function renderFooter(settings = loadSettings()) {
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">${new Date().getFullYear()}</span> ${escapeHtml([s.name, ...s.alternateNames.slice(0, 1)].join(" · "))}</span>
+      <span>© <span id="year">${new Date().getFullYear()}</span> ${escapeHtml(s.name)} · ${escapeHtml(a.en.locality)}, ${escapeHtml(a.en.subdistrict)}, ${escapeHtml(a.en.district)}</span>
       <a href="/privacy.html" data-en="Privacy notice" data-hi="गोपनीयता सूचना">Privacy notice</a>
     </div>
   </footer>`;

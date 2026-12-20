@@ -85,7 +85,7 @@ function guideCard(post) {
   return `<article class="blog-preview-card">${image}<div class="blog-preview-copy">` +
     `<p class="card-kicker">${escapeHtml(safeText(post.category || "BUYING GUIDE", 60))}</p>` +
     `<h3>${escapeHtml(safeText(post.title || "Buying guide", 140))}</h3>` +
-    `<p>${escapeHtml(safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220))}</p>` +
+    `<p>${escapeHtml(safeText(post.description || "Read practical advice from The Kisan Store.", 220))}</p>` +
     `<a class="inline-link" href="${escapeHtml(url)}"><span>Read article</span>${icon("arrow-right")}</a></div></article>`;
 }
 

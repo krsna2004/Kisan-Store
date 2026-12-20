@@ -1,11 +1,11 @@
 {
   "seo": {
-    "title": "Hardware, Sanitary & Pipes Shop, Kumher | The Kisan Store",
-    "description": "Hardware, sanitaryware, plumbing and boring pipes on Kumher–Nadbai Road, Astawan. Serving Kumher, Nadbai & Bharatpur. Open daily 7 AM–7 PM.",
+    "title": "The Kisan Store | Hardware, Sanitary & Pipes Shop, Kumher",
+    "description": "The Kisan Store, Astawan: hardware, sanitaryware, plumbing and boring pipes on Kumher–Nadbai Road. Serving Kumher, Nadbai & Bharatpur. Open daily 7 AM–7 PM.",
     "share_title": "The Kisan Store | Hardware, Sanitary & Pipes Store | Kumher, Bharatpur",
-    "share_description": "Hardware, plumbing, sanitary and boring pipes products on Astawan, Kumher–Nadbai Road, Kumher, Bharatpur 321201.",
+    "share_description": "The Kisan Store: hardware, plumbing, sanitary and boring pipes on Kumher–Nadbai Road, Astawan, Kumher, Bharatpur 321201.",
     "share_image": "assets/images/share-home.jpg",
-    "share_image_alt": "Kisan Hardware & Sanitary Store homepage preview"
+    "share_image_alt": "The Kisan Store, hardware and sanitary shop in Astawan, Kumher, Bharatpur"
   },
   "announcement": {
     "show": false
@@ -13,10 +13,10 @@
   "hero": {
     "eyebrow": "Your local hardware & sanitary store",
     "eyebrow_hi": "आपकी स्थानीय हार्डवेयर और सैनिटरी दुकान",
-    "heading": "Hardware & Sanitary Shop in Kumher, Bharatpur",
-    "heading_hi": "कुम्हेर, भरतपुर में हार्डवेयर और सैनिटरी की दुकान",
-    "intro": "Welcome to Kisan Hardware & Sanitary Store. Explore hardware products, plumbing supplies, water tanks and sanitary essentials for home repairs and building projects. Visit us on RJ SH 44, Kumher–Nadbai Road, Astawan.",
-    "intro_hi": "किसान हार्डवेयर एंड सैनिटरी स्टोर में आपका स्वागत है। घर की मरम्मत और निर्माण के लिए हार्डवेयर, प्लंबिंग का सामान, पानी की टंकियाँ और सैनिटरी उत्पाद देखें। हमसे RJ SH 44, कुम्हेर–नदबई रोड, अस्तावन पर मिलें।",
+    "heading": "The Kisan Store: Hardware & Sanitary Shop in Kumher",
+    "heading_hi": "द किसान स्टोर: कुम्हेर में हार्डवेयर और सैनिटरी की दुकान",
+    "intro": "Welcome to The Kisan Store. Explore hardware products, plumbing supplies, water tanks and sanitary essentials for home repairs and building projects. Visit us on RJ SH 44, Kumher–Nadbai Road, Astawan.",
+    "intro_hi": "द किसान स्टोर में आपका स्वागत है। घर की मरम्मत और निर्माण के लिए हार्डवेयर, प्लंबिंग का सामान, पानी की टंकियाँ और सैनिटरी उत्पाद देखें। हमसे RJ SH 44, कुम्हेर–नदबई रोड, अस्तावन पर मिलें।",
     "button": "Explore Products",
     "button_hi": "उत्पाद देखें",
     "button_link": "products.html",
@@ -32,7 +32,7 @@
     "name_text_hi": "आपके अगले काम में मदद के लिए तैयार।",
     "badge_bottom": "Open every day",
     "badge_bottom_hi": "हर दिन खुला",
-    "photo_alt": "Owner of Kisan Hardware & Sanitary Store in Astawan, Kumher, Bharatpur"
+    "photo_alt": "Owner of The Kisan Store in Astawan, Kumher, Bharatpur"
   },
   "trust": {
     "item_1_title": "Local, personal service",
@@ -161,8 +161,8 @@
   "location": {
     "eyebrow": "Visit our shop",
     "eyebrow_hi": "हमारी दुकान पर आएँ",
-    "heading": "Find Kisan Hardware & Sanitary Store in Astawan, Kumher",
-    "heading_hi": "अस्तावन, कुम्हेर में किसान हार्डवेयर एंड सैनिटरी स्टोर खोजें",
+    "heading": "Find The Kisan Store in Astawan, Kumher",
+    "heading_hi": "अस्तावन, कुम्हेर में द किसान स्टोर खोजें",
     "text": "We are located on RJ SH 44, Kumher–Nadbai Road, in Astawan, Bharatpur district, Rajasthan. Contact us before visiting if you want to check a product or ask about availability.",
     "text_hi": "हम RJ SH 44, कुम्हेर–नदबई रोड, अस्तावन, जिला भरतपुर, राजस्थान में स्थित हैं। किसी उत्पाद की उपलब्धता जानने के लिए आने से पहले संपर्क करें।",
     "button_1": "Contact & Directions",

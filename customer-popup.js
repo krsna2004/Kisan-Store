@@ -11,7 +11,7 @@
   // Hindi wording matches the enquiry form on contact.html.
   const TEXT = {
     en: {
-      close: 'Close form', brandTop: 'KISAN HARDWARE', brandBottom: '& SANITARY STORE',
+      close: 'Close form', brandTop: 'THE KISAN STORE', brandBottom: 'HARDWARE | SANITARY | PIPES',
       title: 'Need help finding the right product?',
       intro: 'Share what you’re looking for. Our store team can help with product availability and enquiries.',
       name: 'Your name *', namePh: 'Enter your name',
@@ -27,7 +27,7 @@
       failed: 'We couldn’t send this right now. Please call or WhatsApp the store at +91 96675 40112.' // kisan:phone-display
     },
     hi: {
-      close: 'फ़ॉर्म बंद करें', brandTop: 'किसान हार्डवेयर', brandBottom: 'एंड सैनिटरी स्टोर',
+      close: 'फ़ॉर्म बंद करें', brandTop: 'द किसान स्टोर', brandBottom: 'हार्डवेयर | सैनिटरी | पाइप',
       title: 'सही सामान ढूँढने में मदद चाहिए?',
       intro: 'बताइए आपको क्या चाहिए। हमारी दुकान की टीम सामान की उपलब्धता और पूछताछ में मदद करेगी।',
       name: 'आपका नाम *', namePh: 'अपना नाम लिखें',

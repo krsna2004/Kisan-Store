@@ -193,7 +193,7 @@
     const heading = document.createElement("h3");
     heading.textContent = safeText(post.title || "Buying guide", 140);
     const description = document.createElement("p");
-    description.textContent = safeText(post.description || "Read practical advice from Kisan Hardware & Sanitary Store.", 220);
+    description.textContent = safeText(post.description || "Read practical advice from The Kisan Store.", 220);
     const link = document.createElement("a");
     link.className = "inline-link";
     link.href = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url)
