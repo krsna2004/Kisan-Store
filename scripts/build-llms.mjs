@@ -28,7 +28,7 @@ const item = (title, url, text) => `- [${str(title)}](${url})${str(text) ? `: ${
 const PAGE_URLS = {
   "products.html": "/products.html", "trade-partners.html": "/trade-partners.html", "blog.html": "/blog.html",
   "astawan.html": "/astawan/", "media.html": "/media.html", "updates.html": "/updates.html",
-  "contact.html": "/contact.html", "reviews.html": "/reviews.html"
+  "contact.html": "/contact.html", "reviews.html": "/reviews.html", "about.html": "/about.html"
 };
 
 export function llmsText() {

@@ -25,7 +25,8 @@ const STATIC_PAGES = [
   "/media.html",
   "/updates.html",
   "/contact.html",
-  "/reviews.html"
+  "/reviews.html",
+  "/about.html"
 ];
 
 function escapeXML(value) {

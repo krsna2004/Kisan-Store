@@ -26,6 +26,11 @@ const PRIMARY_LINKS = [
 // Secondary links grouped under the "Explore" dropdown / drawer section.
 const EXPLORE_LINKS = [
   {
+    key: "about", href: "/about.html", icon: "user", en: "About Us", hi: "हमारे बारे में",
+    descEn: "Meet the owner and see the shop",
+    descHi: "दुकान के मालिक से मिलिए, दुकान देखिए"
+  },
+  {
     key: "blog", href: "/blog.html", icon: "book", en: "Buying Guides", hi: "खरीदारी गाइड",
     descEn: "Tips for choosing pipes, fittings and hardware",
     descHi: "पाइप, फिटिंग और हार्डवेयर चुनने की जानकारी"

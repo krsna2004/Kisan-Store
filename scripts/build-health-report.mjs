@@ -18,7 +18,7 @@ const PAGE_NAMES = {
   "index.html": "the homepage", "products.html": "the Products page", "trade-partners.html": "the Trade Partners page",
   "blog.html": "the Buying Guides page", "blog-post.html": "the old article page", "astawan.html": "the Astawan page",
   "media.html": "the Gallery page", "updates.html": "the Store Updates page", "contact.html": "the Contact page",
-  "reviews.html": "the Reviews page", "privacy.html": "the Privacy page"
+  "reviews.html": "the Reviews page", "about.html": "the About page", "privacy.html": "the Privacy page"
 };
 
 /** Plain-words version of a content-check message, or null when it must not be shown in the CMS. */
