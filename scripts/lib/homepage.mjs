@@ -121,12 +121,13 @@ export const PAGE_KEYS = {
   "updates.html": "updates",
   "contact.html": "contact",
   "reviews.html": "reviews",
+  "about.html": "about",
   "privacy.html": "privacy"
 };
 export const PAGE_LABELS = {
   products: "Products page", trade_partners: "Trade Partners page", blog: "Buying Guides list",
   astawan: "Astawan page", gallery: "Gallery page", updates: "Store Updates page",
-  contact: "Contact page", reviews: "Reviews page", privacy: "Privacy page"
+  contact: "Contact page", reviews: "Reviews page", about: "About page", privacy: "Privacy page"
 };
 
 const str = v => (v === undefined || v === null ? "" : String(v).trim());

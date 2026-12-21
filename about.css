@@ -1,0 +1,180 @@
+/* =========================================================================
+   About page (about.html). Built from the site's tokens (docs/design.md):
+   white and grey bands, the owner on the store-red panel with the gold foot,
+   frosted labels, real photos on 28px tiles, one red for every action.
+
+   Motion (all off with "reduce motion"; only transform, opacity and clip-path):
+   1. First paint: the headline and the owner settle into place. They move but
+      never fade, so the largest paint is not delayed (same rule as home.css).
+   2. Scroll: blocks rise in (about.js adds .ab-reveal / .is-in), photos open
+      with a soft upward wipe, the owner's line fills in word by word, and the
+      road line draws in with the pin dropping onto Astawan.
+   ========================================================================= */
+
+.ab{--ab-band:clamp(72px,8vw,128px)}
+
+/* 1. Hero ------------------------------------------------------------------- */
+.ab-hero{padding:clamp(32px,5vw,72px) 0 var(--ab-band);background:#fff}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(36px,6vw,96px)}
+.ab-hero h1{max-width:12em;margin:0;font-size:var(--t-display);line-height:1.05;letter-spacing:-.028em;text-wrap:balance}
+.ab-lead{max-width:34ch;margin:24px 0 0;color:var(--c-muted);font-size:var(--t-lead);line-height:1.45;letter-spacing:-.012em;text-wrap:pretty}
+.ab-hero .kh-actions{margin-top:32px}
+.ab-chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0;padding:28px 0 0;list-style:none;border-top:var(--hairline) solid var(--c-hair)}
+.ab-chips li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:var(--r-pill);background:var(--c-surface-2);color:var(--c-ink-2);font-size:var(--t-small)}
+.ab-chips .icon{width:17px;height:17px;color:var(--c-brand)}
+
+/* The owner on the store-red panel (the same panel as the homepage hero). */
+.ab-portrait{position:relative;isolation:isolate;overflow:hidden;margin:0;aspect-ratio:4/5;max-height:680px;border-radius:var(--r-lg);background:radial-gradient(110% 70% at 50% 0%,#d23434 0%,rgba(210,52,52,0) 70%),linear-gradient(180deg,#c42121 0%,#9c1717 100%);box-shadow:inset 0 -6px 0 var(--c-gold)}
+.ab-portrait::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 40% at 50% 100%,rgba(0,0,0,.2),rgba(0,0,0,0)),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.ab-portrait-photo{position:absolute;inset:8% 0 6px;z-index:-1}
+.ab-portrait-photo picture{display:contents}
+.ab-portrait-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ab-portrait-caption{position:absolute;left:14px;right:14px;bottom:20px;display:flex;flex-direction:column;gap:4px;padding:16px 20px 18px;border-radius:14px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),0 12px 32px -14px rgba(60,10,10,.5)}
+.ab-portrait-kicker{color:var(--c-brand);font-size:10.5px;font-weight:600;letter-spacing:.1em}
+.ab-portrait-caption strong{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.2;letter-spacing:-.022em}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.ab-portrait-caption{background:#fff}}
+
+/* 2. Story and the owner's line ---------------------------------------------- */
+.ab-story{padding:var(--ab-band) 0;background:var(--c-surface-2)}
+.ab-story-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ab-story-head{position:sticky;top:calc(var(--header-height) + 32px)}
+.ab-story h2,.ab-head h2,.ab-visit h2{margin:0;font-size:var(--t-h2);line-height:1.06;letter-spacing:-.028em;text-wrap:balance}
+.ab-story-body p{margin:0 0 1.1em;color:var(--c-ink-2);font-size:clamp(18px,1.5vw,21px);line-height:1.5;letter-spacing:-.014em;text-wrap:pretty}
+.ab-story-body p:first-child{color:var(--c-ink);font-size:clamp(20px,1.9vw,26px);line-height:1.38;letter-spacing:-.02em}
+.ab-story-body p:last-child{margin-bottom:0}
+
+.ab-quote{margin-top:clamp(64px,8vw,120px);padding-top:clamp(48px,6vw,80px);border-top:var(--hairline) solid var(--c-line-strong)}
+.ab-quote-mark{width:40px;height:40px;color:var(--c-brand)}
+.ab-quote blockquote{margin:20px 0 0}
+.ab-quote blockquote p{max-width:22em;margin:0;font-size:clamp(28px,3.6vw,52px);font-weight:600;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.ab-quote figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:28px;font-weight:600}
+.ab-quote-role{color:var(--c-muted);font-weight:400;font-size:var(--t-small)}
+
+/* 3. The shop ---------------------------------------------------------------- */
+.ab-shop{padding:var(--ab-band) 0;background:#fff}
+.ab-head{max-width:760px;margin-bottom:clamp(36px,4vw,56px)}
+.ab-gallery{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.ab-photo{position:relative;margin:0}
+.ab-photo-frame{overflow:hidden;height:clamp(380px,40vw,540px);border-radius:var(--r-lg);background:var(--c-surface-2)}
+.ab-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ab-photo figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--c-ink);font-size:13px;font-weight:500;line-height:1.35}
+.ab-gallery-link{margin-top:28px}
+
+/* 4. How we work --------------------------------------------------------------- */
+.ab-values{padding:0 0 var(--ab-band);background:#fff}
+.ab-values-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:var(--hairline) solid var(--c-hair)}
+.ab-values-list li{padding:32px clamp(20px,3vw,40px) 8px 0}
+.ab-values-list li+li{padding-left:clamp(20px,3vw,40px);border-left:var(--hairline) solid var(--c-hair)}
+.ab-value-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c-brand-tint);color:var(--c-brand)}
+.ab-value-icon .icon{width:22px;height:22px}
+.ab-values h3{margin:20px 0 8px;font-size:var(--t-title);line-height:1.28;letter-spacing:-.02em}
+.ab-values p{margin:0;color:var(--c-muted);font-size:var(--t-small);line-height:1.5}
+
+/* 5. Visit ------------------------------------------------------------------- */
+.ab-visit{padding:0 0 var(--ab-band);background:#fff}
+.ab-visit-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(32px,5vw,64px);border-radius:var(--r-lg);background:var(--c-surface-2)}
+.ab-visit-address{max-width:32ch;margin:18px 0 0;color:var(--c-ink-2);font-size:var(--t-body);line-height:1.5}
+.ab-visit .kh-actions{margin-top:28px}
+.ab-visit-map{margin-top:22px}
+.ab-route{margin:0;padding:72px 0 24px;border-radius:var(--r-md);background:#fff;box-shadow:var(--sh-card)}
+.ab-route .kh-route-line{top:84px}
+.ab-route .kh-route-road{top:44px}
+
+/* Placeholders the owner still has to fill in: visible in review, never shipped. */
+.ab-todo{border-radius:4px;background:rgba(255,212,59,.38);box-shadow:0 0 0 3px rgba(255,212,59,.38)}
+.ab-fill.ab-todo{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Hindi: no tracking, taller lines (docs/design.md › Typography). */
+html[lang="hi"] .ab-hero h1{font-size:calc(var(--t-display) * .78);line-height:1.3;letter-spacing:0}
+html[lang="hi"] .ab h2,html[lang="hi"] .ab-quote blockquote p{line-height:1.32;letter-spacing:0}
+html[lang="hi"] .ab-portrait-kicker{letter-spacing:0}
+
+/* Layout: tablets and phones ------------------------------------------------- */
+@media (max-width:860px){
+  .ab-hero-grid,.ab-story-grid,.ab-visit-card{grid-template-columns:1fr}
+  .ab-portrait{max-width:520px;width:100%;justify-self:center}
+  .ab-story-head{position:static}
+  .ab-gallery{grid-template-columns:1fr 1fr}
+  .ab-photo-wide{grid-column:1/-1}
+  .ab-photo-frame{height:auto;aspect-ratio:3/4}
+  .ab-photo-wide .ab-photo-frame{aspect-ratio:4/3}
+  .ab-values-list{grid-template-columns:1fr}
+  .ab-values-list li,.ab-values-list li+li{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:24px 0;border-left:0;border-bottom:var(--hairline) solid var(--c-hair)}
+  .ab-value-icon{grid-row:1/3}
+  .ab-values h3{margin:2px 0 6px}
+}
+@media (max-width:540px){
+  .ab-hero .kh-actions{flex-direction:column;align-items:stretch;gap:18px}
+  .ab-hero .kh-actions .button{width:100%;--btn-h:52px;font-size:17px}
+  .ab-hero .kh-actions .kh-link{align-self:center}
+  .ab-portrait-caption{left:10px;right:10px;bottom:16px;padding:13px 16px 15px}
+  .ab-photo figcaption{left:8px;bottom:8px;max-width:calc(100% - 16px);padding:6px 10px;font-size:12px}
+  .ab-visit .kh-actions{flex-direction:column;align-items:stretch}
+  .ab-visit .kh-actions .button{width:100%}
+}
+
+/* Motion ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion:no-preference){
+  /* 1. First paint */
+  @keyframes ab-settle{from{transform:translate3d(0,22px,0)}to{transform:none}}
+  @keyframes ab-rise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+  @keyframes ab-lift{from{transform:translate3d(0,40px,0)}to{transform:none}}
+  @keyframes ab-zoom{from{transform:scale(1.08)}to{transform:none}}
+  .ab-hero .eyebrow{animation:ab-rise .8s var(--ease-out) both}
+  .ab-hero h1{animation:ab-settle 1.1s .04s var(--ease-out) both}
+  .ab-lead{animation:ab-settle 1.1s .1s var(--ease-out) both}
+  .ab-hero .kh-actions{animation:ab-rise .9s .2s var(--ease-out) both}
+  .ab-chips{animation:ab-rise .9s .3s var(--ease-out) both}
+  .ab-portrait{animation:ab-lift 1.2s .05s var(--ease-out) both}
+  .ab-portrait-photo img{transform-origin:50% 0;animation:ab-zoom 1.8s .05s var(--ease-out) both}
+  .ab-portrait-caption{animation:ab-rise .9s .55s var(--ease-out) both}
+
+  /* 2. Scroll reveal (about.js only hides blocks that start below the screen) */
+  .ab-reveal{opacity:0;transform:translate3d(0,28px,0)}
+  .ab-reveal.is-in{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--ab-delay,0ms),transform 1.1s var(--ease-out) var(--ab-delay,0ms)}
+
+  /* Photos open with an upward wipe while the photo settles from a slight zoom. */
+  .ab-photo.ab-wipe .ab-photo-frame{clip-path:inset(100% 0 0 0 round var(--r-lg))}
+  .ab-photo.ab-wipe img{transform:scale(1.14)}
+  .ab-photo.ab-wipe figcaption{opacity:0;transform:translate3d(0,10px,0)}
+  .ab-photo.ab-wipe.is-in .ab-photo-frame{clip-path:inset(0 0 0 0 round var(--r-lg));transition:clip-path 1.2s var(--ease-out) var(--ab-delay,0ms)}
+  .ab-photo.ab-wipe.is-in img{transform:none;transition:transform 1.8s var(--ease-out) var(--ab-delay,0ms)}
+  .ab-photo.ab-wipe.is-in figcaption{opacity:1;transform:none;transition:opacity .6s var(--ease) calc(var(--ab-delay,0ms) + .7s),transform .8s var(--ease-out) calc(var(--ab-delay,0ms) + .7s)}
+
+  /* The owner's line fills from grey to ink as it scrolls past (about.js sets --fill). */
+  .ab-quote.is-fill-ready .ab-fill{color:transparent;background-image:linear-gradient(90deg,var(--c-ink),var(--c-ink)),linear-gradient(90deg,#c7c7cc,#c7c7cc);background-repeat:no-repeat;background-size:var(--fill,0%) 100%,100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+  .ab-quote.is-fill-ready .ab-fill.ab-todo{background-color:transparent;box-shadow:none}
+
+  /* The road draws in from Kumher to Nadbai, then the pin drops onto Astawan. */
+  .ab-route.ab-draw .kh-route-line{transform:scaleX(0);transform-origin:0 50%}
+  .ab-route.ab-draw .kh-route-stop{opacity:0;transform:translate3d(0,8px,0)}
+  .ab-route.ab-draw .kh-route-pin{opacity:0;transform:translate3d(0,-26px,0) rotate(-45deg)}
+  .ab-route.ab-draw .kh-route-road{opacity:0}
+  .ab-route.ab-draw.is-in .kh-route-line{transform:none;transition:transform 1.2s var(--ease-out) .15s}
+  .ab-route.ab-draw.is-in .kh-route-stop{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease-out)}
+  .ab-route.ab-draw.is-in .kh-route-stop:nth-of-type(2){transition-delay:.15s}
+  .ab-route.ab-draw.is-in .kh-route-stop:nth-of-type(3){transition-delay:.55s}
+  .ab-route.ab-draw.is-in .kh-route-stop:nth-of-type(4){transition-delay:.95s}
+  .ab-route.ab-draw.is-in .kh-route-pin{opacity:1;transform:rotate(-45deg);transition:opacity .3s var(--ease) 1.25s,transform .7s cubic-bezier(.34,1.56,.64,1) 1.25s}
+  .ab-route.ab-draw.is-in .kh-route-road{opacity:1;transition:opacity .6s var(--ease) 1.4s}
+
+  /* Scroll-linked depth where supported: the owner sinks a little inside the panel. */
+  @supports (animation-timeline:view()){
+    @keyframes ab-sink{from{translate:0 0}to{translate:0 6%}}
+    .ab-portrait{view-timeline:--ab-portrait block}
+    .ab-portrait-photo{animation:ab-sink linear both;animation-timeline:--ab-portrait;animation-range:exit 0% exit 100%}
+  }
+}
+
+/* Hover only where a mouse can hover. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .ab-photo-frame img{transition:transform .9s var(--ease-out)}
+  .ab-photo:not(.ab-wipe):hover img{transform:scale(1.04)}
+}
+
+@media print{
+  .ab-reveal,.ab-photo figcaption{opacity:1!important;transform:none!important}
+  .ab-photo-frame{clip-path:none!important}
+  .ab-quote .ab-fill{color:inherit!important;background:none!important}
+  .ab-story-head{position:static}
+}

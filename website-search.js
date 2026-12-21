@@ -18,7 +18,7 @@
   // Pages whose visible text is indexed, section by section.
   const STATIC_PAGES = [
     "/", "/products.html", "/trade-partners.html", "/blog.html", "/media.html",
-    "/updates.html", "/contact.html", "/reviews.html", "/astawan/", "/privacy.html"
+    "/updates.html", "/contact.html", "/reviews.html", "/about.html", "/astawan/", "/privacy.html"
   ];
 
   // CMS-generated content indexes.
@@ -30,7 +30,7 @@
     ["/content/astawan-index.json", "astawan"]
   ];
 
-  const CACHE_KEY = "ks-search-index-v2";
+  const CACHE_KEY = "ks-search-index-v3";
   const RECENT_KEY = "ks-recent-searches";
   const RECENT_MAX = 6;
 

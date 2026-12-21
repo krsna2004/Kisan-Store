@@ -2088,6 +2088,32 @@ content:
                 label: "Share text"
                 type: text
                 description: "Leave empty to use the meta description."
+          - name: about
+            label: "About page"
+            type: object
+            fields:
+              - name: title
+                label: "Page title (Google)"
+                type: string
+                required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
+              - name: description
+                label: "Meta description (Google)"
+                type: text
+                required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
+              - name: share_title
+                label: "Share title"
+                type: string
+                description: "Leave empty to use the page title."
+              - name: share_description
+                label: "Share text"
+                type: text
+                description: "Leave empty to use the meta description."
           - name: privacy
             label: "Privacy page"
             type: object
