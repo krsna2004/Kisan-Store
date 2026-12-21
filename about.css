@@ -5,7 +5,7 @@
 
    Motion (all off with "reduce motion"; only transform, opacity and clip-path):
    1. First paint: the headline and the owners settle into place, the names
-      fade in and the year rolls up. Photos of people move but never fade, so
+      and the facts fade in. Photos of people move but never fade, so
       the largest paint is not delayed (same rule as home.css).
    2. Scroll: blocks rise in (about.js adds .ab-reveal / .is-in), photos open
       with a soft upward wipe, the promise fills in word by word, and the road
@@ -21,16 +21,14 @@
 .ab-lead{max-width:36ch;margin:24px 0 0;color:var(--c-muted);font-size:var(--t-lead);line-height:1.45;letter-spacing:-.012em;text-wrap:pretty}
 .ab-hero .kh-actions{margin-top:32px}
 
-/* Three facts under the copy: the year, the days, the prices. */
-.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0;padding:0;border-top:var(--hairline) solid var(--c-hair)}
-.ab-stat{padding:22px 16px 0 0}
-.ab-stat+.ab-stat{padding-left:clamp(14px,2vw,24px);border-left:var(--hairline) solid var(--c-hair)}
-.ab-stat-value{display:block;color:var(--c-ink);font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ab-stat:first-child .ab-stat-value{color:var(--c-brand)}
-.ab-stat dd{margin:8px 0 0;color:var(--c-muted);font-size:var(--t-small);line-height:1.4}
-.ab-digits{display:inline-flex}
-.ab-digits>span{display:inline-block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.ab-digits>span>span{display:inline-block}
+/* Three plain facts under the copy, each an icon, a bold line and a detail
+   (the same pattern as the homepage facts band). */
+.ab-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0 0;padding:28px 0 0;list-style:none;border-top:var(--hairline) solid var(--c-hair)}
+.ab-facts li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.ab-fact-icon{display:grid;flex:0 0 40px;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c-brand-tint);color:var(--c-brand)}
+.ab-fact-icon .icon{width:20px;height:20px}
+.ab-facts strong{display:block;color:var(--c-ink);font-size:var(--t-small);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.ab-facts span:not(.ab-fact-icon){display:block;margin-top:3px;color:var(--c-muted);font-size:13.5px;line-height:1.4}
 
 /* The owners, side by side on one store-red panel: Hitendra in front on the
    left, Malkhan Pahalwan Yadav just behind on the right. */
@@ -108,9 +106,14 @@
 /* Hindi: no tracking, taller lines (docs/design.md › Typography). */
 html[lang="hi"] .ab-hero h1{font-size:calc(var(--t-display) * .78);line-height:1.3;letter-spacing:0}
 html[lang="hi"] .ab h2,html[lang="hi"] .ab-quote blockquote p{line-height:1.32;letter-spacing:0}
-html[lang="hi"] .ab-name-kicker,html[lang="hi"] .ab-stat-value{letter-spacing:0}
+html[lang="hi"] .ab-name-kicker,html[lang="hi"] .ab-facts strong{letter-spacing:0}
 
 /* Layout: smaller screens ------------------------------------------------------- */
+/* Where three columns get too narrow, the facts become a list: icon beside text. */
+@media (max-width:1180px){
+  .ab-facts{grid-template-columns:1fr;gap:16px;padding-top:24px}
+  .ab-facts li{flex-direction:row;align-items:center}
+}
 @media (max-width:1100px) and (min-width:861px){
   .ab-values-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-values-list li:nth-child(3){padding-left:0;border-left:0}
@@ -132,11 +135,6 @@ html[lang="hi"] .ab-name-kicker,html[lang="hi"] .ab-stat-value{letter-spacing:0}
   .ab-hero .kh-actions{flex-direction:column;align-items:stretch;gap:18px}
   .ab-hero .kh-actions .button{width:100%;--btn-h:52px;font-size:17px}
   .ab-hero .kh-actions .kh-link{align-self:center}
-  .ab-stats{margin-top:32px}
-  .ab-stat{padding-right:10px}
-  .ab-stat+.ab-stat{padding-left:12px}
-  .ab-stat-value{font-size:22px}
-  .ab-stat dd{font-size:13px}
   .ab-family{aspect-ratio:4/5}
   .ab-person-elder{width:70%;right:-4%}
   .ab-person-owner{width:68%;left:-8%;bottom:-3%}
@@ -160,17 +158,14 @@ html[lang="hi"] .ab-name-kicker,html[lang="hi"] .ab-stat-value{letter-spacing:0}
   @keyframes ab-lift{from{transform:translate3d(0,40px,0)}to{transform:none}}
   @keyframes ab-step-in{from{transform:translate3d(0,9%,0)}to{transform:none}}
   @keyframes ab-step-in-back{from{transform:translate3d(6%,12%,0)}to{transform:none}}
-  @keyframes ab-digit{from{transform:translate3d(0,105%,0)}to{transform:none}}
   .ab-hero .eyebrow{animation:ab-rise .8s var(--ease-out) both}
   .ab-hero h1{animation:ab-settle 1.1s .04s var(--ease-out) both}
   .ab-lead{animation:ab-settle 1.1s .1s var(--ease-out) both}
   .ab-hero .kh-actions{animation:ab-rise .9s .2s var(--ease-out) both}
-  .ab-stats{animation:ab-rise .9s .3s var(--ease-out) both}
-  .ab-digits>span>span{animation:ab-digit .9s var(--ease-out) both}
-  .ab-digits>span:nth-child(1)>span{animation-delay:.45s}
-  .ab-digits>span:nth-child(2)>span{animation-delay:.53s}
-  .ab-digits>span:nth-child(3)>span{animation-delay:.61s}
-  .ab-digits>span:nth-child(4)>span{animation-delay:.69s}
+  .ab-facts li{animation:ab-rise .9s var(--ease-out) both}
+  .ab-facts li:nth-child(1){animation-delay:.3s}
+  .ab-facts li:nth-child(2){animation-delay:.38s}
+  .ab-facts li:nth-child(3){animation-delay:.46s}
   .ab-family{animation:ab-lift 1.2s .05s var(--ease-out) both}
   .ab-person-owner{animation:ab-step-in 1.4s .1s var(--ease-out) both}
   .ab-person-elder{animation:ab-step-in-back 1.6s .18s var(--ease-out) both}
