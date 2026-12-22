@@ -27,6 +27,7 @@ and are not loaded by any page.
 | `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
 | `seo-extras-test.mjs` | Phase 8: every kind of content error stops the build and changes nothing; large-image and missing-description warnings; sitemap photos, drafts and hidden pages; robots.txt and llms.txt follow the settings. | Node, Git |
 | `images-test.mjs` | Responsive images: every srcset file exists and is smaller than its original; a build without the image tool gives the same pages; a replaced photo falls back to the original; a new photo gets versions; unchanged photos are skipped. | Node, Git, sharp (npm ci) |
+| `admin-reviews-test.mjs` | Review admin: sign-in and access, approve/reject/undo, blocked and failed changes, search and filters, long lists, layout from 320 to 1280px and accessibility. Uses the real Supabase library with a simulated database; the live project is never contacted. | Playwright, axe-core, `@supabase/supabase-js@2.118.0` in `TEST_TOOLS_DIR` |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
 ## Running
@@ -57,6 +58,7 @@ node tests/cls-check.mjs                # add --throttle --out tests/baseline/cl
 # Lighthouse and axe are installed outside the website, in any folder:
 mkdir -p /tmp/test-tools && (cd /tmp/test-tools && npm init -y && npm i lighthouse@12 axe-core@4)
 TEST_TOOLS_DIR=/tmp/test-tools node tests/a11y-baseline.mjs
+TEST_TOOLS_DIR=/tmp/test-tools node tests/admin-reviews-test.mjs   # needs: npm i @supabase/supabase-js@2.118.0
 TEST_TOOLS_DIR=/tmp/test-tools node tests/perf-baseline.mjs --target both --runs 3
 ```
 
