@@ -1,0 +1,342 @@
+/* Review admin (admin-reviews.html). Tokens, buttons and fields come from
+   style.css; the drawn stars and the reviewer avatar from reviews.css.
+   Contents: 1 shared · 2 sign in · 3 bar and layout · 4 side column ·
+   5 toolbar · 6 review cards · 7 states and toast · 8 wider screens */
+
+/* 1. Shared ----------------------------------------------------------------- */
+.ra-body { min-height: 100vh; min-height: 100dvh; background: var(--c-surface-2); }
+
+.ra-shell {
+  width: min(var(--max), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.ra-notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+  color: var(--c-ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ra-notice.is-error { background: var(--c-error-tint); color: #b00012; }
+
+.ra-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: #fff;
+  font-size: 14px;
+  transform: translateY(-200%);
+}
+
+.ra-skip:focus { transform: none; }
+
+/* 2. Sign in ---------------------------------------------------------------- */
+.ra-boot,
+.ra-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px var(--gutter);
+}
+
+.ra-boot { gap: 14px; color: var(--c-muted); font-size: var(--t-small); }
+.ra-boot p { margin: 0; }
+
+.ra-login-card {
+  width: min(420px, 100%);
+  padding: clamp(28px, 6vw, 40px);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--sh-card);
+}
+
+.ra-login-card h1 {
+  margin: 20px 0 6px;
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.024em;
+}
+
+.ra-login-lead { margin: 0 0 24px; color: var(--c-muted); font-size: var(--t-small); }
+
+.ra-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.ra-password { position: relative; }
+.ks-field .ra-password input { padding-right: 76px; }
+
+.ra-password button {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 60px;
+  height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--c-brand);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ra-login-card form .button { margin-top: 8px; }
+
+/* 3. Bar and layout --------------------------------------------------------- */
+.ra-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: var(--hairline) solid var(--c-hair);
+  background: #fff;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .ra-bar {
+    background: rgba(255, 255, 255, .76);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+
+.ra-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--header-height);
+}
+
+.ra-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ra-brand-text { display: grid; min-width: 0; line-height: 1.25; }
+.ra-brand-text strong { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.ra-brand-text span { color: var(--c-muted); font-size: 12px; }
+.ra-bar-actions { display: flex; gap: 8px; flex: none; }
+.ra-view-site { display: none; }
+
+.ra-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 20px 96px;
+}
+
+/* On phones the tabs lead, then the reviews, then the summary. */
+.ra-side { display: contents; }
+.ra-main { order: 1; min-width: 0; outline: none; }
+.ra-summary { order: 2; }
+
+/* 4. Side column ------------------------------------------------------------ */
+.ra-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: var(--c-fill);
+}
+
+.ra-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 14px; /* 18 − 4: concentric */
+  background: transparent;
+  color: var(--c-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.ra-nav b { order: -1; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ra-nav [aria-pressed="true"] { background: var(--c-surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); color: var(--c-ink); }
+
+.ra-dot { display: none; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--c-subtle); }
+.ra-dot.is-pending { background: var(--c-star); }
+.ra-dot.is-approved { background: var(--c-success); }
+.ra-dot.is-rejected { background: var(--c-error); }
+
+.ra-summary { padding: 20px; border-radius: var(--r-md); background: var(--c-surface); box-shadow: var(--sh-card); }
+.ra-summary h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.ra-score { display: flex; align-items: center; gap: 14px; }
+.ra-score strong { font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ra-score p { margin: 2px 0 0; color: var(--c-muted); font-size: 13px; line-height: 1.4; }
+
+.ra-bars { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ra-bars li { display: grid; grid-template-columns: 12px 1fr 28px; align-items: center; gap: 10px; color: var(--c-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ra-bars li > :last-child { text-align: right; }
+.ra-track { height: 6px; overflow: hidden; border-radius: 3px; background: var(--c-fill); }
+.ra-track i { display: block; width: var(--w, 0%); height: 100%; border-radius: 3px; background: var(--c-star); }
+
+/* 5. Page head and toolbar -------------------------------------------------- */
+.ra-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.ra-head h1 { margin: 0; font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -.028em; }
+.ra-head p { margin: 6px 0 0; color: var(--c-muted); font-size: var(--t-small); line-height: 1.45; }
+.ra-head .button { flex: none; }
+
+.ra-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ra-search { position: relative; grid-column: 1 / -1; }
+
+.ra-search .icon {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+
+.ra-search input,
+.ra-select select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  outline: none;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: 16px; /* no iOS zoom */
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.ra-search input { padding: 0 14px 0 42px; -webkit-appearance: none; appearance: none; }
+.ra-search input::placeholder { color: var(--c-muted); }
+.ra-select { position: relative; }
+.ra-select select { padding: 0 36px 0 14px; -webkit-appearance: none; appearance: none; cursor: pointer; text-overflow: ellipsis; }
+
+.ra-select::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 13px;
+  width: 14px;
+  height: 14px;
+  background: var(--c-muted);
+  -webkit-mask: var(--i-chevron-down) center / contain no-repeat;
+  mask: var(--i-chevron-down) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.ra-search input:hover,
+.ra-select select:hover { border-color: #b8b8bf; }
+
+.ra-search input:focus,
+.ra-select select:focus { border-color: var(--c-focus); box-shadow: 0 0 0 4px rgba(0, 113, 227, .14); }
+
+.ra-count { min-height: 20px; margin: 16px 0 10px; color: var(--c-muted); font-size: 13px; }
+.ra-tools + .ra-notice { margin: 16px 0 0; }
+
+/* 6. Review cards ----------------------------------------------------------- */
+.ra-list { display: grid; gap: 12px; }
+
+.ra-card { min-width: 0; padding: 18px; border-radius: var(--r-md); background: var(--c-surface); box-shadow: var(--sh-card); }
+.ra-card-top { display: flex; align-items: flex-start; gap: 12px; }
+.ra-who { flex: 1; min-width: 0; }
+.ra-who h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.011em; overflow-wrap: anywhere; }
+.ra-who p { margin: 1px 0 0; color: var(--c-muted); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.ra-date { white-space: nowrap; }
+
+.ra-status { flex: none; padding: 4px 10px; border-radius: var(--r-pill); background: var(--c-fill); color: var(--c-ink-2); font-size: 12px; font-weight: 600; line-height: 1.4; }
+.ra-status.is-pending { background: #fff4dc; color: #7a4400; }
+.ra-status.is-approved { background: var(--c-success-tint); color: #116329; }
+.ra-status.is-rejected { background: var(--c-error-tint); color: #b00012; }
+
+.ra-card .review-stars { display: block; margin: 16px 0 8px; }
+.ra-text { margin: 0; color: var(--c-ink); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.ra-text:lang(hi), .ra-who :lang(hi) { letter-spacing: 0; }
+
+.ra-actions { display: flex; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: var(--hairline) solid var(--c-hair); }
+.ra-actions .button { --btn-h: 44px; flex: 1; font-size: 15px; }
+
+/* Approve is green, not brand red: beside "Reject", red would read as the warning. */
+.ra-approve { background: var(--c-success); color: #fff; }
+.ra-approve:hover { background: #166e2f; }
+.ra-more { display: flex; margin: 20px auto 0; }
+.ra-more[hidden] { display: none; }
+
+/* 7. States and toast ------------------------------------------------------- */
+.ra-empty { padding: 56px 24px; border-radius: var(--r-md); background: var(--c-surface); box-shadow: var(--sh-card); text-align: center; }
+.ra-empty .icon { width: 28px; height: 28px; color: var(--c-subtle); }
+.ra-empty h2 { margin: 10px 0 4px; font-size: var(--t-title); font-weight: 600; letter-spacing: -.02em; }
+.ra-empty p { max-width: 44ch; margin: 0 auto; color: var(--c-muted); font-size: var(--t-small); }
+.ra-empty .button { margin-top: 18px; }
+
+.ra-skeleton { display: grid; gap: 12px; }
+.ra-skeleton i { height: 12px; border-radius: 6px; background: var(--c-fill); animation: ra-pulse 1.4s var(--ease) infinite alternate; }
+.ra-skeleton i:nth-child(1) { width: 38%; height: 16px; }
+.ra-skeleton i:nth-child(3) { width: 72%; }
+@keyframes ra-pulse { to { opacity: .45; } }
+
+.ra-toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 6px 8px 6px 20px;
+  border-radius: 28px;
+  background: var(--c-ink);
+  box-shadow: var(--sh-pop);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  transform: translateX(-50%);
+}
+
+.ra-toast span { padding-block: 8px; overflow-wrap: anywhere; }
+.ra-toast button { min-width: 64px; min-height: 44px; border: 0; border-radius: var(--r-pill); background: none; color: var(--c-gold); font-weight: 600; cursor: pointer; }
+.ra-toast button:hover { background: rgba(255, 255, 255, .1); }
+.ra-toast button:focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-skeleton i { animation: none; }
+}
+
+/* 8. Wider screens ---------------------------------------------------------- */
+@media (min-width: 541px) {
+  .ra-view-site { display: inline-flex; }
+  .ra-tools { grid-template-columns: 1fr 150px 170px; }
+  .ra-search { grid-column: auto; }
+  .ra-card { padding: 24px; }
+  .ra-actions { justify-content: flex-end; }
+  .ra-actions .button { --btn-h: 40px; flex: none; min-width: 112px; }
+}
+
+@media (min-width: 861px) {
+  .ra-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: start; padding-top: 40px; }
+  .ra-side { position: sticky; top: calc(var(--header-height) + 40px); display: grid; gap: 20px; }
+
+  .ra-nav { display: grid; grid-template-columns: 1fr; padding: 8px; background: var(--c-surface); box-shadow: var(--sh-card); }
+  .ra-nav button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; text-align: left; }
+  .ra-nav button:hover { background: var(--c-surface-2); }
+  .ra-nav b { order: 0; margin-left: auto; color: var(--c-muted); font-size: 14px; font-weight: 500; }
+  .ra-nav [aria-pressed="true"],
+  .ra-nav [aria-pressed="true"]:hover { background: var(--c-brand-tint); box-shadow: none; color: var(--c-brand); font-weight: 600; }
+  .ra-nav [aria-pressed="true"] b { color: var(--c-brand); font-weight: 600; }
+  .ra-dot { display: block; }
+}

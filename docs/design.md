@@ -200,7 +200,7 @@ with ink on hover, hairline above the legal line.
 | File | What |
 |---|---|
 | `style.css` | 1 tokens and the Inter font · 4 header (frosted bar, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search, brands, promotions · 18b article cards and article text · Hindi, accessibility and print |
-| Page files | Only what is particular to one page: `home.css` and `home-motion.css`, `blog.css`, `astawan.css`, `contact.css`, `trade-partners.css`, `reviews.css` (also the homepage review form), `customer-popup.css` |
+| Page files | Only what is particular to one page: `home.css` and `home-motion.css`, `blog.css`, `astawan.css`, `contact.css`, `trade-partners.css`, `reviews.css` (also the homepage review form), `customer-popup.css`, `admin-reviews.css` (the private review admin; its Approve button is green, because red beside "Reject" reads as a warning) |
 | `assets/icons/sprite.svg` | The icon set (section 7) |
 | `scripts/site-layout.mjs` | Header and footer markup for every page |
 
