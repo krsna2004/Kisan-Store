@@ -41,7 +41,7 @@
   let historyEntryAdded = false;
 
   const hi = () => language === "hi";
-  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
   const assetUrl = (value) => {
@@ -90,7 +90,7 @@
       const alt = item.image_alt || text || item.title || (hi() ? "दुकान की गैलरी की फोटो" : "Store gallery photo");
       const srcset = safeSrcset(item.image_srcset);
       media = `<button class="gallery-image-open" type="button" data-gallery-image-index="${firstPhotoIndex}" aria-label="${esc(hi() ? "फोटो को पूरी स्क्रीन पर देखें" : "View image full screen")}">
-            <img src="${esc(assetUrl(item.image))}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 540px) 45vw, 280px"` : ""} alt="${esc(alt)}" loading="lazy">
+            <img src="${esc(assetUrl(item.image))}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 860px) and (min-resolution: 2.5dppx) 36vw, (max-width: 540px) 45vw, 280px"` : ""} alt="${esc(alt)}" loading="lazy">
             <span class="gallery-image-expand" aria-hidden="true"></span>
           </button>`;
     }
@@ -126,7 +126,7 @@
         const srcset = safeSrcset(album.cover_srcset);
         const description = hi() ? album.description_hi || album.description_en : album.description_en;
         const cover = album.cover
-          ? `<img src="${esc(assetUrl(album.cover))}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 540px) 92vw, 560px"` : ""} alt="" loading="lazy">`
+          ? `<img src="${esc(assetUrl(album.cover))}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 860px) and (min-resolution: 2.5dppx) 38vw, (max-width: 540px) 75vw, 560px"` : ""} alt="" loading="lazy">`
           : `<span class="gallery-album-empty" aria-hidden="true"><svg class="icon" focusable="false"><use href="/assets/icons/sprite.svg#i-image"></use></svg></span>`;
         return `<a class="gallery-album-card" href="/media.html?album=${encodeURIComponent(album.id)}" data-album="${esc(album.id)}">
   <span class="gallery-album-cover">${cover}</span>
@@ -322,7 +322,7 @@
   }
 
   function openLightbox(photos, index) {
-    if (!photos?.[index]) return;
+    if (!photos || !photos[index]) return;
     ensureLightbox();
 
     viewerImages = photos;
@@ -343,7 +343,7 @@
   function closeLightbox(fromPopState = false) {
     if (!lightboxOpen) return;
 
-    if (!fromPopState && historyEntryAdded && history.state?.kisanGalleryLightbox) {
+    if (!fromPopState && historyEntryAdded && history.state && history.state.kisanGalleryLightbox) {
       historyEntryAdded = false;
       history.back();
       return;
@@ -393,7 +393,8 @@
       const buttons = [...$("mediaLightbox").querySelectorAll("button:not([hidden])")];
       const at = buttons.indexOf(document.activeElement);
       event.preventDefault();
-      buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus();
+      const nextButton = buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length];
+      if (nextButton) nextButton.focus();
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       moveImage(-1);
@@ -412,13 +413,13 @@
   });
 
   // ------------------------------------------------------------------ filter
-  categoryButton?.addEventListener("click", () => {
+  if (categoryButton) categoryButton.addEventListener("click", () => {
     const open = categoryButton.getAttribute("aria-expanded") === "true";
     if (categoryMenu) categoryMenu.hidden = open;
     categoryButton.setAttribute("aria-expanded", String(!open));
   });
 
-  categoryMenu?.addEventListener("click", (event) => {
+  if (categoryMenu) categoryMenu.addEventListener("click", (event) => {
     const option = event.target.closest("[data-category]");
     if (!option) return;
     selectedCategory = option.dataset.category || "";

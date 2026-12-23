@@ -1,34 +1,42 @@
 [
   {
     "name": "Astral",
-    "image": "astral-pipes.png"
+    "image": "astral-pipes.png",
+    "small": "/assets/resized/astral-pipes-a8b04600-200.webp"
   },
   {
     "name": "Castrol",
-    "image": "castrol.png"
+    "image": "castrol.png",
+    "small": "/assets/resized/castrol-41465819-200.webp"
   },
   {
     "name": "Fevicol",
-    "image": "fevicol.png"
+    "image": "fevicol.png",
+    "small": "/assets/resized/fevicol-7ab6f180-200.webp"
   },
   {
     "name": "Flowin",
-    "image": "flowin.png"
+    "image": "flowin.png",
+    "small": "/assets/resized/flowin-081c5517-200.webp"
   },
   {
     "name": "HP",
-    "image": "hp.png"
+    "image": "hp.png",
+    "small": "/assets/resized/hp-5e5230b0-200.webp"
   },
   {
     "name": "Pidilite",
-    "image": "pidilite.png"
+    "image": "pidilite.png",
+    "small": "/assets/resized/pidilite-06ab2ee1-200.webp"
   },
   {
     "name": "Tafe",
-    "image": "tafe.png"
+    "image": "tafe.png",
+    "small": "/assets/resized/tafe-b6a713eb-200.webp"
   },
   {
     "name": "Tirupati",
-    "image": "tirupati.png"
+    "image": "tirupati.png",
+    "small": "/assets/resized/tirupati-d75f48bc-200.webp"
   }
 ]

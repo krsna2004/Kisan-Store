@@ -18,7 +18,7 @@
   let articles = [];
   let selectedCategory = "";
 
-  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const escapeHTML = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   // CMS image paths are stored relative to the site root ("assets/images/x.webp");
   // resolve them from "/" so they also work on /astawan/ URLs.
@@ -39,7 +39,7 @@
   };
 
   function card(post) {
-    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '"' + srcsetAttr(post.image_srcset, "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px") + ' alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
+    const image = post.image ? '<img src="' + escapeHTML(assetUrl(post.image)) + '"' + srcsetAttr(post.image_srcset, "(max-width: 860px) and (min-resolution: 2.5dppx) 54vw, (max-width: 640px) 75vw, (max-width: 1000px) 46vw, 380px") + ' alt="' + escapeHTML(post.image_alt || post.title) + '" loading="lazy">' : "";
     return '<article class="astawan-article-card">' + image + '<div class="astawan-article-copy"><p class="astawan-article-category">' + escapeHTML(pick(post, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(post.slug) + '/">' + escapeHTML(pick(post, "title")) + '</a></h3><p>' + escapeHTML(pick(post, "description")) + '</p><div class="astawan-article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span>' + (post.author ? '<span>' + escapeHTML(post.author) + '</span>' : '') + '</div></div></article>';
   }
 
@@ -77,7 +77,7 @@
   function render() {
     // Until the index has loaded, the articles that came with the page stay.
     if (!articles.length && document.querySelector("#astawanList article, #astawanFeatured article")) return;
-    const q = (search?.value || "").trim().toLowerCase();
+    const q = ((search && search.value) || "").trim().toLowerCase();
     const filtered = articles.filter(post =>
       (!selectedCategory || post.category === selectedCategory) &&
       (!q || [post.title,post.title_hi,post.description,post.description_hi,post.category,post.tags].join(" ").toLowerCase().includes(q))
@@ -85,7 +85,7 @@
 
     const lead = filtered.find(post => post.featured);
     featured.innerHTML = lead
-      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '"' + srcsetAttr(lead.image_srcset, "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px") + ' alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '') + '<div class="astawan-featured-copy"><p class="astawan-article-category">' + t("Featured · ", "विशेष · ") + escapeHTML(pick(lead, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + escapeHTML(pick(lead, "title")) + '</a></h3><p>' + escapeHTML(pick(lead, "description")) + '</p><p class="article-more"><a class="inline-link" href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + '<span>' + t("Read the story", "पूरी खबर पढ़ें") + '</span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a></p></div></article>'
+      ? '<article class="astawan-featured">' + (lead.image ? '<img src="' + escapeHTML(assetUrl(lead.image)) + '"' + srcsetAttr(lead.image_srcset, "(max-width: 860px) and (min-resolution: 2.5dppx) 54vw, (max-width: 640px) 75vw, (max-width: 1000px) 46vw, 660px") + ' alt="' + escapeHTML(lead.image_alt || lead.title) + '" loading="lazy">' : '') + '<div class="astawan-featured-copy"><p class="astawan-article-category">' + t("Featured · ", "विशेष · ") + escapeHTML(pick(lead, "category") || t("Astawan", "अस्तावन")) + '</p><h3><a href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + escapeHTML(pick(lead, "title")) + '</a></h3><p>' + escapeHTML(pick(lead, "description")) + '</p><p class="article-more"><a class="inline-link" href="/astawan/' + encodeURIComponent(lead.slug) + '/">' + '<span>' + t("Read the story", "पूरी खबर पढ़ें") + '</span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a></p></div></article>'
       : "";
 
     // Only say "no articles" when nothing matches: a lone featured story leaves the list empty.
@@ -120,7 +120,7 @@
     }
   });
 
-  search?.addEventListener("input", render);
+  if (search) search.addEventListener("input", render);
   document.querySelectorAll("[data-category-link]").forEach(link => {
     link.addEventListener("click", () => chooseCategory(link.dataset.categoryLink));
   });

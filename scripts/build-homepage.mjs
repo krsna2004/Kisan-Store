@@ -16,6 +16,7 @@ import { readJsonFile } from "./lib/content.mjs";
 import { fillRegion } from "./lib/article-page.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 import { icon } from "./lib/icons.mjs";
+import { loadTop, topBackground } from "./lib/homepage-top.mjs";
 
 const PAGE = "index.html";
 const home = loadHomepage();
@@ -142,6 +143,11 @@ html = html.replace(/<div class="blog-carousel" id="blog-carousel"[^>]*>/, tag =
   .replace(/>$/, ` data-featured='${escapeHtml(JSON.stringify(home.guides.featured || []))}'>`));
 html = fillRegion(html, "home-guides", guideList.length ? guideList.map(guideCard).join("") : EMPTY.guides);
 summary.push(`guides: ${guideList.length}`);
+
+// Photos or video behind the top section (Pages CMS "Homepage Top Photos & Video").
+const background = topBackground(loadTop());
+html = fillRegion(html, "home-top", background.html);
+summary.push(`top section: ${background.summary}`);
 
 // Fixed photos in the homepage design (hero): <img data-kisan-sizes="sizes"> gets the
 // smaller versions made by build-images.mjs when they exist for its current file,

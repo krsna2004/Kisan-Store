@@ -107,7 +107,7 @@ function buildArticlePage(post, { header, footer, posts, products }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
 ${headTags({ settings: SETTINGS, title, description, canonical, image: post.image, imageAlt: post.image_alt, article: post, section: post.category })}
-  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog.css">
   <link rel="icon" type="image/png" href="/favicon.png">

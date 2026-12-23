@@ -269,7 +269,7 @@
     }
 
     if (!turnstileToken) {
-      window.kisanTurnstile?.load();
+      if (window.kisanTurnstile) window.kisanTurnstile.load();
       setMessage("Please complete the security verification.", "कृपया सुरक्षा जाँच पूरी करें।", true);
       return;
     }

@@ -15,17 +15,28 @@ import crypto from "node:crypto";
 
 export const RESIZED_DIR = "assets/resized";
 export const MANIFEST = `${RESIZED_DIR}/manifest.json`;
-export const WIDTHS = [320, 640, 960];
+export const WIDTHS = [320, 480, 640, 960];
 
-// Display widths measured in the browser (390/768/1280 px screens).
+// Large photos behind the text (homepage top, page headings): their own widths
+// and a stronger compression, which the dark layer over them hides.
+export const BACKGROUND_DIRS = ["assets/homepage-top/"];
+export const BACKGROUND_WIDTHS = [480, 600, 720, 1280, 1920];
+export const isBackground = file => BACKGROUND_DIRS.some(dir => clean(file).startsWith(dir));
+
+// Display widths measured in the browser (390/768/1280 px screens). On phones the
+// value is a little below the real width: a photo at about twice the screen's
+// points looks sharp there, and three times costs double the mobile data.
+// home.js, blog.js, astawan.js, media.js and products-catalog.js repeat some of
+// these for the cards they draw; tests/page-weight-test.mjs compares them.
+const SHARP_PHONE = "(max-width: 860px) and (min-resolution: 2.5dppx)";
 export const SIZES = {
-  catalogue: "(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px",
-  card: "300px",
-  blogCard: "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px",
-  articleCard: "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px",
-  productPage: "(max-width: 860px) 84vw, 480px",
-  cover: "(max-width: 1080px) 92vw, 1000px",
-  gallery: "(max-width: 540px) 45vw, 280px"
+  catalogue: `${SHARP_PHONE} 36vw, (max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px`,
+  card: `${SHARP_PHONE} 150px, (max-width: 860px) 200px, 300px`,
+  blogCard: `${SHARP_PHONE} 54vw, (max-width: 640px) 75vw, (max-width: 1000px) 46vw, 660px`,
+  articleCard: `${SHARP_PHONE} 54vw, (max-width: 640px) 75vw, (max-width: 1000px) 46vw, 380px`,
+  productPage: `${SHARP_PHONE} 54vw, (max-width: 860px) 75vw, 480px`,
+  cover: `${SHARP_PHONE} 54vw, (max-width: 860px) 75vw, (max-width: 1080px) 92vw, 1000px`,
+  gallery: `${SHARP_PHONE} 36vw, (max-width: 540px) 45vw, 280px`
 };
 
 const clean = p => String(p || "").trim().replace(/^\.?\/+/, "");
@@ -53,6 +64,29 @@ export function srcsetFor(src) {
   // A WebP at the original's width replaces the original in the list.
   const full = variants.some(v => v.w === entry.width) ? [] : [`/${path} ${entry.width}w`];
   return [...variants.map(v => `/${v.file} ${v.w}w`), ...full].join(", ");
+}
+
+/**
+ * { src, srcset, sizes } for a background photo that fills its section on a
+ * "phone" or "computer" screen. The original upload is only used before its
+ * small versions exist. Phones get a small version (480 px wide for a tall photo):
+ * the dark layer and the text over it hide the difference.
+ */
+export function backgroundSource(src, screen) {
+  const path = clean(src);
+  const entry = readManifest()[path];
+  const variants = entry && fs.existsSync(path) && entry.hash === fileHash(path)
+    ? (entry.variants || []).filter(v => fs.existsSync(v.file)) : [];
+  if (!variants.length) return { src: `/${path}`, srcset: "", sizes: "" };
+  const wide = entry.width > entry.height;
+  const usable = screen === "phone" && !wide ? variants.filter(v => v.w <= 720) : variants;
+  const list = usable.length ? usable : variants;
+  const fallback = list.filter(v => v.w <= 1280).pop() || list[0];
+  return {
+    src: `/${fallback.file}`,
+    srcset: list.map(v => `/${v.file} ${v.w}w`).join(", "),
+    sizes: screen === "phone" ? (wide ? "110vw" : "40vw") : "100vw"
+  };
 }
 
 /** ` srcset="…" sizes="…"` for an <img>, or "" (then the plain src is used). */

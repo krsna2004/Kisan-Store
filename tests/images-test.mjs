@@ -76,7 +76,7 @@ if (hasSharp) {
     build(dir);
     assert(sha(path.join(dir, target)) === before, "original photo was modified");
     const entry = json(dir, "assets/resized/manifest.json")[target];
-    assert(entry && entry.variants.map(v => v.w).join(",") === "320,640,960,1000", "versions: " + JSON.stringify(entry));
+    assert(entry && entry.variants.map(v => v.w).join(",") === "320,480,640,960,1000", "versions: " + JSON.stringify(entry));
     assert(/<img class="product-image"[^>]*srcset="\/assets\/resized\/test-new-photo-[0-9a-f]{8}-320\.webp 320w/.test(read(dir, "products/fasteners/index.html")), "product page has no srcset");
     assert(/test-new-photo-[0-9a-f]{8}-320\.webp/.test(read(dir, "products.html")), "catalogue card has no srcset");
   });

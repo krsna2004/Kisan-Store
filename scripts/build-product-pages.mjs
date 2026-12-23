@@ -366,7 +366,7 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
 ${keywordsMarkup}
 
-<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <script src="/script.js" defer></script>

@@ -306,7 +306,8 @@
       stopRotation();
 
       slides.forEach(slide => {
-        slide.querySelector("video")?.pause();
+        const video = slide.querySelector("video");
+        if (video) video.pause();
       });
 
     } else {
@@ -316,7 +317,7 @@
   });
 
   // Respect changes to the device's reduced-motion preference.
-  reducedMotion.addEventListener?.("change", startRotation);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", startRotation);
 
   // Load promotional media from the Pages CMS JSON file.
   fetch(DATA_URL)

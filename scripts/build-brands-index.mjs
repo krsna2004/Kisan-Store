@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { carouselBrands, BRANDS_DIR as CMS_BRANDS_DIR } from "./lib/catalogue.mjs";
+import { srcsetFor } from "./lib/images.mjs";
 
 const catalogueBrandsExist = () => existsSync(CMS_BRANDS_DIR);
 
@@ -44,7 +45,11 @@ async function main() {
   // Since Phase 3 the carousel comes from the Brands list in Pages CMS
   // (content/brands/<slug>.json): brands with a logo and "show in carousel" on.
   if (catalogueBrandsExist()) {
-    const brands = carouselBrands();
+    // "small": the light WebP copy of the logo, when the image step made one.
+    const brands = carouselBrands().map(brand => {
+      const small = srcsetFor(`assets/brands/${brand.image}`).split(" ")[0];
+      return small.endsWith(".webp") ? { ...brand, small } : brand;
+    });
     await fs.mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
     await fs.writeFile(OUTPUT_FILE, JSON.stringify(brands, null, 2) + "\n", "utf8");
     console.log(`Generated ${brands.length} brands (from content/brands/).`);

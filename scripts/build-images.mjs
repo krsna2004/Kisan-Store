@@ -1,8 +1,9 @@
 // Smaller WebP versions of the photos used by published content (Phase 9).
 // See scripts/lib/images.mjs for how pages use them.
 //
-// - Only photos of published products, articles and gallery items.
-// - Widths 320, 640 and 960 px below the original's width, plus a WebP at the
+// - Only photos of published products, articles and gallery items, the brand
+//   logos in the homepage strip, and the homepage top photos (480 to 1920 px, see BACKGROUND_WIDTHS).
+// - Widths 320, 480, 640 and 960 px below the original's width, plus a WebP at the
 //   original's own width when that is at least 10% smaller (for example a PNG
 //   saved as .jpg). Each is kept only when smaller than the original file.
 // - A photo is processed again only when its content changed (hash in the
@@ -12,11 +13,12 @@
 // - Nothing is deleted. Versions of photos that are no longer used are listed.
 import fs from "node:fs";
 import path from "node:path";
-import { RESIZED_DIR, MANIFEST, WIDTHS, fileHash, readManifest } from "./lib/images.mjs";
+import { RESIZED_DIR, MANIFEST, WIDTHS, BACKGROUND_WIDTHS, isBackground, fileHash, readManifest } from "./lib/images.mjs";
+import { topPhotos } from "./lib/homepage-top.mjs";
 
 // Bump when the generated versions change, so existing photos are processed again.
-const GENERATOR = 2;
-import { resolveCatalogue, catalogueExists, isPublished } from "./lib/catalogue.mjs";
+const GENERATOR = 5;
+import { resolveCatalogue, catalogueExists, isPublished, carouselBrands } from "./lib/catalogue.mjs";
 import { publishedArticles } from "./lib/articles.mjs";
 import { readCollection } from "./lib/content.mjs";
 
@@ -28,6 +30,8 @@ export function usedImages() {
   if (catalogueExists()) for (const p of resolveCatalogue().entries.filter(isPublished)) list.push(p.image);
   for (const s of ["blog", "astawan"]) for (const a of publishedArticles(s).articles) list.push(a.image);
   try { for (const m of readCollection("content/media")) list.push(m.image); } catch { /* reported by the content check */ }
+  try { list.push(...carouselBrands().map(b => `assets/brands/${b.image}`).filter(p => !/\.svg$/i.test(p))); } catch { /* reported by the content check */ }
+  try { list.push(...topPhotos()); } catch { /* reported by the content check */ }
   return [...new Set(list.map(clean).filter(p => p && !/^(https?:|data:)/i.test(p) && fs.existsSync(p)))].sort();
 }
 
@@ -53,6 +57,18 @@ export async function buildImages() {
     const size = fs.statSync(src).size;
     const base = path.basename(src).replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "-");
     const variants = [];
+    if (isBackground(src)) {
+      // Never the upload itself: a camera photo is many times larger than a screen.
+      const turned = (meta.orientation || 1) >= 5, width = turned ? meta.height : meta.width, height = turned ? meta.width : meta.height;
+      for (const w of BACKGROUND_WIDTHS.some(w => w <= width) ? BACKGROUND_WIDTHS.filter(w => w <= width) : [width]) {
+        const file = `${RESIZED_DIR}/${base}-${hash.slice(0, 8)}-${w}.webp`;
+        fs.writeFileSync(file, await sharp(src).rotate().resize({ width: w }).webp({ quality: 45, effort: 6 }).toBuffer());
+        variants.push({ w, file });
+      }
+      manifest[src] = { hash, generator: GENERATOR, width, height, variants };
+      made++;
+      continue;
+    }
     for (const w of [...WIDTHS.filter(w => w < meta.width), meta.width]) {
       const file = `${RESIZED_DIR}/${base}-${hash.slice(0, 8)}-${w}.webp`;
       // Fixed encoder settings and no metadata, so the same photo always gives the same file.

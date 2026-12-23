@@ -635,7 +635,7 @@
       }
 
       if (!turnstileToken) {
-        window.kisanTurnstile?.load();
+        if (window.kisanTurnstile) window.kisanTurnstile.load();
         setFormMessage(
           "Please complete the security verification.",
           "कृपया सुरक्षा जाँच पूरी करें।",

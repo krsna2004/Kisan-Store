@@ -29,6 +29,15 @@ media:
     output: /assets/homepage-promotions
     extensions: [jpg, jpeg, png, webp, avif, gif, mp4, webm, mov]
     rename: safe
+  # Background photos and video of the homepage's top section. The build makes
+  # small copies of every photo; videos are used as uploaded.
+  - name: homepage_top
+    label: Homepage Top Photos & Video
+    icon: Image01
+    input: assets/homepage-top
+    output: assets/homepage-top
+    extensions: [jpg, jpeg, png, webp, mp4]
+    rename: safe
 
 # Buttons in the Pages CMS sidebar (Pages CMS "actions"). They start GitHub
 # Actions workflows on the branch open in Pages CMS; only managers can run them.
@@ -1571,6 +1580,88 @@ content:
                 label: "Hindi · WhatsApp button label"
                 type: string
                 description: "Leave empty to show the English text in Hindi mode."
+
+      # Moving background of the homepage's top section
+      # (content/settings/homepage-top.json, scripts/lib/homepage-top.mjs).
+      - name: homepage_top_media
+        label: "Homepage Top Photos & Video"
+        icon: Image01
+        type: file
+        path: content/settings/homepage-top.json
+        format: json
+        operations: false
+        fields:
+          - name: show
+            label: "Show behind the top of the homepage"
+            type: select
+            required: true
+            default: Photos
+            description: "Photos: they fade slowly from one to the next, in a loop. Video: a silent video plays in a loop."
+            options:
+              values:
+                - Photos
+                - Video
+
+          - name: photos
+            label: Photos
+            type: object
+            description: "Up to 6. Drag to change the order. With Video, the first photo shows until the video starts."
+            list:
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{index}. {name}"
+            fields:
+              - name: name
+                label: "Name (only for you)"
+                type: string
+                required: true
+              - name: photo_phone
+                label: "Photo for phones (tall)"
+                type: image
+                description: "Taken with the phone held upright. Best 1080 x 1920. Empty: the computer photo is used."
+                options:
+                  media: homepage_top
+                  extensions: [jpg, jpeg, png, webp]
+                  maxsize: 10MB
+              - name: photo_computer
+                label: "Photo for computers (wide)"
+                type: image
+                description: "Taken with the phone held sideways. Best 1920 x 1080. Empty: the phone photo is used."
+                options:
+                  media: homepage_top
+                  extensions: [jpg, jpeg, png, webp]
+                  maxsize: 10MB
+              - name: active
+                label: Show this photo
+                type: boolean
+                default: true
+
+          - name: seconds
+            label: "Seconds each photo stays"
+            type: number
+            default: 6
+            options:
+              min: 4
+              max: 15
+
+          - name: video_phone
+            label: "Video for phones (tall)"
+            type: file
+            description: "MP4 (H.264), held upright, about 10 seconds, no sound needed, up to 3 MB. Empty: the computer video is used."
+            options:
+              media: homepage_top
+              extensions: [mp4]
+              maxsize: 3MB
+
+          - name: video_computer
+            label: "Video for computers (wide)"
+            type: file
+            description: "MP4 (H.264), held sideways, about 10 seconds, no sound needed, up to 8 MB. Empty: the phone video is used."
+            options:
+              media: homepage_top
+              extensions: [mp4]
+              maxsize: 8MB
 
       - name: homepage_promotions
         label: Homepage Promotional Carousel

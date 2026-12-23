@@ -1,6 +1,6 @@
 /* =========================================================================
-   Homepage interaction layer (index.html only), loaded without blocking the
-   first paint (see the <link media="print" onload> in index.html).
+   Homepage interaction layer (index.html only), added by
+   home-motion.js, so it does not delay the first paint.
    Nothing here changes layout: hover and press feedback, scroll reveal, the
    statement fill, loading placeholders and scroll-linked depth. home-motion.js
    sets the classes and values used here. Static design and the hero entrance:
@@ -33,7 +33,7 @@
 
   /* Index rows: the row takes a grey ground, the title steps in, the arrow
      fills with red and nudges forward. */
-  .kh-index-row::before{content:"";position:absolute;inset:0 calc(-1 * clamp(12px,2vw,28px));z-index:-1;border-radius:var(--r-md);background:var(--c-surface-2);opacity:0;transition:opacity .4s var(--ease)}
+  .kh-index-row::before{content:"";position:absolute;top:0;right:calc(-1 * 12px);right:calc(-1 * clamp(12px,2vw,28px));bottom:0;left:calc(-1 * 12px);left:calc(-1 * clamp(12px,2vw,28px));z-index:-1;border-radius:var(--r-md);background:var(--c-surface-2);opacity:0;transition:opacity .4s var(--ease)}
   .kh-index-row:hover::before{opacity:1}
   .kh-index-row:hover h3{transform:translateX(6px)}
   .kh-index-row:hover .kh-index-arrow{background:var(--c-brand);color:#fff}
@@ -52,11 +52,11 @@
 
   /* 4. Loading placeholders for reviews: a soft light passes over them. */
   @keyframes kh-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-  .review-skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:kh-shimmer 1.6s ease-in-out infinite}
+  .review-skeleton::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:kh-shimmer 1.6s ease-in-out infinite}
 
-  /* 5. Scroll-linked depth where supported (Chrome, Edge, Safari 26);
+  /* 5. Scroll-linked depth on computers, where supported (Chrome, Edge, Safari 26);
      other browsers show the page without it. */
-  @supports (animation-timeline:view()){
+  @media (min-width:861px){@supports (animation-timeline:view()){
     @keyframes kh-sink{from{translate:0 0}to{translate:0 7%}}
     @keyframes kh-pan{from{transform:translate3d(0,-5%,0) scale(1.1)}to{transform:translate3d(0,5%,0) scale(1.1)}}
 
@@ -67,7 +67,7 @@
     /* Trade partners: the photo pans slowly inside its frame. */
     .kh-trade-photo{view-timeline:--kh-trade block}
     .kh-trade-photo img{animation:kh-pan linear both;animation-timeline:--kh-trade;animation-range:cover 0% cover 100%}
-  }
+  }}
 }
 
 @media print{.reveal{opacity:1!important;transform:none!important}.kh-statement .kh-fill{color:inherit!important;background:none!important}.review-skeleton{display:none}}

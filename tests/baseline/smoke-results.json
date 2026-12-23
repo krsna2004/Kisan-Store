@@ -1,155 +1,191 @@
 {
-  "generatedAt": "2026-12-01T08:50:34.407Z",
+  "generatedAt": "2026-12-23T04:42:16.741Z",
   "results": [
     {
       "viewport": "mobile",
       "name": "Every page loads with HTTP 200 and no uncaught JavaScript errors",
       "status": "pass",
-      "ms": 8733
+      "ms": 9022
     },
     {
       "viewport": "mobile",
       "name": "Every page has exactly one visible <h1> (hidden language copies excluded)",
       "status": "pass",
-      "ms": 8836
+      "ms": 9134
     },
     {
       "viewport": "mobile",
       "name": "Mobile navigation drawer opens, shows Explore links and closes",
       "status": "pass",
-      "ms": 1310
+      "ms": 947
     },
     {
       "viewport": "mobile",
       "name": "Language toggle switches to Hindi, translates text and persists across pages",
       "status": "pass",
-      "ms": 1427
+      "ms": 1506
     },
     {
       "viewport": "mobile",
-      "name": "Site search finds a product and a blog article",
+      "name": "Site search finds products, guides and typos, and opens results from the keyboard",
       "status": "pass",
-      "ms": 1120
+      "ms": 1436
+    },
+    {
+      "viewport": "mobile",
+      "name": "Catalogue opens filtered from /products.html?q=",
+      "status": "pass",
+      "ms": 643
     },
     {
       "viewport": "mobile",
       "name": "Catalogue lists every product and the category filter narrows results",
       "status": "pass",
-      "ms": 1037
+      "ms": 1209
     },
     {
       "viewport": "mobile",
       "name": "Every product page renders name, image, WhatsApp enquiry and Hindi switch",
       "status": "pass",
-      "ms": 5747
+      "ms": 6197
     },
     {
       "viewport": "mobile",
       "name": "Phone and WhatsApp links use the store number on every page",
       "status": "pass",
-      "ms": 8752
+      "ms": 9348
     },
     {
       "viewport": "mobile",
-      "name": "Blog list shows every published article and each ?slug= URL renders its article",
+      "name": "Blog list links every published article to its /blog/<slug>/ page, which renders it",
       "status": "pass",
-      "ms": 3191
+      "ms": 3748
+    },
+    {
+      "viewport": "mobile",
+      "name": "Old blog-post.html?slug= links forward to the new page (hash kept); unknown slugs say not found",
+      "status": "pass",
+      "ms": 2958
+    },
+    {
+      "viewport": "mobile",
+      "name": "Blog article pages switch language (title, text or Hindi note) and keep the choice on the next article",
+      "status": "pass",
+      "ms": 3360
     },
     {
       "viewport": "mobile",
       "name": "Astawan hub lists articles and article page toggles language",
       "status": "pass",
-      "ms": 1485
+      "ms": 1457
     },
     {
       "viewport": "mobile",
       "name": "Homepage product and guide carousels are populated",
       "status": "pass",
-      "ms": 767
+      "ms": 724
     },
     {
       "viewport": "mobile",
       "name": "Gallery and updates pages render their CMS content",
       "status": "pass",
-      "ms": 1230
+      "ms": 1291
     },
     {
       "viewport": "mobile",
       "name": "First-visit enquiry pop-up opens on the homepage and can be closed",
       "status": "pass",
-      "ms": 20245
+      "ms": 20248
     },
     {
       "viewport": "desktop",
       "name": "Every page loads with HTTP 200 and no uncaught JavaScript errors",
       "status": "pass",
-      "ms": 8538
+      "ms": 9239
     },
     {
       "viewport": "desktop",
       "name": "Every page has exactly one visible <h1> (hidden language copies excluded)",
       "status": "pass",
-      "ms": 8893
+      "ms": 9246
     },
     {
       "viewport": "desktop",
       "name": "Language toggle switches to Hindi, translates text and persists across pages",
       "status": "pass",
-      "ms": 1465
+      "ms": 1443
     },
     {
       "viewport": "desktop",
-      "name": "Site search finds a product and a blog article",
+      "name": "Site search finds products, guides and typos, and opens results from the keyboard",
       "status": "pass",
-      "ms": 1234
+      "ms": 1354
+    },
+    {
+      "viewport": "desktop",
+      "name": "Catalogue opens filtered from /products.html?q=",
+      "status": "pass",
+      "ms": 661
     },
     {
       "viewport": "desktop",
       "name": "Catalogue lists every product and the category filter narrows results",
       "status": "pass",
-      "ms": 1105
+      "ms": 1215
     },
     {
       "viewport": "desktop",
       "name": "Every product page renders name, image, WhatsApp enquiry and Hindi switch",
       "status": "pass",
-      "ms": 6134
+      "ms": 6255
     },
     {
       "viewport": "desktop",
       "name": "Phone and WhatsApp links use the store number on every page",
       "status": "pass",
-      "ms": 9151
+      "ms": 9205
     },
     {
       "viewport": "desktop",
-      "name": "Blog list shows every published article and each ?slug= URL renders its article",
+      "name": "Blog list links every published article to its /blog/<slug>/ page, which renders it",
       "status": "pass",
-      "ms": 3267
+      "ms": 3719
+    },
+    {
+      "viewport": "desktop",
+      "name": "Old blog-post.html?slug= links forward to the new page (hash kept); unknown slugs say not found",
+      "status": "pass",
+      "ms": 2994
+    },
+    {
+      "viewport": "desktop",
+      "name": "Blog article pages switch language (title, text or Hindi note) and keep the choice on the next article",
+      "status": "pass",
+      "ms": 3482
     },
     {
       "viewport": "desktop",
       "name": "Astawan hub lists articles and article page toggles language",
       "status": "pass",
-      "ms": 1517
+      "ms": 1519
     },
     {
       "viewport": "desktop",
       "name": "Homepage product and guide carousels are populated",
       "status": "pass",
-      "ms": 768
+      "ms": 804
     },
     {
       "viewport": "desktop",
       "name": "Gallery and updates pages render their CMS content",
       "status": "pass",
-      "ms": 1249
+      "ms": 1331
     },
     {
       "viewport": "desktop",
       "name": "First-visit enquiry pop-up opens on the homepage and can be closed",
       "status": "pass",
-      "ms": 20224
+      "ms": 20347
     }
   ]
 }

@@ -57,7 +57,8 @@
       item.className = "brand-item";
 
       const img = document.createElement("img");
-      img.src = `/assets/brands/${brand.image}`;
+      const small = /^\/assets\/resized\/[A-Za-z0-9_-]+\.webp$/.test(brand.small || "") ? brand.small : "";
+      img.src = small || `/assets/brands/${brand.image}`;
       img.alt = ""; // the visible brand name below is the accessible label
       img.width = 100;
       img.height = 100;
@@ -136,7 +137,7 @@
   const controlWrap = document.createElement("div");
   controlWrap.className = "brand-marquee-controls container";
   controlWrap.appendChild(control);
-  marquee?.after(controlWrap);
+  if (marquee) marquee.after(controlWrap);
 
   const controlIcon = document.createElement("span");
   controlIcon.setAttribute("aria-hidden", "true");
@@ -160,12 +161,12 @@
     syncControl();
   });
 
-  marquee?.addEventListener("pointerenter", event => {
+  if (marquee) marquee.addEventListener("pointerenter", event => {
     if (event.pointerType !== "mouse") return;
     hovering = true;
     stop();
   });
-  marquee?.addEventListener("pointerleave", event => {
+  if (marquee) marquee.addEventListener("pointerleave", event => {
     if (event.pointerType !== "mouse") return;
     hovering = false;
     start();
@@ -173,7 +174,7 @@
 
   document.addEventListener("kisan:language-change", syncControl);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-  reducedMotion.addEventListener?.("change", () => {
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", () => {
     syncScrollArea();
     syncControl();
     if (reducedMotion.matches) stop(); else start();

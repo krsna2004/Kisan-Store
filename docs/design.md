@@ -47,13 +47,14 @@ Yellow is a signature, not a colour to fill with.
 
 **Family:** `-apple-system, BlinkMacSystemFont, "InterVar", …` — Apple devices
 get SF Pro (Apple's own font); everything else gets **Inter** with optical
-sizing, self-hosted (`assets/fonts/inter-var.woff2`, 43 KB: weights 400–700,
+sizing, on screens from 861px. Phones use their built-in font (Roboto on
+Android), which saves the download. Inter is self-hosted (`assets/fonts/inter-var.woff2`, 43 KB: weights 400–700,
 text-to-display optical sizes, Latin). Devanagari falls through to the system
 font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
 
 | Token | Size | Line height | Tracking | Weight | Use |
 |---|---|---|---|---|---|
-| `--t-hero` | 42 → 80px | 1.02 | −0.036em | 600 | Homepage headline |
+| `--t-hero` | 40 → 70px | 1.02 | −0.036em | 600 | Homepage headline |
 | `--t-display` | 38 → 64px | 1.05 | −0.028em | 600 | Page titles |
 | `--t-h2` | 32 → 48px | 1.06 | −0.028em | 600 | Section headings |
 | `--t-h3` | 22 → 28px | 1.18 | −0.024em | 600 | Sub-headings |
@@ -61,8 +62,8 @@ font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
 | `--t-lead` | 18 → 21px | 1.45 | −0.012em | 400 | Introductions |
 | `--t-body` | 17px | 1.53 | −0.011em | 400 | Body *(Apple: 17px)* |
 | `--t-small` | 15px | 1.5 | −0.01em | 400–500 | Card text, links |
-| `--t-caption` | 13px | 1.5 | — | 400 | Meta, footer |
-| `--t-micro` | 12px | 1.3 | +0.1em, caps | 600 | Eyebrows |
+| `--t-caption` | 14px | 1.5 | — | 400 | Meta, footer |
+| `--t-micro` | 13px | 1.3 | +0.1em, caps | 600 | Eyebrows |
 
 - Headings: `text-wrap: balance`; paragraphs: `text-wrap: pretty`.
 - Numbers that line up (phone, prices, counts): tabular figures, never broken.
@@ -75,8 +76,10 @@ font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
 - 4px grid. Gaps: `--gap` 12 → 24px.
 - Content width `--max` 1200px; reading column `--max-text` 720px.
 - Side margins `--gutter` 20 → 40px.
-- Sections `--section` 80 → 144px; compact `--section-sm` 56 → 96px.
-- Header `--header-height`: 56px (phones), 64px (≥1024px).
+- Sections `--section` 60 → 136px; compact `--section-sm` 44 → 92px;
+  `--head-gap` 28 → 56px under a section heading.
+- Header `--header-min`: 56px (phones), 64px (≥1024px). `--header-height` is its
+  measured height, set by `script.js`.
 - Breakpoints: 540 / 860 / 1100px (phones, tablets, desktops). One exception:
   three catalogue columns from 700px. Below 541px every group of page actions
   (`.kh-actions`, `.product-actions`, `.contact-actions`,
@@ -102,7 +105,8 @@ font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
   high-density screens.
 - **Glass** (frosted labels, the header, the flyout, the sticky bar):
   `rgba(255,255,255,.76)` + `saturate(180%) blur(20px)` *(Apple's nav values)*,
-  with a solid fallback where blur is unsupported.
+  with a solid fallback where blur is unsupported. Below 1024px these are solid
+  white (`style.css` §20): blur makes simple phones stutter while scrolling.
 
 ## 5. Motion
 
@@ -146,10 +150,18 @@ card (WhatsApp, Call, opening hours). The menu icon is Apple's two lines.
 **Catalogue** — one page head, then one toolbar on the grey shelf: the result
 count on the left, search and category on the right (above the count on
 tablets and phones). No results: a white card with the next steps (ask on
-WhatsApp, show all products) instead of a dead end. Homepage product rails end
+WhatsApp, show all products) instead of a dead end. "Ask for price" is a full-width tinted
+pill, 40px tall, so it is easy to hit with a thumb. Homepage product rails end
 in a "See all products" card.
 
-**Website search** (`website-search.js`, `style.css` §16) — one search for
+**Page head with a photo** — `.page-hero.has-photo` (Products, Contact,
+Gallery): a real shop photo from `assets/page-heads/` behind the title, under a
+dark layer of at least 60% that keeps white text at 4.5:1. Other pages keep the
+plain white head. The homepage's top section works the same way, with moving
+photos or a video from Pages CMS (`docs/homepage.md`).
+
+**Website search** (button: `website-search.js`, `style.css` §16; window:
+`website-search-panel.js`, `website-search.css`, loaded on first use) — one search for
 the whole site, opened from the header (a grey pill with a ⌘K / Ctrl K hint
 from 1280px, a 44px search icon below), with ⌘K / Ctrl K or with "/".
 Wide screens get a 720px frosted sheet over a blurred page; phones get a
@@ -180,7 +192,7 @@ pauses under the mouse and has a Pause / Play pill (WCAG 2.2.2).
 `.rating-stars`, `--r` = filled count); no glyphs, so every phone shows the
 same shape. Reviewers get an initial in a circle.
 
-**Footer** — Apple's: grey band, 13px type, monochrome round icons that fill
+**Footer** — Apple's: grey band, 14px type, monochrome round icons that fill
 with ink on hover, hairline above the legal line.
 
 ## 7. Icons and imagery
@@ -199,7 +211,7 @@ with ink on hover, hairline above the legal line.
 
 | File | What |
 |---|---|
-| `style.css` | 1 tokens and the Inter font · 4 header (frosted bar, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search, brands, promotions · 18b article cards and article text · Hindi, accessibility and print |
+| `style.css` | 1 tokens and the Inter font · 4 header (frosted bar, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search button, brands, promotions · 18b article cards and article text · 19 Hindi, accessibility and print · 20 solid colours on phones · 21 older browsers |
 | Page files | Only what is particular to one page: `home.css` and `home-motion.css`, `blog.css`, `astawan.css`, `contact.css`, `trade-partners.css`, `reviews.css` (also the homepage review form), `customer-popup.css`, `admin-reviews.css` (the private review admin; its Approve button is green, because red beside "Reject" reads as a warning) |
 | `assets/icons/sprite.svg` | The icon set (section 7) |
 | `scripts/site-layout.mjs` | Header and footer markup for every page |
@@ -214,8 +226,15 @@ with ink on hover, hairline above the legal line.
 - **Motion.** Only `transform` and `opacity` animate, and "Reduce motion"
   turns effects off.
 - **Responsive images.** Display widths for `sizes` are in
-  `scripts/lib/images.mjs` (`SIZES`); `blog.js` and `astawan.js` repeat two of
-  them and must match.
+  `scripts/lib/images.mjs` (`SIZES`); `home.js`, `blog.js`,
+  `astawan.js`, `media.js` and `products-catalog.js` repeat some of them and must
+  match (`tests/page-weight-test.mjs` checks this).
+- **Older phones.** The site must work in browsers from 2018. In public scripts
+  avoid `?.`, `??`, `flatMap`, `replaceAll` and `\p{…}`. In CSS, write a plain
+  value before `clamp()`, `min()` or `max()`, and `top/right/bottom/left` instead
+  of `inset`. What needs more is in `style.css` §21.
+- **Weight.** At most 300 KB for the homepage and 250 KB for other pages on a
+  phone, until the page has loaded.
 - **Script hooks stay.** Form IDs and names, `data-kisan-*` markers, filter IDs
   and the review page IDs are read by scripts and the build: restyle around
   them, do not rename them.
@@ -226,6 +245,7 @@ with ink on hover, hairline above the legal line.
 
 ```
 node scripts/build.mjs
+node tests/page-weight-test.mjs   # download size, photo sizes, older-phone syntax
 node tests/smoke.mjs              # every page in a browser, both languages
 TEST_TOOLS_DIR=… node tests/a11y-baseline.mjs
 node tests/perf-baseline.mjs

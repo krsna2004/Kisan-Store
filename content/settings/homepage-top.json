@@ -1,0 +1,26 @@
+{
+  "show": "Photos",
+  "seconds": 6,
+  "photos": [
+    {
+      "name": "Our shop front",
+      "photo_phone": "assets/homepage-top/shop-front-phone.jpg",
+      "photo_computer": "assets/homepage-top/shop-from-the-road-computer.jpg",
+      "active": true
+    },
+    {
+      "name": "The shop from the road",
+      "photo_phone": "assets/homepage-top/shop-from-the-road-phone.jpg",
+      "photo_computer": "assets/homepage-top/shop-front-computer.jpg",
+      "active": true
+    },
+    {
+      "name": "Hardware shelves",
+      "photo_phone": "assets/homepage-top/hardware-shelves-phone.jpg",
+      "photo_computer": "assets/homepage-top/hardware-shelves-computer.jpg",
+      "active": true
+    }
+  ],
+  "video_phone": "",
+  "video_computer": ""
+}

@@ -11,7 +11,7 @@
   let state = "loading"; // "loading", "ready" or "failed"
   let language = document.documentElement.lang === "hi" ? "hi" : "en";
 
-  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
 
