@@ -4,7 +4,7 @@ media:
     icon: Image01
     input: assets/images
     output: assets/images
-    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif, gif]
     rename: safe
   # Gallery photos. Create sub-folders here to keep uploads organised; the
   # folders visitors see on the Gallery page are set up in Gallery Folders.
@@ -13,21 +13,21 @@ media:
     icon: Folder01
     input: assets/gallery
     output: assets/gallery
-    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif, gif]
     rename: safe
   - name: brand_logos
     label: Brand Logos
     icon: Award01
     input: assets/brands
     output: assets/brands
-    extensions: [png, jpg, jpeg, webp, svg]
+    extensions: [png, jpg, jpeg, webp]
     rename: safe
   - name: homepage_promotions
     label: Homepage Promotions
     icon: Megaphone01
     input: assets/homepage-promotions
     output: /assets/homepage-promotions
-    categories: [image, video]
+    extensions: [jpg, jpeg, png, webp, avif, gif, mp4, webm, mov]
     rename: safe
 
 # Buttons in the Pages CMS sidebar (Pages CMS "actions"). They start GitHub

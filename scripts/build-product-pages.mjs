@@ -5,6 +5,7 @@ import { readProducts } from "./lib/content.mjs";
 import { loadSettings, absoluteUrl } from "./lib/settings.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 import { icon } from "./lib/icons.mjs";
+import { renderInline } from "./lib/markdown.mjs";
 import { confirmedPrice, stockStatus, productImageUrl } from "./lib/product-data.mjs";
 
 // Store name, website address and WhatsApp number come from the business settings.
@@ -35,28 +36,8 @@ function escapeHtml(value = "") {
 
 // Convert Markdown product descriptions into safe HTML.
 // Raw HTML is escaped; only the supported Markdown syntax is rendered.
-function markdownInline(value = "") {
-  let html = escapeHtml(value);
-
-  // Markdown links. Only allow safe web, email, telephone and local URLs.
-  html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, rawUrl) => {
-    const url = rawUrl.trim();
-    const safe = /^(https?:\/\/|mailto:|tel:|\/|\.\/|\.\.\/)/i.test(url)
-      && !/^javascript:/i.test(url);
-
-    return safe
-      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : label;
-  });
-
-  html = html
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/__(.+?)__/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    .replace(/_(.+?)_/g, "<em>$1</em>");
-
-  return html;
-}
+// Bold, italic and links: the same renderer as the articles.
+const markdownInline = (value = "") => renderInline(value);
 
 
 function markdownToHtml(markdown = "") {

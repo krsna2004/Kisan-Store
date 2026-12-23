@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { check as roundTrip } from "../scripts/migrate/catalogue.mjs";
+import { confirmedPrice } from "../scripts/lib/product-data.mjs";
 
 const SRC = process.cwd();
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "kisan-catalogue-test-"));
@@ -94,6 +95,7 @@ test("A product pointing to a deleted category or brand stops the build with a p
 test("Specifications and price: table, structured data and Offer only with a price", () => {
   const dir = copy();
   const p = json(dir, "content/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre.json");
+  delete p.price; // start without a price, whatever the owner has entered
   p.specifications = [{ label: "Pack size", value: "1 litre", label_hi: "पैक", value_hi: "1 लीटर" }, { label: "Grade", value: "20W-40" }];
   writeJson(dir, "content/products/laal-ghoda-diesel-engine-oil-20w-40-1-litre.json", p);
   build(dir);
@@ -127,7 +129,9 @@ test("Every product page has one <h1>, a BreadcrumbList and no made-up SKU or Of
     const data = jsonld(html);
     const product = data.find(d => d["@type"] === "Product");
     assert(data.some(d => d["@type"] === "BreadcrumbList"), `${slug}: BreadcrumbList missing`);
-    assert(!product.offers, `${slug}: Offer without a price`);
+    // An Offer appears exactly when the owner entered a price, with that price.
+    const price = confirmedPrice(json(SRC, `content/products/${file}`));
+    assert(price === null ? !product.offers : product.offers?.price === price.toFixed(2), `${slug}: Offer does not match the price in Pages CMS (${price}): ${JSON.stringify(product.offers)}`);
     assert(!product.sku, `${slug}: SKU present but no SKU was entered`);
     assert(html.includes('<meta property="og:type" content="website">'), `${slug}: og:type`);
   }

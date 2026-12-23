@@ -15,6 +15,13 @@
     return String(value == null ? "" : value).trim().slice(0, maxLength);
   }
 
+  // Cuts at a word, with "…", so a card never ends in half a word.
+  function shorten(value, maxLength) {
+    const text = String(value == null ? "" : value).trim();
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength).replace(/\s+\S*$/, "").replace(/[\s,;:–-]+$/, "") + "…";
+  }
+
   // Product descriptions are Markdown (product pages render it). A card shows a
   // plain excerpt: heading lines dropped, list, link and emphasis marks removed.
   // Same as plainExcerpt() in scripts/build-homepage.mjs.
@@ -29,7 +36,7 @@
       .replace(/(\*\*|__)(.+?)\1/g, "$2")
       .replace(/`([^`]+)`/g, "$1")
       .replace(/\s+/g, " ");
-    return safeText(text, maxLength);
+    return shorten(text, maxLength);
   }
 
   function escapeHtml(value) {
@@ -73,7 +80,7 @@
     const imageMarkup = safeImage
       ? '<img src="' + escapeHtml(rawImage) + '"' + srcsetAttr(product.image_srcset) + ' alt="' + escapeHtml(name) + '" loading="lazy" onerror="this.hidden=true">'
       : '<div class="product-preview-placeholder" aria-hidden="true">' + icon("package") + '</div>';
-    const message = encodeURIComponent("Namaste, please tell me about " + name + ".");
+    const message = encodeURIComponent(localized("Namaste, please tell me about " + name + ".", "नमस्ते, कृपया " + name + " के बारे में बताएं।"));
     return '<article class="product-preview-card">' +
       '<div class="product-preview-image">' + imageMarkup + '</div>' +
       '<div class="product-preview-copy">' +
@@ -124,14 +131,14 @@
 
     if (!matching.length) {
       target.innerHTML = '<p class="carousel-empty">' + escapeHtml(localized(emptyMessageEn, emptyMessageHi)) + '</p>';
-      if (status) status.textContent = localized("Add available products with matching categories in Pages CMS.", "Pages CMS में सही श्रेणी के उपलब्ध उत्पाद जोड़ें।");
+      if (status) status.textContent = "";
       return;
     }
 
     target.innerHTML = matching.map(productCard).join("") + moreProductsCard();
     if (status) status.textContent = localized(
-      matching.length + (matching.length === 1 ? " product shown from the CMS catalogue." : " products shown from the CMS catalogue."),
-      " CMS कैटलॉग से उत्पाद दिखाए जा रहे हैं।"
+      matching.length + (matching.length === 1 ? " product shown." : " products shown."),
+      matching.length + " उत्पाद दिखाए जा रहे हैं।"
     );
   }
 
@@ -154,11 +161,11 @@
       if (!Array.isArray(products)) throw new Error("Product catalogue must be a JSON array");
 
       renderCategory("hardware-carousel", "hardware-carousel-status", products, isHardware,
-        "Hardware products will appear here when available products are added in Pages CMS.",
-        "Pages CMS में उपलब्ध हार्डवेयर उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
+        "Hardware products will appear here soon.",
+        "हार्डवेयर उत्पाद जल्द ही यहाँ दिखाई देंगे।");
       renderCategory("plumbing-carousel", "plumbing-carousel-status", products, isPlumbingSanitary,
-        "Plumbing and sanitary products will appear here when added in Pages CMS.",
-        "Pages CMS में प्लंबिंग और सैनिटरी उत्पाद जोड़ने पर यहाँ दिखाई देंगे।");
+        "Plumbing and sanitary products will appear here soon.",
+        "प्लंबिंग और सैनिटरी उत्पाद जल्द ही यहाँ दिखाई देंगे।");
     } catch (error) {
       ["hardware-carousel", "plumbing-carousel"].forEach(function (id) {
         const target = document.getElementById(id);
@@ -189,11 +196,11 @@
     copy.className = "blog-preview-copy";
     const kicker = document.createElement("p");
     kicker.className = "card-kicker";
-    kicker.textContent = safeText(post.category || "BUYING GUIDE", 60);
+    kicker.textContent = safeText(localized(post.category, post.category_hi) || localized("BUYING GUIDE", "खरीदारी गाइड"), 60);
     const heading = document.createElement("h3");
-    heading.textContent = safeText(post.title || "Buying guide", 140);
+    heading.textContent = safeText(localized(post.title, post.title_hi) || localized("Buying guide", "खरीदारी गाइड"), 140);
     const description = document.createElement("p");
-    description.textContent = safeText(post.description || "Read practical advice from The Kisan Store.", 220);
+    description.textContent = shorten(localized(post.description, post.description_hi) || localized("Read practical advice from The Kisan Store.", "द किसान स्टोर की उपयोगी सलाह पढ़ें।"), 220);
     const link = document.createElement("a");
     link.className = "inline-link";
     link.href = typeof post.url === "string" && /^\/blog\/[a-z0-9-]+\/$/.test(post.url)

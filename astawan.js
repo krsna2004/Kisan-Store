@@ -75,6 +75,8 @@
   }
 
   function render() {
+    // Until the index has loaded, the articles that came with the page stay.
+    if (!articles.length && document.querySelector("#astawanList article, #astawanFeatured article")) return;
     const q = (search?.value || "").trim().toLowerCase();
     const filtered = articles.filter(post =>
       (!selectedCategory || post.category === selectedCategory) &&
@@ -93,7 +95,7 @@
       : filtered.length
         ? ""
         : '<p class="astawan-empty">' + (!articles.length
-            ? t("Astawan articles will appear here after you publish them in Pages CMS.", "अस्तावन के लेख यहाँ दिखाई देंगे।")
+            ? t("Astawan articles will appear here soon.", "अस्तावन के लेख जल्द ही यहाँ दिखाई देंगे।")
             : q
               ? t("No articles match your search. Try another keyword or topic.", "आपकी खोज से कोई लेख नहीं मिला। कोई दूसरा शब्द या विषय चुनें।")
               : t("No articles in this topic yet.", "इस विषय में अभी कोई लेख नहीं है।")) + '</p>';
@@ -112,7 +114,7 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !menu.hidden) {
       setMenuOpen(false);
       trigger.focus();
     }
@@ -132,7 +134,8 @@
       renderCategoryOptions();
       render();
     } catch (error) {
-      list.innerHTML = '<p class="astawan-empty">Astawan articles could not be loaded right now. Please try again later.</p>';
+      // The articles written into the page stay readable when the index fails.
+      if (!list.querySelector("article") && !featured.querySelector("article")) list.innerHTML = '<p class="astawan-empty">' + t("Astawan articles could not be loaded right now. Please try again later.", "अस्तावन के लेख अभी लोड नहीं हो सके। कृपया बाद में फिर कोशिश करें।") + "</p>";
       console.error(error);
     }
   }

@@ -4,6 +4,12 @@
 (function () {
   "use strict";
 
+  // Never run inside a frame on another page (a hidden frame could trick the admin into clicking).
+  if (window.top !== window.self) {
+    document.documentElement.textContent = "";
+    return;
+  }
+
   const $ = id => document.getElementById(id);
   const sections = { boot: $("boot-section"), login: $("login-section"), dashboard: $("dashboard-section") };
   const loginForm = $("login-form");

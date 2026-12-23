@@ -23,7 +23,8 @@ and are not loaded by any page.
 | `product-discovery-test.mjs` | Product discovery outputs: the ChatGPT feed adapter (price, brand, photo, stock status, market gate, CSV escaping, Hindi text) and, on real builds, adding/editing/deleting a product in Pages CMS, drafts, Product/Offer structured data, sitemap, and that a second build changes nothing. | Node, Git, python3 + PyYAML |
 | `markdown-test.mjs` | The article Markdown renderer: every feature, unsafe links and HTML stay inert, the current articles render. | Node |
 | `article-seo-check.mjs` | Read-only check of the built article pages: canonical, Open Graph, title, BlogPosting/NewsArticle/Article and BreadcrumbList against the CMS fields; article text present without JavaScript; internal links and images resolve; indexes, sitemap and old-link forwarder list exactly the published articles. | Node |
-| `content-integrity-check.mjs` | Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
+| `regressions-test.mjs` | Bugs found in the December 2026 check stay fixed: focus, filter and language races, expiry dates in Indian time, pop-up timing, photo viewer, "page not found" page, admin page protection. | Node, Playwright |
+| `content-integrity-check.mjs` | One-off migration proof, not a routine test: later edits in Pages CMS are listed as differences. Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
 | `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
 | `seo-extras-test.mjs` | Phase 8: every kind of content error stops the build and changes nothing; large-image and missing-description warnings; sitemap photos, drafts and hidden pages; robots.txt and llms.txt follow the settings. | Node, Git |
 | `images-test.mjs` | Responsive images: every srcset file exists and is smaller than its original; a build without the image tool gives the same pages; a replaced photo falls back to the original; a new photo gets versions; unchanged photos are skipped. | Node, Git, sharp (npm ci) |
@@ -44,6 +45,7 @@ node tests/catalogue-test.mjs
 node tests/articles-test.mjs
 node tests/homepage-test.mjs
 node tests/seo-extras-test.mjs
+node tests/regressions-test.mjs
 node tests/images-test.mjs              # npm ci first for all scenarios
 node tests/markdown-test.mjs
 node tests/product-discovery-test.mjs
@@ -74,3 +76,5 @@ Chromium binary used by Lighthouse.
   Interaction to Next Paint cannot be measured in a lab page load; Total Blocking
   Time is shown as its lab stand-in.
 - Results from Phase 0 are stored in `tests/baseline/`. Later phases compare against them.
+
+The migration scenarios in `articles-test.mjs`, `homepage-test.mjs` and `settings-test.mjs` read old commits. In a shallow clone, run `git fetch --unshallow` first.

@@ -8,6 +8,7 @@
   if (!latest || !recent) return;
 
   let updates = [];
+  let state = "loading"; // "loading", "ready" or "failed"
   let language = document.documentElement.lang === "hi" ? "hi" : "en";
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
@@ -40,6 +41,11 @@
   }
 
   function render() {
+    if (state === "loading") return;
+    if (state === "failed") {
+      latest.innerHTML = `<p>${language === "hi" ? "अपडेट अभी लोड नहीं हो सके। कृपया बाद में फिर कोशिश करें।" : "Updates could not be loaded. Please try again later."}</p>`;
+      return;
+    }
     const featured = updates.find(item => item.featured) || updates[0];
 
     if (!featured) {
@@ -71,14 +77,17 @@
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error("Invalid updates index.");
 
-      const today = new Date().toISOString().slice(0, 10);
+      // Today in India (UTC+5:30), so an update ends at midnight at the store.
+      const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
       updates = data.filter(item => item.status === "Published" &&
         (!item.expiry_date || item.expiry_date >= today))
         .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
+      state = "ready";
       render();
     } catch (error) {
-      latest.innerHTML = `<p>${language === "hi" ? "अपडेट अभी लोड नहीं हो सके।" : "Updates could not be loaded. Please try again later."}</p>`;
+      state = "failed";
+      render();
       console.error(error);
     }
   }

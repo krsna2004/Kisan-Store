@@ -21,6 +21,10 @@ eq("internal link", renderInline("[Products](/products.html)"), '<a href="/produ
 eq("own domain is internal", renderInline("[Store](https://thekisanstore.in/)"), '<a href="https://thekisanstore.in/">Store</a>');
 eq("external link opens safely", renderInline("[W](https://example.org/a?b=1&c=2)"), '<a href="https://example.org/a?b=1&amp;c=2" target="_blank" rel="noopener noreferrer">W</a>');
 eq("link with parentheses", renderInline("[W](https://en.wikipedia.org/wiki/PVC_(material))"), '<a href="https://en.wikipedia.org/wiki/PVC_(material)" target="_blank" rel="noopener noreferrer">W</a>');
+eq("underscores inside an address are kept", renderInline("[a](https://example.org/_foo_/b_c)"), '<a href="https://example.org/_foo_/b_c" target="_blank" rel="noopener noreferrer">a</a>');
+eq("two external links on one line stay intact", renderInline("[a](https://a.example) and [b](https://b.example)"), '<a href="https://a.example" target="_blank" rel="noopener noreferrer">a</a> and <a href="https://b.example" target="_blank" rel="noopener noreferrer">b</a>');
+eq("bold and italic still work around and inside links", renderInline("**[*a*](/x)** _b_"), '<strong><a href="/x"><em>a</em></a></strong> <em>b</em>');
+eq("backslash address is dropped", renderInline("[x](/\\evil.example)"), "x");
 eq("mailto and tel allowed", renderInline("[m](mailto:a@b.in) [t](tel:+911234567890)"), '<a href="mailto:a@b.in">m</a> <a href="tel:+911234567890">t</a>');
 eq("CMS-relative image resolves from site root", renderInline("![Pipe](assets/images/p.webp)"), '<img src="/assets/images/p.webp" alt="Pipe" loading="lazy" decoding="async">');
 eq("Hindi text and link", renderInline("[The Kisan Store](https://thekisanstore.in/) में"), '<a href="https://thekisanstore.in/">The Kisan Store</a> में');

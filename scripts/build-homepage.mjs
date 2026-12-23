@@ -28,6 +28,12 @@ const WHATSAPP_URL = settings.whatsapp.url;
 const escapeHtml = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeText = (v, n = 240) => String(v == null ? "" : v).trim().slice(0, n);
 const safeImage = p => p && !/^(?:[a-z]+:|\/\/|\/)/i.test(p) && !p.split("/").includes("..");
+// Cuts at a word, with "…" (same as home.js).
+function shorten(value, maxLength) {
+  const text = String(value == null ? "" : value).trim();
+  if (text.length <= maxLength) return text;
+  return text.slice(0, maxLength).replace(/\s+\S*$/, "").replace(/[\s,;:–-]+$/, "") + "…";
+}
 // Product descriptions are Markdown; cards show a plain excerpt (same as home.js).
 function plainExcerpt(value, maxLength) {
   const lines = String(value == null ? "" : value).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -40,7 +46,7 @@ function plainExcerpt(value, maxLength) {
     .replace(/(\*\*|__)(.+?)\1/g, "$2")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\s+/g, " ");
-  return safeText(text, maxLength);
+  return shorten(text, maxLength);
 }
 
 // ------------------------------------------------------------------ products (same as home.js)
@@ -85,7 +91,7 @@ function guideCard(post) {
   return `<article class="blog-preview-card">${image}<div class="blog-preview-copy">` +
     `<p class="card-kicker">${escapeHtml(safeText(post.category || "BUYING GUIDE", 60))}</p>` +
     `<h3>${escapeHtml(safeText(post.title || "Buying guide", 140))}</h3>` +
-    `<p>${escapeHtml(safeText(post.description || "Read practical advice from The Kisan Store.", 220))}</p>` +
+    `<p>${escapeHtml(shorten(post.description || "Read practical advice from The Kisan Store.", 220))}</p>` +
     `<a class="inline-link" href="${escapeHtml(url)}"><span>Read article</span>${icon("arrow-right")}</a></div></article>`;
 }
 

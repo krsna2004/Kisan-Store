@@ -54,7 +54,7 @@ function card(post) {
       <article class="article-card">
         <div class="blog-card-media">${image}</div>
         <div class="article-body">
-          <p class="card-kicker">${escapeHtml(post.category || "Guide")}</p>
+          ${bilingualText("p", post.category || "Guide", post.category_hi, 'class="card-kicker"')}
           <h3><a href="${urlOf(post)}">${bilingualText("span", post.title, post.title_hi)}</a></h3>
           ${bilingualText("p", post.description || "", post.description_hi)}
           <p class="article-more"><a class="inline-link" href="${urlOf(post)}">${bilingual("span", "Read article", "पूरा लेख पढ़ें")}${icon("arrow-right")}</a></p>
@@ -74,7 +74,7 @@ function relatedSection(post, posts, products) {
   const cards = picked.map(p => `
         <article class="article-card article-card-text">
           <div class="article-body">
-            <p class="card-kicker">${escapeHtml(p.category || "Guide")}</p>
+            ${bilingualText("p", p.category || "Guide", p.category_hi, 'class="card-kicker"')}
             <h3><a href="${urlOf(p)}">${bilingualText("span", p.title, p.title_hi)}</a></h3>
             ${bilingualText("p", p.description || "", p.description_hi)}
           </div>

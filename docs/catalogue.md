@@ -51,9 +51,9 @@ The GitHub Actions run of "Build Content Indexes, Product Pages and Sitemap" sho
 
 ## Phone test on the branch (Phase 3 checkpoint)
 
-The branch is not deployed, so the result is checked in GitHub, not on thekisanstore.in.
+While the test product exists it is also live on thekisanstore.in, so finish the clean-up in step 6.
 
-1. Open Pages CMS on your phone, open the repository, and switch the branch to **`cms-seo-restructure`** (branch selector at the top).
+1. Open Pages CMS on your phone, open the repository.
 2. **Product Categories → Add category**:
    - Category Name: `Test Category`
    - Hindi: `टेस्ट श्रेणी`
@@ -76,8 +76,8 @@ The branch is not deployed, so the result is checked in GitHub, not on thekisans
 
    Save.
 5. Wait 2–3 minutes. In GitHub (app or browser):
-   - **Actions:** the latest "Build Content Indexes, Product Pages and Sitemap" run on `cms-seo-restructure` is green, and its summary shows the content check.
-   - **Code** (branch `cms-seo-restructure`): `products/test-product/index.html` exists. `content/products.json` contains "Test Product" with category "Test Category" and brand "Test Brand".
+   - **Actions:** the latest "Build Content Indexes, Product Pages and Sitemap" run is green, and its summary shows the content check.
+   - **Code**: `products/test-product/index.html` exists. `content/products.json` contains "Test Product" with category "Test Category" and brand "Test Brand".
 6. Clean up in this order: delete **Test Product**, then **Test Brand**, then **Test Category**. If you delete the category first, the build stops, which is correct, but avoid it.
 7. Tell me:
    - Did the pickers show the entries and search work?

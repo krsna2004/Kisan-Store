@@ -27,6 +27,7 @@
 
   const baseTitle = document.title;
   let items = [];
+  let loaded = false;
   let albums = [];
   let currentAlbum = "";
   let selectedCategory = "";
@@ -264,6 +265,8 @@
     lightbox.id = "mediaLightbox";
     lightbox.className = "media-lightbox";
     lightbox.hidden = true;
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
     lightbox.innerHTML = `
       <div class="media-lightbox-topbar">
         <span id="mediaLightboxCounter" class="media-lightbox-counter"></span>
@@ -286,10 +289,24 @@
     lightbox.querySelector(".media-lightbox-next").addEventListener("click", () => moveImage(1));
   }
 
+  // Names of the viewer and its buttons, in the current language.
+  function labelLightbox() {
+    const lightbox = $("mediaLightbox");
+    lightbox.setAttribute("aria-label", hi() ? "फोटो पूरी स्क्रीन पर" : "Full-screen photo");
+    [[".media-lightbox-close", "Close", "बंद करें"],
+     [".media-lightbox-prev", "Previous photo", "पिछली फोटो"],
+     [".media-lightbox-next", "Next photo", "अगली फोटो"]].forEach(([selector, en, hindi]) => {
+      const button = lightbox.querySelector(selector);
+      button.title = hi() ? hindi : en;
+      button.setAttribute("aria-label", button.title);
+    });
+  }
+
   function showLightboxImage() {
     const item = viewerImages[activeImageIndex];
     if (!item) return;
 
+    labelLightbox();
     const image = $("mediaLightboxImage");
     const captionElement = $("mediaLightboxCaption");
     const text = caption(item);
@@ -371,6 +388,12 @@
     if (event.key === "Escape") {
       event.preventDefault();
       closeLightbox();
+    } else if (event.key === "Tab") {
+      // Keep the keyboard inside the viewer while it covers the page.
+      const buttons = [...$("mediaLightbox").querySelectorAll("button:not([hidden])")];
+      const at = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus();
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       moveImage(-1);
@@ -414,7 +437,7 @@
 
   document.addEventListener("kisan:language-change", () => {
     language = document.documentElement.lang === "hi" ? "hi" : "en";
-    show();
+    if (loaded) show();
     if (lightboxOpen) showLightboxImage();
   });
 
@@ -441,11 +464,12 @@
         ? albumData
         : [...new Set(items.map((i) => i.album))].map((id) => ({ id, en: id, hi: id, count: items.filter((i) => i.album === id).length }));
 
+      loaded = true;
       currentAlbum = albumFromUrl();
       history.replaceState({ ...(history.state || {}), kisanGalleryAlbum: currentAlbum }, "");
       show();
     } catch (error) {
-      const message = `<p>${hi() ? "गैलरी अभी लोड नहीं हो सकी।" : "The gallery could not be loaded. Please try again later."}</p>`;
+      const message = `<p>${hi() ? "गैलरी अभी लोड नहीं हो सकी। कृपया बाद में फिर कोशिश करें।" : "The gallery could not be loaded. Please try again later."}</p>`;
       if (albumsEl) albumsEl.innerHTML = message;
       gallery.innerHTML = message;
       console.error(error);

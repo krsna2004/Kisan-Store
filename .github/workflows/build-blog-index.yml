@@ -8,7 +8,6 @@ on:
   push:
     branches:
       - main
-      - cms-seo-restructure
     paths:
       - "content/**"
       - "assets/**"
@@ -57,23 +56,26 @@ jobs:
       # start new workflow runs, so the bot's own commit cannot cause a loop.
       # Do not replace it with a personal access token or deploy key.
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
       # Build-only tools (package.json: sharp for smaller photo versions).
       # The website itself loads no npm packages.
       - name: Install build tools
-        run: npm ci --no-audit --no-fund
+        # --ignore-scripts: packages may not run their own code while the push token is present.
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Check workflow safety
         run: node scripts/ci/check-workflow.mjs .github/workflows/build-blog-index.yml
 
       - name: Build and commit generated files
-        run: bash scripts/ci/commit-generated.sh "${{ github.ref_name }}"
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: bash scripts/ci/commit-generated.sh "$BRANCH_NAME"

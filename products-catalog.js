@@ -19,6 +19,7 @@
   if (!grid || !status) return;
 
   let products = [];
+  let state = "loading"; // "loading", "ready" or "failed"
   let selectedCategory = "";
   let currentPage = 1;
 
@@ -183,12 +184,9 @@
       pagination = document.createElement("nav");
       pagination.id = "catalog-pagination";
       pagination.className = "catalog-pagination";
-      pagination.setAttribute(
-        "aria-label",
-        text("Product pages", "उत्पाद पृष्ठ")
-      );
       grid.insertAdjacentElement("afterend", pagination);
     }
+    pagination.setAttribute("aria-label", text("Product pages", "उत्पाद पृष्ठ"));
 
     if (totalPages <= 1) {
       pagination.innerHTML = "";
@@ -221,6 +219,14 @@
   }
 
   function renderProducts() {
+    // Until the list has loaded, the cards that came with the page stay.
+    if (state !== "ready") {
+      status.textContent = state === "failed"
+        ? text("Products could not load. Please try again later.", "उत्पाद लोड नहीं हो सके। कृपया बाद में फिर प्रयास करें।")
+        : text("Loading products…", "उत्पाद लोड हो रहे हैं…");
+      return;
+    }
+
     const filtered = getFilteredProducts();
     const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
 
@@ -341,15 +347,11 @@
   }
 
   async function loadProducts() {
-    status.textContent = text(
-      "Loading products…",
-      "उत्पाद लोड हो रहे हैं…"
-    );
+    renderProducts();
 
     try {
-      const response = await fetch(
-        `${INDEX_URL}?v=${Date.now()}`
-      );
+      // "no-cache": the browser asks whether the list changed and reuses its copy if not.
+      const response = await fetch(INDEX_URL, { cache: "no-cache" });
 
       if (!response.ok) {
         throw new Error("Could not load product index");
@@ -362,14 +364,12 @@
       }
 
       products = data;
+      state = "ready";
       populateCategories();
       renderProducts();
     } catch (error) {
-      status.textContent = text(
-        "Products could not load. Please try again later.",
-        "उत्पाद लोड नहीं हो सके। कृपया बाद में फिर प्रयास करें।"
-      );
-
+      state = "failed";
+      renderProducts();
       console.error("Product catalogue error:", error);
     }
   }

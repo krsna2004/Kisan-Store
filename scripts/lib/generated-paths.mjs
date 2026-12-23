@@ -34,6 +34,7 @@ export const GENERATED_PATHS = [
   "reviews.html",
   "about.html",
   "privacy.html",
+  "404.html",
   "home.js",
   "products-catalog.js",
   "trade-partners.js",
