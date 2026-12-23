@@ -20,9 +20,6 @@
 .kh h1,.kh h2{font-weight:600;color:inherit;text-wrap:balance}
 .kh h3,.kh h4{color:inherit}
 
-/* Frosted label used on photos (hero tiles, portrait caption). */
-.kh-glass{background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),var(--sh-float)}
-
 /* 4. Hero -------------------------------------------------------------------- */
 /* Shop photos (or a video) fill the section behind everything (home-top.js); a
    dark layer keeps the white text at 4.5:1 or better on any photo. The dark
@@ -44,6 +41,12 @@
 .kh-hero .kh-lead{color:#fff}
 .kh-hero .kh-hero-copy .kh-link{color:#fff}
 .kh-hero .kh-hero-copy .kh-link .icon{color:var(--c-gold)}
+/* Clear Liquid Glass: white text, only on the photo. */
+.kh-hero .kh-actions .kh-link{align-self:stretch;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r-pill);background:rgba(24,20,20,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.kh-hero .kh-actions .kh-link>span:first-child{background:none}
+.kh-hero .kh-actions .kh-link:active{transform:scale(.98)}
+@media (hover:hover){.kh-hero .kh-actions .kh-link:hover{background:rgba(60,54,54,.5)}}
+html.liquid .kh-hero .kh-pill,html.liquid .kh-hero .kh-actions .kh-link{background:var(--glass-clear);-webkit-backdrop-filter:blur(3px) saturate(160%);backdrop-filter:blur(3px) var(--lens,) saturate(160%);box-shadow:var(--glass-rim-clear)}
 .kh-hero :focus-visible{outline-color:#fff}
 .kh-pill{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 15px 7px 12px;border-radius:var(--r-pill);background:var(--c-surface-2);box-shadow:inset 0 0 0 var(--hairline) var(--c-hair);color:var(--c-ink-2);font-size:14px;font-weight:500;line-height:1.3;letter-spacing:-.005em}
 .kh-pill::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--c-brand);box-shadow:0 0 0 3px rgba(185,28,28,.15)}
@@ -59,13 +62,13 @@
 
 /* The visual: two real product photos beside the owner on a red panel. The red
    panel with a yellow foot is the store's logo mark, at portrait size.
-   Labels are frosted glass; inner corners are concentric with the tiles. */
+   Labels are Liquid Glass (style.css section 20); inner corners are concentric with the tiles. */
 .kh-hero-visual{grid-area:visual;display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);min-height:460px;min-height:clamp(460px,42vw,600px)}
 .kh-shot{position:relative;overflow:hidden;margin:0;border-radius:var(--r-lg);background:#fff;isolation:isolate}
 .kh-shot img{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 .kh-shot-a{grid-area:1/1}
 .kh-shot-b{grid-area:2/1}
-.kh-shot-tag{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:7px;width:max-content;max-width:calc(100% - 24px);margin:0;padding:8px 14px 8px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.76);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),var(--sh-float);color:var(--c-ink);font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.kh-shot-tag{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:7px;width:max-content;max-width:calc(100% - 24px);margin:0;padding:8px 14px 8px 10px;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-float);color:var(--c-ink);font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .kh-shot-tag svg{width:16px;height:16px;flex:0 0 16px;color:var(--c-brand)}
 .kh-shot-tag span{text-wrap:balance}
 .kh-portrait{position:relative;isolation:isolate;grid-area:1/2/3/3;overflow:hidden;border-radius:var(--r-lg);background:radial-gradient(110% 70% at 50% 0%,#d23434 0%,rgba(210,52,52,0) 70%),linear-gradient(180deg,#c42121 0%,#9c1717 100%);box-shadow:inset 0 -6px 0 var(--c-gold)}
@@ -73,7 +76,7 @@
 .kh-portrait-photo{position:absolute;top:7%;right:0;bottom:6px;left:0;z-index:-1}
 .kh-portrait-photo picture{display:contents}
 .kh-portrait-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.kh-portrait-caption{position:absolute;left:12px;right:12px;bottom:18px;display:flex;flex-direction:column;gap:4px;padding:16px 18px 17px;border-radius:16px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),0 12px 32px -14px rgba(60,10,10,.5)}
+.kh-portrait-caption{position:absolute;left:12px;right:12px;bottom:18px;display:flex;flex-direction:column;gap:4px;padding:16px 18px 17px;border-radius:16px;background:#fff;box-shadow:0 12px 32px -14px rgba(60,10,10,.5)}
 .kh-portrait-kicker{color:var(--c-brand);font-size:10.5px;font-weight:600;letter-spacing:.1em}
 .kh-portrait-caption strong{color:var(--c-ink);font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.022em}
 .kh-portrait-place{color:var(--c-muted);font-size:13px}
@@ -105,7 +108,6 @@
   .kh-portrait-place{font-size:12px;line-height:1.35}
   .kh-hero .kh-actions{flex-direction:column;align-items:stretch;gap:18px}
   .kh-hero .kh-actions .button{width:100%;--btn-h:52px;font-size:17px}
-  .kh-hero .kh-actions .kh-link{align-self:center}
   .kh-shot-tag{left:8px;right:8px;bottom:8px;max-width:calc(100% - 16px);width:auto;padding:7px 10px 7px 8px;font-size:12px}
 }
 

@@ -157,7 +157,7 @@ test("Search ignores unsafe addresses in the data", async () => {
   const bad = ["javascript:alert(1)", "//evil.example/x", "/\\evil.example", "data:text/html,x"];
   const page = await open("/", { routes: { "blog-index.json": r => r.fulfill({ json: bad.map((url, i) => ({ title: `Zebraword ${i}`, slug: `s-${i}`, status: "Published", url, image: "//evil.example/i.png" })) }) } });
   await page.keyboard.press("Control+k");
-  if (!(await page.locator("html.ks-search-open").count())) await page.locator("[aria-label*='earch']").first().click();
+  await page.waitForSelector("html.ks-search-open"); // the search is downloaded on first use
   await page.keyboard.type("zebraword");
   await wait(900);
   const links = await page.$$eval("a[href]", a => a.filter(x => /zebraword/i.test(x.textContent)).map(x => x.getAttribute("href")));

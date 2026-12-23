@@ -6,7 +6,7 @@ names, never raw values. The homepage has its own notes in `docs/homepage.md`.
 
 **Direction: Apple-grade clarity in the store's own colours.** One sans family set
 large and tight, white and grey bands, real product photography on rounded
-tiles, frosted labels, hairlines instead of boxes, and one red for every action.
+tiles, Liquid Glass labels, hairlines instead of boxes, and one red for every action.
 Warmth comes from the photographs and the owner, not from decoration.
 
 **References studied (December 2026):** apple.com and the Apple Store — their
@@ -78,8 +78,8 @@ font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
 - Side margins `--gutter` 20 → 40px.
 - Sections `--section` 60 → 136px; compact `--section-sm` 44 → 92px;
   `--head-gap` 28 → 56px under a section heading.
-- Header `--header-min`: 56px (phones), 64px (≥1024px). `--header-height` is its
-  measured height, set by `script.js`.
+- Header `--header-min`: 56px (phones), 64px (≥1024px), plus `--header-gap` 8px
+  above it. `--header-height` is both together, measured by `script.js`.
 - Breakpoints: 540 / 860 / 1100px (phones, tablets, desktops). One exception:
   three catalogue columns from 700px. Below 541px every group of page actions
   (`.kh-actions`, `.product-actions`, `.contact-actions`,
@@ -103,10 +103,20 @@ font (Noto Sans Devanagari, Kohinoor, Nirmala UI).
   (the portrait caption: 28 − 12 = 16px).
 - **Hairlines** (`--hairline`): 1px, and a single device pixel (0.5px) on
   high-density screens.
-- **Glass** (frosted labels, the header, the flyout, the sticky bar):
-  `rgba(255,255,255,.76)` + `saturate(180%) blur(20px)` *(Apple's nav values)*,
-  with a solid fallback where blur is unsupported. Below 1024px these are solid
-  white (`style.css` §20): blur makes simple phones stutter while scrolling.
+- **Liquid Glass** (`style.css` §20, `liquid-glass.js`) — Apple's material for
+  what floats above the page: the header, the "Explore" flyout, the product
+  page's bottom bar and labels on photos. Little blur (3–5px), more saturation,
+  a bright rim (`--glass-rim`) and a background that bends at the edge.
+  - *White glass* (`--glass`) carries dark text, *clear glass* (`--glass-clear`)
+    white text, on photos only. Small text needs at least 72% white behind it;
+    `tests/liquid-glass-test.mjs` measures 4.5:1 while the page scrolls.
+  - The bending is an SVG filter that only Chrome and Edge can draw; Safari and
+    Firefox show the same glass without it.
+  - Everything is solid white unless `script.js` sets `html.liquid`: not on
+    phones with under 4 GB of memory, with data saver or with "reduce
+    transparency". If scrolling stutters, `liquid-glass.js` removes the bending,
+    then the glass, for the rest of the visit.
+  - Never put glass on glass, or on cards and text blocks.
 
 ## 5. Motion
 
@@ -141,9 +151,9 @@ Checkboxes and radios use the brand colour.
 `--sh-card`, lift on hover. Product photos sit on `#f5f5f7` with
 `mix-blend-mode: multiply`, so white studio backgrounds become the tile.
 
-**Navigation** — frosted 56/64px bar; the hairline appears once the page
-scrolls. Desktop: 14px links with a grey pill for hover and the current page;
-"Explore" opens a frosted card with icon wells. Phones: a full-screen menu
+**Navigation** — a floating glass capsule, 56/64px tall, 8px from the top. Over
+a photo at the top of a page it is clear with white text; elsewhere white. Desktop: 14px links with a grey pill for hover and the current page;
+"Explore" opens a glass card with icon wells. Phones: a full-screen menu
 with 26px links that arrive in a 30ms cascade, plus a "Talk to the store"
 card (WhatsApp, Call, opening hours). The menu icon is Apple's two lines.
 
@@ -178,7 +188,7 @@ section of the site's pages; nothing loads until a visitor shows intent.
 
 **Product page** — the photo stays in view while the copy scrolls; a
 "Price & availability" card (WhatsApp, Call, hours, place) leads the copy;
-on phones a frosted bar keeps "Ask for price" and Call in reach after that
+on phones a floating glass capsule keeps "Ask for price" and Call in reach after that
 card scrolls away, and steps aside for the footer. Description headings share
 one look at any Markdown level; a heading that opens the description is shown
 as a tagline. Long descriptions repeat the WhatsApp button under a hairline.
@@ -211,7 +221,7 @@ with ink on hover, hairline above the legal line.
 
 | File | What |
 |---|---|
-| `style.css` | 1 tokens and the Inter font · 4 header (frosted bar, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search button, brands, promotions · 18b article cards and article text · 19 Hindi, accessibility and print · 20 solid colours on phones · 21 older browsers |
+| `style.css` | 1 tokens and the Inter font · 4 header (glass capsule, flyout, phone menu) · 5 buttons and links · 6 page content (type, `.page-hero`, `.section`, `.kh-actions`) · 7–8 notice and the red closing band · 9 footer · 10 catalogue · 10b product pages and the phone action bar · 11 dropdowns · 12–14 gallery, lightbox, updates, contact, road diagram · 15 shared form fields · 16–18 search button, brands, promotions · 18b article cards and article text · 19 Hindi, accessibility and print · 20 Liquid Glass · 21 older browsers |
 | Page files | Only what is particular to one page: `home.css` and `home-motion.css`, `blog.css`, `astawan.css`, `contact.css`, `trade-partners.css`, `reviews.css` (also the homepage review form), `customer-popup.css`, `admin-reviews.css` (the private review admin; its Approve button is green, because red beside "Reject" reads as a warning) |
 | `assets/icons/sprite.svg` | The icon set (section 7) |
 | `scripts/site-layout.mjs` | Header and footer markup for every page |
@@ -232,7 +242,9 @@ with ink on hover, hairline above the legal line.
 - **Older phones.** The site must work in browsers from 2018. In public scripts
   avoid `?.`, `??`, `flatMap`, `replaceAll` and `\p{…}`. In CSS, write a plain
   value before `clamp()`, `min()` or `max()`, and `top/right/bottom/left` instead
-  of `inset`. What needs more is in `style.css` §21.
+  of `inset`. Do not put `clamp()` in a `calc()` that also has `var()`:
+  older browsers then drop the whole value; use an `@supports` block.
+  What needs more is in `style.css` §21.
 - **Weight.** At most 300 KB for the homepage and 250 KB for other pages on a
   phone, until the page has loaded.
 - **Script hooks stay.** Form IDs and names, `data-kisan-*` markers, filter IDs
@@ -245,6 +257,7 @@ with ink on hover, hairline above the legal line.
 
 ```
 node scripts/build.mjs
+node tests/liquid-glass-test.mjs  # glass, its fallbacks, readable text
 node tests/page-weight-test.mjs   # download size, photo sizes, older-phone syntax
 node tests/smoke.mjs              # every page in a browser, both languages
 TEST_TOOLS_DIR=… node tests/a11y-baseline.mjs

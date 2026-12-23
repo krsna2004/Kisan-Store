@@ -26,7 +26,7 @@
    18. Homepage promotional carousel
    18b. Articles: cards, article heads and text (blog, Astawan)
    19. Hindi, accessibility & motion
-   20. Phones: solid colours instead of frosted glass
+   20. Liquid Glass; solid colours on simple phones
    21. Older browsers
    ========================================================================= */
 
@@ -105,7 +105,8 @@
   --head-gap: clamp(28px, 1.1rem + 2.8vw, 56px);
   --gap: clamp(12px, 1.6vw, 24px);
   --header-min: 56px;                      /* height of the bar */
-  --header-height: var(--header-min);      /* its measured height (script.js) */
+  --header-gap: 8px;                       /* space above the floating bar */
+  --header-height: calc(var(--header-min) + var(--header-gap)); /* measured by script.js */
 
   /* Shape and depth (Apple Store card values) */
   --r-xs: 8px;
@@ -117,6 +118,11 @@
   --sh-card-hover: 0 1px 1px rgba(0, 0, 0, .02), 2px 6px 20px rgba(0, 0, 0, .14);
   --sh-pop: 0 0 0 1px rgba(0, 0, 0, .05), 0 16px 40px -12px rgba(0, 0, 0, .22);
   --sh-float: 0 1px 2px rgba(0, 0, 0, .06), 0 10px 24px -10px rgba(0, 0, 0, .3);
+  --glass: rgba(255, 255, 255, .6);        /* Liquid Glass, section 20 */
+  --glass-clear: rgba(24, 20, 20, .24);
+  --glass-rim: inset 0 0 0 .5px rgba(255, 255, 255, .55), inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, .95), inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, .75), inset 0 0 12px rgba(255, 255, 255, .28);
+  --glass-rim-clear: inset 0 0 0 .5px rgba(255, 255, 255, .3), inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, .75), inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, .5), inset 0 0 10px rgba(255, 255, 255, .12), 0 10px 26px -12px rgba(0, 0, 0, .5);
+  --glass-shadow: 0 0 0 .5px rgba(0, 0, 0, .07), 0 2px 6px rgba(0, 0, 0, .05), 0 12px 30px -12px rgba(0, 0, 0, .28);
   --sh-modal: 0 40px 100px -24px rgba(0, 0, 0, .45);
 
   /* Motion */
@@ -361,34 +367,61 @@ a[href^="tel:"],
   position: sticky;
   top: 0;
   z-index: 1000;
+  padding-top: var(--header-gap);
 }
 
-/* Frosted glass (Apple global nav values) on a pseudo-element: a
-   backdrop-filter on the header itself would trap the fixed-position menu.
-   The hairline appears once the page scrolls (script.js sets .is-scrolled). */
+/* A floating capsule (Liquid Glass, section 20), drawn on a pseudo-element: a
+   backdrop-filter on the header itself would trap the fixed-position menu. */
 .site-header::before {
   content: "";
   position: absolute;
+  top: var(--header-gap);
+  right: 8px;
+  right: max(8px, calc(50% - var(--max) / 2 - 16px));
+  bottom: 0;
+  left: 8px;
+  left: max(8px, calc(50% - var(--max) / 2 - 16px));
+  z-index: -1;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--glass-shadow);
+  transition: background-color .3s var(--ease);
+}
+
+/* The open phone menu fills the screen, and its bar joins it. */
+html.nav-open .site-header::before {
   top: 0;
   right: 0;
-  bottom: 0;
   left: 0;
-  z-index: -1;
-  background: rgba(255, 255, 255, .76);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: inset 0 calc(-1 * var(--hairline)) 0 transparent;
-  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.site-header.is-scrolled::before,
-html.nav-open .site-header::before {
-  background: rgba(255, 255, 255, .84);
-  box-shadow: inset 0 calc(-1 * var(--hairline)) 0 var(--c-hair);
+/* A page that starts with a photo shows it behind the capsule. */
+.homepage-promo[hidden] + main > .kh-hero:first-child,
+main > .page-hero.has-photo:first-child {
+  margin-top: -64px;
+  margin-top: calc(-1 * (var(--header-min) + var(--header-gap)));
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header::before { background: rgba(255, 255, 255, .97); }
+.homepage-promo[hidden] + main > .kh-hero:first-child {
+  padding-top: 92px;
+}
+
+main > .page-hero.has-photo:first-child {
+  padding-top: 104px;
+}
+
+/* Its own block: with var() inside, an older browser would not fall back to the
+   plain value above but drop the padding altogether. */
+@supports (width: clamp(1px, 2px, 3px)) {
+  .homepage-promo[hidden] + main > .kh-hero:first-child {
+    padding-top: calc(var(--header-min) + var(--header-gap) + clamp(28px, 4vw, 64px));
+  }
+
+  main > .page-hero.has-photo:first-child {
+    padding-top: calc(var(--header-min) + var(--header-gap) + clamp(40px, 6vw, 96px));
+  }
 }
 
 .header-inner {
@@ -449,7 +482,7 @@ html.nav-open .site-header::before {
   display: block;
   margin-top: 4px;
   overflow: hidden;
-  color: var(--c-muted);
+  color: var(--c-ink-2);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: .14em;
@@ -844,21 +877,13 @@ html.nav-open {
     width: 372px;
     padding: 8px;
     border-radius: var(--r-md);
-    background: rgba(255, 255, 255, .92);
+    background: #fff;
     box-shadow: var(--sh-pop);
     opacity: 0;
     visibility: hidden;
     transform: translate3d(-50%, -6px, 0) scale(.985);
     transform-origin: 50% 0;
     transition: opacity .2s var(--ease), transform .32s var(--ease-out), visibility 0s linear .32s;
-  }
-
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav-submenu {
-      background: rgba(255, 255, 255, .8);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      backdrop-filter: saturate(180%) blur(24px);
-    }
   }
 
   .has-submenu.is-open .nav-submenu {
@@ -2305,18 +2330,18 @@ main h3 {
    (script.js toggles .is-visible; hidden again near the footer). */
 .sticky-cta {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: 10px;
+  bottom: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 10px;
   z-index: 900;
   display: flex;
-  gap: 10px;
-  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, .86);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: inset 0 var(--hairline) 0 var(--c-hair);
-  transform: translate3d(0, 110%, 0);
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--glass-shadow);
+  transform: translate3d(0, 180%, 0);
   visibility: hidden;
   transition: transform .4s var(--ease-out), visibility 0s linear .4s;
 }
@@ -2645,9 +2670,7 @@ main h3 {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: #fff;
   color: transparent;
   font-size: 0;
   opacity: 0;
@@ -4164,37 +4187,99 @@ html[lang="hi"] .gallery-item-category {
   .kh-cta { display: none; }
 }
 
-/* 20. Phones: solid colours instead of frosted glass --------------------------
-   Blurring what is behind a bar is redrawn on every scroll step, which makes
-   simple phones stutter. */
+/* 20. Liquid Glass ------------------------------------------------------------
+   Apple's material for the layer that floats above the page: clear, slightly
+   tinted, with a bright rim, and bending what is behind its edge.
+
+   Everything here is solid by default. script.js adds "liquid" to <html> on
+   devices that are fast enough, and liquid-glass.js sets --lens (the bending
+   of the edge, Chrome and Edge only) on each piece and takes the glass away
+   again if scrolling stutters.
+
+   White glass carries dark text. Clear glass carries white text and is used on
+   photos only: the header at the top of a photo page, and the hero's pill and
+   WhatsApp button (home.css). */
+html.liquid .site-header::before,
+html.liquid .sticky-cta,
+html.liquid .kh-shot-tag,
+html.liquid .kh-portrait-caption,
+html.liquid .ab-photo figcaption,
+html.liquid .gallery-image-expand {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(5px) saturate(170%);
+  backdrop-filter: blur(5px) var(--lens,) saturate(170%);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+/* Small text needs a little more white behind it. */
+html.liquid .kh-portrait-caption { background: rgba(255, 255, 255, .84); }
+html.liquid .site-header.is-scrolled::before { background: rgba(255, 255, 255, .72); }
+html.liquid .site-header .ks-trigger { color: var(--c-ink); }
+
+/* Over a photo at the top of a page the bar is clear glass with white text, as
+   on Apple's devices (script.js sets .is-over-photo). */
+html.liquid:not(.nav-open) .site-header.is-over-photo::before {
+  background: rgba(24, 20, 20, .4);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: blur(4px) var(--lens,) saturate(160%);
+  box-shadow: var(--glass-rim-clear);
+}
+
+html.liquid:not(.nav-open) .site-header.is-over-photo .brand-name,
+html.liquid:not(.nav-open) .site-header.is-over-photo .brand-tagline,
+html.liquid:not(.nav-open) .site-header.is-over-photo .language-toggle,
+html.liquid:not(.nav-open) .site-header.is-over-photo .language-toggle .icon,
+html.liquid:not(.nav-open) .site-header.is-over-photo .menu-toggle,
+html.liquid:not(.nav-open) .site-header.is-over-photo .ks-trigger { color: #fff; }
+
+@media (min-width: 1024px) {
+  html.liquid .site-header.is-over-photo .nav-item > .nav-link,
+  html.liquid .site-header.is-over-photo .nav-item > .nav-link .nav-chevron { color: #fff; }
+  html.liquid .site-header.is-over-photo .nav-item > .nav-link:hover,
+  html.liquid .site-header.is-over-photo .has-submenu.is-open > .nav-link,
+  html.liquid .site-header.is-over-photo .nav-item > .nav-link[aria-current="page"],
+  html.liquid .site-header.is-over-photo .nav-item > .nav-link.is-current { background: rgba(255, 255, 255, .16); }
+}
+
+@media (min-width: 1280px) {
+  html.liquid .site-header.is-over-photo .ks-trigger { background: rgba(255, 255, 255, .14); }
+  html.liquid .site-header.is-over-photo .ks-trigger-kbd { background: rgba(255, 255, 255, .16); box-shadow: none; color: #fff; }
+}
+
+html.liquid.nav-open .site-header::before {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  html.liquid .nav-submenu {
+    background: rgba(255, 255, 255, .86);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) var(--lens,) saturate(170%);
+    box-shadow: var(--glass-rim), var(--sh-pop);
+  }
+
+  html.liquid .nav-sublink-desc { color: var(--c-ink-2); }
+}
+
+/* Phones: every other blurred surface is solid; blur is redrawn on each scroll
+   step, which makes simple phones stutter. */
 @media (max-width: 1023px) {
-  .site-header::before,
   .site-nav,
-  .sticky-cta,
   .ks-scrim,
   .ks-panel,
-  .gallery-image-expand,
   .media-lightbox-nav,
   .homepage-promo-dots,
-  .ab-photo figcaption,
-  .kh-glass,
-  .kh-shot-tag,
-  .kh-portrait-caption,
   .carousel-arrow,
   #ks-customer-overlay {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
-  .site-header::before,
   .site-nav,
-  .sticky-cta,
-  .ks-panel,
-  .gallery-image-expand,
-  .ab-photo figcaption,
-  .kh-glass,
-  .kh-shot-tag,
-  .kh-portrait-caption { background: #fff !important; }
+  .ks-panel { background: #fff !important; }
 
   .ks-scrim,
   #ks-customer-overlay { background: rgba(20, 20, 22, .5) !important; }
