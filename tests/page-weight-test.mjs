@@ -20,7 +20,11 @@ const report = (ok, name) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "
 
 const { chromium } = loadPlaywright();
 const server = await startServer();
-const browser = await chromium.launch();
+// Browsers load photos further ahead on slow connections (2500 px instead of
+// 1250 px). Always measure that case: it is the heavier one, and it keeps the
+// result the same on a fast and a busy machine.
+const AHEAD = ["2G", "3G", "4G", "Unknown", "Offline", "Slow2G"].map(type => `lazyLoadingImageMarginPx${type}=2500`).join(",");
+const browser = await chromium.launch({ args: [`--blink-settings=${AHEAD}`] });
 
 async function weigh(path) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
