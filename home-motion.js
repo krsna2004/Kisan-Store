@@ -8,6 +8,12 @@
 (() => {
   "use strict";
 
+  // Its styles are added from here, so they never delay the first paint.
+  const styles = document.createElement("link");
+  styles.rel = "stylesheet";
+  styles.href = "/home-motion.css";
+  document.head.appendChild(styles);
+
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionAllowed = () => !reduceMotion.matches;
@@ -133,11 +139,12 @@
 
   /* 3. Statement fill ----------------------------------------------------
      The statement heading fills in from grey to ink while it moves from the
-     lower part of the screen to the upper third. */
+     lower part of the screen to the upper third. Computers only: work on every
+     scroll step makes simple phones stutter. */
   function setupStatement() {
     const section = document.querySelector(".kh-statement");
     const text = section && section.querySelector(".kh-fill");
-    if (!text || !motionAllowed() || !("IntersectionObserver" in window)) return;
+    if (!text || !window.matchMedia("(min-width: 861px)").matches || !motionAllowed() || !("IntersectionObserver" in window)) return;
 
     let frame = 0;
     let active = false;
@@ -161,7 +168,7 @@
 
     update();
     section.classList.add("is-fill-ready");
-    reduceMotion.addEventListener?.("change", () => section.classList.toggle("is-fill-ready", motionAllowed()));
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", () => section.classList.toggle("is-fill-ready", motionAllowed()));
   }
 
   document.querySelectorAll(".kh-rail-foot[data-rail-for]").forEach(setupGallery);

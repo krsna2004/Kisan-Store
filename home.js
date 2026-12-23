@@ -53,7 +53,7 @@
 
   // Smaller photo versions for phones, written by the build (scripts/lib/images.mjs).
   const validSrcset = value => typeof value === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(value);
-  const srcsetAttr = value => validSrcset(value) ? ' srcset="' + value + '" sizes="300px"' : "";
+  const srcsetAttr = value => validSrcset(value) ? ' srcset="' + value + '" sizes="(max-width: 860px) and (min-resolution: 2.5dppx) 150px, (max-width: 860px) 200px, 300px"' : "";
 
   function normalizedCategory(product) {
     return safeText(product.category, 100).toLowerCase();
@@ -186,7 +186,7 @@
     if (safeImage) {
       const image = document.createElement("img");
       image.src = imagePath;
-      if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = "300px"; }
+      if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = "(max-width: 860px) and (min-resolution: 2.5dppx) 150px, (max-width: 860px) 200px, 300px"; }
       image.alt = safeText(post.image_alt || post.title || "The Kisan Store buying guide", 180);
       image.loading = "lazy";
       card.appendChild(image);
@@ -259,6 +259,15 @@
     loadBlogs();
   }
 
-  refreshDynamicContent();
-  document.addEventListener("kisan:language-change", refreshDynamicContent);
+  // The build has already written the English cards into the page, so the data
+  // files are only downloaded for Hindi (and to go back to English afterwards).
+  let rendered = "en";
+  function onLanguage() {
+    const language = isHindi() ? "hi" : "en";
+    if (language === rendered) return;
+    rendered = language;
+    refreshDynamicContent();
+  }
+  onLanguage();
+  document.addEventListener("kisan:language-change", onLanguage);
 })();

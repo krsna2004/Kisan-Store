@@ -24,7 +24,7 @@
   }
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
@@ -45,7 +45,7 @@
     const image = post.image
       ? `<img class="blog-card-image" src="${escapeHTML(post.image)}"${
           typeof post.image_srcset === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(post.image_srcset)
-            ? ` srcset="${post.image_srcset}" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 660px"`
+            ? ` srcset="${post.image_srcset}" sizes="(max-width: 860px) and (min-resolution: 2.5dppx) 54vw, (max-width: 640px) 75vw, (max-width: 1000px) 46vw, 660px"`
             : ""}
           alt="${escapeHTML(post.image_alt || title)}" loading="lazy">`
       : "";
@@ -102,7 +102,7 @@
 
   function render() {
     if (!loaded) return; // keep the list that came with the page
-    const query = (search?.value || "").trim().toLowerCase();
+    const query = ((search && search.value) || "").trim().toLowerCase();
 
     const filtered = blogs.filter((post) => {
       const searchable = [
@@ -168,7 +168,7 @@
     }
   }
 
-  categoryButton?.addEventListener("click", () => {
+  if (categoryButton) categoryButton.addEventListener("click", () => {
     const isOpen = categoryButton.getAttribute("aria-expanded") === "true";
     if (isOpen) {
       closeCategoryMenu();
@@ -178,7 +178,7 @@
     }
   });
 
-  categoryMenu?.addEventListener("click", (event) => {
+  if (categoryMenu) categoryMenu.addEventListener("click", (event) => {
     const option = event.target.closest("[data-category]");
     if (!option) return;
 
@@ -208,7 +208,7 @@
     if (event.key === "Escape") closeCategoryMenu();
   });
 
-  search?.addEventListener("input", render);
+  if (search) search.addEventListener("input", render);
 
   document.addEventListener("kisan:language-change", () => {
     language = document.documentElement.lang === "hi" ? "hi" : "en";

@@ -56,10 +56,10 @@
   onArrive([...document.querySelectorAll(".ab-route")], "ab-draw", { stagger: false, keepClass: true, margin: "-15%" });
 
   /* 4. The owner's line fills from grey to ink while it moves from the lower
-     part of the screen to the upper third. */
+     part of the screen to the upper third (computers only). */
   const quote = document.querySelector(".ab-quote");
   const text = quote && quote.querySelector(".ab-fill");
-  if (text) {
+  if (text && window.matchMedia("(min-width: 861px)").matches) {
     let frame = 0;
     let active = false;
     const update = () => {
@@ -85,9 +85,9 @@
   }
 
   // If "reduce motion" is switched on while the page is open, show everything.
-  reduceMotion.addEventListener?.("change", event => {
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", event => {
     if (!event.matches) return;
     document.querySelectorAll(".ab-reveal,.ab-wipe,.ab-draw").forEach(element => element.classList.add("is-in"));
-    quote?.classList.remove("is-fill-ready");
+    if (quote) quote.classList.remove("is-fill-ready");
   });
 })();

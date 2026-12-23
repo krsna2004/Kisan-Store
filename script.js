@@ -2,6 +2,18 @@
 (() => {
   "use strict";
 
+  /* Two browser functions older phones lack. This file runs before every other
+     script of the site, so they can all use them. */
+  if (!Element.prototype.replaceChildren) {
+    Element.prototype.replaceChildren = function (...nodes) {
+      while (this.lastChild) this.removeChild(this.lastChild);
+      this.append(...nodes);
+    };
+  }
+  if (window.MediaQueryList && !MediaQueryList.prototype.addEventListener) {
+    MediaQueryList.prototype.addEventListener = function (type, listener) { this.addListener(listener); };
+  }
+
   const STORAGE_KEY = "kisan-hardware-language";
   const GLOBE_ICON = '<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-globe"></use></svg>';
   const root = document.documentElement;
@@ -52,7 +64,7 @@
   // Shared controller used by generated product pages.
   window.setKisanLanguage = applyLanguage;
 
-  languageButton?.addEventListener("click", () => {
+  if (languageButton) languageButton.addEventListener("click", () => {
     applyLanguage(currentLanguage === "en" ? "hi" : "en");
   });
 
@@ -88,7 +100,7 @@
     const links = () => [...item.querySelectorAll(".nav-submenu a")];
     let closeTimer = 0;
 
-    toggle?.addEventListener("click", () => {
+    if (toggle) toggle.addEventListener("click", () => {
       // A mouse click on a menu that hover has just opened keeps it open
       // instead of immediately closing it again.
       if (item.dataset.hoverOpen === "true") {
@@ -100,11 +112,12 @@
       setSubmenu(item, open);
     });
 
-    toggle?.addEventListener("keydown", event => {
+    if (toggle) toggle.addEventListener("keydown", event => {
       if (event.key === "ArrowDown" && desktopQuery.matches) {
         event.preventDefault();
         setSubmenu(item, true);
-        links()[0]?.focus();
+        const first = links()[0];
+        if (first) first.focus();
       }
     });
 
@@ -173,7 +186,8 @@
       if (item.querySelector('[aria-current="page"]')) setSubmenu(item, true);
     });
 
-    nav.querySelector(".nav-link, .nav-sublink")?.focus({ preventScroll: true });
+    const firstLink = nav.querySelector(".nav-link, .nav-sublink");
+    if (firstLink) firstLink.focus({ preventScroll: true });
   }
 
   function closeDrawer(restoreFocus = true) {
@@ -229,7 +243,7 @@
     } else if (submenuItems.some(item => item.classList.contains("is-open"))) {
       const openItem = submenuItems.find(item => item.classList.contains("is-open"));
       closeSubmenus();
-      if (openItem?.contains(document.activeElement)) openItem.querySelector(".nav-submenu-toggle")?.focus();
+      if (openItem && openItem.contains(document.activeElement)) openItem.querySelector(".nav-submenu-toggle").focus();
     }
   });
 
@@ -245,6 +259,7 @@
   });
 
   window.addEventListener("resize", setHeaderHeight, { passive: true });
+  window.addEventListener("load", setHeaderHeight); // older browsers run this file before the styles arrive
   setHeaderHeight();
 
   /* ---------------------------------------------------------------------
@@ -262,14 +277,14 @@
 
   function updateScrollState() {
     scrollFrame = 0;
-    header?.classList.toggle("is-scrolled", window.scrollY > 2);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 2);
     if (!stickyBar) return;
     const anchor = stickyAnchors.find(element => element.getClientRects().length > 0);
     const passed = anchor ? anchor.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
     const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
     const show = passed && !footerInView && !isDrawerOpen();
     stickyBar.classList.toggle("is-visible", show);
-    stickyBar.toggleAttribute("inert", !show);
+    if (show) stickyBar.removeAttribute("inert"); else stickyBar.setAttribute("inert", "");
   }
 
   window.addEventListener("scroll", () => {

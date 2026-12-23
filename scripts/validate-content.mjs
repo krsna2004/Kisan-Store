@@ -29,6 +29,7 @@ import { loadHomepage, loadPageSeo, homepageProblems, announcementUpdate, HOMEPA
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
 import { PAGES, SCRIPTS } from "./apply-settings.mjs";
 import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
+import { loadTop, topIssues } from "./lib/homepage-top.mjs";
 import { priceProblem, invalidStockStatus } from "./lib/product-data.mjs";
 import { albumIds, readFolders } from "./lib/gallery.mjs";
 
@@ -207,6 +208,13 @@ export function validate() {
         if (slide?.[field] && isLocalAsset(slide[field]) && !assetExists(slide[field])) add("ERROR", `Homepage slide "${slide.title || "untitled"}" uses a file that does not exist: ${slide[field]}`);
       }
     }
+  } catch (error) {
+    add("ERROR", error.message);
+  }
+
+  // ---------------------------------------------------------------- homepage top photos and video
+  try {
+    for (const [level, message] of topIssues(loadTop())) add(level, message);
   } catch (error) {
     add("ERROR", error.message);
   }

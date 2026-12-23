@@ -13,6 +13,7 @@ Everything on the website is edited in Pages CMS. Every save rebuilds the websit
 | | Astawan Articles | Local articles at `/astawan/<web address>/`, with sources | `docs/articles.md` |
 | | Blog Categories, Astawan Topics, Authors | Lists the articles pick from | `docs/articles.md` |
 | **Homepage & Pages** | Homepage | Every homepage text, carousels, announcement banner, Google and share text | `docs/homepage.md` |
+| | Homepage Top Photos & Video | The moving shop photos, or a video, behind the top of the homepage | below |
 | | Homepage Promotional Carousel | Slides at the very top of the homepage | below |
 | | News & Updates | Store Updates page (and the homepage banner) | below |
 | | Media Gallery | Gallery page | below |
@@ -39,6 +40,15 @@ The sidebar buttons **Rebuild website** and **Check the website** are explained 
   2. Choose the media type, then the photo (or paste the video link).
   3. Add the caption (+ Hindi) and **Photo Description**.
   4. Set the date, set **Publication Status** to Published, give it a **Name**, and Save.
+- **Change the photos at the top of the homepage:**
+  1. Homepage & Pages → Homepage Top Photos & Video. Keep **Show** on Photos.
+  2. Open a photo in the list, or add one (up to 6).
+  3. **Photo for phones:** a tall photo, taken with the phone upright. **Photo for computers:** a wide photo, taken with the phone sideways. With only one of them, it is used on both.
+  4. Drag the photos to change their order. Turn a photo off to hide it without deleting it. Save.
+- **Show a video there instead:**
+  1. Upload **Video for phones** (tall, up to 3 MB) and **Video for computers** (wide, up to 8 MB), as MP4. About 10 seconds is best. It plays without sound, in a loop.
+  2. Set **Show** to Video and Save. Keep at least one photo on: visitors see it until the video starts, and always on a slow connection or with data saver on.
+  3. Look at Website Health afterwards: it says when a video is too large or in a format many phones cannot play.
 - **Change homepage texts:** Homepage & Pages → Homepage. See `docs/homepage.md`.
 - **Change the phone number, address or hours:** Settings → Business Information. All pages update.
 

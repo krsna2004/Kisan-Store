@@ -1,13 +1,113 @@
 {
+  "assets/brands/astral-pipes.png": {
+    "hash": "a8b04600ee413f1c",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/astral-pipes-a8b04600-200.webp"
+      }
+    ]
+  },
+  "assets/brands/castrol.png": {
+    "hash": "414658190427d14b",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/castrol-41465819-200.webp"
+      }
+    ]
+  },
+  "assets/brands/fevicol.png": {
+    "hash": "7ab6f1800cf50454",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/fevicol-7ab6f180-200.webp"
+      }
+    ]
+  },
+  "assets/brands/flowin.png": {
+    "hash": "081c5517a329cc7f",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/flowin-081c5517-200.webp"
+      }
+    ]
+  },
+  "assets/brands/hp.png": {
+    "hash": "5e5230b0f852dde4",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/hp-5e5230b0-200.webp"
+      }
+    ]
+  },
+  "assets/brands/pidilite.png": {
+    "hash": "06ab2ee16ad7b505",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/pidilite-06ab2ee1-200.webp"
+      }
+    ]
+  },
+  "assets/brands/tafe.png": {
+    "hash": "b6a713ebbe23625f",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/tafe-b6a713eb-200.webp"
+      }
+    ]
+  },
+  "assets/brands/tirupati.png": {
+    "hash": "d75f48bce20ee586",
+    "generator": 5,
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "file": "assets/resized/tirupati-d75f48bc-200.webp"
+      }
+    ]
+  },
   "assets/gallery/store-images/img-20261107-124047714-hdr.jpg": {
     "hash": "84e5ccadb3af6506",
-    "generator": 2,
+    "generator": 5,
     "width": 1200,
     "height": 1600,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/img-20261107-124047714-hdr-84e5ccad-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/img-20261107-124047714-hdr-84e5ccad-480.webp"
       },
       {
         "w": 640,
@@ -25,13 +125,17 @@
   },
   "assets/gallery/store-images/img-20261108-144712626-hdr.jpg": {
     "hash": "966d7e0cfe6adfcf",
-    "generator": 2,
+    "generator": 5,
     "width": 1600,
     "height": 1200,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/img-20261108-144712626-hdr-966d7e0c-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/img-20261108-144712626-hdr-966d7e0c-480.webp"
       },
       {
         "w": 640,
@@ -45,13 +149,17 @@
   },
   "assets/gallery/store-images/img-20261108-145405358.jpg": {
     "hash": "d151dcbe094899b6",
-    "generator": 2,
+    "generator": 5,
     "width": 1200,
     "height": 1600,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/img-20261108-145405358-d151dcbe-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/img-20261108-145405358-d151dcbe-480.webp"
       },
       {
         "w": 640,
@@ -67,9 +175,149 @@
       }
     ]
   },
+  "assets/homepage-top/hardware-shelves-computer.jpg": {
+    "hash": "999595165b52416c",
+    "generator": 5,
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/hardware-shelves-computer-99959516-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/hardware-shelves-computer-99959516-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/hardware-shelves-computer-99959516-720.webp"
+      },
+      {
+        "w": 1280,
+        "file": "assets/resized/hardware-shelves-computer-99959516-1280.webp"
+      },
+      {
+        "w": 1920,
+        "file": "assets/resized/hardware-shelves-computer-99959516-1920.webp"
+      }
+    ]
+  },
+  "assets/homepage-top/hardware-shelves-phone.jpg": {
+    "hash": "d3e001032c1b167a",
+    "generator": 5,
+    "width": 810,
+    "height": 1440,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/hardware-shelves-phone-d3e00103-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/hardware-shelves-phone-d3e00103-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/hardware-shelves-phone-d3e00103-720.webp"
+      }
+    ]
+  },
+  "assets/homepage-top/shop-from-the-road-computer.jpg": {
+    "hash": "aaf5c0af8c0bef0f",
+    "generator": 5,
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/shop-from-the-road-computer-aaf5c0af-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/shop-from-the-road-computer-aaf5c0af-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/shop-from-the-road-computer-aaf5c0af-720.webp"
+      },
+      {
+        "w": 1280,
+        "file": "assets/resized/shop-from-the-road-computer-aaf5c0af-1280.webp"
+      },
+      {
+        "w": 1920,
+        "file": "assets/resized/shop-from-the-road-computer-aaf5c0af-1920.webp"
+      }
+    ]
+  },
+  "assets/homepage-top/shop-from-the-road-phone.jpg": {
+    "hash": "0f5146f15f690587",
+    "generator": 5,
+    "width": 810,
+    "height": 1440,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/shop-from-the-road-phone-0f5146f1-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/shop-from-the-road-phone-0f5146f1-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/shop-from-the-road-phone-0f5146f1-720.webp"
+      }
+    ]
+  },
+  "assets/homepage-top/shop-front-computer.jpg": {
+    "hash": "22c151ebf83f737e",
+    "generator": 5,
+    "width": 1440,
+    "height": 810,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/shop-front-computer-22c151eb-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/shop-front-computer-22c151eb-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/shop-front-computer-22c151eb-720.webp"
+      },
+      {
+        "w": 1280,
+        "file": "assets/resized/shop-front-computer-22c151eb-1280.webp"
+      }
+    ]
+  },
+  "assets/homepage-top/shop-front-phone.jpg": {
+    "hash": "68be3b2212652089",
+    "generator": 5,
+    "width": 1080,
+    "height": 1920,
+    "variants": [
+      {
+        "w": 480,
+        "file": "assets/resized/shop-front-phone-68be3b22-480.webp"
+      },
+      {
+        "w": 600,
+        "file": "assets/resized/shop-front-phone-68be3b22-600.webp"
+      },
+      {
+        "w": 720,
+        "file": "assets/resized/shop-front-phone-68be3b22-720.webp"
+      }
+    ]
+  },
   "assets/images/1000057271.jpg": {
     "hash": "d5b8701814294c51",
-    "generator": 2,
+    "generator": 5,
     "width": 333,
     "height": 333,
     "variants": [
@@ -85,13 +333,17 @@
   },
   "assets/images/1000088145.webp": {
     "hash": "1e195b0d2efc9f61",
-    "generator": 2,
+    "generator": 5,
     "width": 1024,
     "height": 1536,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000088145-1e195b0d-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000088145-1e195b0d-480.webp"
       },
       {
         "w": 640,
@@ -109,13 +361,17 @@
   },
   "assets/images/1000088404.jpg": {
     "hash": "81c54a909075241f",
-    "generator": 2,
+    "generator": 5,
     "width": 500,
     "height": 500,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000088404-81c54a90-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000088404-81c54a90-480.webp"
       },
       {
         "w": 500,
@@ -125,13 +381,17 @@
   },
   "assets/images/1000088558.jpg": {
     "hash": "8889932768a0ef89",
-    "generator": 2,
+    "generator": 5,
     "width": 736,
     "height": 735,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000088558-88899327-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000088558-88899327-480.webp"
       },
       {
         "w": 640,
@@ -145,13 +405,17 @@
   },
   "assets/images/1000088830.webp": {
     "hash": "36dc9f4b97009cbf",
-    "generator": 2,
+    "generator": 5,
     "width": 1080,
     "height": 607,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000088830-36dc9f4b-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000088830-36dc9f4b-480.webp"
       },
       {
         "w": 640,
@@ -169,13 +433,17 @@
   },
   "assets/images/1000089544.webp": {
     "hash": "9e0e4d6c8564c454",
-    "generator": 2,
+    "generator": 5,
     "width": 1280,
     "height": 720,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000089544-9e0e4d6c-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000089544-9e0e4d6c-480.webp"
       },
       {
         "w": 640,
@@ -193,13 +461,17 @@
   },
   "assets/images/1000089662.webp": {
     "hash": "22546ae9238cfd94",
-    "generator": 2,
+    "generator": 5,
     "width": 1672,
     "height": 941,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000089662-22546ae9-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000089662-22546ae9-480.webp"
       },
       {
         "w": 640,
@@ -217,13 +489,17 @@
   },
   "assets/images/1000089802.jpg": {
     "hash": "d2375e902868c41c",
-    "generator": 2,
+    "generator": 5,
     "width": 1000,
     "height": 1000,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000089802-d2375e90-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000089802-d2375e90-480.webp"
       },
       {
         "w": 640,
@@ -241,13 +517,17 @@
   },
   "assets/images/1000090065.jpg": {
     "hash": "208768be6e78e0ee",
-    "generator": 2,
+    "generator": 5,
     "width": 1000,
     "height": 1000,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000090065-208768be-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000090065-208768be-480.webp"
       },
       {
         "w": 640,
@@ -265,13 +545,17 @@
   },
   "assets/images/1000090118.webp": {
     "hash": "c72c37398cf0ed3e",
-    "generator": 2,
+    "generator": 5,
     "width": 500,
     "height": 500,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000090118-c72c3739-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000090118-c72c3739-480.webp"
       },
       {
         "w": 500,
@@ -281,13 +565,17 @@
   },
   "assets/images/1000090191.jpg": {
     "hash": "4f3f65b7eac2d80c",
-    "generator": 2,
+    "generator": 5,
     "width": 1000,
     "height": 1000,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000090191-4f3f65b7-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000090191-4f3f65b7-480.webp"
       },
       {
         "w": 640,
@@ -305,13 +593,17 @@
   },
   "assets/images/1000090399.webp": {
     "hash": "33389b5bc72038fa",
-    "generator": 2,
+    "generator": 5,
     "width": 500,
     "height": 500,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000090399-33389b5b-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000090399-33389b5b-480.webp"
       },
       {
         "w": 500,
@@ -321,13 +613,17 @@
   },
   "assets/images/1000090537.webp": {
     "hash": "a848d261181e280e",
-    "generator": 2,
+    "generator": 5,
     "width": 1280,
     "height": 720,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/1000090537-a848d261-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/1000090537-a848d261-480.webp"
       },
       {
         "w": 640,
@@ -345,13 +641,17 @@
   },
   "assets/images/home-hardware-fasteners.jpg": {
     "hash": "4edeb7df772ef779",
-    "generator": 2,
+    "generator": 5,
     "width": 736,
     "height": 736,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/home-hardware-fasteners-4edeb7df-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/home-hardware-fasteners-4edeb7df-480.webp"
       },
       {
         "w": 640,
@@ -365,13 +665,17 @@
   },
   "assets/images/home-water-tank.jpg": {
     "hash": "4ae930dc295795d8",
-    "generator": 2,
+    "generator": 5,
     "width": 500,
     "height": 500,
     "variants": [
       {
         "w": 320,
         "file": "assets/resized/home-water-tank-4ae930dc-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/home-water-tank-4ae930dc-480.webp"
       },
       {
         "w": 500,

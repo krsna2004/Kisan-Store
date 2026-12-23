@@ -27,7 +27,7 @@
   const text = (en, hi) => isHindi() ? hi : en;
 
   const escapeHtml = value =>
-    String(value ?? "").replace(/[&<>"']/g, char => ({
+    String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
@@ -84,7 +84,7 @@
     const image = safeImage
       ? `<img
           class="catalog-product-image"
-          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"${srcset(product.image_srcset, "(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px")}
+          src="/${escapeHtml(rawImage.replace(/^\.\//, ""))}"${srcset(product.image_srcset, "(max-width: 860px) and (min-resolution: 2.5dppx) 36vw, (max-width: 699px) 46vw, (max-width: 1099px) 30vw, 270px")}
           alt="${escapeHtml(
             isHindi()
               ? product.image_alt_hi || product.image_alt || name
@@ -139,7 +139,7 @@
   }
 
   function getFilteredProducts() {
-    const query = String(searchInput?.value || "")
+    const query = String((searchInput && searchInput.value) || "")
       .trim()
       .toLocaleLowerCase();
 
@@ -258,7 +258,7 @@
 
   // No match: most stock is not listed online, so the next step is to ask the store.
   function emptyState() {
-    const query = String(searchInput?.value || "").trim();
+    const query = String((searchInput && searchInput.value) || "").trim();
     const subject = query || (selectedCategory ? selectedCategory : "");
     const message = encodeURIComponent(
       subject
@@ -289,7 +289,7 @@
     currentPage = 1;
     populateCategories();
     renderProducts();
-    searchInput?.focus();
+    if (searchInput) searchInput.focus();
   });
 
   function populateCategories() {
@@ -297,7 +297,7 @@
 
     const categories = [...new Set(
       products
-        .map(product => String(product?.category || "").trim())
+        .map(product => String((product && product.category) || "").trim())
         .filter(Boolean)
     )].sort((a, b) => a.localeCompare(b));
 
@@ -311,7 +311,7 @@
         return {
           value: category,
           label: isHindi()
-            ? sample?.category_hi || category
+            ? (sample && sample.category_hi) || category
             : category
         };
       })
@@ -326,7 +326,7 @@
     );
 
     categoryLabel.textContent =
-      selected?.label || text("All categories", "सभी श्रेणियाँ");
+      (selected && selected.label) || text("All categories", "सभी श्रेणियाँ");
 
     categoryMenu.innerHTML = options.map(option => {
       const active = option.value === selectedCategory;
@@ -378,12 +378,12 @@
   const initialQuery = new URLSearchParams(location.search).get("q");
   if (searchInput && initialQuery) searchInput.value = initialQuery.trim().slice(0, 80);
 
-  searchInput?.addEventListener("input", () => {
+  if (searchInput) searchInput.addEventListener("input", () => {
     currentPage = 1;
     renderProducts();
   });
 
-  categoryTrigger?.addEventListener("click", () => {
+  if (categoryTrigger) categoryTrigger.addEventListener("click", () => {
     const open =
       categoryTrigger.getAttribute("aria-expanded") === "true";
 
@@ -391,7 +391,7 @@
     categoryMenu.hidden = open;
   });
 
-  categoryMenu?.addEventListener("click", event => {
+  if (categoryMenu) categoryMenu.addEventListener("click", event => {
     const option = event.target.closest("[data-category]");
     if (!option) return;
 
@@ -408,21 +408,21 @@
   document.addEventListener("click", event => {
     if (categoryPicker && !categoryPicker.contains(event.target)) {
       categoryMenu.hidden = true;
-      categoryTrigger?.setAttribute("aria-expanded", "false");
+      if (categoryTrigger) categoryTrigger.setAttribute("aria-expanded", "false");
     }
   });
 
-  categoryPicker?.addEventListener("keydown", event => {
+  if (categoryPicker) categoryPicker.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       categoryMenu.hidden = true;
-      categoryTrigger?.setAttribute("aria-expanded", "false");
-      categoryTrigger?.focus();
+      if (categoryTrigger) categoryTrigger.setAttribute("aria-expanded", "false");
+      if (categoryTrigger) categoryTrigger.focus();
     }
   });
 
   // The pagination element is created after the first render, so clicks are
   // handled by a delegated listener on the grid's parent.
-  grid.parentElement?.addEventListener("click", event => {
+  if (grid.parentElement) grid.parentElement.addEventListener("click", event => {
     const button = event.target.closest(
       "#catalog-pagination [data-page]"
     );

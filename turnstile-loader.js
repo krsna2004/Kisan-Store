@@ -46,7 +46,7 @@
 
   containers().forEach(container => {
     const form = container.closest("form");
-    form?.addEventListener("focusin", load, { once: true });
+    if (form) form.addEventListener("focusin", load, { once: true });
     if (!container.closest("details") && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) {
