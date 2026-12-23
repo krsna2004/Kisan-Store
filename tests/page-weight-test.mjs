@@ -63,7 +63,9 @@ for (const file of fs.readdirSync(".").filter(f => f.endsWith(".js") && !f.start
   report(!found.length, `${file} has no syntax that older phones cannot read${found.length ? `: ${found.join(", ")}` : ""}`);
 }
 for (const file of fs.readdirSync(".").filter(f => f.endsWith(".css") && !f.startsWith("admin"))) {
-  const css = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
+    // Older browsers skip these blocks as a whole.
+    .replace(/@supports \(width: clamp\([^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "");
   const bad = [];
   for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
     const seen = new Set();
@@ -72,6 +74,8 @@ for (const file of fs.readdirSync(".").filter(f => f.endsWith(".css") && !f.star
       if (!property || property.startsWith("--")) continue;
       if (/(^|[^a-z-])(clamp|min|max)\(/.test(value) && !seen.has(property)) bad.push(`${property}:${value.trim()}`);
       if (/^(inset|(margin|padding)-(inline|block))$/.test(property)) bad.push(property);
+      // var() inside calc() with a newer function: older browsers drop the value instead of falling back.
+      if (/calc\([^;]*var\([^;]*(clamp|min|max)\(/.test(value)) bad.push(`${property}:${value.trim()}`);
       seen.add(property);
     }
   }

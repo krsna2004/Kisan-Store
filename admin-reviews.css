@@ -116,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: var(--header-height);
+  height: var(--header-min);
 }
 
 .ra-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -329,7 +329,7 @@
 
 @media (min-width: 861px) {
   .ra-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: start; padding-top: 40px; }
-  .ra-side { position: sticky; top: calc(var(--header-height) + 40px); display: grid; gap: 20px; }
+  .ra-side { position: sticky; top: calc(var(--header-min) + 40px); display: grid; gap: 20px; }
 
   .ra-nav { display: grid; grid-template-columns: 1fr; padding: 8px; background: var(--c-surface); box-shadow: var(--sh-card); }
   .ra-nav button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; text-align: left; }

@@ -96,7 +96,7 @@ The homepage layout (2026-12 premium redesign), top to bottom:
 6. "More from The Kisan Store": an editorial index of guides, gallery and updates.
 7. Reviews (skeleton cards while loading), buying guides, visit details with a road diagram (Kumher – Astawan – Nadbai, shared with the contact page), and a red closing call to action.
 
-The header (frosted bar, "Explore" card, full-screen phone menu) and the footer follow the same design; see `docs/design.md` › Components.
+The header (floating glass capsule, "Explore" card, full-screen phone menu) and the footer follow the same design; see `docs/design.md` › Components.
 
 | What | Where |
 |---|---|
@@ -116,7 +116,7 @@ Rules that keep the page fast:
 - The headline, intro, note and owner photo only move, they never fade in: they are painted at once, so the Largest Contentful Paint is not delayed and contrast checks never see half-faded text.
 - Only blocks that start below the screen are hidden for the scroll reveal; without JavaScript nothing is hidden.
 - Looping effects: the top photos or video (stopped off screen; no pause button, by the owner's choice, so WCAG 2.2.2 is not fully met; "reduce motion" still stops them), the brand strip (with a pause button), and the shimmer while reviews load.
-- Scroll-linked effects and frosted glass are for computers only: simple phones stutter. The effects use CSS scroll timelines (Chrome, Edge, Safari 26); other browsers show the page without them.
+- Scroll-linked effects are for computers only. Liquid Glass is shown on fast enough devices (`docs/design.md` › Shape and depth). The effects use CSS scroll timelines (Chrome, Edge, Safari 26); other browsers show the page without them.
 - "Reduce motion" in the phone or computer settings turns every effect off; the brand strip then becomes a strip you can scroll by touch or keyboard.
 
 **Weight.** A phone may download at most 300 KB until the homepage has loaded, and 250 KB for any other page. `tests/page-weight-test.mjs` fails above that.

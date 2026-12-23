@@ -30,6 +30,7 @@ and are not loaded by any page.
 | `images-test.mjs` | Responsive images: every srcset file exists and is smaller than its original; a build without the image tool gives the same pages; a replaced photo falls back to the original; a new photo gets versions; unchanged photos are skipped. | Node, Git, sharp (npm ci) |
 | `homepage-top-test.mjs` | Homepage top photos and video: build output for every kind of entry, content-check messages, and in a browser: own files for phone and computer, data saver, reduce motion, a video that cannot play. | Node, Playwright |
 | `page-weight-test.mjs` | What a phone downloads per page against a budget (homepage 300 KB, others 250 KB); photo sizes repeated in page scripts match the build; no script or CSS that phones from 2018 cannot read. | Node, Playwright |
+| `liquid-glass-test.mjs` | Liquid Glass: which devices get it, what others see, removal when scrolling stutters, and 4.5:1 text contrast on the glass while pages scroll. | Node, Playwright, `sharp` |
 | `admin-reviews-test.mjs` | Review admin: sign-in and access, approve/reject/undo, blocked and failed changes, search and filters, long lists, layout from 320 to 1280px and accessibility. Uses the real Supabase library with a simulated database; the live project is never contacted. | Playwright, axe-core, `@supabase/supabase-js@2.118.0` in `TEST_TOOLS_DIR` |
 | `deps-report.mjs` | Which files reference each asset, data file and script, missing files, and byte-identical duplicates. | Node |
 
@@ -51,6 +52,7 @@ node tests/regressions-test.mjs
 node tests/images-test.mjs              # npm ci first for all scenarios
 node tests/homepage-top-test.mjs
 node tests/page-weight-test.mjs
+node tests/liquid-glass-test.mjs
 node tests/markdown-test.mjs
 node tests/product-discovery-test.mjs
 node tests/article-seo-check.mjs        # after node scripts/build.mjs

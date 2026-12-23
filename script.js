@@ -69,6 +69,25 @@
   });
 
   /* ---------------------------------------------------------------------
+   * Liquid Glass (style.css section 20): only where it stays smooth. Simple
+   * phones, data saver and "reduce transparency" keep solid colours.
+   * ------------------------------------------------------------------- */
+  (() => {
+    let level = "";
+    try { level = sessionStorage.getItem("kisan-glass") || ""; } catch (_) { /* decided anew on each page */ }
+    const blur = window.CSS && CSS.supports && (CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)"));
+    const connection = navigator.connection || {};
+    const simple = navigator.deviceMemory < 4 || navigator.hardwareConcurrency < 4 || connection.saveData === true;
+    if (level === "off" || !blur || simple || window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+    root.classList.add("liquid");
+    window.addEventListener("load", () => {
+      const script = document.createElement("script");
+      script.src = "/liquid-glass.js";
+      document.head.appendChild(script);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
    * Navigation: desktop dropdown + mobile drawer
    * ------------------------------------------------------------------- */
   const header = document.querySelector(".site-header");
@@ -264,7 +283,8 @@
 
   /* ---------------------------------------------------------------------
    * Scroll-linked chrome
-   * - the header shows its hairline once the page has scrolled;
+   * - the header is a little whiter once the page has scrolled, and clear glass
+   *   while a photo at the top of the page is behind it;
    * - product pages: the WhatsApp/call bar ([data-sticky-cta]) appears on
    *   phones after the price card ([data-sticky-anchor]) has scrolled away,
    *   and hides again while the footer is on screen.
@@ -273,11 +293,19 @@
   const stickyBar = document.querySelector("[data-sticky-cta]");
   const stickyAnchors = stickyBar ? [...document.querySelectorAll("[data-sticky-anchor]")] : [];
   const footer = document.querySelector(".site-footer");
+  const photoHead = document.querySelector("main > .kh-hero:first-child, main > .page-hero.has-photo:first-child");
+  // White product tiles inside the section: white text cannot pass over them.
+  const photoTiles = photoHead && photoHead.querySelector(".kh-hero-visual");
   let scrollFrame = 0;
 
   function updateScrollState() {
     scrollFrame = 0;
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 2);
+    if (header && photoHead) {
+      const photo = photoHead.getBoundingClientRect();
+      header.classList.toggle("is-over-photo", photo.top <= 8 && photo.bottom > 40 &&
+        !(photoTiles && photoTiles.getBoundingClientRect().top < 68));
+    }
     if (!stickyBar) return;
     const anchor = stickyAnchors.find(element => element.getClientRects().length > 0);
     const passed = anchor ? anchor.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
