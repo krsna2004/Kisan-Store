@@ -101,7 +101,7 @@ function topicGrid(topics, articles = []) {
 }
 
 function listCards(articles) {
-  if (!articles.length) return '<p class="astawan-empty">Astawan articles will appear here after you publish them in Pages CMS.</p>';
+  if (!articles.length) return '<p class="astawan-empty">Astawan articles will appear here soon.</p>';
   return articles.map(post => {
     const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.articleCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
     const meta = `<span>${escapeHtml(formatDate(post.date, "en"))}</span>${post.author ? `<span>${escapeHtml(post.author)}</span>` : ""}`;

@@ -7,6 +7,7 @@
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyv66Z94EiaxqKNQCfIgqQl9tKJNL3SGzcZajDMxkySWaLwJkjN05g-y4qrgot0m2u2/exec';
   const SESSION_KEY = 'kisan-store-enquiry-popup-seen';
   const DELAY_MS = 9000;
+  const RETRY_MS = 4000;
 
   // Hindi wording matches the enquiry form on contact.html.
   const TEXT = {
@@ -104,8 +105,17 @@
         form.reset(); form.hidden = true; showStatus('thanks', 'success'); setSubmit('sent');
       } catch (_) { showStatus('failed', 'error'); submitButton.disabled = false; setSubmit('retry'); }
     });
+    // Never interrupt a visitor who is typing, has started a review, or has the menu, search or a photo open.
+    function visitorIsBusy() {
+      const root = document.documentElement;
+      if (document.hidden || root.classList.contains('nav-open') || root.classList.contains('ks-search-open') || document.body.classList.contains('media-lightbox-active')) return true;
+      const active = document.activeElement;
+      if (active && active !== document.body && (active.matches('input,textarea,select,iframe') || active.isContentEditable)) return true;
+      return [...document.querySelectorAll('main form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), main form textarea')].some(field => field.value.trim() !== '');
+    }
+    function openWhenFree() { if (visitorIsBusy()) window.setTimeout(openWhenFree, RETRY_MS); else openPopup(); }
     let seen = false; try { seen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
-    if (!seen) window.setTimeout(openPopup, DELAY_MS);
+    if (!seen) window.setTimeout(openWhenFree, DELAY_MS);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addPopup, { once:true }); else addPopup();
 })();

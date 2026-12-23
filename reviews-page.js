@@ -33,6 +33,7 @@
   let offset = 0;
   let selectedRating = "all";
   let loading = false;
+  let requestId = 0; // drops the answer of an older request (filter or language changed meanwhile)
   let finished = false;
 
   // Texts follow the site language (script.js sets <html lang> and fires
@@ -144,13 +145,12 @@
     });
 
     filterTrigger.addEventListener("keydown", function (event) {
-      if (
-        event.key === "ArrowDown" ||
-        event.key === "Enter" ||
-        event.key === " "
-      ) {
+      // Enter and Space already press the button, which opens or closes the list.
+      if (event.key === "ArrowDown") {
         event.preventDefault();
         openFilter();
+      } else if (event.key === "Escape") {
+        closeFilter(false);
       }
     });
   }
@@ -464,9 +464,11 @@
 
   // Load approved reviews with rating filters and pagination.
   async function loadReviews(reset) {
-    if (!grid || loading || (finished && !reset)) {
+    // "Load more" waits its turn; a new filter or language always starts again.
+    if (!grid || (!reset && (loading || finished))) {
       return;
     }
+    const id = ++requestId;
 
     if (reset) {
       offset = 0;
@@ -513,6 +515,7 @@
       }
 
       const reviews = await response.json();
+      if (id !== requestId) return;
 
       if (reset) grid.replaceChildren();
 
@@ -549,6 +552,7 @@
       }
 
     } catch (error) {
+      if (id !== requestId) return;
       console.error("Reviews page loading error:", error);
 
       if (reset) {
@@ -568,12 +572,14 @@
       }
 
     } finally {
-      loading = false;
-      grid.setAttribute("aria-busy", "false");
+      if (id === requestId) {
+        loading = false;
+        grid.setAttribute("aria-busy", "false");
 
-      if (moreButton) {
-        moreButton.disabled = false;
-        moreButton.textContent = tr("Load more reviews", "और समीक्षाएँ देखें");
+        if (moreButton) {
+          moreButton.disabled = false;
+          moreButton.textContent = tr("Load more reviews", "और समीक्षाएँ देखें");
+        }
       }
     }
   }

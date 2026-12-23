@@ -12,7 +12,7 @@
 // x_hi (Hindi, optional); in index.html the element carries
 // data-kisan-home="group.x".
 import fs from "node:fs";
-import { readJsonFile } from "./content.mjs";
+import { readJsonFile, storeToday } from "./content.mjs";
 
 export const HOMEPAGE_FILE = "content/settings/homepage.json";
 export const PAGES_FILE = "content/settings/pages.json";
@@ -193,7 +193,7 @@ export function carouselGuides(posts, featured) {
 }
 
 /** The newest featured, published Store Update that has not expired (or null). */
-export function announcementUpdate(updates, day = new Date().toISOString().slice(0, 10)) {
+export function announcementUpdate(updates, day = storeToday()) {
   return updates
     .filter(u => u.status === "Published" && u.featured === true && (!u.expiry_date || u.expiry_date >= day))
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))[0] || null;

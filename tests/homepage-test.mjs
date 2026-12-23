@@ -7,7 +7,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { check as migrationCheck, forward } from "../scripts/migrate/homepage.mjs";
 import { loadPlaywright } from "./lib/tools.mjs";
 import { startServer } from "./lib/static-server.mjs";
 
@@ -40,10 +39,14 @@ const between = (html, name) => (html.match(new RegExp(`<!-- kisan:${name} -->([
 const dateFrom = days => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
-await test("Migration on the pre-migration pages: text, links and head tags unchanged; reproduces the committed settings", () => {
+await test("Migration on the pre-migration pages: text, links and head tags unchanged; reproduces the committed settings", async () => {
   const wt = path.join(TMP, "before");
   sh("git", ["worktree", "add", "--detach", "-f", wt, BEFORE], SRC);
+  // The migration as it ran (f4b15c6): today's script also knows pages added later.
+  const then = path.join(TMP, "migration");
+  sh("git", ["worktree", "add", "--detach", "-f", then, "f4b15c6"], SRC);
   try {
+    const { check: migrationCheck, forward } = await import(path.join(then, "scripts/migrate/homepage.mjs"));
     const diffs = migrationCheck(wt);
     assert(!diffs.length, diffs.join("\n"));
     forward(wt);
@@ -52,7 +55,7 @@ await test("Migration on the pre-migration pages: text, links and head tags unch
       assert(read(wt, f) === committed, `${f}: migration output differs from the committed file`);
     }
   } finally {
-    sh("git", ["worktree", "remove", "--force", wt], SRC);
+    for (const dir of [wt, then]) sh("git", ["worktree", "remove", "--force", dir], SRC);
   }
 });
 

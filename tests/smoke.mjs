@@ -303,7 +303,12 @@ test("Homepage product and guide carousels are populated", async ({ open }) => {
 test("Gallery and updates pages render their CMS content", async ({ open }) => {
   const media = JSON.parse(fs.readFileSync("content/media-index.json", "utf8"));
   const { page } = await open("/media.html");
-  if (media.length) await page.waitForSelector("#mediaGallery img", { timeout: 5000 });
+  if (media.length) {
+    // The page opens on the folders; a folder shows its photos.
+    await page.waitForSelector("#galleryAlbums [data-album]", { timeout: 5000 });
+    await page.click("#galleryAlbums [data-album]");
+    await page.waitForSelector("#mediaGallery img", { timeout: 5000 });
+  }
   await page.close();
   const { page: updates } = await open("/updates.html");
   await updates.waitForLoadState("networkidle");

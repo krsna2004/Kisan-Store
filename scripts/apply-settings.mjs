@@ -36,7 +36,8 @@ export const PAGES = {
   "contact.html": "contact",
   "reviews.html": "reviews",
   "about.html": "about",
-  "privacy.html": ""
+  "privacy.html": "",
+  "404.html": ""
 };
 export const SCRIPTS = ["home.js", "products-catalog.js", "trade-partners.js", "contact.js", "customer-popup.js"];
 

@@ -53,6 +53,14 @@ export function namedProducts(products) {
 }
 
 /**
+ * Today's date at the store (India, UTC+5:30) as YYYY-MM-DD. Build servers run in
+ * UTC, where the date changes 5½ hours later than at the store.
+ */
+export function storeToday(now = Date.now()) {
+  return new Date(now + 330 * 60000).toISOString().slice(0, 10);
+}
+
+/**
  * Read a CMS collection folder of JSON files.
  * Sorting matches scripts/build-blog-index.mjs: newest date first, then title (descending).
  */
@@ -64,7 +72,7 @@ export function readCollection(directory, { requirePublished = true, excludeExpi
     .filter(item => !requirePublished || item.status === "Published")
     .filter(item => {
       if (!excludeExpired || !item.expiry_date) return true;
-      return item.expiry_date >= new Date().toISOString().slice(0, 10);
+      return item.expiry_date >= storeToday();
     })
     .sort((a, b) =>
       (b[dateField] || "").localeCompare(a[dateField] || "") ||

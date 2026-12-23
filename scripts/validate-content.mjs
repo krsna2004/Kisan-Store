@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  storeToday,
   SLUG_PATTERN, readJsonFile, readProducts, namedProducts, productSlug,
   readCollection
 } from "./lib/content.mjs";
@@ -172,7 +173,7 @@ export function validate() {
 
   // ---------------------------------------------------------------- updates and gallery
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = storeToday();
     for (const item of readCollection("content/updates", { requirePublished: false })) {
       if (item.status !== "Published") continue;
       const label = `Store update "${String(item.title || item.sourceFile).trim()}"`;

@@ -22,7 +22,8 @@ const unescape = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/
 /** Returns a safe href/src (escaped for an attribute) or "" when not allowed. */
 export function safeUrl(raw, { asset = false } = {}) {
   const url = unescape(String(raw || "").trim());
-  if (!url) return "";
+  // Browsers read "/\host" as "//host" (another website), so a backslash is never allowed.
+  if (!url || /[\\\u0000-\u001f]/.test(url)) return "";
   if (/^(https?:)?\/\//i.test(url) || /^(mailto:|tel:)/i.test(url)) {
     if (asset && /^(mailto:|tel:)/i.test(url)) return "";
     return escapeHtml(url.startsWith("//") ? "https:" + url : url);
@@ -41,28 +42,30 @@ function isExternal(url) {
 
 // ------------------------------------------------------------------ inline
 export function renderInline(text) {
-  let html = escapeHtml(text);
-  const codes = [];
+  // Finished pieces (code, images, link tags) are put aside while bold and italic
+  // are applied, so "_" and "*" inside an address are never read as formatting.
+  const pieces = [];
+  const keep = piece => { pieces.push(piece); return `\u0000${pieces.length - 1}\u0000`; };
+  let html = escapeHtml(String(text ?? "").replace(/\u0000/g, ""));
   // Code spans first, so nothing inside them is formatted.
-  html = html.replace(/`([^`]+)`/g, (m, code) => { codes.push(code); return `\u0000${codes.length - 1}\u0000`; });
+  html = html.replace(/`([^`]+)`/g, (m, code) => keep(`<code>${code}</code>`));
 
   // Images: ![alt](src "title")
   html = html.replace(/!\[([^\]]*)\]\(\s*((?:[^()\s]|\([^()\s]*\))+)(?:\s+&quot;([^&]*)&quot;)?\s*\)/g, (m, alt, src) => {
     const safe = safeUrl(src, { asset: true });
-    return safe ? `<img src="${safe}" alt="${alt}" loading="lazy" decoding="async">` : alt;
+    return safe ? keep(`<img src="${safe}" alt="${alt}" loading="lazy" decoding="async">`) : alt;
   });
   // Links: [text](href "title")
   html = html.replace(/\[([^\]]+)\]\(\s*((?:[^()\s]|\([^()\s]*\))+)(?:\s+&quot;([^&]*)&quot;)?\s*\)/g, (m, label, href) => {
     const safe = safeUrl(href);
     if (!safe) return label;
-    return isExternal(safe)
-      ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : `<a href="${safe}">${label}</a>`;
+    const open = `<a href="${safe}"${isExternal(safe) ? ' target="_blank" rel="noopener noreferrer"' : ""}>`;
+    return keep(open) + label + keep("</a>");
   });
   // Autolinks: <https://example.com> (escaped as &lt;...&gt;)
   html = html.replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, (m, url) => {
     const safe = safeUrl(url);
-    return safe ? `<a href="${safe}"${isExternal(safe) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${safe}</a>` : m;
+    return safe ? keep(`<a href="${safe}"${isExternal(safe) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${safe}</a>`) : m;
   });
 
   html = html
@@ -72,7 +75,9 @@ export function renderInline(text) {
     .replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_])_(?!\w)/g, "$1<em>$2</em>")
     .replace(/\\\n/g, "<br>");
 
-  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${codes[Number(i)]}</code>`);
+  // A piece can hold another one (code inside an image description).
+  const restore = s => s.replace(/\u0000(\d+)\u0000/g, (m, i) => restore(pieces[Number(i)]));
+  return restore(html);
 }
 
 // ------------------------------------------------------------------ blocks

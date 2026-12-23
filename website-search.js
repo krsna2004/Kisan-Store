@@ -146,8 +146,9 @@
 
   const assetUrl = value => {
     const v = String(value || "").trim();
-    if (!v || /^(javascript|data):/i.test(v)) return "";
-    return /^(https?:)?\//.test(v) ? v : `/${v}`;
+    if (!v) return "";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return /^https:\/\//i.test(v) ? v : "";
+    return "/" + v.replace(/^(?:\.?[\/\\])+/, "");
   };
   const safeSrcset = value => (typeof value === "string" && /^[A-Za-z0-9_\-\/., ]+$/.test(value) ? value : "");
 
@@ -290,7 +291,8 @@
 
     const slug = firstString(item, ["slug"]);
     let url = firstString(item, ["url"]);
-    if (!url || /^javascript:/i.test(url)) {
+    // Only pages of this website or https links; anything else gets the normal address.
+    if (!/^(?:\/(?![\/\\])|https:\/\/)/i.test(url)) {
       url = {
         blog: slug ? `/blog/${encodeURIComponent(slug)}/` : "/blog.html",
         products: slug ? `/products/${encodeURIComponent(slug)}/` : "/products.html",

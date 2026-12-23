@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { srcsetFor } from "./lib/images.mjs";
+import { storeToday } from "./lib/content.mjs";
 import { DEFAULT_ALBUM, ALBUMS_INDEX, albumSummaries } from "./lib/gallery.mjs";
 
 function readCollection(directory, options = {}) {
@@ -31,7 +32,7 @@ function readCollection(directory, options = {}) {
     .filter((item) => !requirePublished || item.status === "Published")
     .filter((item) => {
       if (!excludeExpired || !item.expiry_date) return true;
-      return item.expiry_date >= new Date().toISOString().slice(0, 10);
+      return item.expiry_date >= storeToday();
     })
     .sort((a, b) =>
       (b[dateField] || "").localeCompare(a[dateField] || "") ||

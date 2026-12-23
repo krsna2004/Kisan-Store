@@ -221,7 +221,7 @@ const tests = {
           .then(r => r.violations.map(v => `${v.id} ${v.nodes.map(n => n.target).join(" ")}`)));
         equal(found.join("; "), "", view);
       };
-      await page.addScriptTag({ content: AXE });
+      await page.evaluate(AXE);
       await check("sign in");
       if (device === PHONE) await shot(page, "phone-login");
       await signIn(page);

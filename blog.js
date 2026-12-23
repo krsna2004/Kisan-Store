@@ -14,6 +14,7 @@
   if (!list || !featured) return;
 
   let blogs = [];
+  let loaded = false;
   let selectedCategory = "";
   let language = document.documentElement.lang === "hi" ? "hi" : "en";
 
@@ -53,7 +54,7 @@
       <article class="article-card">
         <div class="blog-card-media">${image}</div>
         <div class="article-body">
-          <p class="card-kicker">${escapeHTML(post.category || "Guide")}</p>
+          <p class="card-kicker">${escapeHTML(field(post, "category", "category_hi") || "Guide")}</p>
           <h3><a href="${postURL(post)}">${escapeHTML(title)}</a></h3>
           <p>${escapeHTML(description)}</p>
           <p class="article-more"><a class="inline-link" href="${postURL(post)}"><span>${language === "hi" ? "पूरा लेख पढ़ें" : "Read article"}</span><svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a></p>
@@ -65,7 +66,8 @@
     if (!value) {
       return language === "hi" ? "सभी श्रेणियाँ" : "All categories";
     }
-    return value;
+    const post = blogs.find((item) => item.category === value);
+    return post ? field(post, "category", "category_hi") : value;
   }
 
   function renderCategoryMenu(categories) {
@@ -99,6 +101,7 @@
   }
 
   function render() {
+    if (!loaded) return; // keep the list that came with the page
     const query = (search?.value || "").trim().toLowerCase();
 
     const filtered = blogs.filter((post) => {
@@ -108,6 +111,7 @@
         post.description,
         post.description_hi,
         post.category,
+        post.category_hi,
         ...(Array.isArray(post.tags) ? post.tags : [post.tags || ""])
       ].join(" ").toLowerCase();
 
@@ -145,6 +149,7 @@
       if (!Array.isArray(blogs)) throw new Error("Invalid blog index.");
 
       blogs = blogs.filter((post) => post.status === "Published");
+      loaded = true;
 
       const categories = [...new Set(
         blogs.map((post) => post.category).filter(Boolean)
@@ -153,7 +158,8 @@
       renderCategoryMenu(categories);
       render();
     } catch (error) {
-      list.innerHTML = `<p>${
+      // The articles written into the page stay readable when the index fails.
+      if (!list.querySelector("article")) list.innerHTML = `<p>${
         language === "hi"
           ? "लेख अभी लोड नहीं हो सके। कृपया बाद में फिर कोशिश करें।"
           : "Articles could not be loaded. Please try again later."

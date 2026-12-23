@@ -84,7 +84,8 @@ if (hasSharp) {
   test("Unchanged photos are not processed again (second build does no image work)", () => {
     const dir = copy();
     const out = build(dir);
-    assert(/Responsive images: 0 photo\(s\) processed, 15 unchanged/.test(out), out.split("\n").find(l => l.includes("Responsive")) || out.slice(0, 300));
+    const photos = Object.keys(json(SRC, "assets/resized/manifest.json")).length;
+    assert(photos > 0 && out.includes(`Responsive images: 0 photo(s) processed, ${photos} unchanged`), out.split("\n").find(l => l.includes("Responsive")) || out.slice(0, 300));
   });
 } else {
   console.log("SKIP  sharp scenarios (run npm ci first)");

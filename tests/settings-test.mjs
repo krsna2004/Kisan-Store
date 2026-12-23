@@ -39,7 +39,9 @@ check(`Every seeded settings value exists verbatim in the baseline repository ($
     .replace(/&amp;/g, "&").replace(/\\u0026/g, "&");
   const missing = [];
   for (const file of ["content/settings/business.json", "content/settings/seo.json"]) {
-    for (const [key, value] of leaves(JSON.parse(fs.readFileSync(file, "utf8")))) {
+    // The file as it was first added: later edits by the owner are not compared.
+    const added = sh("git", ["log", "--diff-filter=A", "--format=%H", "--", file], SRC).trim().split("\n").pop();
+    for (const [key, value] of leaves(JSON.parse(sh("git", ["show", `${added}:${file}`], SRC)))) {
       if (value === "" || value === null) continue;
       if (!corpus.includes(String(value))) missing.push(`${file}: ${key} = ${JSON.stringify(value)}`);
     }
