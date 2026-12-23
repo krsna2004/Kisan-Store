@@ -115,7 +115,7 @@ Rules that keep the page fast:
 - Only `transform` and `opacity` are animated (the graphics card does the work). The one exception, the statement fill, is set from script on scroll, not a CSS animation.
 - The headline, intro, note and owner photo only move, they never fade in: they are painted at once, so the Largest Contentful Paint is not delayed and contrast checks never see half-faded text.
 - Only blocks that start below the screen are hidden for the scroll reveal; without JavaScript nothing is hidden.
-- Looping effects: the top photos or video (with a pause button, stopped off screen), the brand strip (with a pause button), and the shimmer while reviews load.
+- Looping effects: the top photos or video (stopped off screen; no pause button, by the owner's choice, so WCAG 2.2.2 is not fully met; "reduce motion" still stops them), the brand strip (with a pause button), and the shimmer while reviews load.
 - Scroll-linked effects and frosted glass are for computers only: simple phones stutter. The effects use CSS scroll timelines (Chrome, Edge, Safari 26); other browsers show the page without them.
 - "Reduce motion" in the phone or computer settings turns every effect off; the brand strip then becomes a strip you can scroll by touch or keyboard.
 
@@ -134,7 +134,7 @@ axe (WCAG 2.0/2.1 A and AA, 26 page/language runs): no violations. Re-measure wi
 
 ```
 node tests/homepage-test.mjs      # texts, head tags, carousels, featured items, banner, errors, browser
-node tests/homepage-top-test.mjs  # top photos and video: build output, phone and computer, pause, slow connections
+node tests/homepage-top-test.mjs  # top photos and video: build output, phone and computer, slow connections
 node tests/page-weight-test.mjs   # download size of every page on a phone
 node tests/smoke.mjs              # homepage carousels, links without JavaScript, language switch
 node tests/cms-config-check.mjs   # every stored key has a CMS field

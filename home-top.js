@@ -22,40 +22,13 @@
   var slow = connection.saveData === true || /(^|-)[23]g$/.test(connection.effectiveType || "");
   if (reduceMotion.matches || slow) return;
 
-  var paused = false;    // by the visitor
   var visible = true;    // the section is on the screen
-  var button = null;
   var player = null;     // { start, stop }
 
-  function isHindi() { return document.documentElement.lang === "hi"; }
-  function running() { return !paused && visible && !document.hidden && !reduceMotion.matches; }
+  function running() { return visible && !document.hidden && !reduceMotion.matches; }
   function sync() {
     if (!player) return;
     if (running()) player.start(); else player.stop();
-  }
-
-  /* Pause / Play: moving content must be stoppable (WCAG 2.2.2). */
-  function label() {
-    if (!button) return;
-    button.className = "kh-top-control" + (paused ? " is-paused" : "");
-    button.setAttribute("aria-label", paused
-      ? (isHindi() ? "पीछे की तस्वीरें चलाएँ" : "Play background")
-      : (isHindi() ? "पीछे की तस्वीरें रोकें" : "Pause background"));
-  }
-  function addButton() {
-    button = document.createElement("button");
-    button.type = "button";
-    button.addEventListener("click", function () {
-      paused = !paused;
-      label();
-      sync();
-    });
-    label();
-    box.parentNode.appendChild(button);
-  }
-  function removeButton() {
-    if (button && button.parentNode) button.parentNode.removeChild(button);
-    button = null;
   }
 
   /* Photos ------------------------------------------------------------------ */
@@ -81,7 +54,7 @@
     function next() {
       if (loading) return;
       if (!waiting.length || active < slides.length - 1) {
-        if (slides.length < 2) { removeButton(); return; }
+        if (slides.length < 2) return;
         show((active + 1) % slides.length);
         schedule();
         return;
@@ -121,20 +94,20 @@
     video.setAttribute("tabindex", "-1");
     video.disablePictureInPicture = true;
     video.addEventListener("playing", function () { video.className = "kh-top-video is-active"; });
-    // A video this phone cannot play: the photo stays, without a button.
-    video.addEventListener("error", function () {
+    // A video this phone cannot play, or does not allow to start by itself
+    // (battery saver): the photo stays.
+    function giveUp() {
       player = null;
-      removeButton();
       if (video.parentNode) box.removeChild(video);
-    });
+    }
+    video.addEventListener("error", giveUp);
     video.src = (phone ? videoPhone : videoComputer) || videoPhone || videoComputer;
     box.appendChild(video);
     return {
       start: function () {
         var playing = video.play();
         if (playing && playing.catch) playing.catch(function (error) {
-          // The phone does not allow automatic play (battery saver): offer Play.
-          if (error && error.name === "NotAllowedError") { paused = true; label(); }
+          if (error && error.name === "NotAllowedError") giveUp();
         });
       },
       stop: function () { video.pause(); }
@@ -142,7 +115,6 @@
   }
 
   function begin() {
-    addButton();
     player = hasVideo ? videoPlayer() : photoPlayer();
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
@@ -151,7 +123,6 @@
       }).observe(box);
     }
     document.addEventListener("visibilitychange", sync);
-    document.addEventListener("kisan:language-change", label);
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", sync);
     sync();
   }

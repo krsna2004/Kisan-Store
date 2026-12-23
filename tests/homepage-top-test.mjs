@@ -136,7 +136,6 @@ await test("Phone and computer each download only their own photos; the next pho
       assert(files.length === 1 && files[0].includes(own), `before: ${files}`);
       const first = await shown(page);
       await page.clock.runFor(1000);
-      await page.waitForSelector(".kh-top-control");
       await page.clock.runFor(6500);
       await wait(page, () => document.querySelectorAll(".kh-top > .kh-top-photo img").length === 2 && document.querySelectorAll(".kh-top > .kh-top-photo img")[1].complete);
       await page.clock.runFor(200);
@@ -146,23 +145,6 @@ await test("Phone and computer each download only their own photos; the next pho
   }
 });
 
-await test("The pause button stops and restarts the photos, and is named in both languages", async () => {
-  await visit(photos, PHONE, { clock: true }, async page => {
-    await page.clock.runFor(1000);
-    const button = page.locator(".kh-top-control");
-    assert(await button.getAttribute("aria-label") === "Pause background", "English name");
-    await button.click();
-    assert(await button.getAttribute("aria-label") === "Play background", "name when paused");
-    await page.clock.runFor(20000);
-    assert(await page.locator(".kh-top > .kh-top-photo").count() === 1, "moved while paused");
-    await page.click("#langBtn");
-    assert(/[\u0900-\u097f]/.test(await button.getAttribute("aria-label")), "Hindi name");
-    await button.click();
-    await page.clock.runFor(6500);
-    await wait(page, () => document.querySelectorAll(".kh-top > .kh-top-photo").length === 2);
-  });
-});
-
 const saver = value => `Object.defineProperty(navigator, "connection", { value: ${value} })`;
 for (const [name, dir] of [["photos", photos], ["video", video]]) {
   await test(`Reduce motion, data saver and a slow connection show only the first photo (${name})`, async () => {
@@ -170,13 +152,13 @@ for (const [name, dir] of [["photos", photos], ["video", video]]) {
       await visit(dir, options, { init, clock: true }, async (page, files) => {
         await page.clock.runFor(15000);
         assert(files.length === 1, `files: ${files}`);
-        assert(await page.locator(".kh-top-control, .kh-top-video").count() === 0, "button or video present");
+        assert(await page.locator(".kh-top-video").count() === 0, "video present");
       });
     }
   });
 }
 
-await test("Video plays silently in a loop after the page, only this screen's file; pause works; off screen it stops", async () => {
+await test("Video plays silently in a loop after the page, only this screen's file; off screen it stops, back on screen it plays again", async () => {
   for (const [options, own] of [[PHONE, "phone"], [COMPUTER, "computer"]]) {
     await visit(video, options, {}, async (page, files) => {
       await page.waitForSelector(".kh-top-video.is-active", { timeout: 8000 });
@@ -185,20 +167,27 @@ await test("Video plays silently in a loop after the page, only this screen's fi
       assert(now.muted && now.loop && !now.paused, JSON.stringify(now));
       const clips = files.filter(f => f.endsWith(".mp4"));
       assert(clips.length && clips.every(f => f === `clip-${own}.mp4`), `files: ${files}`);
-      await page.click(".kh-top-control");
-      assert((await state()).paused, "pause button");
-      await page.click(".kh-top-control");
-      await wait(page, () => !document.querySelector(".kh-top-video").paused);
       await page.evaluate(() => window.scrollTo(0, 4000));
       await wait(page, () => document.querySelector(".kh-top-video").paused);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await wait(page, () => !document.querySelector(".kh-top-video").paused);
     });
   }
 });
 
-await test("A video that cannot be played leaves the photo in place, without a button", async () => {
+await test("A video that the phone does not allow to start by itself leaves the photo in place", async () => {
+  const init = () => { HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException("blocked", "NotAllowedError")); };
+  await visit(video, PHONE, { init }, async page => {
+    await page.waitForTimeout(1500);
+    assert(await page.locator(".kh-top-video").count() === 0, "video left behind");
+    assert(await page.locator(".kh-top-photo.is-active").isVisible(), "photo missing");
+  });
+});
+
+await test("A video that cannot be played leaves the photo in place", async () => {
   await visit(video, PHONE, { route: [/\.mp4$/, r => r.fulfill({ status: 200, contentType: "video/mp4", body: "not a video" })] }, async page => {
     await page.waitForTimeout(1500);
-    assert(await page.locator(".kh-top-video, .kh-top-control").count() === 0, "video or button left behind");
+    assert(await page.locator(".kh-top-video").count() === 0, "video left behind");
     assert(await page.locator(".kh-top-photo.is-active").isVisible(), "photo missing");
   });
 });
