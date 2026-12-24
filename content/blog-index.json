@@ -32,6 +32,215 @@
     "url": "/blog/water-tank-size-buying-guide/"
   },
   {
+    "title": "Screw, Nut and Bolt Size Guide: Soot, Inch and MM Charts",
+    "title_hi": "पेंच, नट और बोल्ट साइज़ गाइड: सूत, इंच और मिमी चार्ट",
+    "slug": "screw-nut-bolt-size-guide",
+    "category": "Hardware",
+    "description": "Convert soot (सूत) to mm, read bolt sizes such as M8, understand the 8.8 mark, and choose the right screw, wall plug and rust-resistant finish.",
+    "description_hi": "सूत को मिमी में बदलें, M8 जैसे बोल्ट साइज़ और 8.8 का मतलब समझें, और सही पेंच, गिट्टी और जंग से बचने वाली सामग्री चुनें।",
+    "image": "assets/images/blog/screw-nut-bolt-size-guide.jpg",
+    "image_alt": "Drawing of a hex bolt, a nut and a screw, with red arrows marking the bolt length and thickness",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": false,
+    "tags": [
+      "Bolt size chart",
+      "Soot to mm",
+      "M8 bolt",
+      "Screw size",
+      "Wall plug"
+    ],
+    "related_articles": [
+      "20w-40-engine-oil-guide",
+      "borewell-water-quality-bharatpur"
+    ],
+    "related_products": [
+      "fasteners"
+    ],
+    "seo_title": "Screw, Nut & Bolt Size Chart: Soot to MM | The Kisan Store",
+    "meta_description": "1 soot = 3.175 mm. Soot, inch and mm bolt size chart, M8 and 8.8 meaning, spanner sizes, and which screw and wall plug to use.",
+    "sources": [
+      {
+        "name": "ISO 898: strength classes of bolts and nuts (overview)",
+        "url": "https://en.wikipedia.org/wiki/ISO_898"
+      },
+      {
+        "name": "Screwfix: drill bit sizes for wall plugs",
+        "url": "https://www.screwfix.com/guides/screws-nails-fixings/what-size-drill-bit-do-i-need-for-brown-wall-plugs"
+      }
+    ],
+    "sourceFile": "screw-nut-bolt-size-guide.json",
+    "category_hi": "हार्डवेयर",
+    "image_srcset": "/assets/resized/screw-nut-bolt-size-guide-1eee75f8-320.webp 320w, /assets/resized/screw-nut-bolt-size-guide-1eee75f8-480.webp 480w, /assets/resized/screw-nut-bolt-size-guide-1eee75f8-640.webp 640w, /assets/resized/screw-nut-bolt-size-guide-1eee75f8-960.webp 960w, /assets/resized/screw-nut-bolt-size-guide-1eee75f8-1600.webp 1600w",
+    "url": "/blog/screw-nut-bolt-size-guide/"
+  },
+  {
+    "title": "Low Water Pressure in the Shower? How to Fix It Step by Step",
+    "title_hi": "शावर में पानी धीमा आता है? दबाव बढ़ाने के आसान तरीके",
+    "slug": "increase-shower-water-pressure",
+    "category": "Plumbing",
+    "description": "Find out why your shower is weak and how to increase water pressure from an overhead tank, from free fixes to tank height, wider pipes and a pressure pump.",
+    "description_hi": "जानें कि शावर धीमा क्यों चलता है और छत की टंकी से पानी का दबाव कैसे बढ़ाएँ: मुफ्त उपायों से लेकर टंकी की ऊँचाई, चौड़े पाइप और प्रेशर पंप तक।",
+    "image": "assets/images/blog/increase-shower-water-pressure.jpg",
+    "image_alt": "Drawing of an overhead tank feeding a shower, with a red arrow marking the height between them",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": false,
+    "tags": [
+      "Low water pressure",
+      "Shower pressure",
+      "Overhead tank",
+      "Pressure pump",
+      "Ball valve"
+    ],
+    "related_articles": [
+      "water-tank-size-buying-guide",
+      "choose-right-plumbing-path",
+      "borewell-water-quality-bharatpur"
+    ],
+    "related_products": [
+      "high-pressure-shower",
+      "valve",
+      "water-tank"
+    ],
+    "seo_title": "How to Increase Shower Water Pressure | The Kisan Store",
+    "meta_description": "Weak shower from an overhead tank? Clean, check valves, then fix height, pipe size or add a pump. Includes a tank height to pressure chart.",
+    "sourceFile": "increase-shower-water-pressure.json",
+    "category_hi": "प्लंबिंग",
+    "image_srcset": "/assets/resized/increase-shower-water-pressure-0236ffdf-320.webp 320w, /assets/resized/increase-shower-water-pressure-0236ffdf-480.webp 480w, /assets/resized/increase-shower-water-pressure-0236ffdf-640.webp 640w, /assets/resized/increase-shower-water-pressure-0236ffdf-960.webp 960w, /assets/resized/increase-shower-water-pressure-0236ffdf-1600.webp 1600w",
+    "url": "/blog/increase-shower-water-pressure/"
+  },
+  {
+    "title": "Borewell Water in Bharatpur: Salty, Hard or Safe to Drink?",
+    "title_hi": "भरतपुर में बोरवेल का पानी: खारा, कठोर या पीने लायक?",
+    "slug": "borewell-water-quality-bharatpur",
+    "category": "Borewell & Irrigation",
+    "description": "Parts of Bharatpur district have salty groundwater, fluoride or nitrate. See what official data says, what to test, the safe limits and which treatment works.",
+    "description_hi": "भरतपुर जिले के कुछ हिस्सों में भूजल खारा है या उसमें फ्लोराइड और नाइट्रेट ज्यादा है। सरकारी आँकड़े, जरूरी जाँच, सुरक्षित सीमा और सही इलाज जानें।",
+    "image": "assets/images/blog/borewell-water-quality-bharatpur.jpg",
+    "image_alt": "Drawing of a glass of borewell water with salt settled at the bottom and a red-banded tester in it",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": false,
+    "tags": [
+      "Borewell water quality",
+      "Bharatpur groundwater",
+      "TDS limit",
+      "Fluoride in water",
+      "Salty borewell water"
+    ],
+    "related_articles": [
+      "borewell-pipe-size-guide",
+      "water-tank-size-buying-guide",
+      "increase-shower-water-pressure"
+    ],
+    "related_products": [
+      "water-tank",
+      "boring-pipes"
+    ],
+    "seo_title": "Borewell Water Quality in Bharatpur | The Kisan Store",
+    "meta_description": "Is borewell water in Bharatpur, Kumher and Nadbai safe to drink? Official CGWB data, TDS, fluoride and nitrate limits, and what treatment works.",
+    "sources": [
+      {
+        "name": "Central Ground Water Board: Ground Water Quality in Shallow Aquifers of India (2010)",
+        "url": "https://prod-qt-images.s3.amazonaws.com/indiawaterportal/import/sites/default/files/iwp2/Groundwater_Quality_Shallow_Aquifers_India_CGWB_2010.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "name": "Bureau of Indian Standards: IS 10500:2012, Drinking Water Specification",
+        "url": "https://consumerhelpline.gov.in/public/assets/docs/bis/IS10500-2012.pdf"
+      }
+    ],
+    "sourceFile": "borewell-water-quality-bharatpur.json",
+    "category_hi": "बोरवेल और सिंचाई",
+    "image_srcset": "/assets/resized/borewell-water-quality-bharatpur-727a9dc9-320.webp 320w, /assets/resized/borewell-water-quality-bharatpur-727a9dc9-480.webp 480w, /assets/resized/borewell-water-quality-bharatpur-727a9dc9-640.webp 640w, /assets/resized/borewell-water-quality-bharatpur-727a9dc9-960.webp 960w, /assets/resized/borewell-water-quality-bharatpur-727a9dc9-1600.webp 1600w",
+    "url": "/blog/borewell-water-quality-bharatpur/"
+  },
+  {
+    "title": "Borewell Pipe Size Guide: Casing, Column and Screen Pipe Explained",
+    "title_hi": "बोरवेल पाइप साइज़ गाइड: केसिंग, कॉलम और स्क्रीन पाइप",
+    "slug": "borewell-pipe-size-guide",
+    "category": "Borewell & Irrigation",
+    "description": "Learn the difference between borewell casing, column and screen pipe, which size fits a 4-inch or 6-inch submersible pump, and what CS, CM and CD mean.",
+    "description_hi": "बोरवेल के केसिंग, कॉलम और स्क्रीन पाइप का अंतर, 4 या 6 इंच की मोटर के लिए सही साइज़, और CS, CM, CD का मतलब जानें।",
+    "image": "assets/images/blog/borewell-pipe-size-guide.jpg",
+    "image_alt": "Drawing of a borewell: casing pipe in the ground with a column pipe and a red submersible pump inside",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": false,
+    "tags": [
+      "Borewell pipe size",
+      "Casing pipe",
+      "Column pipe",
+      "Submersible pump pipe",
+      "Boring pipe"
+    ],
+    "related_articles": [
+      "borewell-water-quality-bharatpur",
+      "how-to-choose-the-right-pipes",
+      "upvc-vs-cpvc-vs-pvc-pipes"
+    ],
+    "related_products": [
+      "boring-pipes",
+      "water-hose-pipes"
+    ],
+    "seo_title": "Borewell Pipe Size Guide: Casing & Column | The Kisan Store",
+    "meta_description": "Which casing and column pipe fits a 4-inch or 6-inch submersible pump? Borewell pipe size chart, CS/CM/CD classes and a checklist before you buy.",
+    "sources": [
+      {
+        "name": "Astral Pipes: uPVC casing pipes for borewells",
+        "url": "https://www.astralpipes.com/agriculture-pipes-fittings/case-well/"
+      },
+      {
+        "name": "Trity Pipes: column pipe selection for V4, V6 and V8 pumps",
+        "url": "https://www.tritypipes.com/blogs/borewell-column-pipe-torque-tensile-load-selection/"
+      }
+    ],
+    "sourceFile": "borewell-pipe-size-guide.json",
+    "category_hi": "बोरवेल और सिंचाई",
+    "image_srcset": "/assets/resized/borewell-pipe-size-guide-8a34e9f4-320.webp 320w, /assets/resized/borewell-pipe-size-guide-8a34e9f4-480.webp 480w, /assets/resized/borewell-pipe-size-guide-8a34e9f4-640.webp 640w, /assets/resized/borewell-pipe-size-guide-8a34e9f4-960.webp 960w, /assets/resized/borewell-pipe-size-guide-8a34e9f4-1600.webp 1600w",
+    "url": "/blog/borewell-pipe-size-guide/"
+  },
+  {
+    "title": "20W-40 Engine Oil for Tractors and Pump Sets: Meaning and Uses",
+    "title_hi": "ट्रैक्टर और पंपसेट के लिए 20W-40 इंजन ऑयल: मतलब और उपयोग",
+    "slug": "20w-40-engine-oil-guide",
+    "category": "Engine Oil & Lubricants",
+    "description": "What 20W-40 means, how it differs from 15W-40, which API grade your tractor, pump set or generator needs, and how to check and change the oil safely.",
+    "description_hi": "20W-40 का मतलब, 15W-40 से अंतर, ट्रैक्टर, पंपसेट या जनरेटर के लिए सही API ग्रेड, और ऑयल जाँचने व बदलने का सुरक्षित तरीका जानें।",
+    "image": "assets/images/blog/20w-40-engine-oil-guide.jpg",
+    "image_alt": "Drawing of an engine oil can with a red 20W-40 label and an oil drop",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": false,
+    "tags": [
+      "20W-40 engine oil",
+      "Tractor engine oil",
+      "Pump set oil",
+      "15W-40 vs 20W-40",
+      "API grade"
+    ],
+    "related_articles": [
+      "borewell-pipe-size-guide",
+      "screw-nut-bolt-size-guide"
+    ],
+    "related_products": [
+      "laal-ghoda-diesel-engine-oil-20w-40-1-litre"
+    ],
+    "seo_title": "20W-40 Engine Oil: Meaning, Uses, Grades | The Kisan Store",
+    "meta_description": "20W-40 engine oil explained for tractors, pump sets and generators: 20W-40 vs 15W-40, API grades, when to change oil and how to avoid fakes.",
+    "sources": [
+      {
+        "name": "HP Lubricants: product guide",
+        "url": "https://hpcllube.in/pdf-content/hpcl-product-guide.pdf"
+      }
+    ],
+    "sourceFile": "20w-40-engine-oil-guide.json",
+    "category_hi": "इंजन ऑयल और लुब्रिकेंट",
+    "image_srcset": "/assets/resized/20w-40-engine-oil-guide-b55cd899-320.webp 320w, /assets/resized/20w-40-engine-oil-guide-b55cd899-480.webp 480w, /assets/resized/20w-40-engine-oil-guide-b55cd899-640.webp 640w, /assets/resized/20w-40-engine-oil-guide-b55cd899-960.webp 960w, /assets/resized/20w-40-engine-oil-guide-b55cd899-1600.webp 1600w",
+    "url": "/blog/20w-40-engine-oil-guide/"
+  },
+  {
     "title": "Happy Diwali 2026 – Warm Wishes from The Kisan Store",
     "title_hi": "दीपावली 2026 की हार्दिक शुभकामनाएँ – द किसान स्टोर की ओर से",
     "category": "Store News",

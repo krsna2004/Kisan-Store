@@ -639,6 +639,146 @@
       }
     ]
   },
+  "assets/images/blog/20w-40-engine-oil-guide.jpg": {
+    "hash": "b55cd899216264eb",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-1600.webp"
+      }
+    ]
+  },
+  "assets/images/blog/borewell-pipe-size-guide.jpg": {
+    "hash": "8a34e9f43a5ceb61",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-1600.webp"
+      }
+    ]
+  },
+  "assets/images/blog/borewell-water-quality-bharatpur.jpg": {
+    "hash": "727a9dc966f448d9",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-1600.webp"
+      }
+    ]
+  },
+  "assets/images/blog/increase-shower-water-pressure.jpg": {
+    "hash": "0236ffdf51f10a2b",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-1600.webp"
+      }
+    ]
+  },
+  "assets/images/blog/screw-nut-bolt-size-guide.jpg": {
+    "hash": "1eee75f8f6128a8b",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-1600.webp"
+      }
+    ]
+  },
   "assets/images/home-hardware-fasteners.jpg": {
     "hash": "4edeb7df772ef779",
     "generator": 5,
