@@ -127,7 +127,7 @@ await test("Renaming a blog category or Astawan topic changes the label on every
   build(dir);
   assert(plumbingCount > 0 && inCategory("Plumbing Guides") === plumbingCount, "blog index not renamed");
   assert(read(dir, "blog/upvc-vs-cpvc-vs-pvc-pipes/index.html").includes('"articleSection":"Plumbing Guides"'), "article page not renamed");
-  assert(json(dir, "content/astawan-index.json")[0].category === "Farming", "Astawan index not renamed");
+  assert(json(dir, "content/astawan-index.json").find(p => p.slug === "mustard-sowing-delay-astawan-farmers").category === "Farming", "Astawan index not renamed");
   assert(read(dir, "astawan.html").includes('data-category-link="Farming"'), "topic grid not renamed");
 });
 
