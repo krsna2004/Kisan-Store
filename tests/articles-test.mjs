@@ -119,10 +119,13 @@ await test("Without a Hindi article the page has one English copy and a Hindi-mo
 
 await test("Renaming a blog category or Astawan topic changes the label on every page and index", () => {
   const dir = copy();
+  build(dir);
+  const inCategory = name => json(dir, "content/blog-index.json").filter(p => p.category === name).length;
+  const plumbingCount = inCategory(json(dir, "content/blog-categories/plumbing.json").name);
   const cat = json(dir, "content/blog-categories/plumbing.json"); cat.name = "Plumbing Guides"; writeJson(dir, "content/blog-categories/plumbing.json", cat);
   const topic = json(dir, "content/astawan-topics/agriculture-farming.json"); topic.name = "Farming"; writeJson(dir, "content/astawan-topics/agriculture-farming.json", topic);
   build(dir);
-  assert(json(dir, "content/blog-index.json").filter(p => p.category === "Plumbing Guides").length === 2, "blog index not renamed");
+  assert(plumbingCount > 0 && inCategory("Plumbing Guides") === plumbingCount, "blog index not renamed");
   assert(read(dir, "blog/upvc-vs-cpvc-vs-pvc-pipes/index.html").includes('"articleSection":"Plumbing Guides"'), "article page not renamed");
   assert(json(dir, "content/astawan-index.json")[0].category === "Farming", "Astawan index not renamed");
   assert(read(dir, "astawan.html").includes('data-category-link="Farming"'), "topic grid not renamed");
