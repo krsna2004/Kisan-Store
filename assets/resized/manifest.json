@@ -639,6 +639,34 @@
       }
     ]
   },
+  "assets/images/astawan/astawan-village-guide.jpg": {
+    "hash": "a2309c42f5c8dc4b",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/astawan-village-guide-a2309c42-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/astawan-village-guide-a2309c42-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/astawan-village-guide-a2309c42-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/astawan-village-guide-a2309c42-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/astawan-village-guide-a2309c42-1600.webp"
+      }
+    ]
+  },
   "assets/images/blog/20w-40-engine-oil-guide.jpg": {
     "hash": "b55cd899216264eb",
     "generator": 5,
