@@ -1,5 +1,37 @@
 [
   {
+    "title": "Water Tank Buying Guide: How to Choose the Right Size for Your Home",
+    "title_hi": "पानी की टंकी कैसे चुनें: घर के लिए सही साइज़ की गाइड",
+    "category": "Buying Guides",
+    "description": "Work out the right water tank size for your family, check that your roof can carry it, and learn what to look for before you buy, install and clean a plastic water tank.",
+    "description_hi": "अपने परिवार के लिए पानी की टंकी का सही साइज़ निकालें, छत की मजबूती जाँचें, और जानें कि प्लास्टिक की टंकी खरीदते, लगवाते और साफ करते समय क्या देखें।",
+    "image": "assets/images/home-water-tank.jpg",
+    "image_alt": "Plastic water tanks in orange, blue, white and green",
+    "date": "2026-12-24",
+    "status": "Published",
+    "featured": true,
+    "tags": [
+      "Water tank size",
+      "Plastic water tank",
+      "Overhead water tank"
+    ],
+    "related_articles": [
+      "upvc-vs-cpvc-vs-pvc-pipes",
+      "choose-right-plumbing-path"
+    ],
+    "related_products": [
+      "water-tank",
+      "valve"
+    ],
+    "slug": "water-tank-size-buying-guide",
+    "seo_title": "Water Tank Size Guide for Homes | The Kisan Store",
+    "meta_description": "How many litres do you need? Simple tank size chart by family size, roof load advice, ISI mark checks, and installation and cleaning tips.",
+    "sourceFile": "water-tank-size-buying-guide.json",
+    "category_hi": "खरीदारी गाइड",
+    "image_srcset": "/assets/resized/home-water-tank-4ae930dc-320.webp 320w, /assets/resized/home-water-tank-4ae930dc-480.webp 480w, /assets/resized/home-water-tank-4ae930dc-500.webp 500w",
+    "url": "/blog/water-tank-size-buying-guide/"
+  },
+  {
     "title": "Happy Diwali 2026 – Warm Wishes from The Kisan Store",
     "slug": "happy-diwali-wishes-the-kisan-store",
     "description": "The Kisan Store wishes all its valued customers and their families a very Happy Diwali 2026. May this festival of lights bring happiness, prosperity, good health and success. Thank you for your continued trust and support!",
