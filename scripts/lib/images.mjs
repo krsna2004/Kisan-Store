@@ -94,3 +94,59 @@ export function srcsetAttributes(src, sizes) {
   const set = srcsetFor(src);
   return set ? ` srcset="${set}" sizes="${sizes}"` : "";
 }
+
+export const COVER_DIRS = ["assets/images/blog/", "assets/images/schemes/", "assets/images/astawan/"];
+export const COVER_SIZES = [[640, 360], [1200, 675]];
+export const isArticleCover = file => COVER_DIRS.some(dir => clean(file).startsWith(dir));
+export const is16x9Dimensions = (w, h) => w >= 1200 && h > 0 && Math.abs(w / h - 16 / 9) <= 0.02;
+
+/** Manifest dimensions for a local image when its hash matches, else fallback. */
+export function imageDimensions(src, fallback = { width: 1200, height: 630 }) {
+  const p = clean(src);
+  if (!p || /^(https?:|data:)/i.test(p) || !fs.existsSync(p)) return fallback;
+  const entry = readManifest()[p];
+  if (!entry || entry.hash !== fileHash(p) || !entry.width || !entry.height) return fallback;
+  return { width: entry.width, height: entry.height };
+}
+
+/** { width, height, avifSrcset, webpSrcset } for a 16:9 cover with AVIF/WebP variants on disk, else null. */
+export function pictureInfoFor(src) {
+  const p = clean(src);
+  if (!p || /^(https?:|data:)/i.test(p) || !fs.existsSync(p)) return null;
+  const entry = readManifest()[p];
+  if (!entry || entry.hash !== fileHash(p) || !entry.picture) return null;
+  const avif = (entry.picture.avif || []).filter(v => fs.existsSync(v.file));
+  const webp = (entry.picture.webp || []).filter(v => fs.existsSync(v.file));
+  if (!avif.length || !webp.length) return null;
+  return {
+    width: entry.picture.width || entry.width || 1200,
+    height: entry.picture.height || entry.height || 675,
+    avifSrcset: avif.map(v => `/${v.file} ${v.w}w`).join(", "),
+    webpSrcset: webp.map(v => `/${v.file} ${v.w}w`).join(", ")
+  };
+}
+
+const escAttr = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/**
+ * Render <picture> with AVIF 4:4:4 + WebP sources for 16:9 article covers,
+ * or a plain manifest-dimensioned <img> for legacy 1.91:1 covers.
+ */
+export function renderPicture({ src, alt, sizes, imgClass = "", pictureClass = "", loading = "lazy", fetchpriority = "", absolute = true, fallbackDims = null }) {
+  const p = clean(src);
+  if (!p) return "";
+  const url = /^(https?:|data:)/i.test(p) ? p : (absolute ? `/${p}` : p);
+  const pic = pictureInfoFor(p);
+  const cls = imgClass ? ` class="${escAttr(imgClass)}"` : "";
+  const loadAttr = loading ? ` loading="${escAttr(loading)}"` : "";
+  const fpAttr = fetchpriority ? ` fetchpriority="${escAttr(fetchpriority)}"` : "";
+  if (pic) {
+    const dimAttr = ` width="${pic.width}" height="${pic.height}"`;
+    const pCls = pictureClass ? ` class="${escAttr(pictureClass)}"` : "";
+    const extraCls = imgClass && /post-cover/.test(imgClass) && !/16x9/.test(imgClass) ? ` class="${escAttr(imgClass)} post-cover-16x9"` : cls;
+    return `<picture${pCls}><source type="image/avif" srcset="${pic.avifSrcset}" sizes="${escAttr(sizes)}"><source type="image/webp" srcset="${pic.webpSrcset}" sizes="${escAttr(sizes)}"><img${extraCls} src="${escAttr(url)}"${srcsetAttributes(p, sizes)} alt="${escAttr(alt)}"${dimAttr}${loadAttr}${fpAttr}></picture>`;
+  }
+  const dims = fallbackDims ? imageDimensions(p, fallbackDims) : null;
+  const dimAttr = dims ? ` width="${dims.width}" height="${dims.height}"` : "";
+  return `<img${cls} src="${escAttr(url)}"${srcsetAttributes(p, sizes)} alt="${escAttr(alt)}"${dimAttr}${loadAttr}${fpAttr}>`;
+}

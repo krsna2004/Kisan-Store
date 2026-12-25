@@ -186,6 +186,62 @@ await test("Unpublishing an article removes it from the sitemap, index and list;
   assert(!read(dir, "blog-post.html").includes('"choose-right-plumbing-path"'), "forwarder still sends old links to the stale page");
 });
 
+await test("Government schemes require official .gov.in/.nic.in source URL and checked date", () => {
+  const dir = copy();
+  const baseScheme = {
+    title: "Test PM-KISAN Summary",
+    title_hi: "पीएम-किसान परीक्षण सारांश",
+    slug: "test-pm-kisan-summary",
+    category: "central-farmer-schemes",
+    author: "the-kisan-store-desk",
+    description: "Test summary of PM-KISAN.",
+    description_hi: "पीएम-किसान का परीक्षण सारांश।",
+    date: "2026-12-25",
+    status: "Published",
+    content: "Scheme eligibility and official portal steps. ".repeat(15),
+    content_hi: "योजना की पात्रता और आधिकारिक पोर्टल आवेदन प्रक्रिया। ".repeat(15)
+  };
+  writeJson(dir, "content/schemes/test-pm-kisan-summary.json", { ...baseScheme, sources: [{ name: "Unofficial blog", url: "https://example.com/pmkisan", checked: "2026-12-25" }] });
+  let res = buildFails(dir);
+  assert(res.code !== 0 && /non-official source URL/.test(res.out), "unofficial scheme URL not blocked:\n" + res.out.slice(0, 500));
+
+  writeJson(dir, "content/schemes/test-pm-kisan-summary.json", { ...baseScheme, sources: [{ name: "PM-KISAN Portal", url: "https://pmkisan.gov.in/" }] });
+  res = buildFails(dir);
+  assert(res.code !== 0 && /without a valid Date Checked/.test(res.out), "missing checked date not blocked:\n" + res.out.slice(0, 500));
+
+  writeJson(dir, "content/schemes/test-pm-kisan-summary.json", { ...baseScheme, sources: [{ name: "PM-KISAN Portal", url: "https://pmkisan.gov.in/", checked: "2026-12-25" }] });
+  build(dir);
+  const page = read(dir, "schemes/test-pm-kisan-summary/index.html");
+  assert(page.includes("https://pmkisan.gov.in/"), "official link missing");
+  assert(read(dir, "content/schemes-index.json").includes("test-pm-kisan-summary"), "missing from schemes-index.json");
+  assert(read(dir, "schemes.html").includes("/schemes/test-pm-kisan-summary/"), "missing from schemes.html");
+  assert(read(dir, "sitemap.xml").includes("/schemes/test-pm-kisan-summary/"), "missing from sitemap.xml");
+  assert(read(dir, "llms.txt").includes("/schemes/test-pm-kisan-summary/"), "missing from llms.txt");
+});
+
+await test("Blog pagination generates /blog/page/2/ and active /blog/category/<slug>/ pages", () => {
+  const dir = copy();
+  for (let i = 1; i <= 15; i++) {
+    writeJson(dir, `content/blogs/synthetic-guide-${i}.json`, {
+      ...BLOG,
+      title: `Synthetic Plumbing Guide ${i}`,
+      slug: `synthetic-guide-${i}`,
+      status: "Published",
+      date: `2026-12-${String(Math.min(28, i)).padStart(2, "0")}`
+    });
+  }
+  build(dir);
+  assert(exists(dir, "blog/page/2/index.html"), "blog/page/2/index.html missing");
+  assert(exists(dir, "blog/category/plumbing/index.html"), "blog/category/plumbing/index.html missing");
+  assert(exists(dir, "blog/category/plumbing/page/2/index.html"), "category page 2 missing");
+  assert(exists(dir, "content/blog-pages/page-2.json"), "content/blog-pages/page-2.json missing");
+  assert(read(dir, "sitemap.xml").includes("/blog/category/plumbing/"), "category URL missing from sitemap");
+  const homeIdx = json(dir, "content/blog-home.json");
+  assert(homeIdx.length <= 8, "blog-home.json exceeds homepage carousel cap: " + homeIdx.length);
+  const page2 = read(dir, "blog/page/2/index.html");
+  assert(page2.includes('rel="canonical" href="https://thekisanstore.in/blog/page/2/"'), "page 2 canonical wrong");
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 const failed = results.filter(x => !x).length;
 console.log(`\n${results.length - failed} passed, ${failed} failed`);

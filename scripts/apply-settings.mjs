@@ -30,6 +30,7 @@ export const PAGES = {
   "trade-partners.html": "trade-partners",
   "blog.html": "blog",
   "blog-post.html": "blog",
+  "schemes.html": "schemes",
   "astawan.html": "astawan",
   "media.html": "media",
   "updates.html": "updates",

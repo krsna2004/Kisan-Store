@@ -109,13 +109,14 @@ export const GROUP_LABELS = {
 };
 
 // Pages the hero's main button may link to (a choice list in the CMS, not free text).
-export const HERO_LINKS = ["products.html", "contact.html", "trade-partners.html", "blog.html", "astawan/", "media.html", "updates.html", "reviews.html"];
+export const HERO_LINKS = ["products.html", "contact.html", "trade-partners.html", "blog.html", "schemes/", "astawan/", "media.html", "updates.html", "reviews.html"];
 
 // Hand-written pages whose title and description come from pages.json.
 export const PAGE_KEYS = {
   "products.html": "products",
   "trade-partners.html": "trade_partners",
   "blog.html": "blog",
+  "schemes.html": "schemes",
   "astawan.html": "astawan",
   "media.html": "gallery",
   "updates.html": "updates",
@@ -126,7 +127,7 @@ export const PAGE_KEYS = {
 };
 export const PAGE_LABELS = {
   products: "Products page", trade_partners: "Trade Partners page", blog: "Buying Guides list",
-  astawan: "Astawan page", gallery: "Gallery page", updates: "Store Updates page",
+  schemes: "Government Schemes page", astawan: "Astawan page", gallery: "Gallery page", updates: "Store Updates page",
   contact: "Contact page", reviews: "Reviews page", about: "About page", privacy: "Privacy page"
 };
 

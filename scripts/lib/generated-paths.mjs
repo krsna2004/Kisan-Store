@@ -2,6 +2,11 @@
 // commits only these paths, and fails if the build changed anything else.
 export const GENERATED_PATHS = [
   "content/blog-index.json",
+  "content/blog-home.json",
+  "content/blog-pages/",
+  "content/schemes-index.json",
+  "content/schemes-pages/",
+  "content/astawan-pages/",
   "content/updates-index.json",
   "content/media-index.json",
   "content/gallery-albums.json",
@@ -13,6 +18,7 @@ export const GENERATED_PATHS = [
   "content/astawan-index.json",
   "content/brands.json",
   "products/",
+  "schemes/",
   "astawan/",
   "blog/",
   "sitemap.xml",
@@ -27,6 +33,7 @@ export const GENERATED_PATHS = [
   "trade-partners.html",
   "blog.html",
   "blog-post.html",
+  "schemes.html",
   "astawan.html",
   "media.html",
   "updates.html",

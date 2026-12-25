@@ -148,7 +148,7 @@ await test("A featured guide is shown first; the rest stay newest first", () => 
   editHome(dir, h => { h.guides.featured = ["choose-right-plumbing-path"]; });
   build(dir);
   const guides = [...between(read(dir, "index.html"), "home-guides").matchAll(/href="(\/blog\/[^"]+)"/g)].map(m => m[1]);
-  assert(guides[0] === "/blog/choose-right-plumbing-path/" && guides.length === 4 && new Set(guides).size === 4, "guides: " + guides.join(", "));
+  assert(guides[0] === "/blog/choose-right-plumbing-path/" && guides.length === Math.min(8, json(dir, "content/blog-index.json").length) && new Set(guides).size === guides.length, "guides: " + guides.join(", "));
 });
 
 await test("A deleted featured product or an empty required English text stops the build and changes nothing", () => {

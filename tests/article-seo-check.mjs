@@ -70,14 +70,15 @@ function plainParagraphs(md) {
 }
 
 function checkArticle(section, a) {
-  const url = `/${section === "blog" ? "blog" : "astawan"}/${a.slug}/`;
+  const prefix = section === "blog" ? "blog" : section === "schemes" ? "schemes" : "astawan";
+  const url = `/${prefix}/${a.slug}/`;
   const file = fileFor(url);
   expect(file, `${url}: page missing`);
   if (!file) return;
   const html = fs.readFileSync(file, "utf8");
   const canonical = SITE + url;
   const title = String(a.title).trim();
-  const expectedTitle = String(a.seo_title || (section === "blog" ? `${title}${SETTINGS.seo.titleSeparator}${SETTINGS.name}` : `${title} | Astawan Local Information`)).trim();
+  const expectedTitle = String(a.seo_title || (section === "astawan" ? `${title} | Astawan Local Information` : `${title}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`)).trim();
 
   // head
   expect(canonicalOf(html) === canonical, `${url}: canonical ${canonicalOf(html)}`);
@@ -102,7 +103,7 @@ function checkArticle(section, a) {
   try { ld = jsonld(html); } catch (e) { expect(false, `${url}: JSON-LD does not parse (${e.message})`); }
   const art = ld.find(x => ["BlogPosting", "NewsArticle", "Article"].includes(x["@type"]));
   const crumbs = ld.find(x => x["@type"] === "BreadcrumbList");
-  const wantType = section === "blog" ? "BlogPosting" : (contentType(a.content_type)?.schema || "Article");
+  const wantType = section === "blog" ? "BlogPosting" : section === "schemes" ? "Article" : (contentType(a.content_type)?.schema || "Article");
   expect(art && art["@type"] === wantType, `${url}: article schema ${art?.["@type"]} expected ${wantType}`);
   if (art) {
     expect(art.headline === title.slice(0, 110), `${url}: headline "${art.headline}" differs from the title`);
@@ -143,25 +144,53 @@ function checkArticle(section, a) {
   return url;
 }
 
+function combinedListHtml(firstFile, dir) {
+  let out = fs.existsSync(firstFile) ? fs.readFileSync(firstFile, "utf8") : "";
+  const pagesDir = path.join(dir, "page");
+  if (fs.existsSync(pagesDir)) {
+    for (const d of fs.readdirSync(pagesDir, { withFileTypes: true })) {
+      const f = path.join(pagesDir, d.name, "index.html");
+      if (d.isDirectory() && fs.existsSync(f)) out += "\n" + fs.readFileSync(f, "utf8");
+    }
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------ articles
 const published = {
   blog: publishedArticles("blog").articles,
+  schemes: publishedArticles("schemes").articles,
   astawan: publishedArticles("astawan").articles
 };
 const articleUrls = [];
-for (const section of ["blog", "astawan"]) for (const a of published[section]) articleUrls.push(checkArticle(section, a));
+for (const section of ["blog", "schemes", "astawan"]) for (const a of published[section]) articleUrls.push(checkArticle(section, a));
 
-// ------------------------------------------------------------------ list pages
-for (const file of ["blog.html", "blog/index.html", "astawan.html", "astawan/index.html", "blog-post.html"]) {
+// ------------------------------------------------------------------ list & category pages
+for (const file of ["blog.html", "blog/index.html", "schemes.html", "schemes/index.html", "astawan.html", "astawan/index.html", "blog-post.html"]) {
   expect(fs.existsSync(file), `${file} missing`);
   if (fs.existsSync(file)) checkLinks(file);
 }
-const listCanonical = { "blog.html": "/blog.html", "blog/index.html": "/blog.html", "astawan/index.html": "/astawan/" };
+const listCanonical = { "blog.html": "/blog.html", "blog/index.html": "/blog.html", "schemes/index.html": "/schemes/", "astawan/index.html": "/astawan/" };
 for (const [file, url] of Object.entries(listCanonical)) {
   expect(canonicalOf(fs.readFileSync(file, "utf8")) === SITE + url, `${file}: canonical ${canonicalOf(fs.readFileSync(file, "utf8"))} expected ${SITE + url}`);
 }
-for (const a of published.blog) expect(fs.readFileSync("blog.html", "utf8").includes(`href="/blog/${a.slug}/"`), `blog.html does not list ${a.slug} without JavaScript`);
-for (const a of published.astawan) expect(fs.readFileSync("astawan.html", "utf8").includes(`href="/astawan/${a.slug}/"`), `astawan.html does not list ${a.slug} without JavaScript`);
+const blogListAll = combinedListHtml("blog.html", "blog");
+const schemesListAll = combinedListHtml("schemes.html", "schemes");
+const astawanListAll = combinedListHtml("astawan.html", "astawan");
+for (const a of published.blog) expect(blogListAll.includes(`href="/blog/${a.slug}/"`), `blog list pages do not link ${a.slug} without JavaScript`);
+for (const a of published.schemes) expect(schemesListAll.includes(`href="/schemes/${a.slug}/"`), `schemes list pages do not link ${a.slug} without JavaScript`);
+for (const a of published.astawan) expect(astawanListAll.includes(`href="/astawan/${a.slug}/"`), `astawan list pages do not link ${a.slug} without JavaScript`);
+
+const activeBlogCats = [...new Set(published.blog.map(a => a.category_slug).filter(Boolean))].sort();
+for (const slug of activeBlogCats) {
+  const catFile = `blog/category/${slug}/index.html`;
+  expect(fs.existsSync(catFile), `${catFile} missing`);
+  if (fs.existsSync(catFile)) {
+    const html = fs.readFileSync(catFile, "utf8");
+    expect(canonicalOf(html) === `${SITE}/blog/category/${slug}/`, `${catFile}: canonical wrong`);
+    checkLinks(catFile);
+  }
+}
 
 // forwarder: knows exactly the published blog slugs, sets no static canonical
 const fwd = fs.readFileSync("blog-post.html", "utf8");
@@ -172,14 +201,14 @@ expect(!/<link rel="canonical"/.test(fwd.replace(/<script[\s\S]*?<\/script>/g, "
 expect(!/<meta name="robots"/.test(fwd.replace(/<script[\s\S]*?<\/script>/g, "")), "blog-post.html has a static robots meta (would block the forwarding for Google)");
 
 // ------------------------------------------------------------------ indexes
-for (const [section, file] of [["blog", "content/blog-index.json"], ["astawan", "content/astawan-index.json"]]) {
+for (const [section, file] of [["blog", "content/blog-index.json"], ["schemes", "content/schemes-index.json"], ["astawan", "content/astawan-index.json"]]) {
   const index = JSON.parse(fs.readFileSync(file, "utf8"));
-  const want = publishedArticles(section, { requirePage: section === "astawan" }).articles.map(a => a.slug);
+  const want = publishedArticles(section, { requirePage: section !== "blog" }).articles.map(a => a.slug);
   expect(JSON.stringify(index.map(e => e.slug)) === JSON.stringify(want), `${file}: entries ${index.map(e => e.slug)} expected ${want}`);
   for (const e of index) {
     expect(e.status === "Published", `${file}: ${e.slug} is not published`);
     expect(!("content" in e) && !("content_hi" in e), `${file}: ${e.slug} still carries the article text`);
-    expect(e.url === `/${section === "blog" ? "blog" : "astawan"}/${e.slug}/` && fileFor(e.url), `${file}: ${e.slug} url ${e.url}`);
+    expect(e.url === `/${section}/${e.slug}/` && fileFor(e.url), `${file}: ${e.slug} url ${e.url}`);
     expect(!/^[a-z0-9-]+$/.test(String(e.category || "")) || /[A-Z ]/.test(e.category), `${file}: ${e.slug} category is a slug, not a name`);
   }
 }
@@ -190,18 +219,22 @@ const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+
 expect(entries.length === (sitemap.match(/<url>/g) || []).length, "sitemap has <url> entries in an unexpected format");
 expect(!entries.some(e => e.loc.includes("?")), "sitemap contains ?slug= or other query URLs");
 for (const e of entries) expect(fileFor(e.loc), `sitemap: ${e.loc} does not resolve`);
-const sitemapArticles = entries.filter(e => /\/(blog|astawan)\/[^/]+\/$/.test(e.loc));
-const wantArticles = [...published.blog.map(a => ({ loc: `${SITE}/blog/${a.slug}/`, lastmod: a.updated_date || a.date })),
-  ...published.astawan.map(a => ({ loc: `${SITE}/astawan/${a.slug}/`, lastmod: a.updated_date || a.date }))];
+const sitemapArticles = entries.filter(e => /\/(blog|schemes|astawan)\/[^/]+\/$/.test(e.loc));
+const wantArticles = [
+  ...published.blog.map(a => ({ loc: `${SITE}/blog/${a.slug}/`, lastmod: a.updated_date || a.date })),
+  ...published.schemes.map(a => ({ loc: `${SITE}/schemes/${a.slug}/`, lastmod: a.updated_date || a.date })),
+  ...published.astawan.map(a => ({ loc: `${SITE}/astawan/${a.slug}/`, lastmod: a.updated_date || a.date }))
+];
 expect(JSON.stringify(sitemapArticles.map(e => e.loc).sort()) === JSON.stringify(wantArticles.map(e => e.loc).sort()), "sitemap article URLs differ from the published articles");
 for (const w of wantArticles) {
   const got = entries.find(e => e.loc === w.loc);
   expect(got && got.lastmod === w.lastmod, `sitemap: ${w.loc} lastmod ${got?.lastmod} expected ${w.lastmod}`);
 }
+for (const slug of activeBlogCats) {
+  expect(entries.some(e => e.loc === `${SITE}/blog/category/${slug}/`), `sitemap missing /blog/category/${slug}/`);
+}
 
 // ------------------------------------------------------------------ sitemap rules (Phase 8)
-// Every sitemap page is indexable and names itself as the main address; hidden
-// pages are absent; listed images exist; the file is valid XML.
 for (const e of entries) {
   const f = fileFor(e.loc);
   if (!f) continue;
@@ -233,11 +266,12 @@ if (fs.existsSync("llms.txt")) {
   const llms = fs.readFileSync("llms.txt", "utf8");
   for (const m of llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)) if (m[1].startsWith(SITE)) expect(fileFor(m[1]), `llms.txt links to ${m[1]}, which does not exist`);
   for (const a of published.blog) expect(llms.includes(`${SITE}/blog/${a.slug}/`), `llms.txt misses the guide ${a.slug}`);
+  for (const a of published.schemes) expect(llms.includes(`${SITE}/schemes/${a.slug}/`), `llms.txt misses the scheme ${a.slug}`);
   expect(llms.includes(SETTINGS.phone.display) && llms.includes(SETTINGS.address.full.en), "llms.txt store details differ from Business Information");
   expect(!/#{2,}\s|\*\*/.test(llms.split("\n").filter(l => l.startsWith("- ")).join("\n")), "llms.txt list items contain Markdown formatting");
 } else expect(false, "llms.txt missing");
 
 // ------------------------------------------------------------------ result
 for (const p of problems) console.log("FAIL  " + p);
-console.log(`Article SEO check: ${articleUrls.length} article pages, ${entries.length} sitemap URLs, ${checks} checks, ${problems.length} problem(s).`);
+console.log(`Article SEO check: ${articleUrls.length} article pages, ${activeBlogCats.length} category pages, ${entries.length} sitemap URLs, ${checks} checks, ${problems.length} problem(s).`);
 process.exitCode = problems.length ? 1 : 0;

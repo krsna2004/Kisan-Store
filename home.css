@@ -199,6 +199,7 @@ html.liquid .kh-hero .kh-pill,html.liquid .kh-hero .kh-actions .kh-link{backgrou
   .product-preview-more:hover .product-preview-more-icon{background:var(--c-brand);color:#fff}
 }
 @media (prefers-reduced-motion:no-preference){.product-preview-more:hover .product-preview-more-icon .icon{transform:translateX(3px)}}
+.blog-preview-card picture{display:block}
 .blog-preview-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--c-fill)}
 .carousel-empty{align-self:stretch;min-width:100%;min-width:min(100%,560px);margin:0;padding:28px;border-radius:var(--r-md);background:#fff;color:var(--c-muted)}
 

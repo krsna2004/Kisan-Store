@@ -14,8 +14,11 @@ import path from "node:path";
 import { readJsonFile, SLUG_PATTERN } from "./content.mjs";
 
 export const AUTHORS_DIR = "content/authors";
+export const ARTICLE_PAGE_SIZE = 12;
+export const RESERVED_ARTICLE_SLUGS = new Set(["category", "page"]);
 export const SECTIONS = {
   blog: { dir: "content/blogs", categoriesDir: "content/blog-categories", kind: "Blog article", categoryKind: "Blog category", urlPrefix: "/blog/" },
+  schemes: { dir: "content/schemes", categoriesDir: "content/scheme-categories", kind: "Government scheme", categoryKind: "Scheme category", urlPrefix: "/schemes/" },
   astawan: { dir: "content/astawan", categoriesDir: "content/astawan-topics", kind: "Astawan article", categoryKind: "Astawan topic", urlPrefix: "/astawan/" }
 };
 
@@ -32,6 +35,20 @@ export const contentType = value => CONTENT_TYPES.find(t => t.value === value);
 /** Sources that have a web link (http or https). */
 export const sourceLinks = article => (Array.isArray(article.sources) ? article.sources : [])
   .filter(s => s && /^https?:\/\/\S+$/.test(String(s.url || "").trim()));
+
+/** True when a URL points to an official Indian government portal (.gov.in or .nic.in). */
+export function isOfficialGovUrl(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || "").trim());
+    if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+    return /^(?:.+\.)?(?:gov|nic)\.in$/i.test(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** True when a source entry carries a YYYY-MM-DD checked date. */
+export const hasCheckedDate = source => /^\d{4}-\d{2}-\d{2}$/.test(String(source?.checked || "").trim());
 
 const blank = v => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
 
@@ -71,10 +88,11 @@ function indexBy(list, kind, problems) {
  * Returns { articles, problems, draftProblems, categories, authors }.
  *   problems       - stop the build (published articles, and the lists themselves):
  *                    a missing category/topic or author, a missing or invalid or
- *                    duplicate web address, and (Astawan) an official or
- *                    externally sourced article without a source link
- *   draftProblems  - the same checks for drafts; reported, never block the build Each article keeps all its
- * stored fields; these are replaced by display values:
+ *                    reserved or duplicate web address, schemes without official
+ *                    .gov.in/.nic.in source + checked date, and (Astawan) official or
+ *                    externally sourced articles without a source link + checked date
+ *   draftProblems  - the same checks for drafts; reported, never block the build
+ * Each article keeps all its stored fields; these are replaced by display values:
  *   category, category_hi  - names (from the category/topic)
  *   author                 - name (from Authors), or absent
  *   tags                   - list
@@ -91,7 +109,7 @@ export function resolveArticles(section) {
   const auths = indexBy(authors, "Author", problems);
 
   const articles = [];
-  if (!fs.existsSync(conf.dir)) return { articles, problems, categories, authors };
+  if (!fs.existsSync(conf.dir)) return { articles, problems, draftProblems, categories, authors };
   for (const file of fs.readdirSync(conf.dir).filter(f => f.endsWith(".json")).sort()) {
     const raw = readJsonFile(path.join(conf.dir, file));
     const item = { ...raw, sourceFile: file };
@@ -109,6 +127,8 @@ export function resolveArticles(section) {
       } else if (lists) {
         report(`${label} uses the ${conf.categoryKind.toLowerCase()} "${value}", which does not exist. Choose another one in the article, or add it again.`);
       }
+    } else if (section === "schemes") {
+      report(`${label} has no category. Choose a scheme category before publishing.`);
     }
     if (!blank(raw.author)) {
       const value = String(raw.author).trim();
@@ -125,17 +145,41 @@ export function resolveArticles(section) {
     }
     if (raw.tags !== undefined) item.tags = tagList(raw.tags);
 
+    if (section === "schemes") {
+      const allSources = Array.isArray(raw.sources) ? raw.sources.filter(Boolean) : [];
+      const linked = sourceLinks(raw);
+      if (!linked.length) {
+        report(`${label} has no official government source link (.gov.in or .nic.in). Add at least one official source link and Date Checked before publishing.`);
+      } else {
+        for (const s of allSources) {
+          const url = String(s.url || "").trim();
+          if (!url || !/^https?:\/\/\S+$/.test(url)) {
+            report(`${label} has a source "${String(s.name || "unnamed").trim()}" without a valid https:// link. Every source on a government scheme must link to an official .gov.in or .nic.in portal.`);
+          } else if (!isOfficialGovUrl(url)) {
+            report(`${label} cites non-official source URL "${url}". Government schemes may only cite official .gov.in or .nic.in portals.`);
+          } else if (!hasCheckedDate(s)) {
+            report(`${label} cites "${url}" without a valid Date Checked (YYYY-MM-DD).`);
+          }
+        }
+      }
+    }
+
     if (section === "astawan" && !blank(raw.content_type)) {
       const type = contentType(raw.content_type);
+      const linked = sourceLinks(raw);
       if (!type) report(`${label} has the content type "${raw.content_type}", which is not one of the choices in Pages CMS.`);
-      else if (type.needsSource && !sourceLinks(raw).length) {
+      else if (type.needsSource && !linked.length) {
         report(`${label} is marked "${type.value}" but has no source with a web link. Add the official notice or original source under Sources (name and link) before publishing.`);
+      } else if (type.needsSource && !linked.every(hasCheckedDate)) {
+        report(`${label} is marked "${type.value}" and has a source link, but is missing Date Checked (YYYY-MM-DD) under Sources.`);
+      } else if (type.value === "Official announcement or government scheme" && !linked.some(s => isOfficialGovUrl(s.url))) {
+        report(`${label} is marked "${type.value}" but does not cite an official .gov.in or .nic.in government portal.`);
       }
     }
     articles.push(item);
   }
 
-  // Web addresses of published articles: present, valid and unique.
+  // Web addresses of published articles: present, valid, non-reserved and unique.
   const seen = new Map();
   for (const a of articles.filter(a => a.status === "Published")) {
     const label = `${conf.kind} "${String(a.title || a.sourceFile).trim()}"`;
@@ -143,6 +187,7 @@ export function resolveArticles(section) {
     if (!String(a.title || "").trim()) problems.push(`${conf.kind} file ${a.sourceFile} is published but has no title.`);
     if (!slug) problems.push(`${label} is published but has no web address (SEO · Web Address).`);
     else if (!SLUG_PATTERN.test(slug)) problems.push(`${label} has an invalid web address "${a.slug}". Use lowercase letters, numbers and hyphens only.`);
+    else if (RESERVED_ARTICLE_SLUGS.has(slug)) problems.push(`${label} uses reserved web address "${slug}". Choose a different slug.`);
     else if (seen.has(slug)) problems.push(`${label} has the same web address "${slug}" as "${seen.get(slug)}". Each article needs its own.`);
     else seen.set(slug, String(a.title || "").trim());
   }
@@ -165,4 +210,44 @@ export function publishedArticles(section, { requirePage = true } = {}) {
 export function withoutHelperFields(article) {
   const { category_slug, author_slug, author_info, ...rest } = article;
   return rest;
+}
+
+/**
+ * Trimmed article entry for list/search JSON indexes and paginated chunks.
+ * Keeps only fields rendered on cards or matched in search so downloads stay lean.
+ */
+export function trimIndexEntry(article, { url = "", srcset = "", picture = null } = {}) {
+  const entry = {
+    slug: article.slug || "",
+    status: article.status || "Published",
+    title: String(article.title || "").trim()
+  };
+  if (url) entry.url = url;
+  if (!blank(article.title_hi)) entry.title_hi = String(article.title_hi).trim();
+  if (!blank(article.description)) entry.description = String(article.description).trim();
+  if (!blank(article.description_hi)) entry.description_hi = String(article.description_hi).trim();
+  if (!blank(article.category)) entry.category = String(article.category).trim();
+  if (!blank(article.category_hi)) entry.category_hi = String(article.category_hi).trim();
+  if (!blank(article.category_slug)) entry.category_slug = String(article.category_slug).trim();
+  if (!blank(article.date)) entry.date = String(article.date).trim();
+  if (!blank(article.author)) entry.author = String(article.author).trim();
+  if (article.featured === true) entry.featured = true;
+  if (Array.isArray(article.tags) && article.tags.length) entry.tags = article.tags;
+  if (!blank(article.image)) entry.image = String(article.image).trim();
+  if (!blank(article.image_alt)) entry.image_alt = String(article.image_alt).trim();
+  if (srcset) entry.image_srcset = srcset;
+  if (picture) {
+    entry.image_avif = picture.avifSrcset;
+    entry.image_webp = picture.webpSrcset;
+    entry.image_w = picture.width;
+    entry.image_h = picture.height;
+  }
+  return entry;
+}
+
+/** Write an array as compact single-line-per-entry JSON. */
+export function writeCompactIndex(file, entries) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const body = entries.length ? "[\n" + entries.map(e => JSON.stringify(e)).join(",\n") + "\n]\n" : "[]\n";
+  fs.writeFileSync(file, body, "utf8");
 }

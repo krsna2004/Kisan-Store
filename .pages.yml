@@ -506,6 +506,194 @@ content:
               message: "Keep it to 160 characters or fewer: Google shows about 155."
             description: "Optional, about 150–160 characters. Leave empty to use the short summary."
 
+      - name: schemes
+        label: Government Schemes
+        icon: Shield01
+        type: collection
+        path: content/schemes
+        format: json
+        filename:
+          template: "{fields.slug}.json"
+          field: false
+        create:
+          label: Add government scheme
+        view:
+          primary: title
+          fields: [title, status, date]
+          search: [title, title_hi, tags]
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+
+          - name: title_hi
+            label: Hindi · Title
+            type: string
+
+          - name: category
+            label: Scheme Category
+            type: reference
+            required: true
+            description: "Pick from Scheme Categories. Add a new category there first if it is missing."
+            options:
+              collection: scheme_categories
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: "name,name_hi"
+
+          - name: description
+            label: Short Summary
+            type: text
+            required: true
+            description: "One or two sentences shown on scheme cards and in Google (if no SEO description is set)."
+
+          - name: description_hi
+            label: Hindi · Short Summary
+            type: text
+
+          - name: image
+            label: Cover Image
+            type: image
+            options:
+              media: store_media
+              path: schemes
+
+          - name: image_alt
+            label: Cover Image Description (Alt Text)
+            type: string
+            description: "Describe what the cover image shows."
+
+          - name: content
+            label: Scheme Details (English)
+            type: rich-text
+            description: "Eligibility, benefits, documents required, and how to apply on the official portal."
+            options:
+              media: store_media
+              path: schemes
+              format: markdown
+
+          - name: content_hi
+            label: Hindi · Scheme Details
+            type: rich-text
+            description: "Full Hindi summary of the scheme, eligibility and official application steps."
+            options:
+              media: store_media
+              path: schemes
+              format: markdown
+
+          - name: sources
+            label: Official Government Sources (.gov.in / .nic.in)
+            type: object
+            list: true
+            description: "Required: at least one official .gov.in or .nic.in URL with Date Checked. Unofficial links stop the build."
+            fields:
+              - name: name
+                label: Source Name
+                type: string
+                required: true
+              - name: url
+                label: Official Portal Link
+                type: string
+                required: true
+                pattern:
+                  regex: "^https?://([^/]+\\.)?(gov|nic)\\.in(/.*)?$"
+                  message: "Use an official .gov.in or .nic.in URL starting with https://"
+              - name: checked
+                label: Date Checked
+                type: date
+                required: true
+
+          - name: author
+            label: Author
+            type: reference
+            description: "Pick from Authors (use The Kisan Store Desk for researched scheme briefs)."
+            options:
+              collection: authors
+              value: "{fields.slug}"
+              label: "{fields.name}"
+
+          - name: date
+            label: Publication Date
+            type: date
+            required: true
+
+          - name: updated_date
+            label: Last Updated (optional)
+            type: date
+            default: ""
+            description: "Set only when scheme rules, deadlines or amounts are updated."
+
+          - name: status
+            label: Publication Status
+            type: select
+            required: true
+            default: Draft
+            description: "Draft is saved but not shown on the website. Choose Published when verified."
+            options:
+              values:
+                - Draft
+                - Published
+
+          - name: featured
+            label: Feature This Scheme
+            type: boolean
+
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+            description: "Short topics people search for, one per line, e.g. PM-KISAN."
+
+          - name: related_articles
+            label: Related Schemes
+            type: reference
+            options:
+              collection: schemes
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.title}"
+              search: "title,title_hi"
+
+          - name: related_products
+            label: Related Products
+            type: reference
+            options:
+              collection: products
+              multiple: true
+              value: "{fields.slug}"
+              label: "{fields.name}"
+              search: "name,name_hi"
+
+          - name: slug
+            label: SEO · Web Address (URL Slug)
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use only lowercase letters, numbers and single hyphens, e.g. pm-kusum-solar-pump-rajasthan"
+            description: "The page will be /schemes/<slug>/. Never change it after publishing."
+
+          - name: seo_title
+            label: SEO · Title
+            type: string
+            pattern:
+              regex: "^.{0,65}$"
+              message: "Keep it to 65 characters or fewer: Google shows about 60."
+            description: "Optional, about 50–60 characters. Leave empty to use: Title | The Kisan Store"
+
+          - name: meta_description
+            label: SEO · Meta Description
+            type: text
+            pattern:
+              regex: "^[\\s\\S]{0,160}$"
+              message: "Keep it to 160 characters or fewer: Google shows about 155."
+            description: "Optional, about 150–160 characters. Leave empty to use the short summary."
+
       - name: astawan_articles
         label: Astawan Articles
         icon: Location01
@@ -747,6 +935,51 @@ content:
             label: Position in Lists
             type: number
 
+      - name: scheme_categories
+        label: Scheme Categories
+        icon: Folder01
+        type: collection
+        path: content/scheme-categories
+        format: json
+        filename:
+          template: "{fields.slug}.json"
+          field: false
+        create:
+          label: Add scheme category
+        view:
+          primary: name
+          fields: [name, name_hi]
+          sort: [order, name]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: name
+            label: Category Name (English)
+            type: string
+            required: true
+          - name: name_hi
+            label: "Hindi · Category Name"
+            type: string
+          - name: description
+            label: Short Description (English)
+            type: string
+            description: "Shown under the category on the Government Schemes page."
+          - name: description_hi
+            label: "Hindi · Short Description"
+            type: string
+          - name: slug
+            label: Short ID (Slug)
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use only lowercase letters, numbers and single hyphens, e.g. central-farmer-schemes"
+            description: "Lowercase words with hyphens. Never change it after schemes use the category."
+          - name: order
+            label: Position on the Schemes Page
+            type: number
+
       - name: astawan_topics
         label: Astawan Topics
         icon: Folder01
@@ -944,6 +1177,7 @@ content:
                     - contact.html
                     - trade-partners.html
                     - blog.html
+                    - schemes/
                     - astawan/
                     - media.html
                     - updates.html
@@ -2025,6 +2259,32 @@ content:
                 description: "Leave empty to use the meta description."
           - name: blog
             label: "Buying Guides list"
+            type: object
+            fields:
+              - name: title
+                label: "Page title (Google)"
+                type: string
+                required: true
+                pattern:
+                  regex: "^.{0,65}$"
+                  message: "Keep it to 65 characters or fewer: Google shows about 60."
+              - name: description
+                label: "Meta description (Google)"
+                type: text
+                required: true
+                pattern:
+                  regex: "^[\\s\\S]{0,160}$"
+                  message: "Keep it to 160 characters or fewer: Google shows about 155."
+              - name: share_title
+                label: "Share title"
+                type: string
+                description: "Leave empty to use the page title."
+              - name: share_description
+                label: "Share text"
+                type: text
+                description: "Leave empty to use the meta description."
+          - name: schemes
+            label: "Government Schemes page"
             type: object
             fields:
               - name: title

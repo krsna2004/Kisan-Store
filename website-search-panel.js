@@ -16,7 +16,7 @@
 
   // Pages whose visible text is indexed, section by section.
   const STATIC_PAGES = [
-    "/", "/products.html", "/trade-partners.html", "/blog.html", "/media.html",
+    "/", "/products.html", "/trade-partners.html", "/blog.html", "/schemes/", "/media.html",
     "/updates.html", "/contact.html", "/reviews.html", "/about.html", "/astawan/", "/privacy.html"
   ];
 
@@ -24,12 +24,13 @@
   const CONTENT_INDEXES = [
     ["/content/products-index.json", "products"],
     ["/content/blog-index.json", "blog"],
+    ["/content/schemes-index.json", "schemes"],
     ["/content/updates-index.json", "updates"],
     ["/content/media-index.json", "media"],
     ["/content/astawan-index.json", "astawan"]
   ];
 
-  const CACHE_KEY = "ks-search-index-v3";
+  const CACHE_KEY = "ks-search-index-v4";
   const RECENT_KEY = "ks-recent-searches";
   const RECENT_MAX = 6;
 
@@ -64,9 +65,9 @@
       placeholder: "Search products, brands, guides…",
       dialog: "Search The Kisan Store", clear: "Clear search", cancel: "Cancel",
       results: "Search results", loading: "Preparing search…",
-      filters: { all: "All", products: "Products", blog: "Guides", astawan: "Astawan", updates: "Updates", media: "Gallery", pages: "Pages" },
-      types: { products: "Product", brands: "Brand", categories: "Category", blog: "Buying guide", astawan: "Astawan", updates: "Update", media: "Gallery", pages: "Page" },
-      groups: { products: "Products", blog: "Buying guides", astawan: "Astawan", updates: "Store updates", media: "Gallery", pages: "On the website" },
+      filters: { all: "All", products: "Products", blog: "Guides", schemes: "Schemes", astawan: "Astawan", updates: "Updates", media: "Gallery", pages: "Pages" },
+      types: { products: "Product", brands: "Brand", categories: "Category", blog: "Buying guide", schemes: "Scheme", astawan: "Astawan", updates: "Update", media: "Gallery", pages: "Page" },
+      groups: { products: "Products", blog: "Buying guides", schemes: "Government schemes", astawan: "Astawan", updates: "Store updates", media: "Gallery", pages: "On the website" },
       top: "Top hit", recent: "Recent searches", removeRecent: "Remove", clearRecent: "Clear",
       browse: "Categories & brands", quick: "Go to",
       quickLinks: [["/products.html", "All products", "package"], ["/blog.html", "Buying guides", "book"], ["/trade-partners.html", "Trade partners", "briefcase"], ["/contact.html", "Contact & location", "map-pin"]],
@@ -85,9 +86,9 @@
       placeholder: "उत्पाद, ब्रांड, जानकारी, पेज खोजें…",
       dialog: "द किसान स्टोर में खोजें", clear: "खोज साफ़ करें", cancel: "बंद करें",
       results: "खोज परिणाम", loading: "खोज तैयार हो रही है…",
-      filters: { all: "सभी", products: "उत्पाद", blog: "जानकारी", astawan: "अस्तावन", updates: "अपडेट", media: "गैलरी", pages: "पेज" },
-      types: { products: "उत्पाद", brands: "ब्रांड", categories: "श्रेणी", blog: "खरीदारी गाइड", astawan: "अस्तावन", updates: "अपडेट", media: "गैलरी", pages: "पेज" },
-      groups: { products: "उत्पाद", blog: "खरीदारी गाइड", astawan: "अस्तावन", updates: "दुकान के अपडेट", media: "गैलरी", pages: "वेबसाइट पर" },
+      filters: { all: "सभी", products: "उत्पाद", blog: "जानकारी", schemes: "योजनाएँ", astawan: "अस्तावन", updates: "अपडेट", media: "गैलरी", pages: "पेज" },
+      types: { products: "उत्पाद", brands: "ब्रांड", categories: "श्रेणी", blog: "खरीदारी गाइड", schemes: "योजना", astawan: "अस्तावन", updates: "अपडेट", media: "गैलरी", pages: "पेज" },
+      groups: { products: "उत्पाद", blog: "खरीदारी गाइड", schemes: "सरकारी योजनाएँ", astawan: "अस्तावन", updates: "दुकान के अपडेट", media: "गैलरी", pages: "वेबसाइट पर" },
       top: "सबसे सही परिणाम", recent: "हाल की खोजें", removeRecent: "हटाएँ", clearRecent: "साफ़ करें",
       browse: "श्रेणियाँ और ब्रांड", quick: "सीधे जाएँ",
       quickLinks: [["/products.html", "सभी उत्पाद", "package"], ["/blog.html", "खरीदारी गाइड", "book"], ["/trade-partners.html", "ट्रेड पार्टनर्स", "briefcase"], ["/contact.html", "संपर्क और पता", "map-pin"]],
@@ -105,10 +106,10 @@
   };
   const t = () => TEXT[lang()];
 
-  const GROUP_OF = { products: "products", brands: "products", categories: "products", blog: "blog", astawan: "astawan", updates: "updates", media: "media", pages: "pages" };
-  const GROUP_ORDER = ["products", "blog", "astawan", "updates", "media", "pages"];
+  const GROUP_OF = { products: "products", brands: "products", categories: "products", blog: "blog", schemes: "schemes", astawan: "astawan", updates: "updates", media: "media", pages: "pages" };
+  const GROUP_ORDER = ["products", "blog", "schemes", "astawan", "updates", "media", "pages"];
   const FILTERS = ["all", ...GROUP_ORDER];
-  const ICONS = { products: "package", brands: "tag", categories: "tag", blog: "book", updates: "bell", media: "image", pages: "home", astawan: "map" };
+  const ICONS = { products: "package", brands: "tag", categories: "tag", blog: "book", schemes: "shield", updates: "bell", media: "image", pages: "home", astawan: "map" };
 
   /* ------------------------------------------------------------ helpers */
 
@@ -298,6 +299,7 @@
     if (!/^(?:\/(?![\/\\])|https:\/\/)/i.test(url)) {
       url = {
         blog: slug ? `/blog/${encodeURIComponent(slug)}/` : "/blog.html",
+        schemes: slug ? `/schemes/${encodeURIComponent(slug)}/` : "/schemes/",
         products: slug ? `/products/${encodeURIComponent(slug)}/` : "/products.html",
         astawan: slug ? `/astawan/${encodeURIComponent(slug)}/` : "/astawan/",
         updates: "/updates.html",
@@ -626,7 +628,7 @@
     const extra = (hindi && item.metaHi) || item.meta;
     if (extra) meta.push(`<span>${escapeHtml(extra)}</span>`);
     if (item.type === "categories" && item.count) meta.push(`<span>${item.count} ${hindi ? "उत्पाद" : item.count === 1 ? "product" : "products"}</span>`);
-    if (item.date && ["blog", "astawan", "updates", "media"].includes(item.type)) meta.push(`<span>${escapeHtml(formatDate(item.date))}</span>`);
+    if (item.date && ["blog", "schemes", "astawan", "updates", "media"].includes(item.type)) meta.push(`<span>${escapeHtml(formatDate(item.date))}</span>`);
     if (item.available === true) meta.push(`<span class="ks-avail">${escapeHtml(w.available)}</span>`);
 
     return `<a ${optAttrs(top ? "ks-result ks-result-top" : "ks-result")} href="${escapeHtml(item.url)}">

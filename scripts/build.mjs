@@ -28,6 +28,7 @@ const STEPS = [
   ["Product catalogue data", "scripts/build-product-catalog.mjs"],
   ["Catalogue page cards", "scripts/build-catalogue-page.mjs"],
   ["Product pages", "scripts/build-product-pages.mjs"],
+  ["Government scheme pages", "scripts/build-schemes-pages.mjs"],
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],
   ["Brand index", "scripts/build-brands-index.mjs"],
   ["Homepage carousels and announcement", "scripts/build-homepage.mjs"]

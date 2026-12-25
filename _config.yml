@@ -7,6 +7,7 @@ exclude:
   - content/reports
   - feeds/README.md
   - CODEBASE_AUDIT_REPORT.md
+  - AGENTS.md
   - package.json
   - package-lock.json
   # Jekyll's own defaults, which this list replaces:
