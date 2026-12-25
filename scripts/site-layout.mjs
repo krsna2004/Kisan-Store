@@ -36,6 +36,11 @@ const EXPLORE_LINKS = [
     descHi: "पाइप, फिटिंग और हार्डवेयर चुनने की जानकारी"
   },
   {
+    key: "schemes", href: "/schemes/", icon: "shield", en: "Government Schemes", hi: "सरकारी योजनाएँ",
+    descEn: "Farmer, rural and small-business schemes with official links",
+    descHi: "किसान, ग्रामीण और लघु व्यवसाय योजनाएँ — आधिकारिक लिंक सहित"
+  },
+  {
     key: "updates", href: "/updates.html", icon: "bell", en: "Store Updates", hi: "दुकान के अपडेट",
     descEn: "Opening hours and announcements",
     descHi: "दुकान का समय और घोषणाएँ"

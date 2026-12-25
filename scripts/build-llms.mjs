@@ -27,7 +27,7 @@ const item = (title, url, text) => `- [${str(title)}](${url})${str(text) ? `: ${
 // Page URL of each hand-written page, in the order of the site menu.
 const PAGE_URLS = {
   "products.html": "/products.html", "trade-partners.html": "/trade-partners.html", "blog.html": "/blog.html",
-  "astawan.html": "/astawan/", "media.html": "/media.html", "updates.html": "/updates.html",
+  "schemes.html": "/schemes/", "astawan.html": "/astawan/", "media.html": "/media.html", "updates.html": "/updates.html",
   "contact.html": "/contact.html", "reviews.html": "/reviews.html", "about.html": "/about.html"
 };
 
@@ -79,6 +79,11 @@ export function llmsText() {
   if (guides.length) {
     lines.push("", "## Buying guides", "");
     for (const g of guides) lines.push(item(g.title, `${site}/blog/${g.slug}/`, g.description));
+  }
+  const schemes = publishedArticles("schemes").articles;
+  if (schemes.length) {
+    lines.push("", "## Government schemes", "");
+    for (const sc of schemes) lines.push(item(sc.title, `${site}/schemes/${sc.slug}/`, sc.description));
   }
   const local = publishedArticles("astawan").articles;
   if (local.length) {

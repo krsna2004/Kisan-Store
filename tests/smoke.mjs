@@ -28,7 +28,7 @@ const WHATSAPP = "https://wa.me/919667540112";
 const products = JSON.parse(fs.readFileSync("content/products.json", "utf8"));
 const blogIndex = JSON.parse(fs.readFileSync("content/blog-index.json", "utf8"));
 const astawanIndex = JSON.parse(fs.readFileSync("content/astawan-index.json", "utf8"));
-const PAGES = ["/", "/products.html", "/products/", "/trade-partners.html", "/blog.html", "/astawan/",
+const PAGES = ["/", "/products.html", "/products/", "/trade-partners.html", "/blog.html", "/schemes/", "/astawan/",
   "/media.html", "/updates.html", "/contact.html", "/reviews.html", "/privacy.html",
   "/products/boring-pipes/", "/astawan/" + astawanIndex[0]?.slug + "/",
   "/blog/", "/blog/" + blogIndex[0]?.slug + "/"];

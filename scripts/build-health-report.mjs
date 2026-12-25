@@ -16,7 +16,7 @@ export const HEALTH_FILE = "content/reports/health.json";
 
 const PAGE_NAMES = {
   "index.html": "the homepage", "products.html": "the Products page", "trade-partners.html": "the Trade Partners page",
-  "blog.html": "the Buying Guides page", "blog-post.html": "the old article page", "astawan.html": "the Astawan page",
+  "blog.html": "the Buying Guides page", "blog-post.html": "the old article page", "schemes.html": "the Government Schemes page", "astawan.html": "the Astawan page",
   "media.html": "the Gallery page", "updates.html": "the Store Updates page", "contact.html": "the Contact page",
   "reviews.html": "the Reviews page", "about.html": "the About page", "privacy.html": "the Privacy page"
 };
@@ -37,7 +37,7 @@ export function healthReport() {
   const pick = levels => check.issues.filter(i => levels.includes(i.level)).map(i => publicMessage(i.message)).filter(Boolean);
   const errors = pick(["ERROR"]), warnings = pick(["WARNING", "SEO WARNING"]), stale = pick(["STALE PAGE"]);
 
-  const blog = resolveArticles("blog").articles, astawan = resolveArticles("astawan").articles;
+  const blog = resolveArticles("blog").articles, schemes = resolveArticles("schemes").articles, astawan = resolveArticles("astawan").articles;
   let products = 0, productDrafts = 0;
   if (catalogueExists()) {
     const c = resolveCatalogue();
@@ -45,7 +45,7 @@ export function healthReport() {
     productDrafts = c.entries.length - products;
   }
   const published = list => list.filter(a => a.status === "Published").length;
-  const drafts = productDrafts + (blog.length - published(blog)) + (astawan.length - published(astawan));
+  const drafts = productDrafts + (blog.length - published(blog)) + (schemes.length - published(schemes)) + (astawan.length - published(astawan));
 
   const status = errors.length
     ? `${errors.length} problem(s) stop the website from updating. Fix them first.`
@@ -54,7 +54,7 @@ export function healthReport() {
       : "The website is up to date. Nothing to fix.";
   return {
     status,
-    counts: `Published: ${n(products, "product")} · ${n(published(blog), "buying guide")} · ${n(published(astawan), "Astawan article")}. Drafts (not on the website): ${drafts}.`,
+    counts: `Published: ${n(products, "product")} · ${n(published(blog), "buying guide")} · ${n(published(schemes), "government scheme")} · ${n(published(astawan), "Astawan article")}. Drafts (not on the website): ${drafts}.`,
     errors,
     warnings,
     stale_pages: stale,

@@ -28,7 +28,7 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
   echo "::group::Attempt ${attempt}: build from the latest ${BRANCH}" 2>/dev/null || true
   git fetch --quiet origin "$BRANCH"
   git reset --quiet --hard "origin/$BRANCH"
-  git clean --quiet -fd -- products astawan blog content/product-pages content/reports assets/resized feeds/chatgpt-products.csv feeds/chatgpt-products-report.json
+  git clean --quiet -fd -- products schemes astawan blog content/product-pages content/blog-pages content/schemes-pages content/astawan-pages content/reports assets/resized feeds/chatgpt-products.csv feeds/chatgpt-products-report.json
   echo "Building from $(git rev-parse --short HEAD): $(git log -1 --format=%s)"
 
   node scripts/build.mjs

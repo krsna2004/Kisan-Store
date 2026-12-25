@@ -1,20 +1,18 @@
-// Astawan local information: article pages at /astawan/<slug>/ and the hub page.
+// Astawan local information: article pages at /astawan/<slug>/, hub page, and paginated lists.
 //
 // - Article pages: full text, author, dates, content type, sources and related
 //   links in the initial HTML; NewsArticle/Article + BreadcrumbList structured data.
-// - Hub (astawan.html, copied to /astawan/index.html): the topic grid comes from
-//   Astawan Topics and the article list is pre-rendered, so it is readable without
-//   JavaScript. astawan.js then adds search, filters and the language switch.
-// - content/astawan-index.json for astawan.js and site search (no article text).
+// - Hub (astawan.html, copied to /astawan/index.html + /astawan/page/<n>/index.html).
+// - content/astawan-index.json (trimmed) + content/astawan-pages/page-<n>.json.
 import fs from "node:fs";
-import { icon } from "./lib/icons.mjs";
 import path from "node:path";
+import { icon } from "./lib/icons.mjs";
 import { renderHeader, renderFooter } from "./site-layout.mjs";
 import { loadSettings } from "./lib/settings.mjs";
-import { publishedArticles, readCategories, withoutHelperFields, SECTIONS } from "./lib/articles.mjs";
+import { publishedArticles, readCategories, trimIndexEntry, writeCompactIndex, ARTICLE_PAGE_SIZE } from "./lib/articles.mjs";
 import { readProducts, SLUG_PATTERN } from "./lib/content.mjs";
 import { escapeHtml } from "./lib/markdown.mjs";
-import { srcsetFor, srcsetAttributes, SIZES } from "./lib/images.mjs";
+import { srcsetFor, pictureInfoFor, renderPicture, SIZES } from "./lib/images.mjs";
 import {
   bilingualText, bilingual, formatDate, articleBody, metaLine, sourcesBlock, relatedBlock,
   headTags, articleStructuredData, breadcrumbStructuredData, astawanType, fillRegion
@@ -23,6 +21,7 @@ import {
 const SETTINGS = loadSettings();
 const SITE_URL = SETTINGS.siteUrl;
 const INDEX_FILE = "content/astawan-index.json";
+const PAGES_DIR = "content/astawan-pages";
 const LANDING_TEMPLATE = "astawan.html";
 const OUTPUT_DIR = "astawan";
 
@@ -31,7 +30,6 @@ function safeSlug(value) {
   if (!SLUG_PATTERN.test(slug)) throw new Error("Invalid Astawan article slug: " + slug);
   return slug;
 }
-const asset = value => "/" + String(value || "").replace(/^\.?\/+/, "");
 
 function readArticles() {
   const { articles, problems } = publishedArticles("astawan");
@@ -40,14 +38,22 @@ function readArticles() {
 }
 
 function buildArticlePage(post, { header, footer, articles, products }) {
-  post = { ...post, title: String(post.title || "").trim() }; // a CMS title may end with a space
+  post = { ...post, title: String(post.title || "").trim() };
   const slug = safeSlug(post.slug);
   const canonical = `${SITE_URL}/astawan/${slug}/`;
   const title = String(post.seo_title || `${post.title} | Astawan Local Information`).trim();
   const description = String(post.meta_description || post.description || post.title).trim().slice(0, 300);
   const type = astawanType(post);
   const image = post.image
-    ? `<img class="astawan-post-cover" src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.cover)} alt="${escapeHtml(post.image_alt || post.title)}" loading="eager">`
+    ? renderPicture({
+        src: post.image,
+        alt: post.image_alt || post.title,
+        sizes: SIZES.cover,
+        imgClass: "astawan-post-cover",
+        pictureClass: "post-cover-picture",
+        loading: "eager",
+        fallbackDims: { width: 1200, height: 630 }
+      })
     : "";
   const crumbs = [
     { name: "Home", url: `${SITE_URL}/` },
@@ -83,8 +89,6 @@ ${relatedBlock(post, { articles, products, urlPrefix: "/astawan/", cls: "article
 
 // ------------------------------------------------------------------ hub page
 function topicGrid(topics, articles = []) {
-  // Each topic shows how many articles it has. Topics without articles are not
-  // links: a click used to open an empty list ("No articles match your search").
   return "\n" + topics.map((t, i) => {
     const name = String(t.name).trim();
     const count = articles.filter(post => String(post.category || "").trim() === name).length;
@@ -103,48 +107,96 @@ function topicGrid(topics, articles = []) {
 function listCards(articles) {
   if (!articles.length) return '<p class="astawan-empty">Astawan articles will appear here soon.</p>';
   return articles.map(post => {
-    const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.articleCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
+    const image = post.image
+      ? renderPicture({ src: post.image, alt: post.image_alt || post.title, sizes: SIZES.articleCard, loading: "lazy" })
+      : "";
     const meta = `<span>${escapeHtml(formatDate(post.date, "en"))}</span>${post.author ? `<span>${escapeHtml(post.author)}</span>` : ""}`;
     return `<article class="astawan-article-card">${image}<div class="astawan-article-copy">${bilingualText("p", post.category || "Astawan", post.category_hi, 'class="astawan-article-category"')}<h3><a href="/astawan/${encodeURIComponent(post.slug)}/">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<div class="astawan-article-meta">${meta}</div></div></article>`;
   }).join("");
 }
 
-/** The featured story, as astawan.js draws it (so the page is the same before and after the script runs). */
 function featuredCard(post) {
   if (!post) return "";
   const url = `/astawan/${encodeURIComponent(post.slug)}/`;
-  const image = post.image ? `<img src="${escapeHtml(asset(post.image))}"${srcsetAttributes(post.image, SIZES.blogCard)} alt="${escapeHtml(post.image_alt || post.title)}" loading="lazy">` : "";
+  const image = post.image
+    ? renderPicture({ src: post.image, alt: post.image_alt || post.title, sizes: SIZES.blogCard, loading: "lazy" })
+    : "";
   return `<article class="astawan-featured">${image}<div class="astawan-featured-copy"><p class="astawan-article-category">${bilingual("span", "Featured · ", "विशेष · ")}${bilingualText("span", post.category || "Astawan", post.category_hi)}</p><h3><a href="${url}">${bilingualText("span", post.title, post.title_hi)}</a></h3>${bilingualText("p", post.description || "", post.description_hi)}<p class="article-more"><a class="inline-link" href="${url}">${bilingual("span", "Read the story", "पूरी खबर पढ़ें")}${icon("arrow-right")}</a></p></div></article>`;
+}
+
+function staticPagination(page, totalPages) {
+  if (totalPages <= 1) return "";
+  const urlFor = n => (n === 1 ? "/astawan/" : `/astawan/page/${n}/`);
+  const prev = page > 1
+    ? `<a href="${urlFor(page - 1)}">${icon("chevron-left")}${bilingual("span", "Previous", "पिछला")}</a>`
+    : `<span class="is-disabled" aria-disabled="true">${icon("chevron-left")}${bilingual("span", "Previous", "पिछला")}</span>`;
+  const next = page < totalPages
+    ? `<a href="${urlFor(page + 1)}">${bilingual("span", "Next", "अगला")}${icon("chevron-right")}</a>`
+    : `<span class="is-disabled" aria-disabled="true">${bilingual("span", "Next", "अगला")}${icon("chevron-right")}</span>`;
+  return `${prev}<span class="catalog-page-number">${bilingual("span", `Page ${page} of ${totalPages}`, `पृष्ठ ${page} / ${totalPages}`)}</span>${next}`;
+}
+
+function withCanonicalAndTitle(html, canonicalUrl, titleSuffix) {
+  return html
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`)
+    .replace(/<title>([^<]*)<\/title>/, (m, t) => `<title>${t.replace(/ \| /, `${titleSuffix} | `)}</title>`);
 }
 
 // ------------------------------------------------------------------ build
 const articles = readArticles();
 fs.mkdirSync("content", { recursive: true });
-// Index for astawan.js and site search: no article text (no script reads it), plus the page URL.
-const index = articles.map(post => {
-  const { content, content_hi, ...rest } = withoutHelperFields(post);
-  const set = post.image ? srcsetFor(post.image) : "";
-  return { ...rest, ...(set ? { image_srcset: set } : {}), url: `/astawan/${post.slug}/` };
-});
-fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + "\n");
+const index = articles.map(post => trimIndexEntry(post, {
+  url: `/astawan/${post.slug}/`,
+  srcset: post.image ? srcsetFor(post.image) : "",
+  picture: post.image ? pictureInfoFor(post.image) : null
+}));
+writeCompactIndex(INDEX_FILE, index);
+
+fs.rmSync(PAGES_DIR, { recursive: true, force: true });
+fs.mkdirSync(PAGES_DIR, { recursive: true });
+const indexChunks = Math.ceil(index.length / ARTICLE_PAGE_SIZE);
+for (let p = 1; p <= indexChunks; p++) {
+  writeCompactIndex(path.join(PAGES_DIR, `page-${p}.json`), index.slice((p - 1) * ARTICLE_PAGE_SIZE, p * ARTICLE_PAGE_SIZE));
+}
 
 if (!fs.existsSync(LANDING_TEMPLATE)) throw new Error("Missing astawan.html landing template");
 const topics = readCategories("astawan").sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.name).localeCompare(String(b.name)));
-let landing = fs.readFileSync(LANDING_TEMPLATE, "utf8");
-if (topics.length) landing = fillRegion(landing, "astawan-topics", topicGrid(topics, articles));
+const rawLanding = fs.readFileSync(LANDING_TEMPLATE, "utf8");
 const lead = articles.find(post => post.featured);
-landing = fillRegion(landing, "astawan-featured", featuredCard(lead));
-landing = fillRegion(landing, "astawan-list", lead && articles.length === 1 ? "" : listCards(articles.filter(post => post !== lead)));
+const rest = articles.filter(post => post !== lead);
+const totalPages = Math.max(1, Math.ceil(rest.length / ARTICLE_PAGE_SIZE));
+
+function renderLanding(pageNum) {
+  const start = (pageNum - 1) * ARTICLE_PAGE_SIZE;
+  const slice = rest.slice(start, start + ARTICLE_PAGE_SIZE);
+  let html = rawLanding;
+  if (topics.length) html = fillRegion(html, "astawan-topics", topicGrid(topics, articles));
+  html = fillRegion(html, "astawan-featured", pageNum === 1 ? featuredCard(lead) : "");
+  html = fillRegion(html, "astawan-list", lead && articles.length === 1 ? "" : listCards(slice));
+  html = fillRegion(html, "astawan-pagination", staticPagination(pageNum, totalPages));
+  if (pageNum > 1) html = withCanonicalAndTitle(html, `${SITE_URL}/astawan/page/${pageNum}/`, ` – Page ${pageNum}`);
+  return html;
+}
+
+const landing = renderLanding(1);
 fs.writeFileSync(LANDING_TEMPLATE, landing);
+
+fs.rmSync(path.join(OUTPUT_DIR, "page"), { recursive: true, force: true });
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), landing);
+for (let p = 2; p <= totalPages; p++) {
+  const dir = path.join(OUTPUT_DIR, "page", String(p));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), renderLanding(p));
+}
 
 const header = renderHeader("astawan");
 const footer = renderFooter();
-fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), landing);
 const products = readProducts();
 for (const post of articles) {
   const directory = path.join(OUTPUT_DIR, safeSlug(post.slug));
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), buildArticlePage(post, { header, footer, articles, products }));
 }
-console.log(`Generated Astawan hub (${topics.length} topics) and ${articles.length} article pages.`);
+console.log(`Generated Astawan hub (${topics.length} topics, ${totalPages} page(s)) and ${articles.length} article pages.`);

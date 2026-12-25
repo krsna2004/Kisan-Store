@@ -10,8 +10,8 @@ import { execFileSync } from "node:child_process";
 const SRC = process.cwd();
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "kisan-images-test-"));
 const results = [];
-const test = (name, fn) => {
-  try { fn(); results.push(true); console.log(`PASS  ${name}`); }
+const test = async (name, fn) => {
+  try { await fn(); results.push(true); console.log(`PASS  ${name}`); }
   catch (error) { results.push(false); console.log(`FAIL  ${name}\n      ${String(error.message).split("\n").join("\n      ")}`); }
 };
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -30,7 +30,7 @@ const build = dir => sh("node", ["scripts/build.mjs"], dir);
 const sha = file => crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex");
 const hasSharp = fs.existsSync(path.join(SRC, "node_modules/sharp"));
 
-test("Every srcset on the built pages points to existing files, never larger than the original", () => {
+await test("Every srcset on the built pages points to existing files, never larger than the original", () => {
   const pages = ["index.html", "products.html", "blog.html", "products/valve/index.html", "blog/upvc-vs-cpvc-vs-pvc-pipes/index.html", "astawan/mustard-sowing-delay-astawan-farmers/index.html"];
   let count = 0;
   for (const p of pages) for (const m of read(SRC, p).matchAll(/srcset="([^"]+)"/g)) {
@@ -47,7 +47,7 @@ test("Every srcset on the built pages points to existing files, never larger tha
   }
 });
 
-test("A build without the image tool gives exactly the committed pages (versions already made)", () => {
+await test("A build without the image tool gives exactly the committed pages (versions already made)", () => {
   const dir = copy({ withTools: false });
   build(dir);
   for (const f of ["index.html", "products.html", "content/products.json", "products/valve/index.html"]) {
@@ -55,7 +55,7 @@ test("A build without the image tool gives exactly the committed pages (versions
   }
 });
 
-test("A replaced photo is never shown in its old version: pages fall back to the original until a new version is made", () => {
+await test("A replaced photo is never shown in its old version: pages fall back to the original until a new version is made", () => {
   const dir = copy({ withTools: false });
   const product = json(dir, "content/products/valve.json");
   fs.copyFileSync(path.join(dir, "assets/images/1000090065.jpg"), path.join(dir, product.image));
@@ -66,7 +66,7 @@ test("A replaced photo is never shown in its old version: pages fall back to the
 });
 
 if (hasSharp) {
-  test("A new product photo gets versions and its pages use them; originals are never changed", () => {
+  await test("A new product photo gets versions and its pages use them; originals are never changed", () => {
     const dir = copy();
     const target = "assets/images/test-new-photo.jpg";
     fs.copyFileSync(path.join(dir, "assets/images/1000090191.jpg"), path.join(dir, target));
@@ -81,11 +81,45 @@ if (hasSharp) {
     assert(/test-new-photo-[0-9a-f]{8}-320\.webp/.test(read(dir, "products.html")), "catalogue card has no srcset");
   });
 
-  test("Unchanged photos are not processed again (second build does no image work)", () => {
+  await test("Unchanged photos are not processed again (second build does no image work)", () => {
     const dir = copy();
     const out = build(dir);
     const photos = Object.keys(json(SRC, "assets/resized/manifest.json")).length;
     assert(photos > 0 && out.includes(`Responsive images: 0 photo(s) processed, ${photos} unchanged`), out.split("\n").find(l => l.includes("Responsive")) || out.slice(0, 300));
+  });
+
+  await test("A 16:9 article cover gets 640x360 and 1200x675 AVIF 4:4:4 + WebP variants under 100 KB and <picture> markup", async () => {
+    const dir = copy();
+    const sharp = (await import("sharp")).default;
+    const target = "assets/images/blog/test-16x9-cover.jpg";
+    await sharp({ create: { width: 1200, height: 675, channels: 3, background: { r: 245, g: 245, b: 247 } } })
+      .composite([{ input: Buffer.from('<svg width="1200" height="675"><rect x="650" y="60" width="480" height="555" rx="28" fill="#b91c1c"/><rect x="80" y="200" width="460" height="80" rx="8" fill="#1d1d1f"/></svg>') }])
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toFile(path.join(dir, target));
+    writeJson(dir, "content/blogs/test-16x9-cover.json", {
+      title: "Test 16x9 Cover Guide",
+      slug: "test-16x9-cover",
+      category: "plumbing",
+      author: "the-kisan-store-desk",
+      description: "Test 16:9 cover image pipeline.",
+      image: target,
+      image_alt: "Red block illustration on light grey background",
+      date: "2026-12-25",
+      status: "Published",
+      content: "Sample body text for cover verification."
+    });
+    build(dir);
+    const entry = json(dir, "assets/resized/manifest.json")[target];
+    assert(entry?.picture?.avif?.length === 2 && entry?.picture?.webp?.length === 2, "missing picture variants: " + JSON.stringify(entry));
+    for (const v of [...entry.picture.avif, ...entry.picture.webp]) {
+      const full = path.join(dir, v.file);
+      assert(fs.existsSync(full), "missing file: " + v.file);
+      assert(fs.statSync(full).size < 100 * 1024, "variant >= 100 KB: " + v.file);
+    }
+    const page = read(dir, "blog/test-16x9-cover/index.html");
+    assert(page.includes('<picture class="post-cover-picture"><source type="image/avif"'), "article page missing <picture> AVIF source");
+    assert(page.includes('og:image" content="https://thekisanstore.in/assets/images/blog/test-16x9-cover.jpg"'), "og:image should remain JPG");
+    assert(read(dir, "blog.html").includes('<source type="image/avif"'), "blog.html card missing AVIF <picture>");
   });
 } else {
   console.log("SKIP  sharp scenarios (run npm ci first)");

@@ -1,1 +1,7 @@
 node_modules/
+*.raw.png
+*.raw.webp
+assets/images/blog/*.png
+assets/images/schemes/*.png
+assets/images/astawan/*.png
+.agents/tmp/

@@ -1,0 +1,56 @@
+name: Bot PR Check
+
+# Strictly read-only deterministic checks on pull requests (including bot/* and stacked PRs).
+# Never pushes, never commits, and reads no secret values.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bot-pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch PR base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --no-tags --quiet origin "$BASE_REF"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install build-only image tool (sharp)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Install PyYAML for CMS checks
+        run: python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+
+      - name: Workflow safety check
+        run: node scripts/ci/check-workflow.mjs .github/workflows/bot-pr-check.yml --read-only
+
+      - name: Run bot guard and throwaway build verification
+        env:
+          AUTO_PUBLISH_ENABLED: ${{ vars.AUTO_PUBLISH_ENABLED || 'false' }}
+          BASE_REF: origin/${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/ci/bot-guard.mjs --base "$BASE_REF" --head HEAD --branch "$HEAD_REF"

@@ -7,7 +7,7 @@
     '<svg class="icon' + (extra ? " " + extra : "") + '" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#i-' + name + '"></use></svg>';
 
   const PRODUCTS_URL = "content/products.json";
-  const BLOGS_URL = "content/blog-index.json";
+  const BLOGS_URL = "content/blog-home.json";
   const WHATSAPP_URL = "https://wa.me/919667540112"; // kisan:whatsapp-number (set from content/settings/business.json by the build)
   const isHindi = () => document.documentElement.lang === "hi";
 
@@ -184,12 +184,24 @@
     const imagePath = safeText(post.image, 300);
     const safeImage = imagePath && !/^(?:[a-z]+:|\/\/|\/)/i.test(imagePath) && !imagePath.split("/").includes("..");
     if (safeImage) {
+      const cardSizes = "(max-width: 860px) and (min-resolution: 2.5dppx) 150px, (max-width: 860px) 200px, 300px";
       const image = document.createElement("img");
       image.src = imagePath;
-      if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = "(max-width: 860px) and (min-resolution: 2.5dppx) 150px, (max-width: 860px) 200px, 300px"; }
+      if (validSrcset(post.image_srcset)) { image.srcset = post.image_srcset; image.sizes = cardSizes; }
+      if (post.image_w && post.image_h) { image.width = Number(post.image_w); image.height = Number(post.image_h); }
       image.alt = safeText(post.image_alt || post.title || "The Kisan Store buying guide", 180);
       image.loading = "lazy";
-      card.appendChild(image);
+      if (validSrcset(post.image_avif) && validSrcset(post.image_webp)) {
+        const pic = document.createElement("picture");
+        const sAvif = document.createElement("source");
+        sAvif.type = "image/avif"; sAvif.srcset = post.image_avif; sAvif.sizes = cardSizes;
+        const sWebp = document.createElement("source");
+        sWebp.type = "image/webp"; sWebp.srcset = post.image_webp; sWebp.sizes = cardSizes;
+        pic.append(sAvif, sWebp, image);
+        card.appendChild(pic);
+      } else {
+        card.appendChild(image);
+      }
     }
 
     const copy = document.createElement("div");

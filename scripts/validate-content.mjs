@@ -136,7 +136,7 @@ export function validate() {
   // official or sourced Astawan article without a source link). The same checks
   // on drafts are only warnings.
   const publishedSlugs = {};
-  for (const section of ["blog", "astawan"]) {
+  for (const section of ["blog", "schemes", "astawan"]) {
     const kind = SECTIONS[section].kind;
     let resolved;
     try {
@@ -324,6 +324,7 @@ export function validate() {
   // ---------------------------------------------------------------- stale generated pages
   const expected = {
     products: new Set(namedProducts(products).map(productSlug)),
+    schemes: publishedSlugs.schemes || null,
     astawan: publishedSlugs.astawan || null,
     blog: publishedSlugs.blog || null
   };
@@ -331,6 +332,7 @@ export function validate() {
     if (!slugs || !fs.existsSync(dir)) continue;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!entry.isDirectory() || slugs.has(entry.name)) continue;
+      if (dir !== "products" && (entry.name === "category" || entry.name === "page")) continue;
       const page = `/${dir}/${entry.name}/`;
       stale.push(page);
       add("STALE PAGE", `${page} is still on the website, but its ${dir === "products" ? "product" : "article"} no longer exists or is not published. It is not in the sitemap. Delete it only after approval.`);
@@ -340,6 +342,7 @@ export function validate() {
   return { issues, stale, counts: {
     products: namedProducts(products).length,
     blogsPublished: expected.blog ? expected.blog.size : 0,
+    schemesPublished: expected.schemes ? expected.schemes.size : 0,
     astawanPublished: expected.astawan ? expected.astawan.size : 0
   } };
 }
@@ -381,7 +384,7 @@ export function summaryMarkdown({ issues, counts }) {
   const lines = [
     "## Content check",
     "",
-    `Products: **${counts.products}** · Published blog articles: **${counts.blogsPublished}** · Published Astawan articles: **${counts.astawanPublished}**`,
+    `Products: **${counts.products}** · Published blog articles: **${counts.blogsPublished}** · Published government schemes: **${counts.schemesPublished}** · Published Astawan articles: **${counts.astawanPublished}**`,
     "",
     "| Errors | Stale pages | Warnings | SEO warnings | Notes |",
     "|---:|---:|---:|---:|---:|",

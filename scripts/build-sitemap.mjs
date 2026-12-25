@@ -21,6 +21,7 @@ const STATIC_PAGES = [
   "/products.html",
   "/trade-partners.html",
   "/blog.html",
+  "/schemes/",
   "/astawan/",
   "/media.html",
   "/updates.html",
@@ -52,9 +53,13 @@ function imageUrl(value) {
 
 /** [{ url, lastmod?, image? }]. Articles carry lastmod (last updated date, else publication date). */
 export function sitemapEntries() {
+  const blogPosts = publishedArticles("blog").articles;
+  const activeBlogCategories = [...new Set(blogPosts.map(p => p.category_slug).filter(Boolean))].sort();
   const entries = [
     ...STATIC_PAGES.map(url => ({ url })),
-    ...publishedArticles("blog").articles.map(post => ({ url: `/blog/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
+    ...activeBlogCategories.map(slug => ({ url: `/blog/category/${slug}/` })),
+    ...blogPosts.map(post => ({ url: `/blog/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
+    ...publishedArticles("schemes").articles.map(post => ({ url: `/schemes/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
     ...publishedArticles("astawan").articles.map(post => ({ url: `/astawan/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
     ...namedProducts(readProducts()).map(product => ({ url: `/products/${productSlug(product)}/`, image: imageUrl(product.image) })).filter(e => e.url !== "/products//")
   ];
