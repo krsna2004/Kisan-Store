@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "entries": [],
+  "entries": [
+    {
+      "stream": "blogs",
+      "category": "tractor-spares",
+      "slug": "tractor-linkage-pins-bolts-guide",
+      "title": "Tractor Linkage Pins, Linch Pins and High-Tensile Bolt Guide",
+      "date": "2026-12-25",
+      "branch": "bot/tractor-spares-2026-12-25"
+    }
+  ],
   "sweeps": []
 }
