@@ -1,0 +1,151 @@
+{
+  "slug": "bharatpur-weather-crop-advisory-dec-2026",
+  "section": "astawan",
+  "category": "weather-climate",
+  "date": "2026-12-26",
+  "branch": "bot/astawan-2026-12-26",
+  "submissions": 1,
+  "facts": [
+    {
+      "claim": "The bulletin was issued by the National Research Centre for Rapeseed-Mustard (NRCRM), Sewar, Bharatpur, Rajasthan, under Gramin Krishi Mausam Sewa.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Gramin Krishi Mausam Sewa Agromet Advisory Bulletin for BHARATPUR District National Research Centre for Rapeseed-Mustard (NRCRM) Sewar, Bharatpur, Rajasthan"
+    },
+    {
+      "claim": "The bulletin date is 2026-12-24 and the forecast covers the next 5 days valid till 08:30 IST.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Date : 2026-12-24 Weather Forecast of District BHARATPUR (Rajasthan) Issued On : 2026-12-24 (Valid Till 08:30 IST of the next 5 days)"
+    },
+    {
+      "claim": "The forecast table covers dates 2026-12-25 through 2026-12-29.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Parameter 2026-12-25 2026-12-26 2026-12-27 2026-12-28 2026-12-29"
+    },
+    {
+      "claim": "Daily rainfall forecast row in the bulletin table is 0.0 mm for each listed day.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Rainfall(mm) 0.0 0.0 0.0 0.0 0.0"
+    },
+    {
+      "claim": "Daily maximum temperature (Tmax) forecast row is 23.3, 22.5, 24.1, 24.2, and 24.0 °C across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Tmax(°C) 23.3 22.5 24.1 24.2 24.0"
+    },
+    {
+      "claim": "Daily minimum temperature (Tmin) forecast row is 12.0, 12.0, 12.0, 15.0, and 13.0 °C across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Tmin(°C) 12.0 12.0 12.0 15.0 13.0"
+    },
+    {
+      "claim": "Daily RH-I forecast row is 25, 22, 27, 32, and 28 percent across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "RH-I(%) 25 22 27 32 28"
+    },
+    {
+      "claim": "Daily RH-II forecast row is 57, 53, 50, 55, and 53 percent across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "RH-II(%) 57 53 50 55 53"
+    },
+    {
+      "claim": "Daily wind speed forecast row is 3, 2, 3, 1, and 1 kmph across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Wind Speed(kmph) 3 2 3 1 1"
+    },
+    {
+      "claim": "Daily wind direction forecast row is 351, 7, 13, 336, and 287 degrees across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Wind Direction(Degree) 351 7 13 336 287"
+    },
+    {
+      "claim": "Daily cloud cover forecast row is 1, 2, 0, 2, and 2 octa across the listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Cloud Cover(Octa) 1 2 0 2 2"
+    },
+    {
+      "claim": "The forecast table shows Warning as NA across all listed columns.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Warning NA NA NA NA NA"
+    },
+    {
+      "claim": "Narrative forecast summary states partly cloudy sky, no rainfall possibility in the next week, maximum temperature 23.0 to 24.0 °C, minimum temperature 12.0 to 15.0 °C, winds 1.0 to 3.0 km/hr, maximum relative humidity 50 to 57%, and minimum relative humidity 22 to 32%.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Sky will remain partly cloudy. There is no possibility of rainfall in next week. The maximum temperature will ranged 23.0 to 24.0 0C and minimum temperature ranged 12.0 to 15.0 0C during next five days. Winds blow with the speed of 1.0 to 3.0 km/hr during next five days. The maximum relative humidity will be between 50 to 57% and minimum relative humidity 22 to 32 %"
+    },
+    {
+      "claim": "Weather warnings valid till 08:30 IST of the next day say No warning, and likely agricultural impact says No adverse impact.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Weather Warnings (Valid Till 08:30 IST of the next day) No warning Likely impacts of weather warnings on Agriculture and associated Agromet advisories No adverse impact"
+    },
+    {
+      "claim": "SMS advisory advises using agrochemicals during clear-sky conditions.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "use agro chemical during clear sky condition."
+    },
+    {
+      "claim": "Wheat advisory recommends second irrigation at tillering stage 40-45 days after sowing and regular weeding.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Second irrigation should be applied at tillering stage just 40-45 days after sowing. Farmers are advised to carry out regular weeding in wheat crop."
+    },
+    {
+      "claim": "Wheat weed control advisory recommends metasulfuron methyl @ 4g ai/ha in 500 litre water for broad-leaved weeds and sulfosulfuron @ 25g ai/ha in 250-300 litre water/ha for both grassy and broad-leaved weeds.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Spray a solution of metasulfuron methyl @ 4g ai/ha in 500 litre water to control broad leaved weed and sulfosulfuron @ 25g ai/ha in 250-300 litre water/ha for both grassy and broad leaved weed."
+    },
+    {
+      "claim": "Mustard advisory recommends first irrigation 30-40 days after sowing before flowering stage and remaining half dose of urea before or with irrigation.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "First irrigation in mustard crop should be applied after 30-40 days of sowing MUSTARD before flowering stage. Remaining half dose of urea should be applied before/with irrigation."
+    },
+    {
+      "claim": "Potato horticulture advisory recommends propiconazole 0.5 ml/liter water or 300 ml/ha dissolved in 600 litre water to control early blight of potato.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "To control early blight of potato use spray of propiconazole 0.5ml/liter POTATO wateror 300ml/ha dissolve in 600 litre water"
+    },
+    {
+      "claim": "Livestock (Buffalo) advisory recommends keeping animals in a warm sheltered place at night (roof or thatch), providing fresh warm water, and spraying cypermethrin at 2 ml/litre of water for external parasites.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Proper management of animals against cold. In the night, place the animals inside a hot place, such as under the roof or under the thatch. provide fresh BUFFALO warm water to the animals. For external parasites, cypermethrin should be sprayed at the rate of 2 ml /litre of water."
+    },
+    {
+      "claim": "General impact-based advisories advise precaution during changing weather, crop monitoring against natural incidence, and agrochemical use during clear-sky conditions.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Farmers are advised to take precaution measures during changing weather conditions. Impact based advisories (General) Farmers are advised to monitor their crops for escape to any kind of natural incidence and use agrochemical during clear sky condition."
+    },
+    {
+      "claim": "Farmers are advised to download Unified Mausam and Meghdoot Android apps for weather forecast and agromet advisories, and Damini Android app for thunderstorm and lightning forecasts.",
+      "source": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Rajasthan&district=Bharatpur&language=English",
+      "quote": "Farmers are advised to download Unified “Mausam” and \"Meghdoot\" android application on mobile for Weather forecast and weather based Agromet Advisories and \"Damini\" android application for forecast of Thunderstorm and lightening."
+    }
+  ],
+  "audit": {
+    "verdict": "pass",
+    "date": "2026-12-26",
+    "content_sha": "945bf5c9b2786be9",
+    "found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "read_by_auditor": [],
+    "disputed": []
+  }
+}
