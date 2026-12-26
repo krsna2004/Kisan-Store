@@ -97,6 +97,10 @@ Before December 2026 articles were at `blog-post.html?slug=<slug>`. Those links 
 
 GitHub Pages cannot send server redirects, so this forwarding uses JavaScript. Google follows it, but moving the old addresses in search results can take some weeks.
 
+### Moved pages
+
+When a published page gets a new address, add the old and new address to `scripts/lib/moved-pages.mjs`. The build then keeps a small forwarding page at the old address (`scripts/build-moved-pages.mjs`), names the new page as the main address for search engines, and leaves the old one out of the sitemap. The two government scheme posts and their old category page, which moved from `/blog/` to `/schemes/` in December 2026, are listed there.
+
 ## Migration and rollback
 
 `scripts/migrate/articles.mjs` converted the articles to the lists (Phase 4A):

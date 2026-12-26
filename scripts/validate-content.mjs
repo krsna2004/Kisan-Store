@@ -24,6 +24,7 @@ import {
   readCollection
 } from "./lib/content.mjs";
 import { SECTIONS, resolveArticles } from "./lib/articles.mjs";
+import { isMovedPage } from "./lib/moved-pages.mjs";
 import { hindiStatus } from "./lib/article-page.mjs";
 import { loadHomepage, loadPageSeo, homepageProblems, announcementUpdate, HOMEPAGE_SCHEMA, GROUP_LABELS, PAGE_KEYS, PAGE_LABELS } from "./lib/homepage.mjs";
 import { BUSINESS_FILE, SEO_FILE, settingsProblems, deriveSettings } from "./lib/settings.mjs";
@@ -334,6 +335,7 @@ export function validate() {
       if (!entry.isDirectory() || slugs.has(entry.name)) continue;
       if (dir !== "products" && (entry.name === "category" || entry.name === "page")) continue;
       const page = `/${dir}/${entry.name}/`;
+      if (isMovedPage(page)) continue; // forwards to its new address
       stale.push(page);
       add("STALE PAGE", `${page} is still on the website, but its ${dir === "products" ? "product" : "article"} no longer exists or is not published. It is not in the sitemap. Delete it only after approval.`);
     }

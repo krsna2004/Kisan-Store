@@ -196,10 +196,13 @@ function categoryLinksHtml(activeCategories, currentSlug = "") {
   return allLink + links;
 }
 
+/** "Plumbing" -> "Plumbing Buying Guides"; "Buying Guides" stays as it is. */
+const withGuides = (name, suffix) => (/guides?$/i.test(name) ? name : `${name} ${suffix}`);
+
 function categorySeoTitle(name) {
-  const full = `${name} Buying Guides | The Kisan Store`;
+  const full = `${withGuides(name, "Buying Guides")} | The Kisan Store`;
   if (full.length <= 65) return full;
-  const shorter = `${name} Guides | The Kisan Store`;
+  const shorter = `${withGuides(name, "Guides")} | The Kisan Store`;
   if (shorter.length <= 65) return shorter;
   return `${name.slice(0, 65 - " | The Kisan Store".length).trim()} | The Kisan Store`;
 }
@@ -210,7 +213,7 @@ function buildCategoryPage(cat, catPosts, pageNum, totalPages, { header, footer,
   const canonical = `${SITE_URL}${url}`;
   const baseTitle = categorySeoTitle(String(cat.name).trim());
   const title = pageNum > 1 ? baseTitle.replace(/ \| /, ` – Page ${pageNum} | `) : baseTitle;
-  const description = `Practical ${String(cat.name).toLowerCase()} buying guides, sizing charts and tips from The Kisan Store, Astawan, Kumher, Bharatpur.`.slice(0, 160);
+  const description = `Practical ${withGuides(String(cat.name).trim().toLowerCase(), "buying guides")}, sizing charts and tips from The Kisan Store, Astawan, Kumher, Bharatpur.`.slice(0, 160);
   const start = (pageNum - 1) * ARTICLE_PAGE_SIZE;
   const slice = catPosts.slice(start, start + ARTICLE_PAGE_SIZE);
   const shareImage = SETTINGS.seo.defaultShareImage ? `${SITE_URL}/${SETTINGS.seo.defaultShareImage.replace(/^\/+/, "")}` : "";
