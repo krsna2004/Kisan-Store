@@ -1018,5 +1018,61 @@
         "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-1600.webp"
       }
     ]
+  },
+  "assets/images/schemes/pmfby-rabi-crop-insurance-guide.jpg": {
+    "hash": "6dd84c1e887c990a",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pmfby-rabi-crop-insurance-guide-6dd84c1e-1200x675.webp"
+        }
+      ]
+    }
   }
 }
