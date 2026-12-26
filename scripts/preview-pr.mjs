@@ -74,6 +74,16 @@ try {
   const { chromium } = loadPlaywright();
   browser = await chromium.launch(process.env.PREVIEW_BROWSER_CHANNEL ? { channel: process.env.PREVIEW_BROWSER_CHANNEL } : {});
 
+  // What sticks out furthest to the right, so a failure says what to fix.
+  const widest = page => page.evaluate(() => {
+    let worst = null;
+    for (const el of document.querySelectorAll("body *")) {
+      const right = el.getBoundingClientRect().right;
+      if (right > window.innerWidth + 1 && (!worst || right > worst.right)) worst = { right, el };
+    }
+    return worst ? `${worst.el.tagName.toLowerCase()}${typeof worst.el.className === "string" && worst.el.className ? "." + worst.el.className.trim().split(/\s+/)[0] : ""} reaches ${Math.round(worst.right)} of ${window.innerWidth} px` : "unknown element";
+  });
+
   const viewports = [
     ["desktop", { width: 1280, height: 900 }],
     ["mobile", { width: 390, height: 844 }, true]
@@ -106,7 +116,7 @@ try {
         currentSrc: pic ? pic.currentSrc : ""
       };
     });
-    if (check.overflow) failures.push(`${label} ${articlePath}: horizontal overflow (${check.scrollWidth} > ${check.innerWidth})`);
+    if (check.overflow) failures.push(`${label} ${articlePath}: horizontal overflow (${await widest(page)})`);
     if (!check.coverLoaded) failures.push(`${label} ${articlePath}: cover image failed to load`);
     console.log(`[${label} EN] ${articlePath} overflow=${check.overflow} avif=${check.hasAvifSource} src=${check.currentSrc}`);
     await page.screenshot({ path: shot(`article-${label}-en`), fullPage: false });
@@ -116,7 +126,7 @@ try {
     const hiLang = await page.evaluate(() => document.documentElement.lang);
     const hiOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     if (hiLang !== "hi") failures.push(`${label} ${articlePath}: language did not switch to hi`);
-    if (hiOverflow) failures.push(`${label} ${articlePath} (HI): horizontal overflow`);
+    if (hiOverflow) failures.push(`${label} ${articlePath} (HI): horizontal overflow (${await widest(page)})`);
     await page.screenshot({ path: shot(`article-${label}-hi`), fullPage: false });
 
     const listRes = await page.goto(server.origin + listPath, { waitUntil: "networkidle", timeout: 20000 });

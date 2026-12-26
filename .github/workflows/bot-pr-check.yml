@@ -89,6 +89,14 @@ jobs:
       - name: Install the browser driver
         run: npm install --prefix /tmp/kisan-test-tools --ignore-scripts --no-audit --no-fund playwright@1.63.0
 
+      # GitHub's computers have no Hindi font: without one every Hindi letter is an empty
+      # box, wider than the real text, and the page looks broken when it is not.
+      - name: Install a Hindi font
+        run: |
+          install() { sudo apt-get install -y -qq --no-install-recommends fonts-noto-core >/dev/null 2>&1; }
+          install || { sudo apt-get update -qq && install; }
+          fc-list :lang=hi | grep -q . || { echo "No Hindi font found"; exit 1; }
+
       - name: Open the changed articles in a browser
         env:
           NODE_PATH: /tmp/kisan-test-tools/node_modules
