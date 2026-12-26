@@ -55,6 +55,8 @@ Every article has a record, `.agents/state/articles/<slug>.json`:
 because many government sites do not answer computers outside India. The record says who confirmed what, and
 the pull request shows it.
 
+If the owner edits the article inside the pull request, the guard turns red on purpose: ask for the audit again, then submit.
+
 One file per article also means two pull requests never conflict. `.agents/state/ledger.json` now only keeps the sweeps;
 duplicates are found from the articles themselves, including those on branches that never reached `main`.
 
@@ -101,6 +103,10 @@ Instruction and article sizes are measured from the repository (an average artic
 3,900 tokens). Tokens are characters divided by 4 for English and by 2 for Hindi. Assumed for both sides: a search result 1,500
 tokens, a web page 5,000, a picture 1,300, and separate sessions for each agent. With pages of 2,500 tokens and no HTML read by the SEO agent the saving
 is 54%. Antigravity's own system prompt is left out; it is sent every turn too, so fewer turns save there as well.
+
+`source.mjs` was tried from GitHub's computers on 26 December 2026: it read BIS, manufacturer and Wikipedia pages and PDFs;
+the Rajasthan government sites did not answer from there. If Antigravity runs on a computer outside India, those pages go through
+the browser and the auditor, which costs about one 5,000-token page each and is included above once per article.
 
 Real numbers: run a step without the window, `agy -p "…" --output-format json`, and read `usage`; or compare `/usage`
 before and after an article.
