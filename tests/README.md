@@ -27,6 +27,7 @@ and are not loaded by any page.
 | `content-integrity-check.mjs` | One-off migration proof, not a routine test: later edits in Pages CMS are listed as differences. Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
 | `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
 | `seo-extras-test.mjs` | Phase 8: every kind of content error stops the build and changes nothing; large-image and missing-description warnings; sitemap photos, drafts and hidden pages; robots.txt and llms.txt follow the settings. | Node, Git |
+| `agent-workflow-test.mjs` | Article automation: figures, Hindi, dates, sources, duplicates and evidence; no false alarms on the published articles; unsafe merges refused; agent files loadable and short; topic to pull request in a throwaway clone with a pretend GitHub (docs/agent-workflow.md). | Node, Git, python3 + PyYAML |
 | `images-test.mjs` | Responsive images: every srcset file exists and is smaller than its original; a build without the image tool gives the same pages; a replaced photo falls back to the original; a new photo gets versions; unchanged photos are skipped. | Node, Git, sharp (npm ci) |
 | `homepage-top-test.mjs` | Homepage top photos and video: build output for every kind of entry, content-check messages, and in a browser: own files for phone and computer, data saver, reduce motion, a video that cannot play. | Node, Playwright |
 | `page-weight-test.mjs` | What a phone downloads per page against a budget (homepage 300 KB, others 250 KB); photo sizes repeated in page scripts match the build; no script or CSS that phones from 2018 cannot read. | Node, Playwright |
@@ -55,6 +56,7 @@ node tests/page-weight-test.mjs
 node tests/liquid-glass-test.mjs
 node tests/markdown-test.mjs
 node tests/product-discovery-test.mjs
+node tests/agent-workflow-test.mjs
 node tests/article-seo-check.mjs        # after node scripts/build.mjs
 node tests/content-integrity-check.mjs  # --ref <revision>
 node scripts/migrate/catalogue.mjs --check   # migration round trip on the current content/products.json

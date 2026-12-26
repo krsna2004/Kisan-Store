@@ -1,7 +1,8 @@
 ---
 name: bug-fixer
-role: Bug Fixer
-max_retries: 2
+description: RETIRED, do not run. scripts/agent/submit.mjs counts the two fixes, and the content-creator that wrote the article makes them.
+subagent: false
+mainAgent: false
 ---
 
 # Bug Fixer

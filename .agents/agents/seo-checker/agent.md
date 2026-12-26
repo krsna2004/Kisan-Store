@@ -1,10 +1,8 @@
 ---
 name: seo-checker
-role: SEO Checker
-checks:
-  - tests/article-seo-check.mjs
-  - tests/page-weight-test.mjs
-  - scripts/validate-content.mjs
+description: RETIRED, do not run. scripts/ci/bot-guard.mjs (tests/article-seo-check.mjs and others) now does all of this without a model.
+subagent: false
+mainAgent: false
 ---
 
 # SEO Checker

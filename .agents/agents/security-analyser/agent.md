@@ -1,7 +1,8 @@
 ---
 name: security-analyser
-role: Security Analyser
-gate: scripts/ci/bot-guard.mjs
+description: RETIRED, do not run. scripts/ci/bot-guard.mjs and scripts/release-pr.mjs now do all of this without a model.
+subagent: false
+mainAgent: false
 ---
 
 # Security Analyser
