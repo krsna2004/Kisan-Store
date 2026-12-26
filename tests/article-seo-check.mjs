@@ -191,6 +191,16 @@ for (const slug of activeBlogCats) {
     checkLinks(catFile);
   }
 }
+const activeSchemeCats = [...new Set(published.schemes.map(a => a.category_slug).filter(Boolean))].sort();
+for (const slug of activeSchemeCats) {
+  const catFile = `schemes/category/${slug}/index.html`;
+  expect(fs.existsSync(catFile), `${catFile} missing`);
+  if (fs.existsSync(catFile)) {
+    const html = fs.readFileSync(catFile, "utf8");
+    expect(canonicalOf(html) === `${SITE}/schemes/category/${slug}/`, `${catFile}: canonical wrong`);
+    checkLinks(catFile);
+  }
+}
 
 // forwarder: knows exactly the published blog slugs, sets no static canonical
 const fwd = fs.readFileSync("blog-post.html", "utf8");
@@ -232,6 +242,9 @@ for (const w of wantArticles) {
 }
 for (const slug of activeBlogCats) {
   expect(entries.some(e => e.loc === `${SITE}/blog/category/${slug}/`), `sitemap missing /blog/category/${slug}/`);
+}
+for (const slug of activeSchemeCats) {
+  expect(entries.some(e => e.loc === `${SITE}/schemes/category/${slug}/`), `sitemap missing /schemes/category/${slug}/`);
 }
 
 // ------------------------------------------------------------------ sitemap rules (Phase 8)

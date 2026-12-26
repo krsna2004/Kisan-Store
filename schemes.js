@@ -90,12 +90,35 @@
     render();
   }
 
+  const configuredCategories = [...menu.querySelectorAll("[data-category]")]
+    .filter(option => option.dataset.category)
+    .map(option => ({
+      name: option.dataset.category,
+      en: option.dataset.labelEn || option.dataset.category,
+      hi: option.dataset.labelHi || option.dataset.labelEn || option.dataset.category
+    }));
+
   function renderCategoryOptions() {
-    const values = [...new Set(articles.map(post => post.category).filter(Boolean))].sort();
-    const labelFor = value => { const post = articles.find(p => p.category === value); return post ? pick(post, "category") : value; };
+    const byName = new Map();
+    configuredCategories.forEach(cat => {
+      byName.set(cat.name, { en: cat.en, hi: cat.hi });
+    });
+    articles.forEach(post => {
+      if (post.category && !byName.has(post.category)) {
+        byName.set(post.category, { en: post.category, hi: post.category_hi || post.category });
+      } else if (post.category && post.category_hi) {
+        const cur = byName.get(post.category);
+        cur.hi = post.category_hi;
+      }
+    });
+    const values = [...byName.keys()];
+    const labelFor = value => {
+      const entry = byName.get(value);
+      return entry ? (isHindi() ? entry.hi : entry.en) : value;
+    };
     const selected = value => value === selectedCategory;
     menu.innerHTML = '<button type="button" class="catalog-category-option' + (selected("") ? " is-selected" : "") + '" role="option" aria-selected="' + selected("") + '" data-category="">' + t("All categories", "सभी श्रेणियाँ") + '<span class="catalog-category-check">' + (selected("") ? "✓" : "") + '</span></button>' +
-      values.map(value => '<button type="button" class="catalog-category-option' + (selected(value) ? " is-selected" : "") + '" role="option" aria-selected="' + selected(value) + '" data-category="' + escapeHTML(value) + '">' + escapeHTML(labelFor(value)) + '<span class="catalog-category-check">' + (selected(value) ? "✓" : "") + '</span></button>').join("");
+      values.map(value => '<button type="button" class="catalog-category-option' + (selected(value) ? " is-selected" : "") + '" role="option" aria-selected="' + selected(value) + '" data-category="' + escapeHTML(value) + '" data-label-en="' + escapeHTML(byName.get(value).en) + '" data-label-hi="' + escapeHTML(byName.get(value).hi) + '">' + escapeHTML(labelFor(value)) + '<span class="catalog-category-check">' + (selected(value) ? "✓" : "") + '</span></button>').join("");
     label.textContent = selectedCategory ? labelFor(selectedCategory) : t("All categories", "सभी श्रेणियाँ");
   }
 

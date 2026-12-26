@@ -19,37 +19,6 @@
   #blogSearch { flex: 0 1 340px; font-size: 15px; }
 }
 
-/* Crawlable category pill strip linking to /blog/category/<slug>/ pages */
-.blog-category-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 28px;
-}
-
-.blog-category-links:empty { display: none; }
-
-.blog-category-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  background: var(--c-fill);
-  color: var(--c-ink);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.blog-category-pill:hover { background: var(--c-fill-hover); }
-
-.blog-category-pill.is-active {
-  background: var(--c-brand);
-  color: #fff;
-}
-
 /* Featured article: photo and text side by side on wide screens. */
 #featuredBlog { margin-bottom: 56px; margin-bottom: clamp(56px, 7vw, 96px); }
 #featuredBlog:empty { display: none; }

@@ -242,6 +242,51 @@ await test("Blog pagination generates /blog/page/2/ and active /blog/category/<s
   assert(page2.includes('rel="canonical" href="https://thekisanstore.in/blog/page/2/"'), "page 2 canonical wrong");
 });
 
+await test("Custom scheme category creates /schemes/category/<slug>/, dropdown option, sitemap URL, and propagates renames", () => {
+  const dir = copy();
+  writeJson(dir, "content/scheme-categories/dairy-livestock.json", {
+    name: "Dairy & Livestock Subsidies",
+    name_hi: "डेयरी और पशुपालन सब्सिडी",
+    description: "Official subsidies for cattle sheds, milking equipment and dairy loans.",
+    description_hi: "पशु शेड, दुग्ध उपकरण और डेयरी ऋण पर सरकारी सब्सिडी।",
+    slug: "dairy-livestock",
+    order: 7
+  });
+  writeJson(dir, "content/schemes/test-dairy-shed-scheme.json", {
+    title: "Test Dairy Shed Subsidy",
+    title_hi: "टेस्ट डेयरी शेड सब्सिडी",
+    slug: "test-dairy-shed-scheme",
+    category: "dairy-livestock",
+    author: "the-kisan-store-desk",
+    description: "A test scheme under a custom category.",
+    description_hi: "कस्टम श्रेणी के अंतर्गत एक परीक्षण योजना।",
+    date: "2026-12-25",
+    status: "Published",
+    content: "Official scheme details for testing.",
+    content_hi: "परीक्षण के लिए आधिकारिक योजना विवरण।",
+    sources: [{ name: "DAHD India", url: "https://dahd.nic.in/", checked: "2026-12-25" }]
+  });
+  build(dir);
+  assert(exists(dir, "schemes/category/dairy-livestock/index.html"), "custom scheme category page missing");
+  const schemesHtml = read(dir, "schemes.html");
+  assert(schemesHtml.includes('data-category="Dairy &amp; Livestock Subsidies"'), "custom scheme category missing from dropdown");
+  assert(schemesHtml.includes('href="/schemes/category/dairy-livestock/"'), "custom scheme category pill missing on /schemes/");
+  assert(read(dir, "sitemap.xml").includes("/schemes/category/dairy-livestock/"), "custom scheme category missing from sitemap");
+
+  writeJson(dir, "content/scheme-categories/dairy-livestock.json", {
+    name: "Animal Husbandry Schemes",
+    name_hi: "पशुपालन योजनाएँ",
+    description: "Official subsidies for cattle sheds, milking equipment and dairy loans.",
+    description_hi: "पशु शेड, दुग्ध उपकरण और डेयरी ऋण पर सरकारी सब्सिडी।",
+    slug: "dairy-livestock",
+    order: 7
+  });
+  build(dir);
+  assert(json(dir, "content/schemes-index.json").find(p => p.slug === "test-dairy-shed-scheme").category === "Animal Husbandry Schemes", "renamed custom scheme category not propagated to index");
+  assert(read(dir, "schemes/category/dairy-livestock/index.html").includes("Animal Husbandry Schemes"), "renamed custom scheme category not reflected on category page");
+  assert(read(dir, "schemes/test-dairy-shed-scheme/index.html").includes('"articleSection":"Animal Husbandry Schemes"'), "renamed custom scheme category not reflected on scheme page");
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 const failed = results.filter(x => !x).length;
 console.log(`\n${results.length - failed} passed, ${failed} failed`);

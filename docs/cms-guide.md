@@ -10,8 +10,9 @@ Everything on the website is edited in Pages CMS. Every save rebuilds the websit
 | | Product Categories | Category names (English/Hindi) | `docs/catalogue.md` |
 | | Brands | Brand names and logos (homepage logo strip) | `docs/catalogue.md` |
 | **Articles** | Buying Guides (Blog) | Guides at `/blog/<web address>/` | `docs/articles.md` |
+| | Government Schemes | Verified schemes at `/schemes/<web address>/`, with official `.gov.in` / `.nic.in` sources | `docs/articles.md` |
 | | Astawan Articles | Local articles at `/astawan/<web address>/`, with sources | `docs/articles.md` |
-| | Blog Categories, Astawan Topics, Authors | Lists the articles pick from | `docs/articles.md` |
+| | Blog Categories, Scheme Categories, Astawan Topics, Authors | Custom category/topic/author lists articles pick from (**Add blog category**, **Add scheme category**, **Add Astawan topic**, **Add author**) | `docs/articles.md` |
 | **Homepage & Pages** | Homepage | Every homepage text, carousels, announcement banner, Google and share text | `docs/homepage.md` |
 | | Homepage Top Photos & Video | The moving shop photos, or a video, behind the top of the homepage | below |
 | | Homepage Promotional Carousel | Slides at the very top of the homepage | below |
