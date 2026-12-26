@@ -2,6 +2,12 @@ name: Bot PR Check
 
 # Strictly read-only deterministic checks on pull requests (including bot/* and stacked PRs).
 # Never pushes, never commits, and reads no secret values.
+#
+#   guard    file rules, article and evidence checks, throwaway build, content/SEO/CMS tests
+#   preview  opens the changed articles in a real browser and keeps the screenshots
+#
+# The two run side by side. scripts/release-pr.mjs refuses to merge a bot/* pull request
+# unless both succeeded (REQUIRED_CHECKS in scripts/lib/bot-rules.mjs), so keep the names.
 
 on:
   pull_request:
@@ -24,7 +30,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -35,7 +41,7 @@ jobs:
         run: git fetch --no-tags --quiet origin "$BASE_REF"
 
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -48,9 +54,61 @@ jobs:
       - name: Workflow safety check
         run: node scripts/ci/check-workflow.mjs .github/workflows/bot-pr-check.yml --read-only
 
+      # A bot/* branch cannot change the scripts these test.
+      - name: Agent workflow tests
+        if: ${{ !startsWith(github.head_ref, 'bot/') }}
+        run: node tests/agent-workflow-test.mjs
+
       - name: Run bot guard and throwaway build verification
         env:
           AUTO_PUBLISH_ENABLED: ${{ vars.AUTO_PUBLISH_ENABLED || 'false' }}
           BASE_REF: origin/${{ github.base_ref }}
           HEAD_REF: ${{ github.head_ref }}
         run: node scripts/ci/bot-guard.mjs --base "$BASE_REF" --head HEAD --branch "$HEAD_REF"
+
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install build-only image tool (sharp)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Outside the repository, so package.json keeps sharp as its only tool. Uses the
+      # Google Chrome already on GitHub's computer; no browser is downloaded.
+      - name: Install the browser driver
+        run: npm install --prefix /tmp/kisan-test-tools --ignore-scripts --no-audit --no-fund playwright@1.63.0
+
+      # GitHub's computers have no Hindi font: without one every Hindi letter is an empty
+      # box, wider than the real text, and the page looks broken when it is not.
+      - name: Install a Hindi font
+        run: |
+          install() { sudo apt-get install -y -qq --no-install-recommends fonts-noto-core >/dev/null 2>&1; }
+          install || { sudo apt-get update -qq && install; }
+          fc-list :lang=hi | grep -q . || { echo "No Hindi font found"; exit 1; }
+
+      - name: Open the changed articles in a browser
+        env:
+          NODE_PATH: /tmp/kisan-test-tools/node_modules
+          PREVIEW_BROWSER_CHANNEL: chrome
+          BASE_REF: origin/${{ github.base_ref }}
+        run: node scripts/preview-pr.mjs --changed "$BASE_REF" --out-dir /tmp/previews | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-screenshots
+          path: /tmp/previews
+          if-no-files-found: ignore
+          retention-days: 14

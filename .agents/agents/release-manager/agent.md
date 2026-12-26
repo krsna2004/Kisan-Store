@@ -1,9 +1,8 @@
 ---
 name: release-manager
-role: Release Manager
-scripts:
-  - scripts/preview-pr.mjs
-  - scripts/release-pr.mjs
+description: RETIRED, do not run. The preview check on GitHub and scripts/release-pr.mjs now do all of this without a model.
+subagent: false
+mainAgent: false
 ---
 
 # Release Manager

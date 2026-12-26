@@ -5,12 +5,12 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { hindiStatus } from "../lib/article-page.mjs";
-import { isOfficialGovUrl, hasCheckedDate } from "../lib/articles.mjs";
+import { isOfficialGovUrl, hasCheckedDate, SECTIONS } from "../lib/articles.mjs";
+import { articleProblems, recordProblems, articlesHere, articlesOnOtherBranches, readRecord } from "../lib/article-audit.mjs";
+import { ALLOWED_BOT_FILE_RE, BOT_BRANCH_RE } from "../lib/bot-rules.mjs";
 
-const BOT_BRANCH_RE = /^bot\/(buying-guides|plumbing|sanitaryware|hardware|borewell-irrigation|engine-oil-lubricants|tractor-spares|home-improvement|store-news|schemes|astawan)-\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?$/;
-const ALLOWED_BOT_FILE_RE = /^(?:content\/(?:blogs|schemes|astawan)\/[a-z0-9]+(?:-[a-z0-9]+)*\.json|assets\/images\/(?:blog|schemes|astawan)\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg|\.agents\/state\/.+)$/;
 const DANGEROUS_MARKUP_RE = /<\s*(script|iframe|object|embed|svg|style)\b|javascript\s*:|data\s*:\s*text\/html|\bon(?:error|load|click|mouseover|focus)\s*=/i;
 const SECRET_RE = /\b(?:sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sb_secret_[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
 const SHORTENER_RE = /^https?:\/\/(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|cutt\.ly|rb\.gy|shorturl\.at)\//i;
@@ -31,6 +31,15 @@ const sh = (cmd, args, cwd = process.cwd()) => execFileSync(cmd, args, { cwd, en
 const errors = [];
 const fail = msg => errors.push(msg);
 
+/** True when the version on the base branch is an automated article (or its cover). */
+function botWroteBefore(base, file) {
+  const slug = path.basename(file).replace(/\.(json|jpg)$/, "");
+  const at = sh("git", ["merge-base", base, "HEAD"]).trim();
+  return Object.values(SECTIONS).some(({ dir }) => {
+    try { return JSON.parse(sh("git", ["show", `${at}:${dir}/${slug}.json`])).author === "the-kisan-store-desk"; } catch { return false; }
+  });
+}
+
 async function checkBotDiff({ base, head, branch }) {
   if (!BOT_BRANCH_RE.test(branch)) {
     fail(`Bot branch name "${branch}" does not match required pattern ${BOT_BRANCH_RE}`);
@@ -48,6 +57,8 @@ async function checkBotDiff({ base, head, branch }) {
   }
   const hasSharp = fs.existsSync(path.resolve("node_modules/sharp"));
   const sharp = hasSharp ? (await import("sharp")).default : null;
+
+  const others = [...articlesHere(), ...articlesOnOtherBranches({ except: branch })];
 
   for (const line of diffOut.split("\n")) {
     const parts = line.split("\t");
@@ -70,6 +81,12 @@ async function checkBotDiff({ base, head, branch }) {
       continue;
     }
     if (!fs.existsSync(file)) continue;
+    // Published work belongs to the owner: a bot may add articles, or correct one that
+    // was written by the automation, but never overwrite anyone else's.
+    if (status.startsWith("M") && /^content\/|^assets\//.test(file) && !botWroteBefore(base, file)) {
+      fail(`${file}: already published and not written by the automation. Bot PRs may not change it.`);
+      continue;
+    }
 
     if (file.endsWith(".jpg")) {
       const size = fs.statSync(file).size;
@@ -130,6 +147,14 @@ async function checkBotDiff({ base, head, branch }) {
       if (file.startsWith("content/schemes/") && !(Array.isArray(data.sources) && data.sources.length)) {
         fail(`${file}: government scheme must include at least one official .gov.in/.nic.in source.`);
       }
+      const section = Object.keys(SECTIONS).find(k => file.startsWith(SECTIONS[k].dir + "/"));
+      const rest = others.filter(o => o.file !== file || o.branch);
+      for (const p of articleProblems(data, { section, others: rest, file })) fail(`${file}: ${p}`);
+      try {
+        for (const p of recordProblems(data, raw, readRecord(data.slug))) fail(`${file}: ${p}`);
+      } catch (e) {
+        fail(`${file}: its record cannot be read (${e.message}).`);
+      }
     }
 
     if (file.startsWith(".agents/state/")) {
@@ -139,10 +164,10 @@ async function checkBotDiff({ base, head, branch }) {
   }
 }
 
-function checkBuildAndTestsInTempCopy() {
+async function checkBuildAndTestsInTempCopy() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kisan-bot-guard-"));
   try {
-    sh("sh", ["-c", `git ls-files -co --exclude-standard -z | xargs -0 -I{} cp --parents "{}" "${tmp}/"`]);
+    sh("sh", ["-c", `git ls-files -co --exclude-standard -z | xargs -0 cp --parents -t "${tmp}/"`]);
     if (fs.existsSync(path.resolve("node_modules"))) {
       fs.symlinkSync(path.resolve("node_modules"), path.join(tmp, "node_modules"));
     }
@@ -154,15 +179,14 @@ function checkBuildAndTestsInTempCopy() {
       ["cms-config-check", ["tests/cms-config-check.mjs"]],
       ["check-cms-coverage", ["scripts/check-cms-coverage.mjs"]]
     ];
-    for (const [label, args] of steps) {
-      try {
-        const out = sh(process.execPath, args, tmp);
-        const last = out.trim().split("\n").pop() || "ok";
-        console.log(`PASS  ${label}: ${last}`);
-      } catch (e) {
-        fail(`${label} failed:\n${((e.stdout || "") + "\n" + (e.stderr || e.message)).trim().slice(0, 1200)}`);
-      }
-    }
+    const run = ([label, args]) => new Promise(done => execFile(process.execPath, args, { cwd: tmp, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }, (e, stdout, stderr) => {
+      if (!e) console.log(`PASS  ${label}: ${stdout.trim().split("\n").pop() || "ok"}`);
+      else fail(`${label} failed:\n${(stdout + "\n" + (stderr || e.message)).trim().slice(0, 1200)}`);
+      done();
+    }));
+    // The build writes the pages the other checks only read, so those run side by side.
+    await run(steps[0]);
+    await Promise.all(steps.slice(1).map(run));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -181,7 +205,7 @@ async function main() {
   } else {
     console.log("bot-guard: non-bot branch — skipping bot/* file allow-list, running full throwaway build & checks.");
   }
-  checkBuildAndTestsInTempCopy();
+  await checkBuildAndTestsInTempCopy();
 
   if (errors.length) {
     console.error(`\nbot-guard FAILED with ${errors.length} issue(s):`);
