@@ -275,12 +275,37 @@
       "claim": "Prevented sowing claims apply on a notified area basis when the majority of insured farmers are prevented from sowing due to adverse weather.",
       "source": "https://pmfby.gov.in/faq",
       "quote": "PREVENTED SOWING (on notified area basis):- In cases where majority of the insured farmers of a notified area, having intent to sow/plant and incurred expenditure for the purpose, are prevented from sowing/planting the insured crop due to adverse weather conditions, shall be eligible for indemnity claims upto a maximum of 25% of the sum-insured"
+    },
+    {
+      "claim": "Patrika (Karauli): farmers can insure Rabi crops until 31 December 2026.",
+      "source": "https://www.patrika.com/karauli-news/karauli-crop-insurance-cover-increased-mustard-prt-21280749",
+      "quote": "प्रधानमंत्री फसल बीमा योजना के तहत किसान 31 दिसंबर 2026 तक रबी फसलों का बीमा करवा सकेंगे।"
+    },
+    {
+      "claim": "Patrika (Karauli): loanee farmers who do not want cover must give a declaration by 24 December.",
+      "source": "https://www.patrika.com/karauli-news/karauli-crop-insurance-cover-increased-mustard-prt-21280749",
+      "quote": "योजना में शामिल नहीं होने के इच्छुक ऋणी किसानों को 24 दिसंबर तक संबंधित वित्तीय संस्था में घोषणा पत्र देना होगा।"
+    },
+    {
+      "claim": "Patrika (Karauli): 29 December is the last date to change the insured crop.",
+      "source": "https://www.patrika.com/karauli-news/karauli-crop-insurance-cover-increased-mustard-prt-21280749",
+      "quote": "वहीं, बीमित फसल में बदलाव कराने के लिए 29 दिसंबर अंतिम तिथि निर्धारित की गई है।"
+    },
+    {
+      "claim": "Patrika (Churu): the last date is 31 December.",
+      "source": "https://www.patrika.com/churu-news/churu-crop-insurance-delay-apply-before-deadline-prt-21281068",
+      "quote": "अंतिम तिथि 31 दिसंबर निर्धारित की गई है।"
+    },
+    {
+      "claim": "Patrika (Churu): loanee farmers opt out at the bank by 24 December.",
+      "source": "https://www.patrika.com/churu-news/churu-crop-insurance-delay-apply-before-deadline-prt-21281068",
+      "quote": "किसानों को 24 दिसंबर तक बैंक में ऑप्टआउट घोषणा पत्र देना होगा।"
     }
   ],
   "audit": {
     "verdict": "pass",
     "date": "2026-12-26",
-    "content_sha": "f587807027bd7be8",
+    "content_sha": "38b800f69babac70",
     "found": [
       1,
       2,
@@ -337,8 +362,14 @@
       51,
       52,
       53,
-      54
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
     ],
     "disputed": []
-  }
+  },
+  "owner_exception": "The owner approved the newspaper closing date on 2026-12-26. Patrika is named in the text and not listed in sources, because scheme sources accept only .gov.in/.nic.in."
 }
