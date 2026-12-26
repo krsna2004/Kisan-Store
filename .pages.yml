@@ -536,10 +536,10 @@ content:
             type: string
 
           - name: category
-            label: Scheme Category
+            label: Category
             type: reference
             required: true
-            description: "Pick from Scheme Categories. Add a new category there first if it is missing."
+            description: "Pick from Scheme Categories. To create a new category on the Government Schemes page, open Scheme Categories (under Articles) and tap Add scheme category."
             options:
               collection: scheme_categories
               value: "{fields.slug}"
@@ -975,7 +975,7 @@ content:
             pattern:
               regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               message: "Use only lowercase letters, numbers and single hyphens, e.g. central-farmer-schemes"
-            description: "Lowercase words with hyphens. Never change it after schemes use the category."
+            description: "Lowercase words with hyphens, e.g. dairy-livestock-subsidies. Automatically adds the category to /schemes/ and creates /schemes/category/<slug>/. Never change it after schemes use the category."
           - name: order
             label: Position on the Schemes Page
             type: number

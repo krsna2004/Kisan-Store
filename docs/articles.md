@@ -1,11 +1,13 @@
-# Articles in Pages CMS: Buying Guides and Astawan
+# Articles in Pages CMS: Buying Guides, Government Schemes and Astawan
 
-Five lists in Pages CMS control the articles:
+Seven lists in Pages CMS control the articles:
 
 | CMS entry | Files | What it controls |
 |---|---|---|
 | **Buying Guides (Blog)** | `content/blogs/*.json` | Article pages `/blog/<web address>/`, the list on `blog.html`, the homepage guides carousel, site search |
-| **Blog Categories** | `content/blog-categories/<slug>.json` | Category names on the blog list, its filter and the article pages |
+| **Blog Categories** | `content/blog-categories/<slug>.json` | Category names on the blog list, its filter, `/blog/category/<slug>/` pages, and article pages |
+| **Government Schemes** | `content/schemes/*.json` | Scheme pages `/schemes/<web address>/`, the hub on `/schemes/`, site search (requires official `.gov.in` / `.nic.in` source + checked date) |
+| **Scheme Categories** | `content/scheme-categories/<slug>.json` | Custom category cards, dropdown filter, `/schemes/category/<slug>/` pages, and scheme category labels |
 | **Astawan Articles** | `content/astawan/*.json` | Article pages `/astawan/<web address>/`, the list on the Astawan page, site search |
 | **Astawan Topics** | `content/astawan-topics/<slug>.json` | The numbered topic grid on the Astawan page and the topic on each article |
 | **Authors** | `content/authors/<slug>.json` | The "By …" line on article pages and the author in Google's article data |
@@ -60,9 +62,9 @@ Hindi fields are optional, and nothing is translated automatically.
 
 ## Lists: categories, topics, authors
 
-- **Add**: Blog Categories → **Add blog category**; Astawan Topics → **Add Astawan topic**; Authors → **Add author**. Fill in the name and a **Short ID (Slug)** (lowercase, hyphens), and save.
+- **Add**: Blog Categories → **Add blog category**; Scheme Categories → **Add scheme category**; Astawan Topics → **Add Astawan topic**; Authors → **Add author**. Fill in the name and a **Short ID (Slug)** (lowercase, hyphens), and save. New scheme categories automatically appear on `/schemes/` (directory card + filter dropdown) and create `/schemes/category/<slug>/` once a scheme is published in that category.
 - **Rename**: change the name, keep the Short ID.
-- **Order**: **Position in Lists** / **Position on the Astawan Page**, lower numbers first.
+- **Order**: **Position in Lists** / **Position on the Schemes Page** / **Position on the Astawan Page**, lower numbers first.
 - **Delete** only when no article uses it. If a published article still uses a deleted category, topic or author, the website is not updated and the build log names the article. Pick another one in the article, or add it back with the same Short ID.
 - Author **Role** and **Short Bio** are optional. Only fill them in with true information; the role is given to Google.
 

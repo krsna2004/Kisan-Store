@@ -779,62 +779,6 @@
       }
     ]
   },
-  "assets/images/blog/irrigation-pipeline-subsidy-rajasthan.jpg": {
-    "hash": "0d59226c44967b76",
-    "generator": 5,
-    "width": 1600,
-    "height": 840,
-    "variants": [
-      {
-        "w": 320,
-        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-320.webp"
-      },
-      {
-        "w": 480,
-        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-480.webp"
-      },
-      {
-        "w": 640,
-        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-640.webp"
-      },
-      {
-        "w": 960,
-        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-960.webp"
-      },
-      {
-        "w": 1600,
-        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-1600.webp"
-      }
-    ]
-  },
-  "assets/images/blog/mukhyamantri-yuva-swarojgar-yojana-rajasthan.jpg": {
-    "hash": "7175057288a2037a",
-    "generator": 5,
-    "width": 1600,
-    "height": 840,
-    "variants": [
-      {
-        "w": 320,
-        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-320.webp"
-      },
-      {
-        "w": 480,
-        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-480.webp"
-      },
-      {
-        "w": 640,
-        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-640.webp"
-      },
-      {
-        "w": 960,
-        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-960.webp"
-      },
-      {
-        "w": 1600,
-        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-1600.webp"
-      }
-    ]
-  },
   "assets/images/blog/screw-nut-bolt-size-guide.jpg": {
     "hash": "1eee75f8f6128a8b",
     "generator": 5,
@@ -904,6 +848,62 @@
       {
         "w": 500,
         "file": "assets/resized/home-water-tank-4ae930dc-500.webp"
+      }
+    ]
+  },
+  "assets/images/schemes/irrigation-pipeline-subsidy-rajasthan.jpg": {
+    "hash": "0d59226c44967b76",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/irrigation-pipeline-subsidy-rajasthan-0d59226c-1600.webp"
+      }
+    ]
+  },
+  "assets/images/schemes/mukhyamantri-yuva-swarojgar-yojana-rajasthan.jpg": {
+    "hash": "7175057288a2037a",
+    "generator": 5,
+    "width": 1600,
+    "height": 840,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-960.webp"
+      },
+      {
+        "w": 1600,
+        "file": "assets/resized/mukhyamantri-yuva-swarojgar-yojana-rajasthan-71750572-1600.webp"
       }
     ]
   }
