@@ -2,16 +2,34 @@
 // owner's `gh` login, makes sure one rebuild runs, and waits until the new page is live.
 //
 // Usage:
-//   node scripts/release-pr.mjs <pr-number> [--supervised-confirm]
+//   node scripts/release-pr.mjs <pr-number> [--wait] [--supervised-confirm]
 //
 // --supervised-confirm: only after the owner has said yes to this pull request.
+// --wait: wait up to 10 minutes for GitHub's checks to finish.
+//
+// Without --supervised-confirm it publishes only when the repository variable
+// AUTO_PUBLISH_ENABLED is "true", and then only what the owner's schedule allows
+// (autoProblems below). Everything else stays open for the owner.
+//
+// Exit codes: 0 live, 1 blocked, 2 the switch is off, 3 merged but not live yet, 5 waits for the owner.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { BOT_BRANCH_RE, ALLOWED_BOT_FILE_RE, REQUIRED_CHECKS } from "./lib/bot-rules.mjs";
+import { BOT_BRANCH_RE, ALLOWED_BOT_FILE_RE, REQUIRED_CHECKS, SCHEDULE, BOT_AUTHOR } from "./lib/bot-rules.mjs";
+import { SECTIONS } from "./lib/articles.mjs";
+import { storeToday } from "./lib/content.mjs";
+import { botArticlesAt, servedUntil, recordProblems, recordFile } from "./lib/article-audit.mjs";
 
 const SITE = "https://thekisanstore.in";
 const WORKFLOW = "build-blog-index.yml";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/** True while a required check has not appeared or any check is unfinished. */
+export function checksRunning(pr) {
+  if (pr.state !== "OPEN") return false;
+  const checks = pr.statusCheckRollup || [];
+  const needed = String(pr.headRefName || "").startsWith("bot/") ? REQUIRED_CHECKS : ["guard"];
+  return needed.some(n => !checks.some(c => c.name === n)) || checks.some(c => !(c.conclusion || c.state) || c.state === "PENDING");
+}
 
 /** Why this pull request must not be merged; empty means it may. */
 export function releaseProblems(pr) {
@@ -43,6 +61,30 @@ export function releaseProblems(pr) {
   return [...new Set(out)];
 }
 
+/**
+ * What else must hold when nobody is watching. `read(path)` returns a file of the pull
+ * request or null, `isNew(path)` says whether main lacks it, `live` is botArticlesAt(main).
+ */
+export function autoProblems(pr, { read, isNew, live, today = storeToday() }) {
+  if (!String(pr.headRefName || "").startsWith("bot/")) return ["only article pull requests can be published automatically"];
+  const files = (pr.files || []).map(f => f.path).filter(f => f.startsWith("content/"));
+  if (files.length !== 1) return [`it has ${files.length} articles; the schedule publishes one at a time`];
+  const [file] = files, out = [];
+  const section = Object.keys(SECTIONS).find(k => file.startsWith(SECTIONS[k].dir + "/"));
+  const raw = read(file);
+  let a, record = null;
+  try { a = JSON.parse(raw); record = JSON.parse(read(recordFile(a.slug))); } catch { return ["its article or record cannot be read"]; }
+  const plan = SCHEDULE[section];
+  if (!isNew(file)) out.push("it changes an article that is already published");
+  if (a.status !== "Published" || a.author !== BOT_AUTHOR) out.push("it is not a finished automated article");
+  if (a.date !== today) out.push(`it is dated ${a.date}, not today`);
+  if (!plan.categories.includes(a.category)) out.push(`"${a.category}" is a subject for the owner`);
+  if (servedUntil(live, section, plan.everyDays, today)) out.push(`the schedule already has its ${section} article for ${plan.everyDays === 1 ? "today" : "this week"}`);
+  out.push(...recordProblems(a, raw, record));
+  if (record.audit?.disputed?.length) out.push(`the script could not find the quoted words of fact ${record.audit.disputed.join(", ")} on the source page`);
+  return out;
+}
+
 /** Public addresses of the articles in the pull request. */
 export const articleUrls = files => (files || []).map(f => f.path.match(/^content\/(blogs|schemes|astawan)\/([a-z0-9-]+)\.json$/)).filter(Boolean)
   .map(m => `${SITE}/${m[1] === "blogs" ? "blog" : m[1]}/${m[2]}/`);
@@ -52,7 +94,7 @@ async function main() {
   const prNumber = args.find(a => /^\d+$/.test(a));
   const supervisedConfirm = args.includes("--supervised-confirm");
   if (!prNumber) {
-    console.error("Usage: node scripts/release-pr.mjs <pr-number> [--supervised-confirm]");
+    console.error("Usage: node scripts/release-pr.mjs <pr-number> [--wait] [--supervised-confirm]");
     process.exit(1);
   }
   const gh = argv => execFileSync("gh", argv, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -65,12 +107,26 @@ async function main() {
     process.exit(2);
   }
 
-  const pr = JSON.parse(gh(["pr", "view", prNumber, "--json",
+  const view = () => JSON.parse(gh(["pr", "view", prNumber, "--json",
     "state,isDraft,baseRefName,headRefName,headRefOid,isCrossRepository,statusCheckRollup,mergeStateStatus,files,changedFiles"]));
+  let pr = view();
+  const wait = Number(process.env.RELEASE_POLL_MS || 5000);
+  for (let i = 0; args.includes("--wait") && i < 120 && checksRunning(pr); i++) { await sleep(wait); pr = view(); }
   const problems = releaseProblems(pr);
   if (problems.length) {
     console.error(`RELEASE BLOCKED: PR #${prNumber}\n${problems.map(p => `  - ${p}`).join("\n")}`);
     process.exit(1);
+  }
+
+  if (!supervisedConfirm) {
+    const git = argv => execFileSync("git", argv, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
+    git(["fetch", "--quiet", "origin", "main", pr.headRefName]);
+    const show = (rev, file) => { try { return git(["show", `${rev}:${file}`]); } catch { return null; } };
+    const waits = autoProblems(pr, { read: f => show(pr.headRefOid, f), isNew: f => show("origin/main", f) === null, live: botArticlesAt("origin/main") });
+    if (waits.length) {
+      console.error(`WAITS FOR THE OWNER: PR #${prNumber}\n${waits.map(p => `  - ${p}`).join("\n")}`);
+      process.exit(5);
+    }
   }
 
   // --match-head-commit: merge only the commit whose checks were read above.
@@ -79,7 +135,6 @@ async function main() {
 
   // A merge with the owner's login starts the rebuild by itself. Start one by hand only
   // when none appears (merges made with GITHUB_TOKEN do not start it).
-  const wait = Number(process.env.RELEASE_POLL_MS || 5000);
   let started = false;
   try {
     const sha = JSON.parse(gh(["pr", "view", prNumber, "--json", "mergeCommit"])).mergeCommit?.oid;

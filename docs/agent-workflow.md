@@ -12,9 +12,46 @@ owner: /publish-article <topic>
     thumbnail-designer  one artwork, compose-thumbnail.mjs                                   model   }
   4 submit.mjs          every check once, push, pull request to main                         script
     GitHub              "guard" and "preview" side by side, screenshots kept 14 days         script
-  5 owner says yes  ->  release-pr.mjs <number> --supervised-confirm                         script
+  5 release-pr.mjs      with the owner's yes, or by the schedule (below)                     script
                         merge, one rebuild, waits until the page is live
 ```
+
+## The schedule
+
+The owner asked on 26 December 2026 for one buying guide and one government scheme a day and one Astawan article a week,
+published without a separate yes. The numbers are `SCHEDULE` in `scripts/lib/bot-rules.mjs`, which automation cannot change.
+
+```
+Antigravity automation, once a day  ->  daily-publish skill
+  due.mjs         what is due today and the category whose turn it is      script
+  publish-article steps 1 to 5 for each                                    models and scripts
+  release-pr.mjs  --wait                                                   script
+```
+
+`release-pr.mjs` publishes on its own only when `AUTO_PUBLISH_ENABLED` is `true`, both GitHub checks succeeded, and:
+
+- it is one new article, dated today, by The Kisan Store Desk, in a category the schedule allows;
+- that stream has not had its article today (Astawan: in the last 7 days);
+- its audit is complete, and the script did not find a quote missing on a page it could open.
+
+Anything else stays open as a pull request for the owner. Four automated articles waiting from one week stop new writing.
+Astawan articles by automation need a source and can never be an "Original report" or "Interview".
+
+**Off switch:** GitHub, the repository, Settings, Secrets and variables, Actions, Variables: set `AUTO_PUBLISH_ENABLED` to `false`.
+Articles are then still written, and wait as pull requests. To stop the writing too, turn the automation off in Antigravity.
+To take an article off the website, set it to Draft in Pages CMS.
+
+### Setting it up in Antigravity (once)
+
+1. Open the project on `main` with the newest changes. `gh auth status` must show the owner's login.
+2. Type: `/automation Every day at 6:30 AM Asia/Kolkata, run the daily-publish skill in a new conversation.`
+3. Say yes when it offers to test the permissions. Do this while `AUTO_PUBLISH_ENABLED` is still `false`: the test is then a real
+   run that ends in pull requests and publishes nothing. An unattended run refuses everything that was not allowed in the test.
+4. Read those pull requests. Then set the variable to `true` and turn the automation on in the Automations tab. New ones start paused.
+5. Automations use the Flash model unless changed. Choose Pro there if the plan has it: the writer and the auditor use the same one.
+
+The computer and Antigravity have to be running at that time. A missed day is not made up. Cloud automations, which run with the
+computer off, need Google AI Pro or Ultra. (Antigravity documentation, read 26 December 2026.)
 
 ## Who does what
 
@@ -75,7 +112,7 @@ duplicates are found from the articles themselves, including those on branches t
 | Build, content, SEO, CMS and Markdown tests | guard |
 | Page errors, missing cover, sideways scrolling, language button, at phone and computer size | preview |
 | Not aimed at `main`, a check missing, running or failed, a fork, a draft, a new commit after the checks | `release-pr.mjs` |
-| `AUTO_PUBLISH_ENABLED` not `true` and no `--supervised-confirm` | `release-pr.mjs` |
+| `AUTO_PUBLISH_ENABLED` not `true` and no `--supervised-confirm`; or outside the schedule | `release-pr.mjs` |
 
 GitHub runs the pull request's own copy of the scripts. That is why `release-pr.mjs` reads the file list itself:
 an automated pull request that changed its own checks is refused there.

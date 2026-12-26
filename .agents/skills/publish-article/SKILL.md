@@ -16,6 +16,6 @@ You are the coordinator. Keep your own context small: run the commands, pass on 
    - On problems, send only that output to the same `content-creator` (or `thumbnail-designer` for the cover), have the `blog-auditor` pass it again, and submit again. On STOP, stop. The limit is two fixes.
 6. **Report** the pull request link and anything unsettled, in three lines. Stop there.
 
-**Never merge.** Only after the owner says yes to that pull request: `node scripts/release-pr.mjs <number> --supervised-confirm`. It refuses a pull request that is unsafe, unchecked or not aimed at `main`, and waits until the page is live.
+**Do not publish it yourself.** After the owner says yes to that pull request: `node scripts/release-pr.mjs <number> --supervised-confirm`. It refuses a pull request that is unsafe, unchecked or not aimed at `main`, and waits until the page is live. Scheduled runs publish through the `daily-publish` skill instead.
 
 No SEO, security, preview or release agent is needed: those checks are scripts now.
