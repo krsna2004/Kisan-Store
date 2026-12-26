@@ -147,7 +147,8 @@ function categoryOptionsHtml(topics) {
 }
 
 function categorySeoTitle(name) {
-  const full = `${name} Schemes | The Kisan Store`;
+  // "Small Business & MSME Schemes" already says it: do not add "Schemes" again.
+  const full = `${name}${/(schemes?|subsid(y|ies))$/i.test(name) ? "" : " Schemes"} | The Kisan Store`;
   if (full.length <= 65) return full;
   const max = 65 - " | The Kisan Store".length;
   return `${name.slice(0, max).trim()} | The Kisan Store`;

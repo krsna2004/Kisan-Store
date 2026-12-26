@@ -21,6 +21,7 @@ import path from "node:path";
 import { publishedArticles, contentType } from "../scripts/lib/articles.mjs";
 import { markdownToPlainText, wordCount } from "../scripts/lib/markdown.mjs";
 import { loadSettings } from "../scripts/lib/settings.mjs";
+import { MOVED_PAGES } from "../scripts/lib/moved-pages.mjs";
 
 const SETTINGS = loadSettings();
 const SITE = SETTINGS.siteUrl;
@@ -210,6 +211,37 @@ for (const [slug, target] of Object.entries(map)) expect(target === `/blog/${slu
 expect(!/<link rel="canonical"/.test(fwd.replace(/<script[\s\S]*?<\/script>/g, "")), "blog-post.html has a static canonical");
 expect(!/<meta name="robots"/.test(fwd.replace(/<script[\s\S]*?<\/script>/g, "")), "blog-post.html has a static robots meta (would block the forwarding for Google)");
 
+// moved addresses: each old address forwards to a page that exists, and says so to search engines
+for (const { from, to } of MOVED_PAGES) {
+  const file = fileFor(from);
+  expect(file, `${from}: forwarding page missing`);
+  expect(fileFor(to), `${from}: forwards to ${to}, which does not exist`);
+  if (!file) continue;
+  const html = fs.readFileSync(file, "utf8");
+  if (canonicalOf(html) === SITE + from) continue; // the address is used by a new page again
+  expect(canonicalOf(html) === SITE + to, `${from}: canonical ${canonicalOf(html)} expected ${SITE + to}`);
+  expect(html.includes(`<meta http-equiv="refresh" content="0; url=${to}">`), `${from}: does not forward without JavaScript`);
+  expect(!/noindex/.test(html), `${from}: noindex would stop search engines from following the move`);
+  checkLinks(file);
+}
+
+// every list page's search box has the shared search field style
+const sharedCss = fs.readFileSync("style.css", "utf8");
+for (const file of ["products.html", "blog.html", "schemes.html", "astawan.html"]) {
+  const box = (fs.readFileSync(file, "utf8").match(/<input\b[^>]*type="search"[^>]*>/) || [""])[0];
+  const id = attr(box, /\bid="([^"]+)"/);
+  expect(id && new RegExp(`#${id}(?=[,\\s{])`).test(sharedCss) && sharedCss.includes(`#${id}:focus`), `${file}: search box "${id}" has no style in style.css`);
+}
+
+// category titles and descriptions never say the same thing twice
+for (const file of [...activeBlogCats.map(s => `blog/category/${s}/index.html`), ...activeSchemeCats.map(s => `schemes/category/${s}/index.html`)]) {
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, "utf8");
+  for (const value of [attr(html, /<title>([^<]*)<\/title>/), meta(html, "description")]) {
+    expect(!/\b(schemes?|subsidies|guides?)\s+(buying\s+)?(schemes?|guides?)\b/i.test(value || ""), `${file}: repeated words in "${value}"`);
+  }
+}
+
 // ------------------------------------------------------------------ indexes
 for (const [section, file] of [["blog", "content/blog-index.json"], ["schemes", "content/schemes-index.json"], ["astawan", "content/astawan-index.json"]]) {
   const index = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -229,6 +261,7 @@ const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+
 expect(entries.length === (sitemap.match(/<url>/g) || []).length, "sitemap has <url> entries in an unexpected format");
 expect(!entries.some(e => e.loc.includes("?")), "sitemap contains ?slug= or other query URLs");
 for (const e of entries) expect(fileFor(e.loc), `sitemap: ${e.loc} does not resolve`);
+for (const { from, to } of MOVED_PAGES) expect(!entries.some(e => e.loc === SITE + from && canonicalOf(fs.readFileSync(fileFor(from), "utf8")) === SITE + to), `sitemap lists the moved address ${from}`);
 const sitemapArticles = entries.filter(e => /\/(blog|schemes|astawan)\/[^/]+\/$/.test(e.loc));
 const wantArticles = [
   ...published.blog.map(a => ({ loc: `${SITE}/blog/${a.slug}/`, lastmod: a.updated_date || a.date })),

@@ -1538,7 +1538,8 @@ main h3 {
 /* Search fields: grey pill, the magnifier drawn in front. */
 #product-search,
 #blogSearch,
-#astawanSearch {
+#astawanSearch,
+#schemesSearch {
   flex: 1 1 240px;
   width: 100%;
   min-width: 0;
@@ -1558,19 +1559,22 @@ main h3 {
 
 #product-search::placeholder,
 #blogSearch::placeholder,
-#astawanSearch::placeholder {
+#astawanSearch::placeholder,
+#schemesSearch::placeholder {
   color: var(--c-subtle);
 }
 
 #product-search:hover,
 #blogSearch:hover,
-#astawanSearch:hover {
+#astawanSearch:hover,
+#schemesSearch:hover {
   box-shadow: inset 0 0 0 1px #b8b8bf;
 }
 
 #product-search:focus,
 #blogSearch:focus,
-#astawanSearch:focus {
+#astawanSearch:focus,
+#schemesSearch:focus {
   box-shadow: inset 0 0 0 1.5px var(--c-focus), 0 0 0 4px rgba(0, 113, 227, .14);
 }
 

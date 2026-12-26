@@ -287,6 +287,21 @@ await test("Custom scheme category creates /schemes/category/<slug>/, dropdown o
   assert(read(dir, "schemes/test-dairy-shed-scheme/index.html").includes('"articleSection":"Animal Husbandry Schemes"'), "renamed custom scheme category not reflected on scheme page");
 });
 
+await test("Moved addresses forward to the new page, are not stale or in the sitemap, and give way to a new guide", () => {
+  const dir = copy();
+  const from = "blog/irrigation-pipeline-subsidy-rajasthan/index.html", to = "/schemes/irrigation-pipeline-subsidy-rajasthan/";
+  fs.rmSync(path.join(dir, from));
+  const out = build(dir);
+  const page = read(dir, from);
+  assert(page.includes(`<link rel="canonical" href="https://thekisanstore.in${to}">`) && page.includes(`content="0; url=${to}"`), "old address does not forward");
+  assert(read(dir, "blog/category/government-schemes/index.html").includes('content="0; url=/schemes/"'), "old category does not forward");
+  assert(!/STALE PAGE/.test(out), "forwarding page reported as stale");
+  assert(!read(dir, "sitemap.xml").includes("/blog/irrigation-pipeline-subsidy-rajasthan/"), "old address in the sitemap");
+  writeJson(dir, "content/blogs/irrigation-pipeline-subsidy-rajasthan.json", { ...BLOG, slug: "irrigation-pipeline-subsidy-rajasthan", status: "Published" });
+  build(dir);
+  assert(read(dir, from).includes("<title>Test Guide for Taps | The Kisan Store</title>"), "forwarding page replaced a published guide");
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 const failed = results.filter(x => !x).length;
 console.log(`\n${results.length - failed} passed, ${failed} failed`);
