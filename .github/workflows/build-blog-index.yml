@@ -75,6 +75,18 @@ jobs:
       - name: Check workflow safety
         run: node scripts/ci/check-workflow.mjs .github/workflows/build-blog-index.yml
 
+      - name: Source reader against real pages
+        run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
+          t() { echo "== $1"; node scripts/agent/source.mjs "$1" --find "$2" 2>&1 | head -c 900; echo; }
+          t https://dipr.rajasthan.gov.in/press-release-detail/256653/0 "15000|8536"
+          t https://rajkisan.rajasthan.gov.in/WebsiteNew/pipeline.html "50|18000"
+          t https://www.bis.gov.in/wp-content/uploads/2020/04/PM-IS-1364-Part-1-April-2020.pdf "8.8"
+          t https://en.wikipedia.org/wiki/Three-point_hitch "683|825|710|860|4468"
+          t https://hpcllube.in/pdf-content/hpcl-product-guide.pdf "20W-40"
+          t https://www.astralpipes.com/agriculture-pipes-fittings/case-well/ "mm"
+          node scripts/agent/sweep.mjs
+
       - name: Build and commit generated files
         env:
           BRANCH_NAME: ${{ github.ref_name }}
