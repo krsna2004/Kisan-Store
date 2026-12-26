@@ -114,7 +114,8 @@ export function articlesOnOtherBranches({ except = "" } = {}) {
   } catch {
     return [];
   }
-  const here = new Set(articlesHere().map(a => a.slug));
+  const onMain = git("ls-tree", "-r", "--name-only", "origin/main", "--", ...Object.values(SECTIONS).map(s => s.dir)).split("\n").map(f => path.posix.basename(f, ".json"));
+  const here = new Set([...articlesHere().map(a => a.slug), ...onMain]);
   const found = new Map();
   for (const ref of refs) {
     let files = "";
@@ -167,6 +168,10 @@ export function articleProblems(a, { section, others = [], today = storeToday(),
   // Sources.
   const sources = (Array.isArray(a.sources) ? a.sources : []).filter(Boolean);
   if (section === "blog" && a.category !== "store-news" && !sources.length) out.push("a buying guide needs at least one source with a link and checked date");
+  if (section === "astawan") {
+    if (["Original report", "Interview or community update"].includes(a.content_type)) out.push(`"${a.content_type}" means someone was there; automation can only write "Information guide", "Official announcement or government scheme" or "Based on other sources"`);
+    if (!sources.length) out.push("an automated Astawan article needs at least one source with a link and checked date");
+  }
   for (const s of sources) {
     const name = String(s.name || s.url || "source").slice(0, 60);
     if (!/^https?:\/\/\S+$/.test(String(s.url || "").trim())) out.push(`source "${name}" has no web link`);
@@ -234,6 +239,19 @@ export function writeRecord(slug, record) {
   fs.mkdirSync(RECORDS_DIR, { recursive: true });
   fs.writeFileSync(recordFile(slug), JSON.stringify(record, null, 2) + "\n", "utf8");
 }
+
+/** Automated articles on a git revision: [{ section, slug, category, date }], newest first. */
+export function botArticlesAt(rev, author = "the-kisan-store-desk") {
+  return Object.entries(SECTIONS).flatMap(([section, { dir }]) => {
+    let files = [];
+    try { files = git("ls-tree", "--name-only", rev, `${dir}/`).split("\n").filter(f => f.endsWith(".json")); } catch { /* no such folder */ }
+    return files.map(f => ({ section, ...JSON.parse(git("show", `${rev}:${f}`)) }));
+  }).filter(a => a.author === author && a.status === "Published" && realDate(a.date))
+    .map(({ section, slug, category, date }) => ({ section, slug, category, date })).sort((x, y) => y.date.localeCompare(x.date));
+}
+
+/** True when the last automated article of a section is recent enough that none is due. */
+export const servedUntil = (articles, section, everyDays, today) => articles.some(a => a.section === section && daysBetween(a.date, today) < everyDays);
 
 /** The article file for a slug, in any section. */
 export function findArticle(slug) {

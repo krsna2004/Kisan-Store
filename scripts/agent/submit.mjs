@@ -50,11 +50,11 @@ const body = `${found.article.description}
 
 | # | Fact | Source |
 |---:|---|---|
-${facts.map((f, i) => `| ${i + 1} | ${String(f.claim).replace(/\|/g, "\\|").replace(/\s+/g, " ")} | ${OWN_SOURCES.includes(f.source) ? f.source : `<${f.source}>`}${record.audit.read_by_auditor.includes(i + 1) ? " (read by the auditor)" : ""} |`).join("\n")}
+${facts.map((f, i) => `| ${i + 1} | ${String(f.claim).replace(/\|/g, "\\|").replace(/\s+/g, " ")} | ${OWN_SOURCES.includes(f.source) ? f.source : `<${f.source}>`}${(record.audit.disputed || []).includes(i + 1) ? " (**owner, please check:** the script could not find these words)" : record.audit.read_by_auditor.includes(i + 1) ? " (read by the auditor)" : ""} |`).join("\n")}
 
 The quoted words are in \`${recordFile(slug)}\`. Screenshots are attached to the **preview** check of this pull request.
 
-Merge only with the owner's approval.`;
+Published by \`scripts/release-pr.mjs\`: with the owner's yes, or by the schedule when \`AUTO_PUBLISH_ENABLED\` is \`true\`.`;
 const bodyFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "kisan-pr-")), "body.md");
 fs.writeFileSync(bodyFile, body);
 let url = "";
@@ -62,4 +62,4 @@ try { url = run("gh", ["pr", "view", branch, "--json", "url,state", "--jq", 'sel
 if (url) run("gh", ["pr", "edit", branch, "--body-file", bodyFile]);
 else url = run("gh", ["pr", "create", "--base", "main", "--head", branch, "--title", `bot(${record.category}): ${found.article.title}`, "--body-file", bodyFile]);
 fs.rmSync(path.dirname(bodyFile), { recursive: true, force: true });
-console.log(`READY FOR THE OWNER: ${url}\nAll checks passed here. GitHub now repeats them and takes the screenshots. Do not merge.`);
+console.log(`READY FOR THE OWNER: ${url}\nAll checks passed here. GitHub now repeats them and takes the screenshots. Do not merge it yourself.`);

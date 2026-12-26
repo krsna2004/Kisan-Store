@@ -8,6 +8,8 @@ import { articleProblems, recordProblems, articlesHere, articlesOnOtherBranches,
 import { storeToday } from "../lib/content.mjs";
 import { readSource } from "./source.mjs";
 
+const NOT_ON_PAGE = "these words are NOT on the page";
+
 /** For each fact: found on its page, own (store/calculation), or why it was not confirmed. */
 export async function checkFacts(facts, read = readSource) {
   const pages = new Map();
@@ -19,7 +21,7 @@ export async function checkFacts(facts, read = readSource) {
     if (problem) return { n: i + 1, state: "open", why: problem, ...f };
     return comparable(text).includes(comparable(f.quote)) && comparable(f.quote).length >= 8
       ? { n: i + 1, state: "found", ...f }
-      : { n: i + 1, state: "open", why: "these words are NOT on the page", ...f };
+      : { n: i + 1, state: "open", why: NOT_ON_PAGE, ...f };
   }));
 }
 
@@ -44,7 +46,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.error(`NOT PASSED\n${[...problems.map(p => `- ${p}`), ...left.map(f => `- fact ${f.n} is not confirmed (${f.why}); open the page, then add it to --read`)].join("\n")}`);
       process.exit(1);
     }
-    record.audit = { verdict: "pass", date: storeToday(), content_sha: contentSha(raw, record), found: facts.filter(f => f.state === "found").map(f => f.n), read_by_auditor: open.map(f => f.n) };
+    record.audit = { verdict: "pass", date: storeToday(), content_sha: contentSha(raw, record), found: facts.filter(f => f.state === "found").map(f => f.n), read_by_auditor: open.map(f => f.n),
+      // The page opened and the words were missing. The owner looks at these before publishing.
+      disputed: open.filter(f => f.why === NOT_ON_PAGE).map(f => f.n) };
     writeRecord(slug, record);
     console.log(`PASSED: ${slug}. ${facts.length - open.length - own.length} facts found on their pages, ${open.length} read by the auditor, ${own.length} from the store or a calculation.`);
   } else {

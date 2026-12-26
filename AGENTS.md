@@ -5,11 +5,12 @@ Static site: hand-written HTML/CSS/JS, content as JSON in `content/`, built by `
 This file is loaded on every turn, so it holds only what every session needs. The rest is in `docs/agent-workflow.md`; read that when you change the workflow itself.
 
 ## To do a job
-- Write an article: the `publish-article` skill. Weekly check of old articles: the `site-sweep` skill.
+- Write one article: the `publish-article` skill. The scheduled run (one guide and one scheme a day, one Astawan article a week): the `daily-publish` skill. Weekly check of old articles: the `site-sweep` skill.
 - Change code or design: read the matching file in `docs/` first, then `tests/README.md`.
 
 ## Rules for everyone
-- **Never merge or publish without the owner's yes.** `AUTO_PUBLISH_ENABLED` is `false`. `main` has no branch protection, so nothing else will stop you: never push to it, force-push it or delete it.
+- **Publish only through `scripts/release-pr.mjs`.** With the owner's yes to that pull request, add `--supervised-confirm`. Without it, the script publishes scheduled articles only, and only while the repository variable `AUTO_PUBLISH_ENABLED` is `true`. Never use `--supervised-confirm`, change that variable or merge in any other way without the owner's own words.
+- `main` has no branch protection, so nothing else will stop you: never push to it, force-push it or delete it.
 - **Never delete** a file, a published article or a page. Report it instead.
 - **Name:** always "The Kisan Store", never "Kisan Store".
 - **Scope:** three streams only. No technology, AI or general business news (that belongs to news.thekisanstore.in).
