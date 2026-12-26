@@ -19,7 +19,7 @@ import {
 import { SECTIONS } from "../scripts/lib/articles.mjs";
 import { releaseProblems, articleUrls, autoProblems, checksRunning } from "../scripts/release-pr.mjs";
 import { dueToday, nextCategory } from "../scripts/agent/due.mjs";
-import { SCHEDULE } from "../scripts/lib/bot-rules.mjs";
+import { SCHEDULE, BOT_AUTHOR } from "../scripts/lib/bot-rules.mjs";
 import { checkFacts } from "../scripts/agent/audit.mjs";
 import { htmlToText, publicUrl } from "../scripts/agent/source.mjs";
 import { sweep, pastDeadlines } from "../scripts/agent/sweep.mjs";
@@ -193,6 +193,11 @@ try {
   const site = path.join(TMP, "site"), remote = path.join(TMP, "remote.git"), bin = path.join(TMP, "bin");
   fs.mkdirSync(site); fs.mkdirSync(bin);
   execFileSync("sh", ["-c", `git ls-files -co --exclude-standard -z | xargs -0 cp --parents -t "${site}/"`]);
+  // Without the articles automation has really published: today's would use up the day's place, and
+  // one on the same topic as the test article would stop it.
+  for (const { file, author } of articlesHere().map(a => ({ file: a.file, author: JSON.parse(fs.readFileSync(a.file, "utf8")).author }))) {
+    if (author === BOT_AUTHOR) fs.rmSync(path.join(site, file));
+  }
   git(["init", "-q", "--bare", "-b", "main", remote], TMP);
   git(["init", "-q", "-b", "main"], site);
   for (const [k, v] of [["user.name", "test"], ["user.email", "test@example.com"], ["commit.gpgsign", "false"]]) git(["config", k, v], site);
