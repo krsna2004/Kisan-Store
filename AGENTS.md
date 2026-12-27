@@ -9,7 +9,7 @@ This file is loaded on every turn, so it holds only what every session needs. Th
 - Change code or design: read the matching file in `docs/` first, then `tests/README.md`.
 
 ## Rules for everyone
-- **Publish only through `scripts/release-pr.mjs`.** With the owner's yes to that pull request, add `--supervised-confirm`. Without it, the script publishes scheduled articles only, and only while the repository variable `AUTO_PUBLISH_ENABLED` is `true`. Never use `--supervised-confirm`, change that variable or merge in any other way without the owner's own words.
+- **Publish only through `scripts/release-pr.mjs`.** With the owner's yes to that pull request, add `--supervised-confirm`. Without it, the script publishes scheduled articles only, and only while the repository variable `AUTO_PUBLISH_ENABLED` is `true`. Never use `--supervised-confirm`, change that variable or merge in any other way without the owner's own words. On GitHub, `.github/workflows/publish-articles.yml` runs the same script as soon as "guard" passes on a `bot/*` pull request.
 - `main` has no branch protection, so nothing else will stop you: never push to it, force-push it or delete it.
 - **Never delete** a file, a published article or a page. Report it instead.
 - **Name:** always "The Kisan Store", never "Kisan Store".

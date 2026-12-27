@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import {
   articleProblems, recordProblems, numbersMissingFrom, topicOverlap, closest, realDate, contentSha, comparable, articlesHere, DUPLICATE_AT
 } from "../scripts/lib/article-audit.mjs";
@@ -158,6 +159,15 @@ has(release({ changedFiles: 2, files: [...good.files, { path: "scripts/ci/bot-gu
 has(release({ changedFiles: 140 }), /file list/, "a file list that is cut short is refused");
 has(release({ isCrossRepository: true }), /fork/, "a fork is refused");
 has(release({ isDraft: true }), /draft/, "a draft is refused");
+// The backup publisher on GitHub: main's copy decides, and only for article branches.
+{
+  const wf = fs.readFileSync(".github/workflows/publish-articles.yml", "utf8");
+  const checkName = (fs.readFileSync(".github/workflows/bot-pr-check.yml", "utf8").match(/^name:\s*(.+)$/m) || [])[1];
+  ok(wf.includes(`workflows: ["${checkName}"]`) && /types: \[completed\]/.test(wf), "the backup starts when the article check finishes", checkName);
+  ok(["conclusion == 'success'", "event == 'pull_request'", "startsWith(github.event.workflow_run.head_branch, 'bot/')", "head_repository.full_name == github.repository", "vars.AUTO_PUBLISH_ENABLED == 'true'"].every(c => wf.includes(c)), "it runs only for a passed article check from this repository, with the owner's switch on");
+  ok(/ref: main/.test(wf) && !/secrets\./.test(wf) && !/supervised-confirm/.test(wf) && /node scripts\/release-pr\.mjs \$numbers\n/.test(wf), "it runs main's release script with GitHub's own token and without the owner's yes");
+  ok(/cancel-in-progress: false/.test(wf), "a second backup waits instead of cancelling the first");
+}
 ok(articleUrls(good.files)[0] === "https://thekisanstore.in/blog/tap-guide/", "the live address is worked out from the files");
 
 // ------------------------------------------------------------------ 3b. publishing without the owner
@@ -345,6 +355,17 @@ try {
   git(["push", "-q", "origin", `origin/${branch}:refs/heads/main`], site); // the scheme is on main now
   r = releaseRun("7", "8");
   ok(/WAITS FOR THE OWNER: PR #7/.test(r.out) && /already has its schemes article/.test(r.out) && !/pr merge 7/.test(log2()) && /LIVE.*dripping-tap/.test(r.out) && r.code === 5, "one that must wait does not hold back the other", r.out);
+  // The Antigravity run and the backup on GitHub may both reach the same pull request.
+  fs.writeFileSync(path.join(TMP, "pr9.json"), JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(TMP, "pr8.json"), "utf8")), state: "MERGED" }));
+  fs.rmSync(path.join(TMP, "gh2.log"));
+  r = releaseRun("9");
+  ok(r.code === 0 && /already merged/.test(r.out) && !/pr merge/.test(log2()) && /LIVE.*dripping-tap/.test(r.out), "one merged already is not merged twice and is not called blocked", r.out);
+  // GitHub's own token cannot read the switch, so on GitHub the workflow hands it over.
+  fs.writeFileSync(path.join(bin, "gh"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  const sw = env => spawnSync(process.execPath, ["--input-type=module", "-e", `import { readSwitch } from "${pathToFileURL(path.resolve("scripts/release-pr.mjs")).href}"; console.log(readSwitch());`],
+    { encoding: "utf8", env: { PATH: `${bin}:${process.env.PATH}`, ...env } }).stdout.trim();
+  ok(sw({ GITHUB_ACTIONS: "true", AUTO_PUBLISH_ENABLED: "true" }) === "true" && sw({ GITHUB_ACTIONS: "true", AUTO_PUBLISH_ENABLED: "false" }) === "false", "on GitHub the switch comes from the workflow");
+  ok(sw({ AUTO_PUBLISH_ENABLED: "true" }) === "false", "anywhere else a switch typed into the environment counts for nothing");
   git(["fetch", "-q", "origin"], site);
   r = node("scripts/agent/due.mjs");
   ok(r.code === 0 && /done schemes/.test(r.out) && /done blog/.test(r.out) && /DUE [a-z-]+$/m.test(r.out) && !/DUE .*start\.mjs/.test(r.out), "due.mjs counts what is on main or waiting, and names a category", r.out);

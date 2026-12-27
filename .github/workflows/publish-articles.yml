@@ -1,0 +1,70 @@
+name: Publish Articles
+
+# Publishes an automated article as soon as its "guard" check has passed, without
+# waiting for the Antigravity run to do it. If the run merges it first, nothing happens
+# twice: scripts/release-pr.mjs sees it is merged and only waits for the website.
+#
+# Same rules as the Antigravity run: only bot/* article pull requests, only while the
+# owner's switch AUTO_PUBLISH_ENABLED is "true", and only what the daily schedule allows
+# (scripts/release-pr.mjs, autoProblems). Anything else stays open for the owner.
+#
+# workflow_run runs main's own copy of this file and of the scripts, never the pull
+# request's, so an article branch cannot change what decides whether it is published.
+
+on:
+  workflow_run:
+    workflows: ["Bot PR Check"]
+    types: [completed]
+
+permissions:
+  contents: write       # merge the pull request
+  pull-requests: write  # merge the pull request
+  actions: write        # start the website rebuild (merges with GitHub's token start none)
+
+# One publisher at a time; the second waits instead of being cancelled.
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'bot/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.AUTO_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Publish the article
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_PUBLISH_ENABLED: ${{ vars.AUTO_PUBLISH_ENABLED }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          numbers=$(gh pr list --state open --base main --head "$HEAD_BRANCH" --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+          if [ -z "$numbers" ]; then
+            echo "No open pull request for this check any more (merged already, or a newer commit is being checked)."
+            exit 0
+          fi
+          set +e
+          node scripts/release-pr.mjs $numbers
+          code=$?
+          set -e
+          # 5: waits for the owner by the schedule rules, not a fault.
+          if [ "$code" = 5 ]; then echo "The article waits for the owner (see the lines above)."; exit 0; fi
+          exit $code
