@@ -5,16 +5,11 @@ description: The scheduled run for thekisanstore.in. Writes and publishes what i
 
 # Today's articles
 
-Nobody is watching this run. When something is unclear or fails, leave it for the owner and go on. Never ask a question and wait.
+Nobody is watching this run. Never ask a question and wait. When something fails, leave it for the owner and go on.
 
-1. `git switch main && git pull --ff-only`. If the working copy has unsaved changes or this fails, stop and report.
-2. `node scripts/agent/due.mjs`. It names what is due and the category whose turn it is. On STOP or "Nothing to write", go to step 5.
-3. For each DUE line, one after the other, follow the `publish-article` skill from step 1 to step 5 with that category.
-   - Pick a topic that customers around Astawan, Kumher and Bharatpur need this month: the crop season, the weather, open application windows.
-   - Schemes: only one that is open now or announced officially, with its official page readable. Astawan: only what an official or original source says; never a report of your own.
-   - No topic with good sources in that category: try the next category of that stream once, then skip the stream today. A day without an article is better than a weak one.
-4. After each submit: `node scripts/release-pr.mjs <number> --wait`. Never add `--supervised-confirm` here.
-   - `LIVE`: done.
-   - `RELEASE BLOCKED` or `WAITS FOR THE OWNER`: leave the pull request open and go on with the next line.
-   - `NOT LIVE YET`: stop the run; the website build needs a look.
-5. Report, one line for each article: live link, or pull request link and why it waits. Then stop.
+1. `git switch main && git pull --ff-only && node scripts/agent/due.mjs`. If it fails, stop and report. On STOP or "Nothing to write", go to step 4.
+2. Start one `content-creator` for each DUE line, **all in the same step**, each with only its category. Add no other agent. If agents cannot be started here, follow `.agents/agents/content-creator/agent.md` yourself, once for each line.
+3. When all are back, publish everything that was sent with one command:
+   `node scripts/release-pr.mjs <number> <number> --wait`
+   Never add `--supervised-confirm` here. BLOCKED or WAITS: leave that pull request open.
+4. Report one line for each article: the live link, or why there is none. Do not open or re-read the articles. Then stop.

@@ -4,7 +4,9 @@
 //
 //   node scripts/agent/due.mjs
 //
-// Prints one line for each article to write, with the category whose turn it is.
+// Prints one line for each article to write, with the category whose turn it is. Also makes
+// sure the picture tool is there, once, so the writers do not install it at the same moment.
+import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { SCHEDULE, BOT_AUTHOR, MAX_WAITING } from "../lib/bot-rules.mjs";
 import { botArticlesAt, servedUntil, articlesOnOtherBranches, articlesHere, daysBetween, realDate } from "../lib/article-audit.mjs";
@@ -36,8 +38,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const r = dueToday({ live: botArticlesAt("origin/main", BOT_AUTHOR), waiting, all: articlesHere(), today });
   console.log(`${today} (India)`);
   if (r.stopped) console.log(`STOP: ${r.waiting.length} automated articles from this week are still waiting. Write nothing new; tell the owner.`);
-  for (const d of r.due) console.log(`DUE ${d.section}: node scripts/agent/start.mjs ${d.category}`);
+  for (const d of r.due) console.log(`DUE ${d.category}`);
   for (const s of r.done) console.log(`done ${s}`);
   for (const w of r.waiting) console.log(`waiting: ${w.title} (${w.branch})`);
+  if (r.due.length && !fs.existsSync("node_modules/sharp")) {
+    try { execFileSync("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], { stdio: "ignore" }); }
+    catch { console.log("The picture tool could not be installed: run npm ci --ignore-scripts before writing."); }
+  }
   if (!r.due.length && !r.stopped) console.log("Nothing to write.");
 }

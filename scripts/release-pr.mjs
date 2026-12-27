@@ -1,17 +1,19 @@
 // Release gate: the only way an automated pull request is merged. Merges with the
-// owner's `gh` login, makes sure one rebuild runs, and waits until the new page is live.
+// owner's `gh` login, makes sure a rebuild runs, and waits until the new pages are live.
+// Several pull requests go out together: they share one wait for the checks and the website.
 //
 // Usage:
-//   node scripts/release-pr.mjs <pr-number> [--wait] [--supervised-confirm]
+//   node scripts/release-pr.mjs <pr-number> [<pr-number> …] [--wait] [--supervised-confirm]
 //
-// --supervised-confirm: only after the owner has said yes to this pull request.
+// --supervised-confirm: only after the owner has said yes to every pull request named.
 // --wait: wait up to 10 minutes for GitHub's checks to finish.
 //
 // Without --supervised-confirm it publishes only when the repository variable
 // AUTO_PUBLISH_ENABLED is "true", and then only what the owner's schedule allows
 // (autoProblems below). Everything else stays open for the owner.
 //
-// Exit codes: 0 live, 1 blocked, 2 the switch is off, 3 merged but not live yet, 5 waits for the owner.
+// Exit codes: 0 all live, 1 blocked, 2 the switch is off, 3 merged but not live yet, 5 waits for the owner.
+// With several pull requests the code is that of the last one that did not go live; each has its own line.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { BOT_BRANCH_RE, ALLOWED_BOT_FILE_RE, REQUIRED_CHECKS, SCHEDULE, BOT_AUTHOR } from "./lib/bot-rules.mjs";
@@ -81,7 +83,6 @@ export function autoProblems(pr, { read, isNew, live, today = storeToday() }) {
   if (!plan.categories.includes(a.category)) out.push(`"${a.category}" is a subject for the owner`);
   if (servedUntil(live, section, plan.everyDays, today)) out.push(`the schedule already has its ${section} article for ${plan.everyDays === 1 ? "today" : "this week"}`);
   out.push(...recordProblems(a, raw, record));
-  if (record.audit?.disputed?.length) out.push(`the script could not find the quoted words of fact ${record.audit.disputed.join(", ")} on the source page`);
   return out;
 }
 
@@ -89,57 +90,75 @@ export function autoProblems(pr, { read, isNew, live, today = storeToday() }) {
 export const articleUrls = files => (files || []).map(f => f.path.match(/^content\/(blogs|schemes|astawan)\/([a-z0-9-]+)\.json$/)).filter(Boolean)
   .map(m => `${SITE}/${m[1] === "blogs" ? "blog" : m[1]}/${m[2]}/`);
 
-async function main() {
-  const args = process.argv.slice(2);
-  const prNumber = args.find(a => /^\d+$/.test(a));
-  const supervisedConfirm = args.includes("--supervised-confirm");
-  if (!prNumber) {
-    console.error("Usage: node scripts/release-pr.mjs <pr-number> [--wait] [--supervised-confirm]");
-    process.exit(1);
-  }
-  const gh = argv => execFileSync("gh", argv, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+const gh = argv => execFileSync("gh", argv, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+const POLL = Number(process.env.RELEASE_POLL_MS || 5000);
 
-  let autoPublish = "false";
-  try { autoPublish = gh(["variable", "get", "AUTO_PUBLISH_ENABLED"]).toLowerCase(); } catch { autoPublish = "false"; }
-  console.log(`PR #${prNumber} | AUTO_PUBLISH_ENABLED=${autoPublish} | supervisedConfirm=${supervisedConfirm}`);
-  if (autoPublish !== "true" && !supervisedConfirm) {
-    console.error("RELEASE BLOCKED: AUTO_PUBLISH_ENABLED is not 'true'. Re-run with --supervised-confirm only after explicit owner approval.");
-    process.exit(2);
-  }
-
-  const view = () => JSON.parse(gh(["pr", "view", prNumber, "--json",
+/** Checks and merges one pull request. Returns { code, line, urls, sha }. */
+async function release(number, { wait, supervisedConfirm }) {
+  const view = () => JSON.parse(gh(["pr", "view", number, "--json",
     "state,isDraft,baseRefName,headRefName,headRefOid,isCrossRepository,statusCheckRollup,mergeStateStatus,files,changedFiles"]));
   let pr = view();
-  const wait = Number(process.env.RELEASE_POLL_MS || 5000);
-  for (let i = 0; args.includes("--wait") && i < 120 && checksRunning(pr); i++) { await sleep(wait); pr = view(); }
+  for (let i = 0; wait && i < 120 && checksRunning(pr); i++) { await sleep(POLL); pr = view(); }
   const problems = releaseProblems(pr);
-  if (problems.length) {
-    console.error(`RELEASE BLOCKED: PR #${prNumber}\n${problems.map(p => `  - ${p}`).join("\n")}`);
-    process.exit(1);
-  }
+  if (problems.length) return { code: 1, line: `RELEASE BLOCKED: PR #${number}\n${problems.map(p => `  - ${p}`).join("\n")}` };
 
   if (!supervisedConfirm) {
     const git = argv => execFileSync("git", argv, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
     git(["fetch", "--quiet", "origin", "main", pr.headRefName]);
     const show = (rev, file) => { try { return git(["show", `${rev}:${file}`]); } catch { return null; } };
     const waits = autoProblems(pr, { read: f => show(pr.headRefOid, f), isNew: f => show("origin/main", f) === null, live: botArticlesAt("origin/main") });
-    if (waits.length) {
-      console.error(`WAITS FOR THE OWNER: PR #${prNumber}\n${waits.map(p => `  - ${p}`).join("\n")}`);
-      process.exit(5);
-    }
+    if (waits.length) return { code: 5, line: `WAITS FOR THE OWNER: PR #${number}\n${waits.map(p => `  - ${p}`).join("\n")}` };
   }
 
-  // --match-head-commit: merge only the commit whose checks were read above.
-  gh(["pr", "merge", prNumber, "--squash", "--delete-branch", "--match-head-commit", pr.headRefOid]);
-  console.log(`PR #${prNumber} merged into main.`);
+  // --match-head-commit: merge only the commit whose checks were read above. GitHub can refuse
+  // for a moment right after another merge ("base branch was modified"), so it is asked again.
+  for (let i = 1; ; i++) {
+    try { gh(["pr", "merge", number, "--squash", "--delete-branch", "--match-head-commit", pr.headRefOid]); break; }
+    catch (e) {
+      if (view().state === "MERGED") break;
+      if (i >= 4) return { code: 1, line: `RELEASE BLOCKED: PR #${number}\n  - GitHub did not merge it: ${String(e.stderr || e.message).trim().slice(0, 300)}` };
+      await sleep(POLL);
+    }
+  }
+  let sha = "";
+  try { sha = JSON.parse(gh(["pr", "view", number, "--json", "mergeCommit"])).mergeCommit?.oid || ""; } catch { /* asked for below */ }
+  return { code: 0, line: `PR #${number} merged into main.`, urls: articleUrls(pr.files), sha };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const numbers = [...new Set(args.filter(a => /^\d+$/.test(a)))];
+  const options = { wait: args.includes("--wait"), supervisedConfirm: args.includes("--supervised-confirm") };
+  if (!numbers.length) {
+    console.error("Usage: node scripts/release-pr.mjs <pr-number> [<pr-number> …] [--wait] [--supervised-confirm]");
+    process.exit(1);
+  }
+
+  let autoPublish = "false";
+  try { autoPublish = gh(["variable", "get", "AUTO_PUBLISH_ENABLED"]).toLowerCase(); } catch { autoPublish = "false"; }
+  console.log(`PR ${numbers.map(n => `#${n}`).join(", ")} | AUTO_PUBLISH_ENABLED=${autoPublish} | supervisedConfirm=${options.supervisedConfirm}`);
+  if (autoPublish !== "true" && !options.supervisedConfirm) {
+    console.error("RELEASE BLOCKED: AUTO_PUBLISH_ENABLED is not 'true'. Re-run with --supervised-confirm only after explicit owner approval.");
+    process.exit(2);
+  }
+
+  const urls = [];
+  let sha = "";
+  for (const n of numbers) {
+    let r;
+    try { r = await release(n, options); } catch (e) { r = { code: 1, line: `RELEASE BLOCKED: PR #${n}\n  - ${String(e.stderr || e.message).trim().slice(0, 300)}` }; }
+    (r.code ? console.error : console.log)(r.line);
+    if (r.code) process.exitCode = r.code;
+    else { urls.push(...r.urls); sha = r.sha; }
+  }
+  if (!urls.length) return;
 
   // A merge with the owner's login starts the rebuild by itself. Start one by hand only
-  // when none appears (merges made with GITHUB_TOKEN do not start it).
+  // when none appears for the last merge (merges made with GITHUB_TOKEN do not start it).
   let started = false;
   try {
-    const sha = JSON.parse(gh(["pr", "view", prNumber, "--json", "mergeCommit"])).mergeCommit?.oid;
     for (let i = 0; sha && i < 6 && !started; i++) {
-      if (i) await sleep(wait);
+      if (i) await sleep(POLL);
       started = JSON.parse(gh(["run", "list", "--workflow", WORKFLOW, "--commit", sha, "--json", "databaseId"])).length > 0;
     }
   } catch { started = false; }
@@ -149,15 +168,15 @@ async function main() {
     console.log("Rebuild started on main.");
   }
 
-  for (const url of articleUrls(pr.files)) {
+  await Promise.all(urls.map(async url => {
     let live = false;
     for (let i = 0; i < 40 && !live; i++) {
-      if (i) await sleep(wait * 2);
-      try { live = (await fetch(`${url}?check=${pr.headRefOid.slice(0, 8)}`, { signal: AbortSignal.timeout(15000) })).ok; } catch { live = false; }
+      if (i) await sleep(POLL * 2);
+      try { live = (await fetch(`${url}?check=${sha.slice(0, 8) || Date.now()}`, { signal: AbortSignal.timeout(15000) })).ok; } catch { live = false; }
     }
     console.log(live ? `LIVE: ${url}` : `NOT LIVE YET: ${url}. Look at the "${WORKFLOW}" run on GitHub.`);
     if (!live) process.exitCode = 3;
-  }
+  }));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) await main();

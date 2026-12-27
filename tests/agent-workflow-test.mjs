@@ -1,10 +1,10 @@
 // The article automation: what it lets through and what it stops.
 //
-//   1. article-audit.mjs: figures, Hindi, dates, sources, names, duplicates, evidence
+//   1. article-audit.mjs and source-check.mjs: figures, names, units, Hindi, dates, sources, duplicates
 //   2. the articles already on the website pass the English/Hindi comparison (no false alarms)
 //   3. release-pr.mjs refuses unsafe merges
 //   4. agent, skill and rule files are ones Antigravity can load, and stay small
-//   5. start -> audit -> submit in a throwaway clone with a pretend GitHub
+//   5. start -> source -> submit in a throwaway clone with a pretend GitHub, two articles at the same moment
 //
 // Reads the repository and writes only to a temporary folder. No network.
 // Usage: node tests/agent-workflow-test.mjs
@@ -12,7 +12,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   articleProblems, recordProblems, numbersMissingFrom, topicOverlap, closest, realDate, contentSha, comparable, articlesHere, DUPLICATE_AT
 } from "../scripts/lib/article-audit.mjs";
@@ -20,8 +20,9 @@ import { SECTIONS } from "../scripts/lib/articles.mjs";
 import { releaseProblems, articleUrls, autoProblems, checksRunning } from "../scripts/release-pr.mjs";
 import { dueToday, nextCategory } from "../scripts/agent/due.mjs";
 import { SCHEDULE, BOT_AUTHOR } from "../scripts/lib/bot-rules.mjs";
-import { checkFacts } from "../scripts/agent/audit.mjs";
-import { htmlToText, publicUrl } from "../scripts/agent/source.mjs";
+import { sourceProblems, sourceKind, sourcesProblem, strangeNames } from "../scripts/lib/source-check.mjs";
+import { htmlToText, mainText, excerpt, openPages, publicUrl } from "../scripts/agent/source.mjs";
+import { inspect } from "../scripts/agent/submit.mjs";
 import { sweep, pastDeadlines } from "../scripts/agent/sweep.mjs";
 
 let passed = 0, failed = 0;
@@ -41,7 +42,6 @@ const article = {
   author: "the-kisan-store-desk", date: TODAY, status: "Published", related_articles: [], related_products: [],
   seo_title: "Drip Kit Subsidy | The Kisan Store", meta_description: "Small farms get half the cost of a drip kit. See who can apply and which papers to keep ready.", image_alt: "Drip pipe in a field", sources: [{ name: "Scheme page", url: URL1, checked: TODAY }]
 };
-const facts = [{ claim: "50% of the cost, up to ₹15,000", source: URL1, quote: "assistance of 50% of cost, maximum Rs. 15000 per farmer" }];
 const check = (change = {}, opts = {}) => articleProblems({ ...article, ...change }, { section: "schemes", today: TODAY, others: [], ...opts });
 
 ok(check().length === 0, "a good article has no problems", check().join("; "));
@@ -66,23 +66,65 @@ ok(!numbersMissingFrom("[x](/blog/size-20w-40/)", "").length, "link addresses ar
 ok(numbersMissingFrom("## Step 4: Raise the tank\n4. Check it", "").length === 0, "step and list numbering are not figures");
 ok(comparable("“50 %  – ₹15,000”") === comparable('"50 % - ₹15000"'), "quotes compare without typography");
 
-const record = { facts, audit: { verdict: "pass", content_sha: "", found: [1], read_by_auditor: [] } };
+const figures = [{ n: "50", url: URL1, words: "assistance of 50% of cost" }, { n: "15000", url: URL1, words: "maximum rs. 15000 per farmer" }];
 const raw = JSON.stringify(article);
-record.audit.content_sha = contentSha(raw, record);
+const record = { figures, own: [], check: { verdict: "pass", content_sha: contentSha(raw, { figures, own: [] }) } };
+const signed = (art, r) => { const text = JSON.stringify(art), out = { ...record, ...r }; return recordProblems(art, text, { ...out, check: { verdict: "pass", content_sha: contentSha(text, out) } }); };
 ok(recordProblems(article, raw, record).length === 0, "a full record has no problems", recordProblems(article, raw, record).join("; "));
 has(recordProblems(article, raw, null), /no record file/, "an article without a record is caught");
-has(recordProblems(article, raw + " ", record), /changed after the audit/, "a change after the audit is caught");
-has(recordProblems(article, raw, { ...record, facts: [{ ...facts[0], quote: facts[0].quote.replace("15000", "12000") }] }), /not in the quoted words: 15000/, "a claim that its quote does not support is caught");
-has(recordProblems({ ...article, content: article.content + " Apply in 15 days." }, raw, record), /no fact behind them: 15/, "a figure without a fact is caught");
-has(recordProblems(article, raw, { ...record, facts: [{ ...facts[0], source: "https://other.example.com/" }] }), /not in the article's sources/, "a fact from an unlisted source is caught");
-has(recordProblems(article, raw, { ...record, audit: null }), /not passed by the auditor/, "an unaudited article is caught");
-has(recordProblems(article, raw, { ...record, audit: { ...record.audit, found: [] } }), /not confirmed on their source page: 1/, "an unconfirmed fact is caught");
+has(recordProblems(article, raw + " ", record), /changed after it was compared/, "a change after the comparison is caught");
+has(recordProblems(article, raw, { ...record, check: null }), /not compared with its source pages/, "an article that was never compared is caught");
+has(signed(article, { figures: [figures[0], { ...figures[1], words: "maximum rs. 12000" }] }), /15000 is not in the words/, "evidence that does not hold the figure is caught");
+has(signed({ ...article, content: article.content + " Apply in 15 days." }), /no page was found for: 15/, "a figure without evidence is caught");
+has(signed(article, { figures: [figures[0], { ...figures[1], url: "https://other.example.com/" }] }), /not in the article's sources/, "evidence from an unlisted page is caught");
 
-const page = "<html><style>x</style><body><table><tr><td>Assistance of 50% of&nbsp;cost,</td><td>maximum Rs. 15,000 per farmer</td></tr></table></body></html>";
-const states = await checkFacts([...facts, { claim: "x 9", source: URL1, quote: "nine hundred farmers were paid" }, { claim: "open 7 to 7", source: "store" }, { claim: "b", source: "https://b.gov.in/", quote: "words on a closed page" }],
-  async u => (u === URL1 ? { text: htmlToText(page) } : { problem: "HTTP 403" }));
-ok(states.map(s => s.state).join() === "found,open,own,open", "quotes are looked up on the page", JSON.stringify(states));
-ok(/NOT on the page/.test(states[1].why) && states[3].why === "HTTP 403", "an invented quote and a closed page are told apart");
+// The comparison with the pages. The scheme page is the myScheme one behind the article of 27 December 2026.
+const row = (n, what, a, b, c, d) => `<tr><td>${n}</td><td><p>${what}</p></td><td>20 B.H.P. to more than 35 B.H.P.</td><td>50 percent of the price or maximum ₹${a}-₹${b}, whichever is less</td><td>40 percent of the price or maximum ₹${c}-₹${d}, whichever is less</td></tr>`;
+const schemeHtml = `<html><head><title>Krishi Yantra</title><style>x</style></head><body><nav><a>Home 99</a></nav><main><h1>Krishi Yantra</h1><p>${"The Agriculture Department of the Rajasthan government gives a subsidy on farm machines bought from an authorized dealer. ".repeat(3)}</p>
+<table><tr><th>S. No.</th><th>Machine</th><th>Horsepower</th><th>SC/ST/small/marginal and women farmers</th><th>Other category farmers</th></tr>
+${row(1, "Seed drill", "15,000", "28,000", "12,000", "22,400")}${row(3, "Rotovator", "42,000", "50,400", "34,000", "40,300")}${row(6, "Chisel plow", "10,000", "20,000", "8,000", "16,000")}</table>
+<p>Not have received a grant for the same type of agricultural implement in the last three years.</p><p>Aadhar Card, Caste certificate, Copy of tractor registration certificate.</p><p>Apply at the nearest e-Mitra centre or on Raj Kisan.</p>
+<p>${"The grant is paid into the bank account of the farmer after the machine and its bill have been looked at by the department. ".repeat(6)}</p></main><footer>Call 1800</footer></body></html>`;
+const pageText = mainText(schemeHtml);
+ok(!/Home 99|Call 1800/.test(pageText), "menus and footers stay out of a brief");
+ok(/3 \| Rotovator \| 20 B\.H\.P\. to more than 35 B\.H\.P\. \| 50 percent/.test(pageText), "a table row stays one line with its label", pageText.slice(0, 900));
+ok(pageText.split("gives a subsidy on farm machines").length === 4 && mainText(schemeHtml.replace("</main>", `<p>${"The grant is paid into the bank account of the farmer after the machine and its bill have been looked at by the department. ".repeat(6)}</p></main>`)).length === pageText.length, "a page that prints itself twice is read once");
+ok(excerpt(`start\n${"filler line\n".repeat(900)}the subsidy is 40 percent\n${"more\n".repeat(900)}`, 500, "subsidy").includes("40 percent"), "--find brings the right part of a long document");
+const schemePages = [{ url: "https://www.myscheme.gov.in/schemes/ky", title: "Krishi Yantra", text: pageText }];
+const yantra = {
+  title: "Farm Machine Subsidy in Rajasthan", description: "Rajasthan pays part of the price of farm machines.",
+  content: "Small, marginal, SC, ST and women farmers get 50% of the price, and other farmers get 40%. The limit is up to ₹50,400 for a rotavator and up to ₹28,000 for a seed drill.\n\n## Limits\n\n| Machine | 50% group | 40% group |\n|---|---|---|\n| Seed drill | ₹15,000 to ₹28,000 | ₹12,000 to ₹22,400 |\n| Rotavator | ₹42,000 to ₹50,400 | ₹34,000 to ₹40,300 |\n| Chisel plough | ₹10,000 to ₹20,000 | ₹8,000 to ₹16,000 |\n\n## Who can apply\n\nYou must not have had a grant for the same machine in the last 3 years.",
+  content_hi: "छोटे, सीमांत, SC, ST और महिला किसानों को कीमत का 50% और बाकी किसानों को 40% मिलता है। रोटावेटर पर ₹50,400 और सीड ड्रिल पर ₹28,000 तक।\n\n## सीमा\n\n| मशीन | 50% समूह | 40% समूह |\n|---|---|---|\n| सीड ड्रिल | ₹15,000 से ₹28,000 | ₹12,000 से ₹22,400 |\n| रोटावेटर | ₹42,000 से ₹50,400 | ₹34,000 से ₹40,300 |\n| चिज़ल प्लाऊ | ₹10,000 से ₹20,000 | ₹8,000 से ₹16,000 |\n\n## कौन आवेदन करे\n\nपिछले 3 साल में उसी मशीन पर अनुदान न लिया हो।"
+};
+const compared = (change = {}, own = [], section = "schemes") => sourceProblems({ ...yantra, ...change }, schemePages, { section, own }).problems;
+ok(sourceProblems(yantra, schemePages, { section: "schemes" }).figures.every(f => !numbersMissingFrom(f.n, f.words).length), "the evidence of every figure shows that figure, also far along a table row");
+const both = f => ({ content: f(yantra.content), content_hi: f(yantra.content_hi) });
+const swapLabels = s => { const l = s.split("\n"), at = l.map((x, i) => (/^\|.*₹/.test(x) ? i : -1)).filter(i => i >= 0), [i, j] = [at[0], at[2]], a = l[i].split("|"), b = l[j].split("|"); [a[1], b[1]] = [b[1], a[1]]; l[i] = a.join("|"); l[j] = b.join("|"); return l.join("\n"); };
+const swapColumns = s => s.split("\n").map(l => (/^\|.*₹/.test(l) ? (c => [c[0], c[1], c[3], c[2], c[4]].join("|"))(l.split("|")) : l)).join("\n");
+ok(compared().length === 0, "a right article agrees with its page", compared().join("; "));
+has(compared(both(s => s.replaceAll("50,400", "54,000"))), /none of the pages: 54000/, "an amount that is not on the page is caught");
+has(compared(both(swapLabels)), /belongs to something else/, "amounts given to the wrong machine are caught, in both languages alike");
+has(compared(both(swapColumns)), /another order than on the page/, "two mixed-up columns are caught, in both languages alike");
+has(compared({ content: yantra.content.replace("₹50,400 for a rotavator and up to ₹28,000 for a seed drill", "₹28,000 for a rotavator and up to ₹50,400 for a seed drill") }), /belongs to something else/, "swapped amounts in a sentence are caught");
+has(compared(both(s => s.replace("last 3 years", "last 6 years").replace("पिछले 3 साल", "पिछले 6 साल"))), /6 year/, "a figure that is on the page with another meaning is caught by its unit");
+has(compared({ content: yantra.content.replace("last 3 years", "last two years") }), /none of the pages.*2/, "a wrong figure written as a word is caught");
+has(compared({ content_hi: yantra.content_hi.replace("₹12,000 से ₹22,400", "₹22,400 से ₹12,000") }), /table row “\| Seed drill/, "a slip in one Hindi row is caught");
+has(compared({ content: yantra.content + " Apply on the Rajsamand Sewa portal." }), /names.*rajsamand/, "an invented name is caught");
+has(compared({}, ["We think 45% is fair"]), /cannot have "own" lines/, "a scheme cannot lean on the store's own word");
+has(compared({}, ["We think 45% is fair"], "blog"), /money and percentages need a page/, "nor a guide for money or rates");
+ok(!compared({ content: yantra.content + " We are open from 7 in the morning.", content_hi: yantra.content_hi + " दुकान सुबह 7 बजे खुलती है।" }, ["The store opens at 7"], "blog").length, "the store's own hours need no page");
+ok(strangeNames("Ask for it.\n\n## Pipes And Tanks\n\n- Use Teflon tape", [{ text: "tape" }]).join() === "teflon", "headings and first words are not taken for names");
+const shop = [{ url: "https://www.pipe-seller.example.com/x", title: "", text: "Always check the rubber gasket under the lid before you close the filter bowl again and then tighten it by hand only." }];
+has(sourceProblems({ ...yantra, content: "Always check the rubber gasket under the lid before you close the filter bowl again and then tighten it.", content_hi: "जाँचें" }, shop, { section: "blog" }).problems, /copied from pipe-seller/, "another site's sentence is caught");
+
+ok(sourceKind("https://rajkisan.rajasthan.gov.in/x") === "official" && sourceKind("https://www.astralpipes.com/x") === "maker" && sourceKind("https://en.wikipedia.org/wiki/X") === "refused" && sourceKind("https://fakegov.in/x") === "other" && sourceKind("https://notastralpipes.com/") === "other", "pages are sorted by who speaks");
+ok(sourcesProblem("schemes", ["https://a.gov.in/", "https://news.example.com/"]) && !sourcesProblem("schemes", ["https://a.gov.in/"]), "a scheme rests on official pages only");
+ok(sourcesProblem("blog", ["https://one-shop.example.com/a", "https://one-shop.example.com/b"]) && !sourcesProblem("blog", ["https://one.example.com/", "https://two.example.org/"]) && !sourcesProblem("blog", ["https://www.jaquar.com/x"]), "one unknown shop is not enough for a guide");
+{
+  const r = await openPages(["https://a.gov.in/", "https://www.quora.com/x", "https://b.gov.in/"], { read: async u => (u.includes("a.gov") ? { text: "Title\nBody" } : { problem: "HTTP 403" }) });
+  ok(r.pages.length === 1 && r.pages[0].title === "Title" && r.unusable.length === 2, "closed and refused pages are named, the rest is used", JSON.stringify(r));
+}
+ok(inspect({ title: "x" }, { section: "blog", slug: "x", category: "plumbing", date: TODAY, pages: [] }).problems[0].startsWith("empty: title_hi"), "an unfinished draft is named as such");
 ok(!publicUrl("http://localhost/x") && !publicUrl("http://192.168.1.1/") && !publicUrl("http://[::1]/") && !publicUrl("file:///etc/passwd") && publicUrl(URL1), "only public pages are opened");
 
 // ------------------------------------------------------------------ 2. no false alarms on real articles
@@ -102,13 +144,14 @@ ok(topicOverlap({ title: "Tractor Battery Buying Guide", slug: "tractor-battery-
 const good = {
   state: "OPEN", isDraft: false, baseRefName: "main", headRefName: "bot/plumbing-2026-12-26", isCrossRepository: false, mergeStateStatus: "CLEAN", changedFiles: 1,
   files: [{ path: "content/blogs/tap-guide.json" }],
-  statusCheckRollup: [{ name: "guard", conclusion: "SUCCESS" }, { name: "preview", conclusion: "SUCCESS" }]
+  statusCheckRollup: [{ name: "guard", conclusion: "SUCCESS" }, { name: "preview", conclusion: "SKIPPED" }]
 };
 const release = change => releaseProblems({ ...good, ...change });
 ok(release({}).length === 0, "a good pull request may be merged", release({}).join("; "));
 has(release({ baseRefName: "automation/agent-pipeline" }), /not main/, "PR 30's mistake (wrong base) is refused");
 has(release({ statusCheckRollup: [] }), /"guard" has not run/, "no checks at all is refused");
-has(release({ statusCheckRollup: [good.statusCheckRollup[0]] }), /"preview" has not run/, "a missing preview is refused");
+ok(!release({ statusCheckRollup: [good.statusCheckRollup[0]] }).length, "an article does not wait for the browser preview");
+has(release({ statusCheckRollup: [good.statusCheckRollup[0], { name: "preview", conclusion: "FAILURE" }] }), /"preview" is failure/, "but a preview that failed still stops it");
 has(release({ statusCheckRollup: [good.statusCheckRollup[0], { name: "preview", conclusion: "" }] }), /still running/, "a running check is refused");
 has(release({ statusCheckRollup: [{ name: "guard", conclusion: "SKIPPED" }, good.statusCheckRollup[1]] }), /has not succeeded/, "a skipped check is refused");
 has(release({ changedFiles: 2, files: [...good.files, { path: "scripts/ci/bot-guard.mjs" }] }), /may not change scripts/, "automation that edits its own checks is refused");
@@ -123,22 +166,22 @@ ok(articleUrls(good.files)[0] === "https://thekisanstore.in/blog/tap-guide/", "t
   const pr = { ...good, headRefName: "bot/schemes-2026-12-26", files: [{ path: file }, { path: `.agents/state/articles/${article.slug}.json` }] };
   const auto = ({ art = article, rec = {}, live = [], isNew = true, today = TODAY, prChange = {} } = {}) => {
     const text = JSON.stringify(art), r = { ...record, ...rec };
-    r.audit = { ...r.audit, content_sha: contentSha(text, r), ...(rec.audit || {}) };
+    r.check = { ...r.check, content_sha: contentSha(text, r), ...(rec.check || {}) };
     return autoProblems({ ...pr, ...prChange }, { read: f => (f === file ? text : f.startsWith(".agents/") ? JSON.stringify(r) : null), isNew: () => isNew, live, today });
   };
-  ok(auto().length === 0, "a due, audited article is published by the schedule", auto().join("; "));
+  ok(auto().length === 0, "a due, compared article is published by the schedule", auto().join("; "));
   has(auto({ live: [{ section: "schemes", date: TODAY }] }), /already has its schemes article for today/, "a second scheme on one day waits");
   ok(!auto({ live: [{ section: "schemes", date: "2026-12-25" }, { section: "blog", date: TODAY }] }).length, "yesterday's scheme and today's guide do not block it");
   has(auto({ isNew: false }), /already published/, "a change to a published article waits");
   has(auto({ today: "2026-12-27" }), /not today/, "an old article waits");
-  has(auto({ rec: { audit: { disputed: [1], found: [], read_by_auditor: [1] } } }), /could not find the quoted words of fact 1/, "a disputed quote waits");
-  has(auto({ rec: { audit: { verdict: "fail" } } }), /not passed/, "a failed audit waits");
+  has(auto({ rec: { check: { verdict: "fail" } } }), /not compared/, "an article that did not pass the comparison waits");
+  has(auto({ rec: { figures: [figures[0]] } }), /no page was found for: 15000/, "a figure without evidence waits");
   has(auto({ art: { ...article, category: "store-news" } }), /subject for the owner/, "store news waits");
   has(auto({ art: { ...article, status: "Draft" } }), /not a finished/, "a draft waits");
   has(auto({ prChange: { headRefName: "claude/redesign" } }), /only article pull requests/, "code is never published automatically");
   has(auto({ prChange: { files: [{ path: file }, { path: "content/schemes/two.json" }] } }), /2 articles/, "two articles at once wait");
   has(autoProblems(pr, { read: () => null, isNew: () => true, live: [], today: TODAY }), /cannot be read/, "a missing record waits");
-  ok(checksRunning({ ...good, statusCheckRollup: [] }) && checksRunning({ ...good, statusCheckRollup: [good.statusCheckRollup[0], { name: "preview", conclusion: "" }] }) && !checksRunning(good), "it knows when checks are still running");
+  ok(checksRunning({ ...good, statusCheckRollup: [] }) && checksRunning({ ...good, statusCheckRollup: [{ name: "guard", conclusion: "" }] }) && !checksRunning(good), "it knows when checks are still running");
 
   const due = change => dueToday({ live: [], waiting: [], all: [], today: TODAY, ...change });
   ok(due({}).due.map(d => d.section).join() === "blog,schemes,astawan", "all three are due on the first day");
@@ -159,7 +202,7 @@ ok(articleUrls(good.files)[0] === "https://thekisanstore.in/blog/tap-guide/", "t
 // Antigravity (antigravity.google/docs/subagents, /skills, /rules, read 26 Dec 2026): agents need
 // name and description; model is inherit, flash or pro; AGENTS.md is sent on every turn.
 const front = file => Object.fromEntries((fs.readFileSync(file, "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] || "").split("\n").map(l => l.match(/^([\w-]+):\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2]]));
-const ACTIVE = ["content-creator", "blog-auditor", "thumbnail-designer"];
+const ACTIVE = ["content-creator"];
 for (const name of fs.readdirSync(".agents/agents")) {
   const f = front(`.agents/agents/${name}/agent.md`);
   ok(f.name === name && f.description?.length > 40, `agent ${name} has a name and description`);
@@ -171,7 +214,7 @@ for (const s of skills) {
   const f = front(`.agents/skills/${s}/SKILL.md`);
   ok(f.name === s && f.description?.length > 40 && f.description.length <= 1024, `skill ${s} has a name and description`);
 }
-const LIMITS = { "AGENTS.md": 3500, ".agents/agents/content-creator/agent.md": 3500, ".agents/agents/blog-auditor/agent.md": 2500, ".agents/agents/thumbnail-designer/agent.md": 2000, ".agents/skills/publish-article/SKILL.md": 3000 };
+const LIMITS = { "AGENTS.md": 3500, ".agents/agents/content-creator/agent.md": 3500, ".agents/skills/publish-article/SKILL.md": 1500, ".agents/skills/daily-publish/SKILL.md": 1500 };
 for (const [f, max] of Object.entries(LIMITS)) ok(fs.statSync(f).size <= max, `${f} is at most ${max} bytes (every agent pays for it)`, fs.statSync(f).size);
 const guide = ["AGENTS.md", ...ACTIVE.map(a => `.agents/agents/${a}/agent.md`), ...skills.map(s => `.agents/skills/${s}/SKILL.md`), "docs/agent-workflow.md"].map(f => fs.readFileSync(f, "utf8")).join("\n");
 for (const [ref] of guide.matchAll(/\b(?:scripts|docs|tests)\/[\w./-]+\.(?:mjs|md)\b/g)) ok(fs.existsSync(ref), `${ref}, named in the agent files, exists`);
@@ -186,7 +229,7 @@ ok(pastDeadlines("Work must be finished by **31 March 2026**.\nPassed on 17 Dece
   ok(r.flags.some(f => /last checked 2026-12-25/.test(f.why)), "the sweep reports a scheme not checked for 90 days");
 }
 
-// ------------------------------------------------------------------ 5. start -> audit -> submit
+// ------------------------------------------------------------------ 5. start -> source -> submit
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "kisan-agent-test-"));
 try {
   const git = (args, cwd) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -217,72 +260,94 @@ try {
   git(["add", "-A"], site); git(["commit", "-q", "-m", "pins"], site); git(["push", "-q", "origin", "HEAD"], site); git(["switch", "-q", "main"], site);
 
   let r = node("scripts/agent/start.mjs", "tractor-spares");
-  ok(r.code === 0 && /NOT on main: branch bot\/tractor-spares-2026-12-25/.test(r.out), "start shows an article stranded on another branch", r.out);
-  r = node("scripts/agent/start.mjs", "tractor-spares", "--title", "Tractor Hitch Pins and Linch Pin Sizes", "--slug", "tractor-hitch-linch-pins");
-  ok(r.code === 3 && /ALREADY WRITTEN/.test(r.out), "start refuses the same topic in other words", r.out);
+  ok(r.code === 0 && /Pins.*waiting on another branch/.test(r.out), "start shows an article stranded on another branch", r.out);
   r = node("scripts/agent/start.mjs", "no-such-category");
   ok(r.code === 1 && /irrigation-solar-subsidies/.test(r.out), "start lists the valid categories");
+  r = node("scripts/agent/source.mjs", "tractor-spares", "tractor-hitch-linch-pins", URL1);
+  ok(r.code === 3 && /ALREADY WRITTEN/.test(r.out), "the same topic in other words is refused before any page is opened", r.out);
 
-  const slug = "drip-kit-subsidy-small-farms";
-  r = node("scripts/agent/start.mjs", "irrigation-solar-subsidies", "--title", article.title, "--slug", slug);
-  ok(r.code === 0 && /Branch: bot\/schemes-\d{4}-\d\d-\d\d$/m.test(r.out), "start makes the branch and the files", r.out);
-  const branch = git(["branch", "--show-current"], site);
-  ok(git(["rev-parse", "HEAD"], site) === git(["rev-parse", "origin/main"], site), "the branch starts from main");
-
-  const file = path.join(site, `content/schemes/${slug}.json`), rec = path.join(site, `.agents/state/articles/${slug}.json`);
-  const draft = JSON.parse(fs.readFileSync(file, "utf8"));
-  const today = draft.date;
-  const full = { ...draft, title_hi: article.title_hi, description: article.description, description_hi: article.description_hi, content: article.content, content_hi: article.content_hi.replace("15,000", "18,000"),
-    image: "assets/images/schemes/irrigation-pipeline-subsidy-rajasthan.jpg", image_alt: "Drip pipe in a field", seo_title: article.seo_title, meta_description: article.meta_description, tags: ["Drip"], sources: [{ name: "Scheme page", url: URL1, checked: today }] };
-  fs.writeFileSync(file, JSON.stringify(full, null, 2) + "\n");
-  fs.writeFileSync(rec, JSON.stringify({ ...JSON.parse(fs.readFileSync(rec, "utf8")), facts }, null, 2) + "\n");
-  // The source page, as if source.mjs had just read it.
+  // Two source pages, as if they had just been read. No network here.
   const cache = path.join(site, ".agents/tmp/sources");
   fs.mkdirSync(cache, { recursive: true });
-  fs.writeFileSync(path.join(cache, crypto.createHash("sha1").update(URL1).digest("hex") + ".txt"), htmlToText(page) + "\n" + "Scheme details. ".repeat(20));
+  const cached = (url, text) => fs.writeFileSync(path.join(cache, crypto.createHash("sha1").update(url).digest("hex") + ".txt"), text);
+  const URL2 = "https://www.jaquar.com/en/tap-care", URL3 = "https://one-shop.example.com/tap";
+  cached(URL1, "Drip kit scheme\nAssistance of 50% of cost, maximum Rs. 15,000 per farmer\nTwo papers are needed: land record and Jan Aadhaar.\n" + "Scheme details. ".repeat(20));
+  cached(URL2, "Tap care\nA tap that drips after closing usually has a worn washer. Close the valve first, open the tap, then change the washer.\n" + "Care notes. ".repeat(30));
+  cached(URL3, "Tap shop\n" + "Buy taps. ".repeat(40));
+  r = node("scripts/agent/source.mjs", "plumbing", "dripping-tap-washer-repair", URL3);
+  ok(r.code === 2 && /NOT ENOUGH/.test(r.out), "one unknown shop page is not enough", r.out);
+  r = node("scripts/agent/source.mjs", "irrigation-solar-subsidies", "drip-kit-subsidy-small-farms", "https://www.jaquar.com/en/tap-care");
+  ok(r.code === 2 && /\.gov\.in/.test(r.out), "a scheme without an official page is refused", r.out);
 
-  r = node("scripts/agent/audit.mjs", slug);
-  ok(/18000/.test(r.out) && /OPEN THE PAGE AND CHECK \(0\)/.test(r.out), "the evidence sheet names the wrong Hindi amount and finds the quote", r.out);
-  ok(node("scripts/agent/audit.mjs", slug, "--pass").code === 1, "an article with a wrong Hindi amount cannot be passed");
+  const slug = "drip-kit-subsidy-small-farms", slug2 = "dripping-tap-washer-repair";
+  r = node("scripts/agent/source.mjs", "irrigation-solar-subsidies", slug, URL1);
+  ok(r.code === 0 && /maximum Rs\. 15,000/.test(r.out), "the brief holds the page", r.out);
+  ok(node("scripts/agent/source.mjs", "plumbing", slug2, URL2).code === 0, "the second brief is ready");
+  const desk = s => path.join(site, ".agents/tmp/desk", s);
+  const write = (s, draft) => fs.writeFileSync(path.join(desk(s), "article.json"), JSON.stringify(draft, null, 2));
+  const draft = { ...Object.fromEntries(["title", "title_hi", "content", "content_hi", "image_alt"].map(k => [k, article[k]])), description: "Small farms get half the cost of a drip kit, up to a limit. See who can apply.", description_hi: article.description_hi, cover: "Drip kit subsidy", tags: ["Drip"] };
+  const draft2 = { title: "Dripping Tap: How to Change the Washer", title_hi: "टपकता नल: वॉशर कैसे बदलें", description: "A tap that drips after closing usually needs a new washer. Here is how to change it.", description_hi: "बंद करने पर भी नल टपके तो अक्सर वॉशर बदलना होता है।",
+    content: "A tap that still drips when closed mostly needs a new washer.\n\n## How to change it\n\n- Shut the valve.\n- Open the tap and let the water out.\n- Put in the new washer.", content_hi: "बंद करने पर भी नल टपके तो ज़्यादातर नया वॉशर चाहिए।\n\n## कैसे बदलें\n\n- वाल्व बंद करें।\n- नल खोलकर पानी निकाल दें।\n- नया वॉशर लगाएँ।", image_alt: "A tap with a new washer beside it", cover: "Fix a dripping tap", tags: ["Tap"], related_products: ["valve", "no-such-product"] };
+  write(slug, { ...draft, content_hi: article.content_hi.replace("15,000", "18,000") });
+  write(slug2, draft2);
   r = node("scripts/agent/submit.mjs", slug);
-  ok(r.code === 1 && /18000/.test(r.out) && /2 of 2 fixes left/.test(r.out), "submit stops it too, and counts", r.out);
-  ok(!fs.existsSync(path.join(TMP, "gh.log")) && !git(["ls-remote", "origin", branch], site), "nothing is pushed when a check fails");
+  ok(r.code === 1 && /18000/.test(r.out) && /no picture/.test(r.out) && /2 of 2 fixes left/.test(r.out), "a wrong Hindi amount and a missing picture are named together, and counted", r.out);
+  ok(!fs.existsSync(path.join(TMP, "gh.log")) && !/drip-kit/.test(git(["ls-remote", "origin"], site)), "nothing is pushed when something is wrong");
 
-  fs.writeFileSync(file, JSON.stringify({ ...full, content_hi: article.content_hi }, null, 2) + "\n");
-  r = node("scripts/agent/submit.mjs", slug);
-  ok(r.code === 1 && /not passed by the auditor/.test(r.out), "a fixed article still needs the auditor", r.out);
-  r = node("scripts/agent/audit.mjs", slug, "--pass");
-  ok(r.code === 0 && /1 facts found on their pages/.test(r.out), "the auditor can pass the right article", r.out);
-  r = node("scripts/agent/submit.mjs", slug);
-  const log = fs.existsSync(path.join(TMP, "gh.log")) ? fs.readFileSync(path.join(TMP, "gh.log"), "utf8") : "";
-  ok(r.code === 0 && /READY FOR THE OWNER/.test(r.out), "submit opens the pull request", r.out);
-  ok(/pr create --base main/.test(log) && !/pr merge/.test(log), "to main, and never merges", log);
-  ok(git(["diff", "--name-only", "origin/main...HEAD"], site).split("\n").every(f => f.startsWith(".agents/state/articles/") || f.startsWith("content/schemes/")), "only the article and its record are committed");
-  r = node("scripts/agent/submit.mjs", slug);
-  ok(r.code === 4 && /STOP/.test(r.out), "a fourth submission is refused", r.out);
+  const sharp = (await import("sharp")).default;
+  for (const s of [slug, slug2]) await sharp({ create: { width: 900, height: 1100, channels: 3, background: "#cfd8dc" } }).png().toFile(path.join(desk(s), "cover.png"));
+  write(slug, draft);
+  // Both are sent at the same moment, and GitHub refuses the first pull request once.
+  fs.writeFileSync(path.join(bin, "gh"), `#!/bin/sh\necho "$@" >> "${TMP}/gh.log"\ncase "$1 $2" in "pr create") if mkdir "${TMP}/refused" 2>/dev/null; then echo "HTTP 502" >&2; exit 1; fi; case "$*" in *drip-kit*) echo https://github.com/x/y/pull/7;; *) echo https://github.com/x/y/pull/8;; esac;; *) exit 1;; esac\n`, { mode: 0o755 });
+  const before = [git(["branch", "--show-current"], site), git(["rev-parse", "HEAD"], site)].join();
+  const together = await Promise.all([slug, slug2].map(s => new Promise(done => {
+    const p = spawn(process.execPath, ["scripts/agent/submit.mjs", s], { cwd: site, env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    let out = ""; p.stdout.on("data", d => out += d); p.stderr.on("data", d => out += d); p.on("close", code => done({ code, out }));
+  })));
+  ok(together.every(t => t.code === 0) && /SENT .*pull\/7/.test(together[0].out) && /SENT .*pull\/8/.test(together[1].out), "two articles are sent at the same moment", together.map(t => t.out).join(" || "));
+  const log = fs.readFileSync(path.join(TMP, "gh.log"), "utf8");
+  ok(/pr create --base main/.test(log) && !/pr merge/.test(log) && log.match(/pr create/g).length === 3, "to main, never merged, and a pull request GitHub refused is asked for again without using up a fix", log);
+  ok([git(["branch", "--show-current"], site), git(["rev-parse", "HEAD"], site)].join() === before && git(["worktree", "list"], site).split("\n").length === 1, "the working copy stays where it was");
+  git(["fetch", "-q", "origin"], site);
+  const day = JSON.parse(fs.readFileSync(path.join(desk(slug), "brief.json"), "utf8")).date;
+  const branch = `bot/schemes-${day}-${slug}`, branch2 = `bot/plumbing-${day}-${slug2}`;
+  for (const [b, s, dir] of [[branch, slug, "schemes"], [branch2, slug2, "blogs"]]) {
+    ok(git(["diff", "--name-only", `origin/main...origin/${b}`], site).split("\n").sort().join() === [`.agents/state/articles/${s}.json`, `assets/images/${dir === "blogs" ? "blog" : dir}/${s}.jpg`, `content/${dir}/${s}.json`].sort().join(), `${s}: only the article, its cover and its record are committed`);
+  }
+  const sent = JSON.parse(git(["show", `origin/${branch2}:content/blogs/${slug2}.json`], site));
+  ok(sent.author === BOT_AUTHOR && sent.sources[0].url === URL2 && sent.sources[0].checked === day && sent.related_products.join() === "valve" && sent.seo_title.length <= 65, "the script fills in author, sources, links and search title", JSON.stringify(sent));
+  // A change after sending goes on top of what was pushed.
+  write(slug2, { ...draft2, description: draft2.description.replace("Here is", "This is") });
+  r = node("scripts/agent/submit.mjs", slug2);
+  ok(r.code === 0 && git(["fetch", "-q", "origin"], site) === "" && git(["rev-list", "--count", `origin/main..origin/${branch2}`], site) === "2", "a corrected article is added to its own pull request", r.out);
+  write(slug2, { ...draft2, content: draft2.content.replace("mostly needs", "99 times needs") });
+  for (let i = 0; i < 3; i++) r = node("scripts/agent/submit.mjs", slug2);
+  ok(r.code === 4 && /STOP/.test(r.out), "after two fixes it stops", r.out);
 
-  // The release script itself, with a pretend GitHub: switch off, switch on, second article the same day.
-  const head = git(["rev-parse", "HEAD"], site);
-  const prJson = JSON.stringify({ ...good, headRefName: branch, headRefOid: head, changedFiles: 2, files: [{ path: `content/schemes/${slug}.json` }, { path: `.agents/state/articles/${slug}.json` }] });
-  const pretend = variable => fs.writeFileSync(path.join(bin, "gh"), `#!/bin/sh\necho "$@" >> "${TMP}/gh2.log"\ncase "$1 $2" in\n"variable get") echo ${variable};;\n"pr view") case "$*" in *mergeCommit*) echo '{"mergeCommit":{"oid":"abc"}}';; *) cat "${TMP}/pr.json";; esac;;\n"run list") echo '[{"databaseId":1}]';;\nesac\n`, { mode: 0o755 });
-  fs.writeFileSync(path.join(TMP, "pr.json"), prJson);
+  // The release script itself, with a pretend GitHub: switch off, switch on, one more the same day.
+  const pr = (b, files) => JSON.stringify({ ...good, headRefName: b, headRefOid: git(["rev-parse", `origin/${b}`], site), changedFiles: files.length, files: files.map(f => ({ path: f })) });
+  fs.writeFileSync(path.join(TMP, "pr7.json"), pr(branch, [`content/schemes/${slug}.json`, `.agents/state/articles/${slug}.json`]));
+  fs.writeFileSync(path.join(TMP, "pr8.json"), pr(branch2, [`content/blogs/${slug2}.json`, `.agents/state/articles/${slug2}.json`]));
+  const pretend = variable => fs.writeFileSync(path.join(bin, "gh"), `#!/bin/sh\necho "$@" >> "${TMP}/gh2.log"\ncase "$1 $2" in\n"variable get") echo ${variable};;\n"pr view") case "$*" in *mergeCommit*) echo '{"mergeCommit":{"oid":"abc"}}';; *) cat "${TMP}/pr$3.json";; esac;;\n"pr merge") if [ "$3" = 8 ] && mkdir "${TMP}/modified" 2>/dev/null; then echo "Base branch was modified" >&2; exit 1; fi;;\n"run list") echo '[{"databaseId":1}]';;\nesac\n`, { mode: 0o755 });
   const log2 = () => (fs.existsSync(path.join(TMP, "gh2.log")) ? fs.readFileSync(path.join(TMP, "gh2.log"), "utf8") : "");
   // No live website here: the check for the page is cut short by a fetch that always answers.
   fs.writeFileSync(path.join(TMP, "fetch.mjs"), "globalThis.fetch = async () => ({ ok: true });\n");
-  const releaseRun = (...args) => node("--import", path.join(TMP, "fetch.mjs"), "scripts/release-pr.mjs", "7", ...args);
+  const releaseRun = (...args) => { process.env.RELEASE_POLL_MS = "20"; return node("--import", path.join(TMP, "fetch.mjs"), "scripts/release-pr.mjs", ...args); };
   pretend("false");
-  r = releaseRun("--wait");
+  r = releaseRun("7", "8", "--wait");
   ok(r.code === 2 && !/pr merge/.test(log2()), "with the switch off nothing is published", r.out);
   pretend("true");
-  r = releaseRun("--wait");
-  ok(r.code === 0 && /pr merge 7 --squash --delete-branch --match-head-commit/.test(log2()) && /LIVE: https:\/\/thekisanstore\.in\/schemes\/drip-kit/.test(r.out), "with the switch on a due article is published", r.out);
-  ok(/Rebuild already running/.test(r.out) && !/workflow run/.test(log2()), "and the website is rebuilt once");
+  r = releaseRun("7", "8", "--wait");
+  ok(r.code === 0 && /pr merge 7 --squash --delete-branch --match-head-commit/.test(log2()) && /LIVE: https:\/\/thekisanstore\.in\/schemes\/drip-kit/.test(r.out) && /LIVE: https:\/\/thekisanstore\.in\/blog\/dripping-tap/.test(r.out), "with the switch on both due articles are published by one command", r.out);
+  ok(log2().match(/pr merge 8/g).length === 2, "a merge GitHub refuses for a moment is asked for again", log2());
+  ok(/Rebuild already running/.test(r.out) && !/workflow run/.test(log2()) && log2().match(/run list/g).length === 1, "and they share one wait for the website");
   fs.rmSync(path.join(TMP, "gh2.log"));
-  git(["push", "-q", "origin", `${branch}:main`], site); // now it is on main
-  r = releaseRun();
-  ok(r.code === 5 && /WAITS FOR THE OWNER/.test(r.out) && /already has its schemes article/.test(r.out) && !/pr merge/.test(log2()), "the next one the same day waits for the owner", r.out);
+  git(["push", "-q", "origin", `origin/${branch}:refs/heads/main`], site); // the scheme is on main now
+  r = releaseRun("7", "8");
+  ok(/WAITS FOR THE OWNER: PR #7/.test(r.out) && /already has its schemes article/.test(r.out) && !/pr merge 7/.test(log2()) && /LIVE.*dripping-tap/.test(r.out) && r.code === 5, "one that must wait does not hold back the other", r.out);
+  git(["fetch", "-q", "origin"], site);
   r = node("scripts/agent/due.mjs");
-  ok(r.code === 0 && /DUE blog/.test(r.out) && /done schemes/.test(r.out) && /waiting: Tractor Linkage|DUE astawan/.test(r.out), "due.mjs counts what is on main", r.out);
+  ok(r.code === 0 && /done schemes/.test(r.out) && /done blog/.test(r.out) && /DUE [a-z-]+$/m.test(r.out) && !/DUE .*start\.mjs/.test(r.out), "due.mjs counts what is on main or waiting, and names a category", r.out);
 
   // A bot may not rewrite somebody else's published article.
   git(["switch", "-q", "main"], site); git(["switch", "-q", "-c", "bot/plumbing-2026-12-26"], site);

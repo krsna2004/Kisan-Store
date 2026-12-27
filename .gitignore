@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 *.raw.png
 *.raw.webp
 assets/images/blog/*.png
