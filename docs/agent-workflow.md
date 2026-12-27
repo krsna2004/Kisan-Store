@@ -35,6 +35,12 @@ One buying guide and one government scheme a day and one Astawan article a week,
 Anything else stays open as a pull request for the owner and does not hold back the others. Four automated articles
 waiting from one week stop new writing.
 
+**Backup on GitHub** (`.github/workflows/publish-articles.yml`, the owner's choice of 27 December 2026): when "guard"
+passes on a `bot/*` pull request, GitHub runs main's own `release-pr.mjs` on it straight away, with the same rules and the
+same switch. So an article goes live even if the Antigravity run stops after opening its pull request. Whichever of the
+two comes second sees the pull request merged and only waits for the website. GitHub's own token cannot read variables,
+so the workflow hands `AUTO_PUBLISH_ENABLED` over; `release-pr.mjs` takes it from the environment only on GitHub.
+
 **Off switch:** GitHub, the repository, Settings, Secrets and variables, Actions, Variables: set `AUTO_PUBLISH_ENABLED` to `false`.
 Articles are then still written, and wait as pull requests. To stop the writing too, turn the automation off in Antigravity.
 To take an article off the website, set it to Draft in Pages CMS.

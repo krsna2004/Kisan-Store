@@ -100,6 +100,9 @@ async function release(number, { wait, supervisedConfirm }) {
     "state,isDraft,baseRefName,headRefName,headRefOid,isCrossRepository,statusCheckRollup,mergeStateStatus,files,changedFiles"]));
   let pr = view();
   for (let i = 0; wait && i < 120 && checksRunning(pr); i++) { await sleep(POLL); pr = view(); }
+  // The Antigravity run and the backup on GitHub (.github/workflows/publish-articles.yml)
+  // can both reach the same pull request. Whoever comes second only waits for the website.
+  if (pr.state === "MERGED") return { code: 0, line: `PR #${number} was already merged.`, urls: articleUrls(pr.files), sha: mergeSha(number) };
   const problems = releaseProblems(pr);
   if (problems.length) return { code: 1, line: `RELEASE BLOCKED: PR #${number}\n${problems.map(p => `  - ${p}`).join("\n")}` };
 
@@ -121,9 +124,20 @@ async function release(number, { wait, supervisedConfirm }) {
       await sleep(POLL);
     }
   }
-  let sha = "";
-  try { sha = JSON.parse(gh(["pr", "view", number, "--json", "mergeCommit"])).mergeCommit?.oid || ""; } catch { /* asked for below */ }
-  return { code: 0, line: `PR #${number} merged into main.`, urls: articleUrls(pr.files), sha };
+  return { code: 0, line: `PR #${number} merged into main.`, urls: articleUrls(pr.files), sha: mergeSha(number) };
+}
+
+function mergeSha(number) {
+  try { return JSON.parse(gh(["pr", "view", number, "--json", "mergeCommit"])).mergeCommit?.oid || ""; } catch { return ""; }
+}
+
+/**
+ * The owner's switch, the repository variable AUTO_PUBLISH_ENABLED. GitHub's own token
+ * cannot read variables, so on GitHub the workflow hands the value over in the same name.
+ */
+export function readSwitch(env = process.env) {
+  try { return gh(["variable", "get", "AUTO_PUBLISH_ENABLED"]).toLowerCase(); }
+  catch { return env.GITHUB_ACTIONS === "true" ? String(env.AUTO_PUBLISH_ENABLED || "false").trim().toLowerCase() : "false"; }
 }
 
 async function main() {
@@ -135,8 +149,7 @@ async function main() {
     process.exit(1);
   }
 
-  let autoPublish = "false";
-  try { autoPublish = gh(["variable", "get", "AUTO_PUBLISH_ENABLED"]).toLowerCase(); } catch { autoPublish = "false"; }
+  const autoPublish = readSwitch();
   console.log(`PR ${numbers.map(n => `#${n}`).join(", ")} | AUTO_PUBLISH_ENABLED=${autoPublish} | supervisedConfirm=${options.supervisedConfirm}`);
   if (autoPublish !== "true" && !options.supervisedConfirm) {
     console.error("RELEASE BLOCKED: AUTO_PUBLISH_ENABLED is not 'true'. Re-run with --supervised-confirm only after explicit owner approval.");
