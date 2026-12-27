@@ -919,6 +919,62 @@
       }
     ]
   },
+  "assets/images/blog/tractor-fuel-filter-guide.jpg": {
+    "hash": "41016eb3f53917be",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/tractor-fuel-filter-guide-41016eb3-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/home-hardware-fasteners.jpg": {
     "hash": "4edeb7df772ef779",
     "generator": 5,
