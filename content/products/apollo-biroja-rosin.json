@@ -14,5 +14,11 @@
   "image_alt": "Apollo Biroja Rosin 130g Metal Tin Packaging",
   "slug": "apollo-biroja-rosin",
   "sort_order": 9,
-  "status": "Published"
+  "status": "Published",
+  "specifications": [
+    { "label": "Brand", "value": "Apollo", "label_hi": "ब्रांड", "value_hi": "अपोलो" },
+    { "label": "Product Type", "value": "Biroja / Rosin", "label_hi": "उत्पाद का प्रकार", "value_hi": "बिरोजा / रोज़िन" },
+    { "label": "Gross Weight", "value": "130 g (when packed)", "label_hi": "कुल वजन", "value_hi": "130 ग्राम (पैकिंग सहित)" },
+    { "label": "Packaging", "value": "Metal tin", "label_hi": "पैकेजिंग", "value_hi": "मेटल का डिब्बा" }
+  ]
 }

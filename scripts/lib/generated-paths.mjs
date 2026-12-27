@@ -21,9 +21,12 @@ export const GENERATED_PATHS = [
   "schemes/",
   "astawan/",
   "blog/",
+  "hi/",
   "sitemap.xml",
   "robots.txt",
+  "feed.xml",
   "llms.txt",
+  "llms-full.txt",
   "content/reports/",
   "assets/resized/",
   // Hand-written pages and scripts: the build only rewrites the parts that come

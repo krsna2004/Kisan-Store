@@ -167,6 +167,7 @@ export function storeStructuredData(s) {
     },
     geo: s.latitude && s.longitude ? { "@type": "GeoCoordinates", latitude: Number(s.latitude), longitude: Number(s.longitude) } : undefined,
     hasMap: s.mapUrl || undefined,
+    founder: { "@id": `${s.siteUrl}/about.html#owner` },
     areaServed: s.areasServed.length ? s.areasServed.map(a => ({ "@type": a.type, name: a.name })) : undefined,
     // The ChatGPT assistant is a tool, not a profile of the store, so it is not listed in sameAs.
     sameAs: (v => v.length ? v : undefined)(Object.entries(s.social).filter(([k]) => k !== "chatgpt").map(([, v]) => v)),

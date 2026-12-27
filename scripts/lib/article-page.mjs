@@ -87,18 +87,57 @@ export function sourcesBlock(article, cls) {
   return `<section class="${cls}" aria-labelledby="article-sources-title">${bilingual("h2", "Sources", "स्रोत", 'id="article-sources-title"')}<ul>${items.join("")}</ul></section>`;
 }
 
+/** Contextual links to articles in the other two streams sharing products or tags. */
+export function crossStreamLinks(article, currentSection, allBySection) {
+  if (!allBySection) return "";
+  const myProds = new Set(article.related_products || []);
+  const myTags = new Set((article.tags || []).map(t => String(t).toLowerCase().trim()).filter(Boolean));
+  const candidates = [];
+  for (const [section, list] of Object.entries(allBySection)) {
+    if (section === currentSection || !Array.isArray(list)) continue;
+    for (const other of list) {
+      let score = 0;
+      for (const p of other.related_products || []) if (myProds.has(p)) score += 3;
+      for (const t of other.tags || []) {
+        const tl = String(t).toLowerCase().trim();
+        if (tl && myTags.has(tl)) score += 2;
+      }
+      if (score > 0) candidates.push({ section, other, score });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score || String(b.other.date || "").localeCompare(String(a.other.date || "")) || a.other.slug.localeCompare(b.other.slug));
+  const picked = candidates.slice(0, 3);
+  if (!picked.length) return "";
+  const links = picked.map(({ section, other }) =>
+    `<li><a href="/${encodeURIComponent(section)}/${encodeURIComponent(other.slug)}/">${bilingualText("span", other.title, other.title_hi)}</a></li>`
+  ).join("");
+  return `${bilingual("h2", "Related guides & schemes", "संबंधित गाइड और योजनाएँ")}<ul class="article-related-list">${links}</ul>`;
+}
+
 /** Links to related articles (chosen in the CMS, else the newest in the same category) and products. */
-export function relatedBlock(article, { articles, products, urlPrefix, cls, heading }) {
+export function relatedBlock(article, { articles, products, urlPrefix, cls, heading, section = "", allBySection = null }) {
   const bySlug = new Map(articles.map(a => [a.slug, a]));
   let picked = (article.related_articles || []).map(s => bySlug.get(s)).filter(Boolean);
-  if (!picked.length) picked = articles.filter(a => a.slug !== article.slug && a.category === article.category).slice(0, 3);
+  if (picked.length < 3) {
+    const seen = new Set([article.slug, ...picked.map(a => a.slug)]);
+    for (const a of articles) {
+      if (picked.length >= 3) break;
+      if (!seen.has(a.slug) && a.category === article.category) { picked.push(a); seen.add(a.slug); }
+    }
+    for (const a of articles) {
+      if (picked.length >= 3) break;
+      if (!seen.has(a.slug)) { picked.push(a); seen.add(a.slug); }
+    }
+  }
   const productBySlug = new Map((products || []).map(p => [p.slug, p]));
   const relatedProducts = (article.related_products || []).map(s => productBySlug.get(s)).filter(Boolean);
-  if (!picked.length && !relatedProducts.length) return "";
+  const crossHtml = crossStreamLinks(article, section, allBySection);
+  if (!picked.length && !relatedProducts.length && !crossHtml) return "";
   const articleLinks = picked.map(a => `<li><a href="${urlPrefix}${encodeURIComponent(a.slug)}/">${bilingualText("span", a.title, a.title_hi)}</a></li>`).join("");
   const productLinks = relatedProducts.map(p => `<li><a href="/products/${encodeURIComponent(p.slug)}/">${bilingualText("span", p.name, p.name_hi)}</a></li>`).join("");
   return `<section class="${cls}">
 ${articleLinks ? `${bilingual("h2", heading.en, heading.hi)}<ul class="article-related-list">${articleLinks}</ul>` : ""}
+${crossHtml}
 ${productLinks ? `${bilingual("h2", "Related products", "संबंधित उत्पाद")}<ul class="article-related-list">${productLinks}</ul>` : ""}
 </section>`;
 }
@@ -124,6 +163,7 @@ export function headTags({ settings, title, description, canonical, image, image
     `<meta property="article:modified_time" content="${escapeHtml(str(article.updated_date) || str(article.date))}">`,
     section ? `<meta property="article:section" content="${escapeHtml(section)}">` : "",
     tags,
+    `<link rel="alternate" type="application/atom+xml" title="${escapeHtml(settings.name)}" href="${escapeHtml(settings.siteUrl)}/feed.xml">`,
     `<meta name="twitter:card" content="${escapeHtml(settings.seo.twitterCard)}">`
   ].filter(Boolean).join("\n");
 }
@@ -131,9 +171,28 @@ export function headTags({ settings, title, description, canonical, image, image
 /** Article / BlogPosting / NewsArticle, built only from visible page content. */
 export function articleStructuredData({ settings, article, canonical, schemaType, section, description }) {
   const store = `${settings.siteUrl}/#store`;
-  const author = article.author
-    ? { "@type": "Person", name: article.author, ...(article.author_info?.role ? { jobTitle: article.author_info.role } : {}) }
-    : { "@type": "Organization", "@id": store, name: settings.name };
+  let author;
+  if (article.author_slug === "the-kisan-store-desk") {
+    author = {
+      "@type": "Organization",
+      name: article.author,
+      url: `${settings.siteUrl}/about.html`,
+      parentOrganization: { "@id": store }
+    };
+  } else if (article.author_slug === "hitendra-yadav") {
+    author = {
+      "@type": "Person",
+      "@id": `${settings.siteUrl}/about.html#owner`,
+      name: article.author,
+      url: `${settings.siteUrl}/about.html`,
+      ...(article.author_info?.role ? { jobTitle: article.author_info.role } : {}),
+      worksFor: { "@id": store }
+    };
+  } else if (article.author) {
+    author = { "@type": "Person", name: article.author, ...(article.author_info?.role ? { jobTitle: article.author_info.role } : {}) };
+  } else {
+    author = { "@type": "Organization", "@id": store, name: settings.name };
+  }
   const citations = (article.sources || []).filter(s => str(s.name) && /^https?:\/\//.test(str(s.url))).map(s => ({ "@type": "CreativeWork", name: str(s.name), url: str(s.url) }));
   const languages = hindiStatus(article) === "missing" ? "en" : ["en", "hi"];
   const data = {
@@ -158,6 +217,31 @@ export function articleStructuredData({ settings, article, canonical, schemaType
     keywords: (article.tags || []).length ? article.tags.join(", ") : undefined,
     inLanguage: languages,
     citation: citations.length ? citations : undefined
+  };
+  return `<script type="application/ld+json">${json(JSON.parse(JSON.stringify(data)))}</script>`;
+}
+
+export function collectionStructuredData({ settings, canonical, name, description, items }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonical}#page`,
+    url: canonical,
+    name,
+    description: description || undefined,
+    inLanguage: ["en", "hi"],
+    isPartOf: { "@id": `${settings.siteUrl}/#website` },
+    about: { "@id": `${settings.siteUrl}/#store` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: item.url
+      }))
+    }
   };
   return `<script type="application/ld+json">${json(JSON.parse(JSON.stringify(data)))}</script>`;
 }

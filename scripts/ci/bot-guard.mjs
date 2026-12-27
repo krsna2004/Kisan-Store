@@ -175,6 +175,7 @@ async function checkBuildAndTestsInTempCopy() {
       ["build", ["scripts/build.mjs"]],
       ["validate-content", ["scripts/validate-content.mjs", "--strict"]],
       ["article-seo-check", ["tests/article-seo-check.mjs"]],
+      ["advanced-seo-test", ["tests/advanced-seo-test.mjs"]],
       ["markdown-test", ["tests/markdown-test.mjs"]],
       ["cms-config-check", ["tests/cms-config-check.mjs"]],
       ["check-cms-coverage", ["scripts/check-cms-coverage.mjs"]]

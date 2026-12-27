@@ -1,5 +1,7 @@
 {
   "name": "Tools",
   "name_hi": "औज़ार",
+  "description": "Hand tools and workshop essentials for plumbing, carpentry, masonry and general repair work. Confirm current stock before visiting.",
+  "description_hi": "प्लंबिंग, बढ़ईगीरी, चिनाई और सामान्य मरम्मत कार्यों के लिए हाथ के औज़ार। आने से पहले स्टॉक की पुष्टि करें।",
   "slug": "tools"
 }

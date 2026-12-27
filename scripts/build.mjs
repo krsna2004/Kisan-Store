@@ -14,7 +14,8 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { validate, summaryMarkdown } from "./validate-content.mjs";
 import { writeSitemap, writeRobots } from "./build-sitemap.mjs";
-import { writeLlms } from "./build-llms.mjs";
+import { writeLlms, writeLlmsFull } from "./build-llms.mjs";
+import { writeFeed } from "./build-feed.mjs";
 import { applySettings } from "./apply-settings.mjs";
 import { coverageProblems } from "./check-cms-coverage.mjs";
 import { healthReport, HEALTH_FILE } from "./build-health-report.mjs";
@@ -32,7 +33,8 @@ const STEPS = [
   ["Astawan pages", "scripts/build-astawan-pages.mjs"],
   ["Forwarding pages for moved addresses", "scripts/build-moved-pages.mjs"],
   ["Brand index", "scripts/build-brands-index.mjs"],
-  ["Homepage carousels and announcement", "scripts/build-homepage.mjs"]
+  ["Homepage carousels and announcement", "scripts/build-homepage.mjs"],
+  ["Hindi pages and hreflang", "scripts/build-hindi-pages.mjs"]
 ];
 
 const summary = text => {
@@ -86,10 +88,12 @@ for (const [label, script] of STEPS) {
   }
 }
 
-// 4. Sitemap, robots.txt and llms.txt
+// 4. Sitemap, robots.txt, feed.xml, llms.txt and llms-full.txt
 const urls = writeSitemap();
 writeRobots();
+writeFeed();
 writeLlms();
+writeLlmsFull();
 
 // 5. Pages CMS coverage (every CMS entry is used; everything in content/ is
 //    edited in the CMS or generated) and the Website Health report for the CMS.

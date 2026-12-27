@@ -11,13 +11,17 @@ import fs from "node:fs";
 import { icon } from "./lib/icons.mjs";
 import { readJsonFile } from "./lib/content.mjs";
 import { loadSettings } from "./lib/settings.mjs";
-import { fillRegion } from "./lib/article-page.mjs";
+import { fillRegion, bilingual, bilingualText } from "./lib/article-page.mjs";
 import { srcsetAttributes, SIZES } from "./lib/images.mjs";
+import { catalogueExists, resolveCatalogue, isPublished } from "./lib/catalogue.mjs";
 
 const PAGE = "products.html";
 const PAGE_SIZE = 12; // products-catalog.js PAGE_SIZE
-const WHATSAPP_NUMBER = loadSettings().whatsapp.digits;
+const SETTINGS = loadSettings();
+const SITE_URL = SETTINGS.siteUrl;
+const WHATSAPP_NUMBER = SETTINGS.whatsapp.digits;
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const json = data => JSON.stringify(data).replace(/</g, "\\u003c");
 
 const getSlug = product => {
   const slug = String(product.slug || "").trim();
@@ -31,6 +35,28 @@ export function statusText(total) {
   if (!total) return "No products found";
   if (total <= PAGE_SIZE) return `${total} ${total === 1 ? "product" : "products"}`;
   return `Showing 1–${PAGE_SIZE} of ${total} products`;
+}
+
+/** Active product categories with at least one published product. */
+export function activeProductCategories() {
+  if (!catalogueExists()) return [];
+  const { categories, entries } = resolveCatalogue();
+  const used = new Set(entries.filter(isPublished).map(e => String(e.category || "").trim()).filter(Boolean));
+  return categories
+    .filter(c => c && String(c.slug || "").trim() && used.has(String(c.slug).trim()))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+}
+
+/** Crawlable category pill links, matching blog and schemes hubs. */
+export function productCategoryLinksHtml(activeCategories, currentSlug = "") {
+  if (!activeCategories.length) return "";
+  const allCls = !currentSlug ? ' aria-current="page" class="blog-category-pill is-active"' : ' class="blog-category-pill"';
+  const allLink = `<a href="/products.html"${allCls}>${bilingual("span", "All products", "सभी उत्पाद")}</a>`;
+  const links = activeCategories.map(cat => {
+    const active = cat.slug === currentSlug ? ' aria-current="page" class="blog-category-pill is-active"' : ' class="blog-category-pill"';
+    return `<a href="/products/category/${encodeURIComponent(cat.slug)}/"${active}>${bilingualText("span", cat.name, cat.name_hi)}</a>`;
+  }).join("");
+  return allLink + links;
 }
 
 /** English card, same markup as makeCard() in products-catalog.js. */
@@ -86,11 +112,51 @@ export function catalogueCard(product, imageAttributes = src => srcsetAttributes
       </article>`;
 }
 
+export function catalogueStructuredData(products) {
+  const canonical = `${SITE_URL}/products.html`;
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonical}#page`,
+    url: canonical,
+    name: `Products | ${SETTINGS.name}`,
+    inLanguage: ["en", "hi"],
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#store` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: String(p.name).trim(),
+        url: `${SITE_URL}/products/${getSlug(p)}/`
+      }))
+    }
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: canonical }
+    ]
+  };
+  return `<script type="application/ld+json">${json(collection)}</script><script type="application/ld+json">${json(crumbs)}</script>`;
+}
+
 export function buildCataloguePage({ imageAttributes } = {}) {
   const products = readJsonFile("content/products-index.json", { emptyValue: [] }).filter(p => p && p.name);
   const first = products.slice(0, PAGE_SIZE);
   const pages = Math.ceil(products.length / PAGE_SIZE);
+  const activeCategories = activeProductCategories();
   let html = fs.readFileSync(PAGE, "utf8");
+  if (html.includes("<!-- kisan:catalogue-categories -->")) {
+    html = fillRegion(html, "catalogue-categories", productCategoryLinksHtml(activeCategories));
+  }
+  if (html.includes("<!-- kisan:list-structured-data -->")) {
+    html = fillRegion(html, "list-structured-data", catalogueStructuredData(products));
+  }
   html = fillRegion(html, "catalogue-cards", first.map(p => catalogueCard(p, imageAttributes || undefined)).join(""));
   html = fillRegion(html, "catalogue-status", escapeHtml(statusText(products.length)));
   html = fillRegion(html, "catalogue-pagination", pages > 1

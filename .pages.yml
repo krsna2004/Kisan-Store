@@ -260,6 +260,13 @@ content:
           - name: name_hi
             label: "Hindi · Category Name"
             type: string
+          - name: description
+            label: "Category Description (English, optional)"
+            type: text
+            description: "Shown on the category page /products/category/<slug>/ and in search results."
+          - name: description_hi
+            label: "Hindi · Category Description (optional)"
+            type: text
           - name: slug
             label: Short ID (Slug)
             type: string

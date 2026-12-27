@@ -14,5 +14,10 @@
   "image_alt": "Astral Vega Quick Instant Adhesive Glue",
   "slug": "astral-vega-quick-instant-adhesive",
   "sort_order": 7,
-  "status": "Published"
+  "status": "Published",
+  "specifications": [
+    { "label": "Brand", "value": "Astral", "label_hi": "ब्रांड", "value_hi": "एस्ट्रल" },
+    { "label": "Type", "value": "Instant quick-setting adhesive", "label_hi": "प्रकार", "value_hi": "तेज़ी से चिपकने वाला एडहेसिव" },
+    { "label": "Compatible Surfaces", "value": "Plastic, rubber, ceramic & metal", "label_hi": "उपयुक्त सतहें", "value_hi": "प्लास्टिक, रबर, सिरेमिक और धातु" }
+  ]
 }

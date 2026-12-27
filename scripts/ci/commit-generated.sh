@@ -28,7 +28,7 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
   echo "::group::Attempt ${attempt}: build from the latest ${BRANCH}" 2>/dev/null || true
   git fetch --quiet origin "$BRANCH"
   git reset --quiet --hard "origin/$BRANCH"
-  git clean --quiet -fd -- products schemes astawan blog content/product-pages content/blog-pages content/schemes-pages content/astawan-pages content/reports assets/resized feeds/chatgpt-products.csv feeds/chatgpt-products-report.json
+  git clean --quiet -fd -- products schemes astawan blog hi feed.xml llms-full.txt content/product-pages content/blog-pages content/schemes-pages content/astawan-pages content/reports assets/resized feeds/chatgpt-products.csv feeds/chatgpt-products-report.json
   echo "Building from $(git rev-parse --short HEAD): $(git log -1 --format=%s)"
 
   node scripts/build.mjs
@@ -42,6 +42,9 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
   git commit --quiet -m "Build content indexes and product pages"
   if git push --quiet origin "HEAD:${BRANCH}"; then
     echo "Pushed generated files as $(git rev-parse --short HEAD)."
+    if [ "$BRANCH" = "main" ] && [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${ALLOW_LOCAL_CI_SCRIPT:-}" != "1" ]; then
+      node scripts/integrations/indexnow.mjs --since HEAD~1 || true
+    fi
     exit 0
   fi
 

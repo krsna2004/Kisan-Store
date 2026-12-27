@@ -13,5 +13,10 @@
   "image_alt": "Flexible water hose pipe for gardening, agriculture and household water supply – The Kisan Store.",
   "slug": "water-hose-pipes",
   "sort_order": 6,
-  "status": "Published"
+  "status": "Published",
+  "specifications": [
+    { "label": "Brand", "value": "Tirupati", "label_hi": "ब्रांड", "value_hi": "तिरुपति" },
+    { "label": "Type", "value": "Flexible water hose pipe", "label_hi": "प्रकार", "value_hi": "लचीला वाटर होज़ पाइप" },
+    { "label": "Applications", "value": "Gardening, agriculture & domestic water transfer", "label_hi": "उपयोग", "value_hi": "बागवानी, कृषि और घरेलू पानी सप्लाई" }
+  ]
 }

@@ -19,6 +19,7 @@ import { escapeHtml } from "./lib/markdown.mjs";
 import { srcsetFor, pictureInfoFor, renderPicture, SIZES } from "./lib/images.mjs";
 import {
   bilingual, bilingualText, formatDate, readingMinutes, articleBody, sourcesBlock,
+  crossStreamLinks, collectionStructuredData,
   headTags, articleStructuredData, breadcrumbStructuredData, fillRegion
 } from "./lib/article-page.mjs";
 
@@ -61,14 +62,25 @@ function card(post) {
       </article>`;
 }
 
-function relatedSection(post, posts, products) {
+function relatedSection(post, posts, products, allBySection) {
   const bySlug = new Map(posts.map(p => [p.slug, p]));
   let picked = (post.related_articles || []).map(s => bySlug.get(s)).filter(Boolean);
-  if (!picked.length) picked = posts.filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 3);
+  if (picked.length < 3) {
+    const seen = new Set([post.slug, ...picked.map(p => p.slug)]);
+    for (const p of posts) {
+      if (picked.length >= 3) break;
+      if (!seen.has(p.slug) && p.category === post.category) { picked.push(p); seen.add(p.slug); }
+    }
+    for (const p of posts) {
+      if (picked.length >= 3) break;
+      if (!seen.has(p.slug)) { picked.push(p); seen.add(p.slug); }
+    }
+  }
   const productBySlug = new Map(products.map(p => [p.slug, p]));
   const relatedProducts = (post.related_products || []).map(s => productBySlug.get(s)).filter(Boolean);
-  const productList = relatedProducts.length
-    ? `<section class="article-related">${bilingual("h2", "Related products", "संबंधित उत्पाद")}<ul class="article-related-list">${relatedProducts.map(p => `<li><a href="/products/${encodeURIComponent(p.slug)}/">${bilingualText("span", p.name, p.name_hi)}</a></li>`).join("")}</ul></section>`
+  const crossHtml = crossStreamLinks(post, "blog", allBySection);
+  const productList = (relatedProducts.length || crossHtml)
+    ? `<section class="article-related">${crossHtml}${relatedProducts.length ? `${bilingual("h2", "Related products", "संबंधित उत्पाद")}<ul class="article-related-list">${relatedProducts.map(p => `<li><a href="/products/${encodeURIComponent(p.slug)}/">${bilingualText("span", p.name, p.name_hi)}</a></li>`).join("")}</ul>` : ""}</section>`
     : "";
   const cards = picked.map(p => `
         <article class="article-card article-card-text">
@@ -86,7 +98,7 @@ function relatedSection(post, posts, products) {
       </section>`;
 }
 
-function buildArticlePage(post, { header, footer, posts, products }) {
+function buildArticlePage(post, { header, footer, posts, products, allBySection }) {
   post = { ...post, title: String(post.title || "").trim() };
   const canonical = `${SITE_URL}${urlOf(post)}`;
   const title = String(post.seo_title || `${post.title}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`).trim();
@@ -147,7 +159,7 @@ ${header}
       ${cover}
       ${articleBody(post, "post-content")}
       ${sourcesBlock(post, "article-sources post-content")}
-${relatedSection(post, posts, products)}
+${relatedSection(post, posts, products, allBySection)}
 
       <p class="post-back"><a class="inline-link" href="/blog.html">${icon("arrow-left")}<span data-en="Back to all guides" data-hi="सभी लेखों पर वापस जाएँ">Back to all guides</span></a></p>
     </div>
@@ -235,11 +247,13 @@ function buildCategoryPage(cat, catPosts, pageNum, totalPages, { header, footer,
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">` : ""}
+  ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n  <meta property="og:image:alt" content="${escapeHtml(`${cat.name} guides at ${SETTINGS.name}`)}">` : ""}
   <meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">
+  <link rel="alternate" type="application/atom+xml" title="${escapeHtml(SETTINGS.name)}" href="${escapeHtml(SETTINGS.siteUrl)}/feed.xml">
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog.css">
@@ -247,6 +261,7 @@ function buildCategoryPage(cat, catPosts, pageNum, totalPages, { header, footer,
   <link rel="apple-touch-icon" href="/favicon.png">
   <script src="/script.js" defer></script>
   <script src="/website-search.js" defer></script>
+${collectionStructuredData({ settings: SETTINGS, canonical, name: title, description, items: slice.map(p => ({ name: p.title, url: `${SITE_URL}${urlOf(p)}` })) })}
 ${breadcrumbStructuredData(crumbs)}
 </head>
 <body>
@@ -332,10 +347,15 @@ writeCompactIndex(HOME_INDEX_FILE, homeGuides.map(p => trimIndexEntry(p, {
 const header = renderHeader("blog");
 const footer = renderFooter();
 const products = readProducts();
+const allBySection = {
+  blog: posts,
+  schemes: publishedArticles("schemes").articles,
+  astawan: publishedArticles("astawan").articles
+};
 for (const post of posts) {
   const dir = path.join(OUTPUT_DIR, post.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), buildArticlePage(post, { header, footer, posts, products }), "utf8");
+  fs.writeFileSync(path.join(dir, "index.html"), buildArticlePage(post, { header, footer, posts, products, allBySection }), "utf8");
 }
 
 const allCategories = readCategories("blog").sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.name).localeCompare(String(b.name)));
@@ -356,6 +376,13 @@ function renderListPage(pageNum) {
   html = fillRegion(html, "blog-list", slice.length ? slice.map(card).join("") : (pageNum === 1 && featured ? "" : bilingual("p", "No articles found.", "कोई लेख नहीं मिला।")));
   html = fillRegion(html, "blog-pagination", staticPagination(pageNum, totalPages, n => (n === 1 ? "/blog.html" : `/blog/page/${n}/`)));
   html = fillRegion(html, "blog-status", bilingual("span", `${posts.length} ${posts.length === 1 ? "article" : "articles"}`, `${posts.length} लेख`));
+  if (html.includes("<!-- kisan:list-structured-data -->")) {
+    const canon = pageNum === 1 ? `${SITE_URL}/blog.html` : `${SITE_URL}/blog/page/${pageNum}/`;
+    const listItems = (pageNum === 1 && featured ? [featured, ...slice] : slice).map(p => ({ name: p.title, url: `${SITE_URL}${urlOf(p)}` }));
+    const ld = collectionStructuredData({ settings: SETTINGS, canonical: canon, name: `Buying Guides | ${SETTINGS.name}`, items: listItems }) +
+      breadcrumbStructuredData([{ name: "Home", url: `${SITE_URL}/` }, { name: "Buying Guides", url: `${SITE_URL}/blog.html` }]);
+    html = fillRegion(html, "list-structured-data", ld);
+  }
   if (pageNum > 1) html = withCanonicalAndTitle(html, `${SITE_URL}/blog/page/${pageNum}/`, ` – Page ${pageNum}`);
   return html;
 }

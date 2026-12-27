@@ -13,8 +13,8 @@ import { isMovedPage } from "../scripts/lib/moved-pages.mjs";
 
 const HOME_BUDGET = 300, BUDGET = 250; // KB
 const first = dir => fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`${dir}/${d.name}/index.html`)).map(d => `/${dir}/${d.name}/`);
-const PAGES = ["/", "/products.html", "/media.html", "/blog.html", "/schemes/", "/about.html", "/trade-partners.html", "/contact.html",
-  "/reviews.html", "/updates.html", "/astawan/", "/privacy.html", ...first("products"), ...first("blog").filter(p => p !== "/blog/category/" && p !== "/blog/page/" && !isMovedPage(p)), ...first("schemes").filter(p => p !== "/schemes/page/"), ...first("astawan").filter(p => p !== "/astawan/page/")];
+const PAGES = ["/", "/products.html", "/products/category/plumbing/", "/media.html", "/blog.html", "/schemes/", "/about.html", "/trade-partners.html", "/contact.html",
+  "/reviews.html", "/updates.html", "/astawan/", "/privacy.html", ...first("products").filter(p => p !== "/products/category/"), ...first("blog").filter(p => p !== "/blog/category/" && p !== "/blog/page/" && !isMovedPage(p)), ...first("schemes").filter(p => p !== "/schemes/page/"), ...first("astawan").filter(p => p !== "/astawan/page/")];
 
 let failed = 0;
 const report = (ok, name) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}`); };

@@ -33,19 +33,19 @@ Product catalogue only. Please contact us to confirm current availability, brand
 
 ### Plumbing
 
-- [Valve](https://thekisanstore.in/products/valve/): High-quality bathroom plumbing valve designed for durability and reliable water flow control. Perfect for residential plumbing needs, ensuring a leak-free and long-lasting performance.
+- [Valve](https://thekisanstore.in/products/valve/): Bathroom and plumbing plastic ball valve with a red handle, designed for durability and reliable water flow shut-off and control in residential plumbing lines.
 - [Boring Pipes (Trilok)](https://thekisanstore.in/products/boring-pipes/): PVC Boring Pipes are specially designed for use in borewell installations and water supply systems.
 - [Water Hose Pipes (Tirupati)](https://thekisanstore.in/products/water-hose-pipes/): Water Hose Pipes are designed for convenient and efficient water transportation across various domestic, gardening and agricultural applications.
 - [Astral Vega Quick (Instant Adhesive) (Astral)](https://thekisanstore.in/products/astral-vega-quick-instant-adhesive/): Astral Vega Quick Instant Adhesive is a convenient, fast-acting adhesive designed for quick bonding, repairs, and fixing applications.
 
 ### Sanitary
 
-- [High Pressure Shower](https://thekisanstore.in/products/high-pressure-shower/): Upgrade your bathroom with our premium high-pressure rain shower head. Crafted from durable stainless steel for an luxurious spa-like experience at home.
-- [Water Tank](https://thekisanstore.in/products/water-tank/): Premium-quality, UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.
+- [High Pressure Shower](https://thekisanstore.in/products/high-pressure-shower/): High-pressure square rain shower head crafted from durable stainless steel for everyday bathroom comfort. Stainless Steel Construction: Designed for regular bathroom moisture and long-term use.
+- [Water Tank](https://thekisanstore.in/products/water-tank/): UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.
 
 ### Hardware
 
-- [Fasteners](https://thekisanstore.in/products/fasteners/): Quality hardware fasteners, including nuts, bolts, screws, washers, and other available in various sizes, types, and specifications to meet different fastening requirements.
+- [Fasteners](https://thekisanstore.in/products/fasteners/): Hardware fasteners, including nuts, bolts, screws, washers and related fittings available in various sizes and types for construction work, furniture assembly, machinery installation and general…
 - [Biroja (Rosin) (Apollo)](https://thekisanstore.in/products/apollo-biroja-rosin/): Apollo Biroja (Rosin) is a resin-based product available in convenient metal tin packaging. It is commonly known as Biroja and is suitable for applications recommended by the manufacturer.
 
 ### Lubricants
@@ -82,4 +82,6 @@ Product catalogue only. Please contact us to confirm current availability, brand
 
 ## Optional
 
+- [Full plain-text knowledge base](https://thekisanstore.in/llms-full.txt): complete product specifications, guides, verified schemes and local updates
+- [Atom feed](https://thekisanstore.in/feed.xml): recently published and updated guides, schemes and local updates
 - [Sitemap](https://thekisanstore.in/sitemap.xml): every page of the website

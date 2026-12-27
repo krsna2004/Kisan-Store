@@ -15,7 +15,7 @@ import { escapeHtml } from "./lib/markdown.mjs";
 import { srcsetFor, pictureInfoFor, renderPicture, SIZES } from "./lib/images.mjs";
 import {
   bilingualText, bilingual, formatDate, articleBody, metaLine, sourcesBlock, relatedBlock,
-  headTags, articleStructuredData, breadcrumbStructuredData, astawanType, fillRegion
+  collectionStructuredData, headTags, articleStructuredData, breadcrumbStructuredData, astawanType, fillRegion
 } from "./lib/article-page.mjs";
 
 const SETTINGS = loadSettings();
@@ -37,7 +37,7 @@ function readArticles() {
   return articles;
 }
 
-function buildArticlePage(post, { header, footer, articles, products }) {
+function buildArticlePage(post, { header, footer, articles, products, allBySection }) {
   post = { ...post, title: String(post.title || "").trim() };
   const slug = safeSlug(post.slug);
   const canonical = `${SITE_URL}/astawan/${slug}/`;
@@ -81,7 +81,7 @@ ${metaLine(post, { cls: "astawan-post-meta", typeLabel: type.label })}
 ${image}
 ${articleBody(post, "astawan-post-content")}
 ${sourcesBlock(post, "article-sources")}
-${relatedBlock(post, { articles, products, urlPrefix: "/astawan/", cls: "article-related", heading: { en: "More from Astawan", hi: "अस्तावन से और" } })}
+${relatedBlock(post, { articles, products, urlPrefix: "/astawan/", cls: "article-related", heading: { en: "More from Astawan", hi: "अस्तावन से और" }, section: "astawan", allBySection })}
 <section class="astawan-related"><h2 data-en="Explore more about Astawan" data-hi="अस्तावन के बारे में और जानें">Explore more about Astawan</h2><p data-en="Discover local information, community updates and businesses." data-hi="स्थानीय जानकारी, सामुदायिक खबरें और व्यवसाय देखें।">Discover local information, community updates and businesses.</p><a class="button button-primary" href="/astawan/" data-en="Back to Astawan Local Hub" data-hi="अस्तावन लोकल हब पर वापस जाएँ">Back to Astawan Local Hub</a></section>
 </div></section>
 </main>${footer}</body></html>`;
@@ -175,6 +175,13 @@ function renderLanding(pageNum) {
   html = fillRegion(html, "astawan-featured", pageNum === 1 ? featuredCard(lead) : "");
   html = fillRegion(html, "astawan-list", lead && articles.length === 1 ? "" : listCards(slice));
   html = fillRegion(html, "astawan-pagination", staticPagination(pageNum, totalPages));
+  if (html.includes("<!-- kisan:list-structured-data -->")) {
+    const canon = pageNum === 1 ? `${SITE_URL}/astawan/` : `${SITE_URL}/astawan/page/${pageNum}/`;
+    const listItems = (pageNum === 1 && lead ? [lead, ...slice] : slice).map(p => ({ name: p.title, url: `${SITE_URL}/astawan/${p.slug}/` }));
+    const ld = collectionStructuredData({ settings: SETTINGS, canonical: canon, name: `Astawan Local Hub | ${SETTINGS.name}`, items: listItems }) +
+      breadcrumbStructuredData([{ name: "Home", url: `${SITE_URL}/` }, { name: "Astawan", url: `${SITE_URL}/astawan/` }]);
+    html = fillRegion(html, "list-structured-data", ld);
+  }
   if (pageNum > 1) html = withCanonicalAndTitle(html, `${SITE_URL}/astawan/page/${pageNum}/`, ` – Page ${pageNum}`);
   return html;
 }
@@ -194,9 +201,14 @@ for (let p = 2; p <= totalPages; p++) {
 const header = renderHeader("astawan");
 const footer = renderFooter();
 const products = readProducts();
+const allBySection = {
+  blog: publishedArticles("blog").articles,
+  schemes: publishedArticles("schemes").articles,
+  astawan: articles
+};
 for (const post of articles) {
   const directory = path.join(OUTPUT_DIR, safeSlug(post.slug));
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, "index.html"), buildArticlePage(post, { header, footer, articles, products }));
+  fs.writeFileSync(path.join(directory, "index.html"), buildArticlePage(post, { header, footer, articles, products, allBySection }));
 }
 console.log(`Generated Astawan hub (${topics.length} topics, ${totalPages} page(s)) and ${articles.length} article pages.`);

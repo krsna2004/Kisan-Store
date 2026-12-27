@@ -231,7 +231,7 @@ test("7/8. Visible (Published) vs hidden (Draft): drafts get no page, sitemap, s
 
 test("Product without a brand or price: valid Product structured data with no Offer and no brand", () => {
   const ld = productLd(dir, "valve");
-  eq(Object.keys(ld).sort(), ["@context", "@type", "category", "description", "image", "name", "url"], "keys");
+  eq(Object.keys(ld).sort(), ["@context", "@id", "@type", "category", "description", "image", "inLanguage", "isPartOf", "name", "url"], "keys");
   assert(/^https:\/\//.test(ld.image[0]), "image not absolute HTTPS");
 });
 
