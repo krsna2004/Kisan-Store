@@ -1,0 +1,103 @@
+{
+  "slug": "rajasthan-krishi-yantra-subsidy",
+  "section": "schemes",
+  "category": "rajasthan-farmer-schemes",
+  "date": "2026-12-27",
+  "branch": "bot/schemes-2026-12-27",
+  "submissions": 1,
+  "facts": [
+    {
+      "claim": "Under the Krishi Yantra Scheme of the Rajasthan Agriculture Department, purchasing equipment from an authorized dealer gives a subsidy of 40% of the total price, and up to 50% subsidy is given to government farmers.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "The Krishi Yantra Scheme under the Agriculture Department of the Rajasthan government has decided to start the Agricultural Machinery Subsidy Scheme for the convenience of farmers. In this scheme, if the farmer purchases farming equipment from an authorized dealer, then the state government gives a subsidy to the farmers which is 40% of the total price. Up to 50% subsidy is given to government farmers."
+    },
+    {
+      "claim": "Physical verification of the agricultural equipment is conducted by the Agriculture Supervisor or Assistant Agriculture Officer, and the grant is deposited directly into the farmer bank account after presenting the purchase bill.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "Physical verification of the instrument will be done by the Agriculture Supervisor/Assistant Agriculture Officer. Purchase bill will have to be presented at the time of verification. The grant will be paid online into the farmer's bank account."
+    },
+    {
+      "claim": "For a Seed drill or seed cum fertilizer drill with capacity from 20 B.H.P. to 35 B.H.P. or more, the subsidy is 50 percent of the price or maximum ₹15,000 to ₹28,000 whichever is less, or 40 percent of the price or maximum ₹12,000 to ₹22,400 whichever is less.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "1 Seed drill/seed cum fertilizer drill 20 B.H.P. With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the price or maximum ₹15,000-₹28,000 whichever is less.. 40 percent of the price or maximum ₹12,000-₹22,400, whichever is less."
+    },
+    {
+      "claim": "For a Disc Plough or Disc Harrow with capacity from 20 B.H.P. to 35 B.H.P. or more, the subsidy is 50 percent of the value or maximum ₹20,000 to ₹50,000 whichever is less, or 40 percent of the price or maximum ₹16,000 to ₹40,000 whichever is less.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "2 Disc Plough/Disc Harrow 20 B.H.P. ( Brake Horse Power) With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the value or maximum ₹20,000-₹50,000 whichever is less 40 percent of the price or maximum ₹16,000-₹40,000, whichever is less"
+    },
+    {
+      "claim": "For a Rotovator with capacity from 20 B.H.P. to 35 B.H.P. or more, the subsidy is 50 percent of the price or maximum ₹42,000 to ₹50,400 whichever is less, or 40 percent of the price or maximum ₹34,000 to ₹40,300 whichever is less.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "3 Rotovator 20 B.H.P. With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the price or maximum ₹42,000-₹50,400. Whichever is less 40 percent of the price or maximum ₹34,000-₹40,300, whichever is less."
+    },
+    {
+      "claim": "For a Multi crop thresher with capacity from 20 B.H.P. to 35 B.H.P. or more, the subsidy is 50 percent of the value or maximum ₹30,000 to ₹1,00,000 whichever is less, or 40 percent of the value or maximum ₹25,000 to ₹80,000 whichever is less.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "4 Multi crop thresher 20 B.H.P. With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the value or maximum ₹30,000-₹1,00,000. whichever is less. 40 percent of the value or maximum ₹25,000-₹80,000, whichever is less."
+    },
+    {
+      "claim": "For a Ridge Furrow Planter, Multi Crop Planter, or Tractor Operated Ripper with capacity from 20 B.H.P. to 35 B.H.P. or more, the grant is 50 percent of the value or maximum ₹30,000 to ₹75,000 whichever is less, or 40 percent of the price or maximum ₹24,000 to ₹60,000 whichever is less.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "5 Ridge Furrow Planter/ Multi Crop Planter/ Tractor Operated Ripper 20 B.H.P. With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the value or maximum ₹30,000-₹75,000. Whichever is less 40 percent of the price or maximum ₹24,000-₹60,000, whichever is less."
+    },
+    {
+      "claim": "For a Chisel plow with capacity from 20 B.H.P. to 35 B.H.P. or more, the subsidy is 50 percent of the price or maximum ₹10,000 to ₹20,000 whichever is less, or 40 percent of the price or maximum ₹8,000 to ₹16,000 whichever is lower.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "6 Chisel plow 20 B.H.P. With a capacity of less than 35 B.H.P. to a capacity of more than 50 percent of the price or maximum ₹10,000-₹20,000. Whichever is less 40 percent of the price or maximum ₹8,000-₹16,000, whichever is lower."
+    },
+    {
+      "claim": "The maximum grant on agricultural equipment is based on the BHP capacity of the tractor, power tiller, or power driven equipment.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "The limit of maximum grant on agricultural equipment mentioned above is the BHP of their tractor/power tiller/power driven equipment. Based on capacity."
+    },
+    {
+      "claim": "Subsidy on all other approved agricultural machinery is payable as per the provisions of Sub Mission on Agricultural Mechanization (SMAM) and NFSM (Wheat and Pulses).",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "Subsidy on all other approved agricultural machinery will be payable as per the provisions of Sub Mission on Agricultural Mechanization (SMAM). NFSM (Wheat and Pulses) Under the scheme, SMAM on agricultural equipment like Rotavator/Turbo Seeder, Multicrop Thresher, Seed Drill/Seed cum Fertilizer Drill, Disc Harrow/Disc Plow etc. The grant is payable as per the provisions of the scheme."
+    },
+    {
+      "claim": "The applicant must own agricultural land in their own name, or be in the revenue record in case of an undivided family, and for tractor-operated agricultural implements the tractor must be registered in the applicant name.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "Own agricultural land in his/her own name. In case of undivided family, the applicant's name must be in the revenue record. For tractor-operated agricultural implements, the tractor must be registered in the applicant's name."
+    },
+    {
+      "claim": "Applicants must not have received a grant for the same type of agricultural implement in the last 3 years, and not have received a grant for more than 3 different types of agricultural implements in a financial year.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "Not have received a grant for the same type of agricultural implement in the last three years. Not have received a grant for more than 3 different types of agricultural implements in a financial year."
+    },
+    {
+      "claim": "Required documents include Aadhaar Card or Jan Aadhaar Card, Caste certificate, and Copy of tractor registration certificate (R.C.) mandatory for tractor-driven equipment.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "Aadhar Card / Jan Aadhar Card, Caste certificate, Copy of tractor registration certificate (R.C.) (mandatory for tractor-driven equipment)."
+    },
+    {
+      "claim": "The farmer will be able to apply himself or by visiting the nearest e-Mitra centre.",
+      "source": "https://www.myscheme.gov.in/schemes/ky",
+      "quote": "The farmer will be able to apply himself or by visiting the nearest e-Mitra centre."
+    }
+  ],
+  "audit": {
+    "verdict": "pass",
+    "date": "2026-12-27",
+    "content_sha": "aaf6d9cf90d3109a",
+    "found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "read_by_auditor": [],
+    "disputed": []
+  }
+}
