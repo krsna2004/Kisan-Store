@@ -1,20 +1,17 @@
 // The only script that writes sitemap.xml.
 //
 // Built entirely from the current content, so deleted or unpublished entries
-// drop out automatically. URL order matches the previous two-step output:
-// static pages, blog articles (/blog/<slug>/), Astawan articles, then products.
-//
-// Pages with a photo also list it (<image:image>, Google's image sitemap
-// extension), so the photos can be found in image search. Only existing local
-// files are listed. robots.txt is written here too, from SEO Defaults.
-//
-// Before this script existed, build-blog-index.mjs wrote the sitemap and
-// build-product-pages.mjs re-read it and appended products, which made the
-// result depend on script order.
+// drop out automatically. Includes:
+//   - static pages, active product/blog/scheme category hubs, articles, products
+//   - dedicated Hindi (/hi/...) pages with reciprocal xhtml:link hreflang alternates
+//   - deterministic content-derived <lastmod> (never wall-clock or git timestamps)
+//   - Google image sitemap entries (<image:image> with <image:loc> and <image:title>)
 import fs from "node:fs";
 import { SITE_URL, readProducts, namedProducts, productSlug } from "./lib/content.mjs";
 import { publishedArticles } from "./lib/articles.mjs";
+import { resolveCatalogue, catalogueExists, isPublished } from "./lib/catalogue.mjs";
 import { loadSettings } from "./lib/settings.mjs";
+import { bilingualPairs } from "./lib/i18n-urls.mjs";
 
 const STATIC_PAGES = [
   "/",
@@ -40,9 +37,11 @@ function escapeXML(value) {
 }
 
 const lastmod = article => {
-  const value = String(article.updated_date || article.date || "").slice(0, 10);
+  const value = String(article?.updated_date || article?.date || "").slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
 };
+
+const maxLastmod = list => list.map(lastmod).filter(Boolean).sort().pop() || undefined;
 
 /** Absolute URL of a local image that exists, else undefined. */
 function imageUrl(value) {
@@ -51,23 +50,93 @@ function imageUrl(value) {
   return SITE_URL + "/" + p.split("/").map(encodeURIComponent).join("/");
 }
 
-/** [{ url, lastmod?, image? }]. Articles carry lastmod (last updated date, else publication date). */
+/** [{ url, lastmod?, image?, imageTitle?, alternates? }]. */
 export function sitemapEntries() {
   const blogPosts = publishedArticles("blog").articles;
   const activeBlogCategories = [...new Set(blogPosts.map(p => p.category_slug).filter(Boolean))].sort();
   const schemePosts = publishedArticles("schemes").articles;
   const activeSchemeCategories = [...new Set(schemePosts.map(p => p.category_slug).filter(Boolean))].sort();
-  const entries = [
-    ...STATIC_PAGES.map(url => ({ url })),
-    ...activeBlogCategories.map(slug => ({ url: `/blog/category/${slug}/` })),
-    ...blogPosts.map(post => ({ url: `/blog/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
-    ...activeSchemeCategories.map(slug => ({ url: `/schemes/category/${slug}/` })),
-    ...schemePosts.map(post => ({ url: `/schemes/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
-    ...publishedArticles("astawan").articles.map(post => ({ url: `/astawan/${post.slug}/`, lastmod: lastmod(post), image: imageUrl(post.image) })),
-    ...namedProducts(readProducts()).map(product => ({ url: `/products/${productSlug(product)}/`, image: imageUrl(product.image) })).filter(e => e.url !== "/products//")
+  const astawanPosts = publishedArticles("astawan").articles;
+  const products = namedProducts(readProducts());
+
+  const activeProductCategories = catalogueExists()
+    ? [...new Set(resolveCatalogue().entries.filter(isPublished).map(e => String(e.category || "").trim()).filter(Boolean))].sort()
+    : [];
+
+  const allPosts = [...blogPosts, ...schemePosts, ...astawanPosts];
+  const { pairs, enToHi, hiToEn } = bilingualPairs();
+
+  const staticLastmod = {
+    "/": maxLastmod(allPosts),
+    "/blog.html": maxLastmod(blogPosts),
+    "/schemes/": maxLastmod(schemePosts),
+    "/astawan/": maxLastmod(astawanPosts)
+  };
+
+  const enEntries = [
+    ...STATIC_PAGES.map(url => ({ url, lastmod: staticLastmod[url] })),
+    ...activeProductCategories.map(slug => ({ url: `/products/category/${slug}/` })),
+    ...activeBlogCategories.map(slug => ({
+      url: `/blog/category/${slug}/`,
+      lastmod: maxLastmod(blogPosts.filter(p => p.category_slug === slug))
+    })),
+    ...blogPosts.map(post => ({
+      url: `/blog/${post.slug}/`,
+      lastmod: lastmod(post),
+      image: imageUrl(post.image),
+      imageTitle: String(post.title || "").trim() || undefined
+    })),
+    ...activeSchemeCategories.map(slug => ({
+      url: `/schemes/category/${slug}/`,
+      lastmod: maxLastmod(schemePosts.filter(p => p.category_slug === slug))
+    })),
+    ...schemePosts.map(post => ({
+      url: `/schemes/${post.slug}/`,
+      lastmod: lastmod(post),
+      image: imageUrl(post.image),
+      imageTitle: String(post.title || "").trim() || undefined
+    })),
+    ...astawanPosts.map(post => ({
+      url: `/astawan/${post.slug}/`,
+      lastmod: lastmod(post),
+      image: imageUrl(post.image),
+      imageTitle: String(post.title || "").trim() || undefined
+    })),
+    ...products.map(product => ({
+      url: `/products/${productSlug(product)}/`,
+      image: imageUrl(product.image),
+      imageTitle: String(product.name || "").trim() || undefined
+    })).filter(e => e.url !== "/products//")
   ];
+
+  // Add Hindi counterparts only when their generated HTML file exists (or would be paired).
+  const byEnUrl = new Map(enEntries.map(e => [e.url, e]));
+  const hiEntries = [];
+  for (const pair of pairs) {
+    if (!fs.existsSync(pair.file)) continue;
+    const base = byEnUrl.get(pair.en);
+    const imgTitleHi = pair.kind === "product"
+      ? String(pair.data?.name_hi || pair.data?.name || "").trim()
+      : pair.kind === "article"
+        ? String(pair.data?.title_hi || pair.data?.title || "").trim()
+        : undefined;
+    hiEntries.push({
+      url: pair.hi,
+      lastmod: base?.lastmod || pair.lastmod || undefined,
+      image: base?.image,
+      imageTitle: imgTitleHi || base?.imageTitle
+    });
+  }
+
   const seen = new Set();
-  return entries.filter(e => !seen.has(e.url) && seen.add(e.url)).map(e => ({ ...e, url: SITE_URL + e.url }));
+  return [...enEntries, ...hiEntries]
+    .filter(e => !seen.has(e.url) && seen.add(e.url))
+    .map(e => {
+      const enPath = enToHi.has(e.url) ? e.url : (hiToEn.get(e.url) || null);
+      const hiPath = enPath ? enToHi.get(enPath) : null;
+      const alternates = enPath && hiPath ? { en: SITE_URL + enPath, hi: SITE_URL + hiPath } : null;
+      return { ...e, url: SITE_URL + e.url, alternates };
+    });
 }
 
 export const sitemapUrls = () => sitemapEntries().map(e => e.url);
@@ -76,9 +145,16 @@ export function writeSitemap(file = "sitemap.xml") {
   const entries = sitemapEntries();
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    ...entries.map(e => `  <url><loc>${escapeXML(e.url)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}` +
-      `${e.image ? `<image:image><image:loc>${escapeXML(e.image)}</image:loc></image:image>` : ""}</url>`),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries.map(e => {
+      const img = e.image
+        ? `<image:image><image:loc>${escapeXML(e.image)}</image:loc>${e.imageTitle ? `<image:title>${escapeXML(e.imageTitle)}</image:title>` : ""}</image:image>`
+        : "";
+      const alts = e.alternates
+        ? `<xhtml:link rel="alternate" hreflang="en-IN" href="${escapeXML(e.alternates.en)}"/><xhtml:link rel="alternate" hreflang="hi-IN" href="${escapeXML(e.alternates.hi)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeXML(e.alternates.en)}"/>`
+        : "";
+      return `  <url><loc>${escapeXML(e.url)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}${alts}${img}</url>`;
+    }),
     "</urlset>",
     ""
   ].join("\n");

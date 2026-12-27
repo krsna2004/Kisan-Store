@@ -4,13 +4,17 @@
   "image": "assets/images/home-water-tank.jpg",
   "image_alt": "Plastic water tanks in orange, blue, white and green",
   "available": true,
-  "description": "Premium-quality, UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.",
+  "description": "UV-stabilised plastic water tanks designed for durable, leak-proof, and safe domestic and commercial water storage.\n\n## Key Features & Buying Checklist\n\n- **UV-Stabilised Material:** Built to handle outdoor sunlight on rooftops and open terraces.\n- **Leak-Proof Design:** Helps maintain clean, reliable water storage for homes, shops and farm buildings.\n- **Practical Sizing:** Choose tank capacity based on household size, daily water use and backup needs.\n- **Base Preparation:** Place the tank on a flat, clean, solid platform that supports its full filled weight.\n- **Fittings Check:** Pair with properly sized tank nipples, outlet ball valves, overflow pipes and a secure lid.\n\n## Common Buyer Questions\n\n### How do I pick the right water tank capacity?\n\nBase capacity on the number of people using water, daily kitchen and bathroom needs, and how often your pump or supply fills the tank. Confirm available capacities and dimensions with the store before building the stand.\n\n### Does tank colour matter?\n\nPlastic water tanks come in multiple colours such as orange, blue, white and green. Match your roof placement, sunlight exposure and preferred model; ask the store which options are currently in stock.\n\n### What fittings are needed during installation?\n\nMost overhead tank setups need inlet and outlet connections, a stop valve for servicing, an air vent or overflow line, and compatible plumbing pipes.",
   "name_hi": "वॉटर टैंक",
-  "description_hi": "उच्च गुणवत्ता और मजबूत प्लास्टिक वॉटर टैंक, जो टिकाऊ, लीक-प्रूफ और पानी को सुरक्षित रखने के लिए सही विकल्प हैं।",
+  "description_hi": "मजबूत और UV-स्टेबलाइज़्ड प्लास्टिक वॉटर टैंक, जो घर और दुकान में टिकाऊ, लीक-प्रूफ और सुरक्षित पानी भंडारण के लिए उपयोगी हैं।\n\n## मुख्य विशेषताएँ और खरीदारी से पहले जाँच\n\n- **UV-स्टेबलाइज़्ड मटेरियल:** छत और खुली जगह पर धूप में उपयोग के लिए तैयार।\n- **लीक-प्रूफ बनावट:** घर, दुकान और फार्म के लिए सुरक्षित पानी भंडारण में सहायक।\n- **सही क्षमता का चुनाव:** परिवार के सदस्यों, रोज़ाना पानी के उपयोग और बैकअप की ज़रूरत के अनुसार क्षमता चुनें।\n- **समतल आधार:** टैंक को हमेशा सपाट, साफ और मजबूत प्लेटफ़ॉर्म पर रखें जो भरे हुए टैंक का वजन सह सके।\n- **फिटिंग की जाँच:** टैंक के साथ सही साइज़ के निपल, आउटलेट बॉल वाल्व, ओवरफ्लो पाइप और मज़बूत ढक्कन लगाएँ।\n\n## अक्सर पूछे जाने वाले सवाल\n\n### पानी की टंकी का सही साइज़ कैसे चुनें?\n\nपरिवार के सदस्यों की संख्या, रोज़ाना घरेलू उपयोग और पानी भरने की आवृत्ति को देखकर क्षमता तय करें। स्टैंड बनाने से पहले दुकान से उपलब्ध साइज़ और माप पूछ लें।\n\n### क्या टैंक का रंग मायने रखता है?\n\nप्लास्टिक वॉटर टैंक नारंगी, नीले, सफेद और हरे जैसे कई रंगों में आते हैं। छत की धूप और अपनी पसंद के अनुसार विकल्प चुनें; स्टॉक में उपलब्ध रंग दुकान से पूछें।\n\n### टैंक लगाते समय कौन-सी फिटिंग चाहिए?\n\nआमतौर पर इनलेट और आउटलेट कनेक्शन, मरम्मत के लिए स्टॉप वाल्व, ओवरफ्लो लाइन और संगत प्लंबिंग पाइप की ज़रूरत होती है।",
   "sort_order": 3,
   "status": "Published",
   "slug": "water-tank",
   "seo_title": "Plastic Water Tanks, UV-Stabilised | The Kisan Store",
-  "meta_description": "UV-stabilised, leak-proof plastic water tanks for safe storage at home or shop. At The Kisan Store, Astawan, Kumher (Bharatpur). Ask for price.",
-  "search_keywords": "Water tank, Plastic water tank, Tanki, Overhead tank, Water storage tank, पानी की टंकी, टंकी"
+  "meta_description": "UV-stabilised, leak-proof plastic water tanks for safe storage at home or shop. Ask about sizes and availability at The Kisan Store.",
+  "search_keywords": "Water tank, Plastic water tank, Tanki, Overhead tank, Water storage tank, पानी की टंकी, टंकी",
+  "specifications": [
+    { "label": "Material", "value": "UV-stabilised plastic", "label_hi": "मटेरियल", "value_hi": "UV-स्टेबलाइज़्ड प्लास्टिक" },
+    { "label": "Design", "value": "Multi-purpose domestic & commercial water storage", "label_hi": "उपयोग", "value_hi": "घरेलू और व्यावसायिक पानी भंडारण" }
+  ]
 }

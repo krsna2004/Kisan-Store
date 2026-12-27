@@ -257,12 +257,13 @@ for (const [section, file] of [["blog", "content/blog-index.json"], ["schemes", 
 
 // ------------------------------------------------------------------ sitemap
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?(?:<image:image><image:loc>[^<]+<\/image:loc><\/image:image>)?<\/url>/g)].map(m => ({ loc: decode(m[1]), lastmod: m[2] }));
+const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?(?:<xhtml:link\s[^>]*\/>)*(?:<image:image><image:loc>[^<]+<\/image:loc>(?:<image:title>[^<]*<\/image:title>)?<\/image:image>)?<\/url>/g)].map(m => ({ loc: decode(m[1]), lastmod: m[2] }));
 expect(entries.length === (sitemap.match(/<url>/g) || []).length, "sitemap has <url> entries in an unexpected format");
 expect(!entries.some(e => e.loc.includes("?")), "sitemap contains ?slug= or other query URLs");
 for (const e of entries) expect(fileFor(e.loc), `sitemap: ${e.loc} does not resolve`);
 for (const { from, to } of MOVED_PAGES) expect(!entries.some(e => e.loc === SITE + from && canonicalOf(fs.readFileSync(fileFor(from), "utf8")) === SITE + to), `sitemap lists the moved address ${from}`);
-const sitemapArticles = entries.filter(e => /\/(blog|schemes|astawan)\/[^/]+\/$/.test(e.loc));
+const enArticleRe = new RegExp(`^${SITE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/(blog|schemes|astawan)/[^/]+/$`);
+const sitemapArticles = entries.filter(e => enArticleRe.test(e.loc));
 const wantArticles = [
   ...published.blog.map(a => ({ loc: `${SITE}/blog/${a.slug}/`, lastmod: a.updated_date || a.date })),
   ...published.schemes.map(a => ({ loc: `${SITE}/schemes/${a.slug}/`, lastmod: a.updated_date || a.date })),

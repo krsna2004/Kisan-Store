@@ -7,6 +7,10 @@ import { srcsetAttributes, SIZES } from "./lib/images.mjs";
 import { icon } from "./lib/icons.mjs";
 import { renderInline } from "./lib/markdown.mjs";
 import { confirmedPrice, stockStatus, productImageUrl } from "./lib/product-data.mjs";
+import { publishedArticles } from "./lib/articles.mjs";
+import { resolveCatalogue, catalogueExists } from "./lib/catalogue.mjs";
+import { bilingual, bilingualText } from "./lib/article-page.mjs";
+import { catalogueCard, productCategoryLinksHtml, activeProductCategories } from "./build-catalogue-page.mjs";
 
 // Store name, website address and WhatsApp number come from the business settings.
 const SETTINGS = loadSettings();
@@ -175,13 +179,15 @@ function absoluteAssetPath(value) {
 }
 
 
-function makeProductPage(product, slug) {
+function makeProductPage(product, slug, { allProducts = [], catByName = new Map(), allArticles = [], activeCatSlugs = new Set() } = {}) {
 
   const name = String(product.name || "Product").trim();
   const nameHi = String(product.name_hi || name).trim();
 
   const category = String(product.category || "Hardware").trim();
   const categoryHi = String(product.category_hi || category).trim();
+  const catObj = catByName.get(category);
+  const catSlug = catObj && activeCatSlugs.has(String(catObj.slug || "").trim()) ? String(catObj.slug).trim() : "";
 
   const description = String(
     product.description ||
@@ -241,11 +247,14 @@ function makeProductPage(product, slug) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${canonical}#product`,
     name,
     description: plainDescription,
     url: canonical,
     image: imageUrl ? [imageUrl] : undefined,
     category,
+    inLanguage: ["en", "hi"],
+    isPartOf: { "@id": `${SITE_URL}/#website` },
     // Only a real SKU from the CMS; never made up from the URL.
     sku: String(product.sku || "").trim() || undefined,
     brand: product.brand
@@ -277,15 +286,39 @@ function makeProductPage(product, slug) {
     if (schema[key] === undefined) delete schema[key];
   }
 
+  const crumbItems = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` }
+  ];
+  if (catSlug) {
+    crumbItems.push({ "@type": "ListItem", position: 3, name: category, item: `${SITE_URL}/products/category/${catSlug}/` });
+  }
+  crumbItems.push({ "@type": "ListItem", position: crumbItems.length + 1, name, item: canonical });
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` },
-      { "@type": "ListItem", position: 3, name, item: canonical }
-    ]
+    itemListElement: crumbItems
   };
+
+  // Reverse guide/scheme/local links for this product (hub-and-spoke internal linking)
+  const matchedArticles = allArticles.filter(a => Array.isArray(a.related_products) && a.related_products.includes(slug));
+  let relatedGuideLinks = matchedArticles.slice(0, 4);
+  if (!relatedGuideLinks.length) {
+    const catLower = category.toLowerCase();
+    relatedGuideLinks = allArticles.filter(a =>
+      String(a.category || "").toLowerCase().includes(catLower) ||
+      String(a.title || "").toLowerCase().includes(name.toLowerCase().split(" ")[0])
+    ).slice(0, 4);
+  }
+  const siblingProducts = allProducts
+    .filter(p => safeSlug(p) !== slug && String(p.category || "").trim() === category)
+    .slice(0, 4);
+  const relatedSectionsHtml = (relatedGuideLinks.length || siblingProducts.length || catSlug) ? `
+<section class="article-related product-related-links">
+${relatedGuideLinks.length ? `${bilingual("h2", "Buying guides & schemes", "खरीदारी गाइड और सरकारी योजनाएँ")}<ul class="article-related-list">${relatedGuideLinks.map(a => `<li><a href="/${encodeURIComponent(a._section)}/${encodeURIComponent(a.slug)}/">${bilingualText("span", a.title, a.title_hi)}</a></li>`).join("")}</ul>` : ""}
+${(siblingProducts.length || catSlug) ? `${bilingual("h2", "Related products", "संबंधित उत्पाद")}<ul class="article-related-list">${siblingProducts.map(p => `<li><a href="/products/${encodeURIComponent(safeSlug(p))}/">${bilingualText("span", p.name, p.name_hi)}</a></li>`).join("")}${catSlug ? `<li><a href="/products/category/${encodeURIComponent(catSlug)}/">${bilingual("span", `All ${category} products`, `सभी ${categoryHi} उत्पाद`)}</a></li>` : ""}</ul>` : ""}
+</section>` : "";
 
   const brandName = String(product.brand || "").trim();
   const brandNameHi = String(product.brand_hi || brandName).trim();
@@ -355,15 +388,18 @@ ${specifications.map(row => `        <tr><th scope="row">${escapeHtml(hindi ? (r
 
 <title>${escapeHtml(seoTitle)}</title>
 <meta name="description" content="${escapeHtml(metaDescription)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${escapeHtml(canonical)}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${escapeHtml(seoTitle)}">
 <meta property="og:description" content="${escapeHtml(metaDescription)}">
 <meta property="og:url" content="${escapeHtml(canonical)}">
 
-${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
+${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n${imageAlt ? `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}">\n` : ""}<meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">` : ""}
+<link rel="alternate" type="application/atom+xml" title="${escapeHtml(SETTINGS.name)}" href="${escapeHtml(SETTINGS.siteUrl)}/feed.xml">
 ${keywordsMarkup}
 
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
@@ -386,7 +422,7 @@ ${siteLayout.header}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="/" data-en="Home" data-hi="होम">Home</a>${icon("chevron-right")}
   <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a>${icon("chevron-right")}
-  <span aria-current="page" data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</span>
+  ${catSlug ? `<a href="/products/category/${encodeURIComponent(catSlug)}/" data-en="${escapeHtml(category)}" data-hi="${escapeHtml(categoryHi)}">${escapeHtml(category)}</a>${icon("chevron-right")}\n  ` : ""}<span aria-current="page" data-en="${escapeHtml(name)}" data-hi="${escapeHtml(nameHi)}">${escapeHtml(name)}</span>
 </nav>
 
 <div class="product-language" role="group" aria-label="Choose language">
@@ -468,6 +504,7 @@ ${longDescription ? `
 
 </section>
 </div>
+${relatedSectionsHtml}
 </main>
 
 <div class="sticky-cta" data-sticky-cta inert>
@@ -575,13 +612,133 @@ function makeCatalogueIndex(sourceHtml) {
   return html;
 }
 
+function categoryPageTitle(catName) {
+  const loc = SETTINGS.address.parts.en;
+  const full = `${catName} in ${loc.subdistrict}, ${loc.district}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`;
+  if (full.length <= 65) return full;
+  const medium = `${catName} in ${loc.subdistrict}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`;
+  if (medium.length <= 65) return medium;
+  return `${catName}${SETTINGS.seo.titleSeparator}${SETTINGS.name}`;
+}
+
+function buildProductCategoryPage(cat, catProducts, { activeCategories, allArticles }) {
+  const catSlug = String(cat.slug).trim();
+  const catName = String(cat.name).trim();
+  const catNameHi = String(cat.name_hi || catName).trim();
+  const canonical = `${SITE_URL}/products/category/${catSlug}/`;
+  const title = categoryPageTitle(catName);
+  const fallbackDesc = `${catName} products at ${SETTINGS.name}, ${SETTINGS.address.localityLine.en}. Ask about current brands, sizes, stock and prices on WhatsApp.`;
+  const description = String(cat.description || fallbackDesc).trim().slice(0, 160);
+  const descriptionHi = String(cat.description_hi || `${SETTINGS.address.localityLine.hi} में ${catNameHi} के उत्पाद। मौजूदा ब्रांड, साइज़, स्टॉक और कीमत की पुष्टि के लिए संपर्क करें।`).trim();
+  const shareImage = absoluteUrl(SETTINGS, SETTINGS.seo.defaultShareImage);
+
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonical}#page`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: ["en", "hi"],
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#store` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: catProducts.length,
+      itemListElement: catProducts.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: String(p.name).trim(),
+        url: `${SITE_URL}/products/${safeSlug(p)}/`
+      }))
+    }
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` },
+      { "@type": "ListItem", position: 3, name: catName, item: canonical }
+    ]
+  };
+
+  const productSlugs = new Set(catProducts.map(safeSlug));
+  const relatedGuides = allArticles
+    .filter(a => (Array.isArray(a.related_products) && a.related_products.some(s => productSlugs.has(s))) ||
+      String(a.category || "").toLowerCase().includes(catName.toLowerCase()))
+    .slice(0, 4);
+
+  const guidesHtml = relatedGuides.length ? `
+    <section class="article-related">
+      ${bilingual("h2", `Buying guides & schemes for ${catName}`, `${catNameHi} से जुड़े गाइड और योजनाएँ`)}
+      <ul class="article-related-list">
+        ${relatedGuides.map(a => `<li><a href="/${encodeURIComponent(a._section)}/${encodeURIComponent(a.slug)}/">${bilingualText("span", a.title, a.title_hi)}</a></li>`).join("")}
+      </ul>
+    </section>` : "";
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n  <meta property="og:image:alt" content="${escapeHtml(`${catName} at ${SETTINGS.name}`)}">` : ""}
+  <meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">
+  <link rel="alternate" type="application/atom+xml" title="${escapeHtml(SETTINGS.name)}" href="${escapeHtml(SETTINGS.siteUrl)}/feed.xml">
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script src="/script.js" defer></script>
+  <script src="/website-search.js" defer></script>
+  <script type="application/ld+json">${JSON.stringify(collectionSchema).replace(/</g, "\\u003c")}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")}</script>
+</head>
+<body>
+${siteLayout.header}
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="/" data-en="Home" data-hi="होम">Home</a> / <a href="/products.html" data-en="Products" data-hi="उत्पाद">Products</a> / ${bilingualText("span", catName, catNameHi)}</nav>
+      <p class="eyebrow" data-en="PRODUCT CATEGORY" data-hi="उत्पाद श्रेणी">PRODUCT CATEGORY</p>
+      ${bilingualText("h1", catName, catNameHi)}
+      <p data-en="${escapeHtml(description)}" data-hi="${escapeHtml(descriptionHi)}">${escapeHtml(description)}</p>
+    </div>
+  </section>
+  <section class="section catalog">
+    <div class="container">
+      <nav class="blog-category-links" aria-label="Product categories">${productCategoryLinksHtml(activeCategories, catSlug)}</nav>
+      <p class="catalog-status">${bilingual("span", `${catProducts.length} ${catProducts.length === 1 ? "product" : "products"}`, `${catProducts.length} उत्पाद`)}</p>
+      <div class="product-grid">${catProducts.map(p => catalogueCard(p)).join("")}</div>
+      ${guidesHtml}
+      <p class="post-back"><a class="inline-link" href="/products.html">${icon("arrow-left")}<span data-en="Back to all products" data-hi="सभी उत्पादों पर वापस जाएँ">Back to all products</span></a></p>
+    </div>
+  </section>
+</main>
+${siteLayout.footer}
+</body>
+</html>
+`;
+}
+
 
 // sitemap.xml is written by scripts/build-sitemap.mjs (run by scripts/build.mjs).
 
 
 function main() {
   // An empty file (Pages CMS writes one when every product is removed) means no products.
-  const products = readProducts(PRODUCT_DATA);
+  const products = readProducts(PRODUCT_DATA).filter(p => p && String(p.name || "").trim());
 
   if (!fs.existsSync(CATALOGUE_HTML)) {
     throw new Error(`Required catalogue file not found: ${CATALOGUE_HTML}`);
@@ -598,16 +755,23 @@ function main() {
     "utf8"
   );
 
+  // Load categories & published articles across all streams for reverse links and category hubs.
+  const activeCategories = activeProductCategories();
+  const activeCatSlugs = new Set(activeCategories.map(c => String(c.slug).trim()));
+  const allCats = catalogueExists() ? resolveCatalogue().categories : [];
+  const catByName = new Map(allCats.map(c => [String(c.name || "").trim(), c]));
+  const allArticles = [];
+  for (const section of ["blog", "schemes", "astawan"]) {
+    for (const a of publishedArticles(section).articles) {
+      allArticles.push({ ...a, _section: section });
+    }
+  }
+
   const used = new Set();
   const slugs = [];
 
   // Generate an individual page for every product.
   for (const product of products) {
-    if (!product || !String(product.name || "").trim()) {
-      console.warn("Skipping a product without a name.");
-      continue;
-    }
-
     const slug = safeSlug(product);
 
     if (!slug) {
@@ -631,14 +795,29 @@ function main() {
 
     fs.writeFileSync(
       path.join(dir, "index.html"),
-      makeProductPage(product, slug),
+      makeProductPage(product, slug, { allProducts: products, catByName, allArticles, activeCatSlugs }),
       "utf8"
     );
   }
 
+  // Generate static category landing pages (/products/category/<slug>/).
+  const categoryRoot = path.join(OUTPUT_DIR, "category");
+  fs.rmSync(categoryRoot, { recursive: true, force: true });
+  for (const cat of activeCategories) {
+    const catName = String(cat.name).trim();
+    const catProducts = products.filter(p => String(p.category || "").trim() === catName);
+    if (!catProducts.length) continue;
+    const dir = path.join(categoryRoot, String(cat.slug).trim());
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "index.html"),
+      buildProductCategoryPage(cat, catProducts, { activeCategories, allArticles }),
+      "utf8"
+    );
+  }
 
   console.log(
-    `Generated ${slugs.length} product pages in /${OUTPUT_DIR}/.`
+    `Generated ${slugs.length} product pages and ${activeCategories.length} category page(s) in /${OUTPUT_DIR}/.`
   );
 }
 

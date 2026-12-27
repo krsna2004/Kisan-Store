@@ -20,6 +20,7 @@ import { BOT_BRANCH_RE, ALLOWED_BOT_FILE_RE, REQUIRED_CHECKS, SCHEDULE, BOT_AUTH
 import { SECTIONS } from "./lib/articles.mjs";
 import { storeToday } from "./lib/content.mjs";
 import { botArticlesAt, servedUntil, recordProblems, recordFile } from "./lib/article-audit.mjs";
+import { submitIndexNow } from "./integrations/indexnow.mjs";
 
 const SITE = "https://thekisanstore.in";
 const WORKFLOW = "build-blog-index.yml";
@@ -168,6 +169,7 @@ async function main() {
     console.log("Rebuild started on main.");
   }
 
+  const liveUrls = [];
   await Promise.all(urls.map(async url => {
     let live = false;
     for (let i = 0; i < 40 && !live; i++) {
@@ -175,8 +177,24 @@ async function main() {
       try { live = (await fetch(`${url}?check=${sha.slice(0, 8) || Date.now()}`, { signal: AbortSignal.timeout(15000) })).ok; } catch { live = false; }
     }
     console.log(live ? `LIVE: ${url}` : `NOT LIVE YET: ${url}. Look at the "${WORKFLOW}" run on GitHub.`);
-    if (!live) process.exitCode = 3;
+    if (live) {
+      liveUrls.push(url);
+      const hiUrl = url.replace(`${SITE}/`, `${SITE}/hi/`);
+      try {
+        if ((await fetch(`${hiUrl}?check=${sha.slice(0, 8) || Date.now()}`, { signal: AbortSignal.timeout(8000) })).ok) {
+          liveUrls.push(hiUrl);
+        }
+      } catch { /* no Hindi counterpart or transient error */ }
+    } else process.exitCode = 3;
   }));
+  if (liveUrls.length && process.env.RELEASE_SKIP_INDEXNOW !== "1") {
+    try {
+      const r = await submitIndexNow(liveUrls);
+      console.log(`IndexNow: submitted ${r.payload.urlList.length} live URL(s) -> HTTP ${r.status}`);
+    } catch (e) {
+      console.log(`IndexNow skipped: ${e.message}`);
+    }
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) await main();

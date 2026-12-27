@@ -90,8 +90,93 @@ export function llmsText() {
     lines.push("", "## Astawan local information", "");
     for (const a of local) lines.push(item(a.title, `${site}/astawan/${a.slug}/`, a.description));
   }
-  lines.push("", "## Optional", "", `- [Sitemap](${site}/sitemap.xml): every page of the website`, "");
+  lines.push(
+    "",
+    "## Optional",
+    "",
+    `- [Full plain-text knowledge base](${site}/llms-full.txt): complete product specifications, guides, verified schemes and local updates`,
+    `- [Atom feed](${site}/feed.xml): recently published and updated guides, schemes and local updates`,
+    `- [Sitemap](${site}/sitemap.xml): every page of the website`,
+    ""
+  );
   return lines.join("\n");
+}
+
+const fullText = body => String(body || "").replace(/\r\n?/g, "\n").split("\n").map(l => l.trimEnd()).join("\n").trim();
+
+/** Complete plain-text knowledge base for AI tools, built strictly from published content. */
+export function llmsFullText() {
+  const s = loadSettings();
+  const site = s.siteUrl;
+  const lines = [`# ${s.name} — Full Reference`, "", `> ${str(s.description)}`, ""];
+  if (s.alternateNames?.length) lines.push(`Also known as: ${s.alternateNames.join(", ")}.`, "");
+
+  lines.push("## Store details", "");
+  lines.push(`- Website: ${site}/`);
+  lines.push(`- Address: ${s.address.full.en}`);
+  lines.push(`- Opening hours: ${s.hours.long.en}`);
+  lines.push(`- Phone: ${s.phone.display}`);
+  lines.push(`- WhatsApp: ${s.whatsapp.url}`);
+  if (s.email) lines.push(`- Email: ${s.email}`);
+  if (s.mapUrl) lines.push(`- Map: ${s.mapUrl}`);
+  if (s.areasServed?.length) lines.push(`- Areas served: ${s.areasServed.map(a => a.name).join(", ")}`);
+
+  const products = namedProducts(readProducts());
+  if (products.length) {
+    lines.push("", "## Products", "");
+    for (const p of products) {
+      const slug = productSlug(p);
+      lines.push(`### ${str(p.name)}`, "");
+      lines.push(`URL: ${site}/products/${slug}/`);
+      if (str(p.category)) lines.push(`Category: ${str(p.category)}`);
+      if (str(p.brand)) lines.push(`Brand: ${str(p.brand)}`);
+      const priceNum = Number(p.price);
+      if (p.price !== undefined && p.price !== null && String(p.price).trim() !== "" && Number.isFinite(priceNum) && priceNum > 0) {
+        lines.push(`Price: ₹${priceNum.toFixed(2)} INR`);
+      }
+      if (Array.isArray(p.specifications) && p.specifications.length) {
+        lines.push("Specifications:");
+        for (const row of p.specifications) {
+          if (row && str(row.label) && str(row.value)) lines.push(`- ${str(row.label)}: ${str(row.value)}`);
+        }
+      }
+      const desc = fullText(markdownToPlainText(p.description || ""));
+      if (desc) lines.push("", desc);
+      lines.push("");
+    }
+  }
+
+  const sections = [
+    ["blog", "Buying Guides"],
+    ["schemes", "Government Schemes"],
+    ["astawan", "Astawan Local Information"]
+  ];
+  for (const [section, heading] of sections) {
+    const list = publishedArticles(section).articles;
+    if (!list.length) continue;
+    lines.push(`## ${heading}`, "");
+    for (const a of list) {
+      lines.push(`### ${str(a.title)}`, "");
+      lines.push(`URL: ${site}/${section}/${a.slug}/`);
+      if (str(a.category)) lines.push(`Category: ${str(a.category)}`);
+      if (str(a.date)) lines.push(`Published: ${str(a.date)}`);
+      if (str(a.updated_date)) lines.push(`Updated: ${str(a.updated_date)}`);
+      if (str(a.author)) lines.push(`Author: ${str(a.author)}`);
+      if (str(a.description)) lines.push(`Summary: ${str(a.description)}`);
+      const body = fullText(markdownToPlainText(a.content || ""));
+      if (body) lines.push("", body);
+      const sources = (a.sources || []).filter(src => src && str(src.name) && /^https?:\/\//.test(str(src.url)));
+      if (sources.length) {
+        lines.push("", "Sources:");
+        for (const src of sources) {
+          const checked = str(src.checked) ? ` (checked ${str(src.checked)})` : "";
+          lines.push(`- ${str(src.name)}: ${str(src.url)}${checked}`);
+        }
+      }
+      lines.push("");
+    }
+  }
+  return lines.join("\n").trimEnd() + "\n";
 }
 
 export function writeLlms(file = "llms.txt") {
@@ -100,4 +185,13 @@ export function writeLlms(file = "llms.txt") {
   return text;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) writeLlms();
+export function writeLlmsFull(file = "llms-full.txt") {
+  const text = llmsFullText();
+  fs.writeFileSync(file, text, "utf8");
+  return text;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  writeLlms();
+  writeLlmsFull();
+}

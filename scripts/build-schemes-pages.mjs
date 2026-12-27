@@ -15,7 +15,7 @@ import { escapeHtml } from "./lib/markdown.mjs";
 import { srcsetFor, pictureInfoFor, renderPicture, SIZES } from "./lib/images.mjs";
 import {
   bilingualText, bilingual, formatDate, articleBody, metaLine, sourcesBlock, relatedBlock,
-  headTags, articleStructuredData, breadcrumbStructuredData, fillRegion
+  collectionStructuredData, headTags, articleStructuredData, breadcrumbStructuredData, fillRegion
 } from "./lib/article-page.mjs";
 
 const SETTINGS = loadSettings();
@@ -37,7 +37,7 @@ function readArticles() {
   return articles;
 }
 
-function buildArticlePage(post, { header, footer, articles, products }) {
+function buildArticlePage(post, { header, footer, articles, products, allBySection }) {
   post = { ...post, title: String(post.title || "").trim() };
   const slug = safeSlug(post.slug);
   const canonical = `${SITE_URL}/schemes/${slug}/`;
@@ -83,7 +83,7 @@ ${image}
 ${articleBody(post, "astawan-post-content")}
 ${sourcesBlock(post, "article-sources")}
 ${disclaimer}
-${relatedBlock(post, { articles, products, urlPrefix: "/schemes/", cls: "article-related", heading: { en: "More government schemes", hi: "अन्य सरकारी योजनाएँ" } })}
+${relatedBlock(post, { articles, products, urlPrefix: "/schemes/", cls: "article-related", heading: { en: "More government schemes", hi: "अन्य सरकारी योजनाएँ" }, section: "schemes", allBySection })}
 <section class="astawan-related"><h2 data-en="Explore more government schemes" data-hi="और सरकारी योजनाएँ देखें">Explore more government schemes</h2><p data-en="Browse verified Central and Rajasthan schemes for farmers, rural households and MSMEs." data-hi="किसानों, ग्रामीण परिवारों और छोटे व्यवसायों के लिए केंद्र और राजस्थान की सत्यापित योजनाएँ देखें।">Browse verified Central and Rajasthan schemes for farmers, rural households and MSMEs.</p><a class="button button-primary" href="/schemes/" data-en="Back to Government Schemes" data-hi="सरकारी योजनाओं पर वापस जाएँ">Back to Government Schemes</a></section>
 </div></section>
 </main>${footer}</body></html>`;
@@ -186,11 +186,13 @@ function buildCategoryPage(cat, catPosts, pageNum, totalPages, { header, footer,
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${escapeHtml(SETTINGS.name)}">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">` : ""}
+  ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">\n  <meta property="og:image:alt" content="${escapeHtml(`${name} at ${SETTINGS.name}`)}">` : ""}
   <meta name="twitter:card" content="${escapeHtml(SETTINGS.seo.twitterCard)}">
+  <link rel="alternate" type="application/atom+xml" title="${escapeHtml(SETTINGS.name)}" href="${escapeHtml(SETTINGS.siteUrl)}/feed.xml">
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/astawan.css">
@@ -198,6 +200,7 @@ function buildCategoryPage(cat, catPosts, pageNum, totalPages, { header, footer,
   <link rel="apple-touch-icon" href="/favicon.png">
   <script src="/script.js" defer></script>
   <script src="/website-search.js" defer></script>
+${collectionStructuredData({ settings: SETTINGS, canonical, name: title, description, items: slice.map(p => ({ name: p.title, url: `${SITE_URL}/schemes/${p.slug}/` })) })}
 ${breadcrumbStructuredData(crumbs)}
 </head>
 <body>
@@ -284,6 +287,13 @@ function renderLandingPage(template, pageNum) {
   html = fillRegion(html, "schemes-list", lead && articles.length === 1 ? "" : listCards(slice));
   html = fillRegion(html, "schemes-pagination", staticPagination(pageNum, totalPages));
   html = fillRegion(html, "schemes-status", articles.length ? bilingual("span", `${articles.length} ${articles.length === 1 ? "published scheme" : "published schemes"}`, `${articles.length} प्रकाशित योजनाएँ`) : "");
+  if (html.includes("<!-- kisan:list-structured-data -->")) {
+    const canon = pageNum === 1 ? `${SITE_URL}/schemes/` : `${SITE_URL}/schemes/page/${pageNum}/`;
+    const listItems = (pageNum === 1 && lead ? [lead, ...slice] : slice).map(p => ({ name: p.title, url: `${SITE_URL}/schemes/${p.slug}/` }));
+    const ld = collectionStructuredData({ settings: SETTINGS, canonical: canon, name: `Government Schemes | ${SETTINGS.name}`, items: listItems }) +
+      breadcrumbStructuredData([{ name: "Home", url: `${SITE_URL}/` }, { name: "Government Schemes", url: `${SITE_URL}/schemes/` }]);
+    html = fillRegion(html, "list-structured-data", ld);
+  }
   if (pageNum > 1) html = withCanonicalAndTitle(html, `${SITE_URL}/schemes/page/${pageNum}/`, ` – Page ${pageNum}`);
   return html;
 }
@@ -319,9 +329,14 @@ for (const cat of activeCategories) {
 }
 
 const products = readProducts();
+const allBySection = {
+  blog: publishedArticles("blog").articles,
+  schemes: articles,
+  astawan: publishedArticles("astawan").articles
+};
 for (const post of articles) {
   const directory = path.join(OUTPUT_DIR, safeSlug(post.slug));
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, "index.html"), buildArticlePage(post, { header, footer, articles, products }), "utf8");
+  fs.writeFileSync(path.join(directory, "index.html"), buildArticlePage(post, { header, footer, articles, products, allBySection }), "utf8");
 }
 console.log(`Generated Government Schemes hub (${topics.length} categories, ${categoryPageCount} category page(s), ${totalPages} page(s)) and ${articles.length} scheme pages.`);

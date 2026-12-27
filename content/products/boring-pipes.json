@@ -13,5 +13,10 @@
   "image_alt": "Grey PVC boring pipes stacked together, featuring durable and high-quality pipes suitable for borewell installation, water supply and underground plumbing applications.",
   "slug": "boring-pipes",
   "sort_order": 5,
-  "status": "Published"
+  "status": "Published",
+  "specifications": [
+    { "label": "Brand", "value": "Trilok", "label_hi": "ब्रांड", "value_hi": "त्रिलोक" },
+    { "label": "Material", "value": "PVC", "label_hi": "मटेरियल", "value_hi": "PVC" },
+    { "label": "Primary Application", "value": "Borewell & underground water supply", "label_hi": "मुख्य उपयोग", "value_hi": "बोरवेल और भूमिगत जल आपूर्ति" }
+  ]
 }

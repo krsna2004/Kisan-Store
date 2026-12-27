@@ -1,5 +1,7 @@
 {
   "name": "Other",
   "name_hi": "अन्य",
+  "description": "Additional hardware, utility and repair supplies available at the store. Contact us for current items and pricing.",
+  "description_hi": "दुकान पर उपलब्ध अन्य हार्डवेयर और मरम्मत से जुड़ी उपयोगी सामग्री। मौजूदा सामान और कीमत के लिए संपर्क करें।",
   "slug": "other"
 }

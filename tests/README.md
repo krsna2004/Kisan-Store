@@ -23,6 +23,7 @@ and are not loaded by any page.
 | `product-discovery-test.mjs` | Product discovery outputs: the ChatGPT feed adapter (price, brand, photo, stock status, market gate, CSV escaping, Hindi text) and, on real builds, adding/editing/deleting a product in Pages CMS, drafts, Product/Offer structured data, sitemap, and that a second build changes nothing. | Node, Git, python3 + PyYAML |
 | `markdown-test.mjs` | The article Markdown renderer: every feature, unsafe links and HTML stay inert, the current articles render. | Node |
 | `article-seo-check.mjs` | Read-only check of the built article pages: canonical, Open Graph, title, BlogPosting/NewsArticle/Article and BreadcrumbList against the CMS fields; article text present without JavaScript; internal links and images resolve; indexes, sitemap and old-link forwarder list exactly the published articles. | Node |
+| `advanced-seo-test.mjs` | Read-only gate for zero orphan sitemap URLs, unique titles/descriptions, Discover/Atom feed parity, connected Schema.org entity graph (`#store` ↔ `#owner` ↔ `#website`), bilingual `/hi/` pages & reciprocal `hreflang`, `feed.xml`, `llms-full.txt`, and IndexNow dry-run (see `docs/seo-tools.md`). | Node, python3 |
 | `regressions-test.mjs` | Bugs found in the December 2026 check stay fixed: focus, filter and language races, expiry dates in Indian time, pop-up timing, photo viewer, "page not found" page, admin page protection. | Node, Playwright |
 | `content-integrity-check.mjs` | One-off migration proof, not a routine test: later edits in Pages CMS are listed as differences. Proves article wording, images and content were not changed since a revision (default `f8121f9`): text fields byte-identical, only the documented migration changes, no asset changes, UPVC tables (C1/C2) as before. | Node, Git |
 | `homepage-test.mjs` | Pages CMS "Homepage" and "Page Titles & Descriptions" on real build output: texts in both languages, head tags, carousel categories and featured items, banner, build-stopping errors, migration round trip, and home.js in a browser. | Node, Git, Playwright |
@@ -58,6 +59,7 @@ node tests/markdown-test.mjs
 node tests/product-discovery-test.mjs
 node tests/agent-workflow-test.mjs
 node tests/article-seo-check.mjs        # after node scripts/build.mjs
+node tests/advanced-seo-test.mjs        # after node scripts/build.mjs
 node tests/content-integrity-check.mjs  # --ref <revision>
 node scripts/migrate/catalogue.mjs --check   # migration round trip on the current content/products.json
 node tests/cms-config-check.mjs

@@ -14,5 +14,13 @@
   "image_alt": "Laal Ghoda Diesel Engine Oil 20W-40 1 Litre Bottle",
   "slug": "laal-ghoda-diesel-engine-oil-20w-40-1-litre",
   "sort_order": 8,
-  "status": "Published"
+  "status": "Published",
+  "specifications": [
+    { "label": "Viscosity Grade", "value": "SAE 20W-40", "label_hi": "विस्कोसिटी ग्रेड", "value_hi": "SAE 20W-40" },
+    { "label": "API Rating", "value": "CF/SF", "label_hi": "API रेटिंग", "value_hi": "CF/SF" },
+    { "label": "Pack Size", "value": "1 Litre", "label_hi": "पैक साइज़", "value_hi": "1 लीटर" },
+    { "label": "Oil Type", "value": "Multigrade engine oil", "label_hi": "ऑयल टाइप", "value_hi": "मल्टीग्रेड इंजन ऑयल" },
+    { "label": "Engine Compatibility", "value": "Diesel & petrol engines", "label_hi": "उपयोग", "value_hi": "डीजल और पेट्रोल इंजन" },
+    { "label": "Packaging", "value": "Plastic bottle", "label_hi": "पैकेजिंग", "value_hi": "प्लास्टिक बोतल" }
+  ]
 }

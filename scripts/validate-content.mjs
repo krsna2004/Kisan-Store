@@ -333,7 +333,7 @@ export function validate() {
     if (!slugs || !fs.existsSync(dir)) continue;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!entry.isDirectory() || slugs.has(entry.name)) continue;
-      if (dir !== "products" && (entry.name === "category" || entry.name === "page")) continue;
+      if (entry.name === "category" || entry.name === "page") continue;
       const page = `/${dir}/${entry.name}/`;
       if (isMovedPage(page)) continue; // forwards to its new address
       stale.push(page);

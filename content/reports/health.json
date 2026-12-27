@@ -1,11 +1,8 @@
 {
-  "status": "The website is up to date. 2 suggestion(s).",
+  "status": "The website is up to date. Nothing to fix.",
   "counts": "Published: 9 products · 12 buying guides · 4 government schemes · 3 Astawan articles. Drafts (not on the website): 0.",
   "errors": [],
-  "warnings": [
-    "Blog article \"How to Choose the Right Pipes for Agriculture, Borewell, Plumbing and Construction\" has a much shorter Hindi article than English (under a quarter of its length). In Hindi mode the page shows the Hindi text with a note that the full article is in English.",
-    "Blog article \"How to Choose the Right Plumbing Path\" has a Hindi title but no Hindi article content. In Hindi mode the page shows the English article with a note."
-  ],
+  "warnings": [],
   "stale_pages": [],
   "about": "Rebuilt with every website build. It lists published content only. Fix items in the matching Pages CMS entry; the report updates about 2-3 minutes after you save."
 }

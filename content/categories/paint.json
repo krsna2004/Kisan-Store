@@ -1,5 +1,7 @@
 {
   "name": "Paint",
   "name_hi": "पेंट",
+  "description": "Paints and surface-care supplies for home maintenance and construction finishing. Contact the store to check current stock.",
+  "description_hi": "घर की मरम्मत और निर्माण के लिए पेंट और सतह रखरखाव सामग्री। मौजूदा स्टॉक के लिए दुकान से पूछें।",
   "slug": "paint"
 }

@@ -1,5 +1,7 @@
 {
   "name": "Electrical",
   "name_hi": "इलेक्ट्रिकल",
+  "description": "Electrical supplies and basic wiring essentials for residential, shop and farm requirements. Ask the store for current availability.",
+  "description_hi": "घर, दुकान और खेती की ज़रूरतों के लिए इलेक्ट्रिकल सामान। मौजूदा उपलब्धता के लिए दुकान से संपर्क करें।",
   "slug": "electrical"
 }

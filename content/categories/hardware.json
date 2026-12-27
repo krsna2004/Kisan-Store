@@ -1,5 +1,7 @@
 {
   "name": "Hardware",
   "name_hi": "हार्डवेयर",
+  "description": "Nuts, bolts, screws, washers, rosin (biroja) and everyday hardware supplies for construction, repairs, furniture and machinery work.",
+  "description_hi": "निर्माण, मरम्मत, फर्नीचर और मशीनरी कार्यों के लिए नट, बोल्ट, स्क्रू, वॉशर, बिरोजा और रोज़मर्रा का हार्डवेयर सामान।",
   "slug": "hardware"
 }

@@ -80,9 +80,11 @@ test("Sitemap lists each page's photo; drafts and hidden pages are never listed"
   writeJson(dir, f, { ...json(dir, f), status: "Draft" });
   build(dir);
   const sitemap = read(dir, "sitemap.xml");
-  assert(/<loc>https:\/\/thekisanstore.in\/products\/valve\/<\/loc><image:image><image:loc>https:\/\/thekisanstore.in\/assets\/images\/[^<]+<\/image:loc><\/image:image>/.test(sitemap), "product image missing");
+  assert(/<loc>https:\/\/thekisanstore\.in\/products\/valve\/<\/loc>(?:<xhtml:link\s[^>]*\/>)*<image:image><image:loc>https:\/\/thekisanstore\.in\/assets\/images\/[^<]+<\/image:loc>(?:<image:title>[^<]*<\/image:title>)?<\/image:image>/.test(sitemap), "product image missing");
   assert(!sitemap.includes("choose-right-plumbing-path"), "draft in sitemap");
   assert(!read(dir, "llms.txt").includes("choose-right-plumbing-path"), "draft in llms.txt");
+  assert(!read(dir, "llms-full.txt").includes("choose-right-plumbing-path"), "draft in llms-full.txt");
+  assert(!read(dir, "feed.xml").includes("choose-right-plumbing-path"), "draft in feed.xml");
   for (const hidden of ["admin-reviews.html", "blog-post.html"]) assert(!sitemap.includes(hidden), `${hidden} in sitemap`);
 });
 

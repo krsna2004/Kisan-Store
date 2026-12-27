@@ -50,6 +50,9 @@ jobs:
       - name: Article pages, sitemap and search data
         run: node tests/article-seo-check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Advanced SEO, bilingual hreflang, entity graph and feeds
+        run: node tests/advanced-seo-test.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Pages CMS configuration
         run: |
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml

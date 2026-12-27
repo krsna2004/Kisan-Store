@@ -118,17 +118,72 @@ export function applyStructuredData(html, s) {
   return html.replace(re, (m, open, close) => `${open}\n${blocks}\n${close}`);
 }
 
-export function applyHeadIdentity(html, s) {
+export function applyHeadIdentity(html, s, file = "") {
+  html = html.replace(/\n?[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "");
   const siteName = escapeHtml(s.name);
+  const headEnd = html.search(/<\/head>/i);
+  const head = headEnd >= 0 ? html.slice(0, headEnd) : html;
+  const skipIndexingMeta = file === "blog-post.html" || file === "404.html" || /<meta name="robots" content="[^"]*noindex/i.test(head);
+
   if (/<meta property="og:site_name"[^>]*>/.test(html)) {
     html = html.replace(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${siteName}">`);
   } else if (/<meta property="og:title"[^>]*>/.test(html)) {
     html = html.replace(/(\n?\s*)(<meta property="og:title"[^>]*>)/, (m, ws, tag) => `${ws}<meta property="og:site_name" content="${siteName}">${ws || "\n"}${tag}`);
   }
+  if (!skipIndexingMeta) {
+    if (/<meta name="robots" content="[^"]*">/.test(html)) {
+      html = html.replace(/<meta name="robots" content="index,\s*follow">/, '<meta name="robots" content="index, follow, max-image-preview:large">');
+    } else if (/<\/head>/i.test(html)) {
+      html = html.replace(/<\/head>/i, '  <meta name="robots" content="index, follow, max-image-preview:large">\n</head>');
+    }
+    if (!/<meta property="og:locale"/.test(html) && /<meta property="og:site_name"/.test(html)) {
+      html = html.replace(/(<meta property="og:site_name" content="[^"]*">)/, '$1<meta property="og:locale" content="en_IN">');
+    }
+    const shareImage = s.seo.defaultShareImage ? absoluteUrl(s, s.seo.defaultShareImage) : "";
+    if (shareImage && !/<meta property="og:image"/.test(html) && /<meta property="og:url"/.test(html)) {
+      html = html.replace(/(<meta property="og:url" content="[^"]*">)/, `$1\n  <meta property="og:image" content="${escapeHtml(shareImage)}">\n  <meta property="og:image:alt" content="${siteName}">`);
+    }
+  }
   if (/<meta property="og:image" [^>]*>/.test(html) && !/<meta name="twitter:card"/.test(html)) {
     html = html.replace(/(\n?\s*)(<meta property="og:image" [^>]*>)/, (m, ws, tag) => `${ws}${tag}${ws || "\n"}<meta name="twitter:card" content="${escapeHtml(s.seo.twitterCard)}">`);
   }
+  const feedTag = `<link rel="alternate" type="application/atom+xml" title="${siteName}" href="${escapeHtml(s.siteUrl)}/feed.xml">`;
+  if (/<link rel="alternate" type="application\/atom\+xml"[^>]*>/.test(html)) {
+    html = html.replace(/<link rel="alternate" type="application\/atom\+xml"[^>]*>/, feedTag);
+  } else if (/<\/head>/i.test(html)) {
+    html = html.replace(/<\/head>/i, `  ${feedTag}\n</head>`);
+  }
   return html;
+}
+
+export function applyPageStructuredData(html, s, file) {
+  const re = /(<!-- kisan:page-structured-data -->)[\s\S]*?(<!-- \/kisan:page-structured-data -->)/;
+  if (!re.test(html)) return html;
+  const blocks = [];
+  if (file === "contact.html") {
+    const canonical = `${s.siteUrl}/contact.html`;
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: `Contact ${s.name}`,
+      inLanguage: ["en", "hi"],
+      mainEntity: { "@id": `${s.siteUrl}/#store` },
+      isPartOf: { "@id": `${s.siteUrl}/#website` }
+    });
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${s.siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Contact", item: canonical }
+      ]
+    });
+  }
+  if (!blocks.length) return html;
+  const scripts = blocks.map(data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`).join("");
+  return html.replace(re, (m, open, close) => `${open}${scripts}${close}`);
 }
 
 /** Homepage texts, button link and owner photo description (index.html only). */
@@ -191,7 +246,8 @@ export function applySettings({ write = true } = {}) {
     let after = applyLayout(before, active, s);
     after = applyBindings(after, s, file);
     after = applyStructuredData(after, s);
-    after = applyHeadIdentity(after, s);
+    after = applyHeadIdentity(after, s, file);
+    after = applyPageStructuredData(after, s, file);
     if (file === "index.html" && home) after = applyPageHead(applyHomepage(after, home), home.seo || {}, s);
     if (PAGE_KEYS[file] && pages?.[PAGE_KEYS[file]]) after = applyPageHead(after, pages[PAGE_KEYS[file]], s);
     if (after !== before) {
