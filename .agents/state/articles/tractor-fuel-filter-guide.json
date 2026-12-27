@@ -1,0 +1,84 @@
+{
+  "slug": "tractor-fuel-filter-guide",
+  "section": "blog",
+  "category": "tractor-spares",
+  "date": "2026-12-27",
+  "branch": "bot/tractor-spares-2026-12-27",
+  "submissions": 1,
+  "facts": [
+    {
+      "claim": "Restricted fuel flow from a clogged fuel filter causes symptoms such as hard starting, rough idle, hesitation during acceleration, reduced RPM under load, or stalling.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Restricted fuel flow usually shows up when the engine is working hardest. You may notice hard starting, rough idle, hesitation during acceleration, reduced RPM under a mower or loader load, or an engine that stalls and restarts after sitting."
+    },
+    {
+      "claim": "Fuel filters on working tractors are changed annually or at a set number of engine hours, and earlier if fuel contamination is suspected.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "On many working tractors, fuel filters are changed annually or at a set number of engine hours. That schedule should move up if the tractor has been sitting, fuel has been stored for a long time, or you suspect contaminated fuel."
+    },
+    {
+      "claim": "Tractors may use a primary water separator and a secondary fine filter, and replacing only one when both are due leaves restriction in place.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Some tractors use a primary water separator and a secondary fine filter. Replacing only one when both are due can leave the restriction in place."
+    },
+    {
+      "claim": "When installing a spin-on filter, ensure the old gasket comes off with the filter because a stuck gasket causes leaks.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Make sure the old gasket comes off with the filter. A gasket stuck to the filter head is a common cause of leaks after installation."
+    },
+    {
+      "claim": "Avoid pre-filling a fuel filter through the center outlet because it can send unfiltered fuel directly toward sensitive injection parts.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Also avoid pre-filling a filter through the center outlet unless the tractor manufacturer expressly allows it. On many diesel systems, that outlet is the clean side of the filter. Filling through it can send unfiltered fuel directly toward sensitive injection parts."
+    },
+    {
+      "claim": "To bleed air from the fuel system, open the designated bleed screw and operate the primer until fuel flows without bubbles.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Open the designated bleed screw, if equipped, and operate the primer until fuel flows without bubbles. Tighten the screw, then continue priming if the manual calls for it."
+    },
+    {
+      "claim": "On newer common-rail systems, never loosen injector lines because high-pressure fuel can penetrate skin and cause serious injury.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "Some newer common-rail systems specifically prohibit loosening injector lines. High-pressure fuel can penetrate skin and cause serious injury. Never crack injector lines unless the manufacturer directs that procedure and you understand the system involved."
+    },
+    {
+      "claim": "If the engine does not start after priming, do not grind the starter continuously, and take short pauses between attempts to protect the starter and battery.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "If the engine does not start after proper priming, do not grind the starter continuously. Recheck the fuel shutoff valve, filter seal, drain plug, and bleed screws. Look for a loose fitting that is allowing air in. A short pause between attempts protects the starter and battery while you confirm the basics."
+    },
+    {
+      "claim": "If a clear sediment bowl is fitted, inspect it before every busy season because water settles at the bottom and dark particles indicate contamination.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "If a clear sediment bowl is fitted, inspect it before every busy season. Water settles at the bottom, while dark material or rust-colored particles indicate contamination that may require more than a filter change."
+    },
+    {
+      "claim": "A filter that is dry at idle but damp after operation may have an improperly seated gasket or loose drain fitting, and must be corrected before working.",
+      "source": "https://mytractor.us/replace-tractor-fuel-filter/",
+      "quote": "A filter that is dry at idle but damp after operation may have an improperly seated gasket or a loose water-drain fitting. Shut the engine down and correct it before working the tractor."
+    },
+    {
+      "claim": "The Kisan Store in Astawan stocks fast-moving tractor spares, fuel filters, hardware, and 20W-40 engine oil.",
+      "source": "store",
+      "quote": ""
+    }
+  ],
+  "audit": {
+    "verdict": "pass",
+    "date": "2026-12-27",
+    "content_sha": "2ec8b6dd66b9fb99",
+    "found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "read_by_auditor": [],
+    "disputed": []
+  }
+}
