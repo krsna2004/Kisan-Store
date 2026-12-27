@@ -3,8 +3,12 @@
 export const BOT_BRANCH_RE = /^bot\/(buying-guides|plumbing|sanitaryware|hardware|borewell-irrigation|engine-oil-lubricants|tractor-spares|home-improvement|store-news|schemes|astawan)-\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?$/;
 export const ALLOWED_BOT_FILE_RE = /^(?:content\/(?:blogs|schemes|astawan)\/[a-z0-9]+(?:-[a-z0-9]+)*\.json|assets\/images\/(?:blog|schemes|astawan)\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg|\.agents\/state\/.+)$/;
 
-/** Checks that must have succeeded on GitHub before an automated pull request can be merged. */
-export const REQUIRED_CHECKS = ["guard", "preview"];
+/**
+ * Checks that must have succeeded on GitHub before an automated pull request can be merged.
+ * "preview" opens pages in a browser. It runs for design and code changes only: an article
+ * cannot change the templates, and the wait was the longest one after the writing.
+ */
+export const REQUIRED_CHECKS = ["guard"];
 
 /**
  * What the owner asked for on 26 December 2026: one buying guide and one government scheme

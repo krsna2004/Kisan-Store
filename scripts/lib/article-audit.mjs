@@ -1,12 +1,6 @@
 // Checks for automated (bot/*) articles that need no judgement, so no agent has to
 // spend tokens on them. Used by scripts/ci/bot-guard.mjs (the pull request gate) and
-// by scripts/agent/*.mjs.
-//
-// Every figure in an automated article can be traced:
-//   figure in the Hindi text  = figure in the English text
-//   figure in the English text -> a fact in .agents/state/articles/<slug>.json
-//   figure in a fact           -> the exact words quoted from the source
-//   quoted words               -> found on the source page (scripts/agent/audit.mjs)
+// by scripts/agent/*.mjs. The comparison with the source pages is in source-check.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -18,10 +12,8 @@ export const RECORDS_DIR = ".agents/state/articles";
 export const recordFile = slug => `${RECORDS_DIR}/${slug}.json`;
 /** Pages checked longer ago than this must be checked again before publishing. */
 export const MAX_SOURCE_AGE_DAYS = 14;
-/** First submission + 2 fixes. After that a person takes over. */
+/** First try + 2 fixes. After that a person takes over. */
 export const MAX_SUBMISSIONS = 3;
-/** Fact sources that are not web pages. */
-export const OWN_SOURCES = ["store", "calculation"];
 
 // ------------------------------------------------------------------ text
 const DEVANAGARI_DIGITS = "०१२३४५६७८९";
@@ -34,7 +26,7 @@ const NUMBER_WORDS = {
 };
 
 /** Text as a reader sees it: no link addresses, no list or step numbering, one kind of digit. */
-const plain = s => joinThousands(latinDigits(s)
+export const plain = s => joinThousands(latinDigits(s)
   .replace(/\]\([^)]*\)/g, "]")
   .replace(/https?:\/\/\S+/g, "")
   .replace(/^\s*\d+[.)]\s+/gm, "")
@@ -42,7 +34,7 @@ const plain = s => joinThousands(latinDigits(s)
 
 export const numbersIn = s => new Set((plain(s).match(/\d+(?:\.\d+)?/g) || []).map(n => String(Number(n))));
 
-const hasNumber = (n, set, text) => set.has(n) ||
+export const hasNumber = (n, set, text) => set.has(n) ||
   (NUMBER_WORDS[n] || []).some(w => new RegExp(`(?<![\\p{L}\\p{M}])${w}(?![\\p{L}\\p{M}])`, "iu").test(text));
 
 /** Numbers in `text` that `other` does not have, as digits or as a word. */
@@ -51,10 +43,11 @@ export function numbersMissingFrom(text, other) {
   return [...numbersIn(text)].filter(n => !hasNumber(n, set, t));
 }
 
-/** For comparing a quote with a page: case, spacing, dashes, quote marks and digit style do not matter. */
-export const comparable = s => joinThousands(latinDigits(String(s ?? "").normalize("NFKC")))
-  .toLowerCase().replace(/[‐-―−]/g, "-").replace(/[“”„"'‘’`´]/g, "")
-  .replace(/[\u200b-\u200d\ufeff\u00ad]/g, "").replace(/\s+/g, " ").trim();
+/** For comparing with a page: case, dashes, quote marks and digit style do not matter. Lines are kept. */
+export const tidy = s => joinThousands(latinDigits(String(s ?? "").normalize("NFKC")))
+  .toLowerCase().replace(/[‐-―−]/g, "-").replace(/[“”„"'‘’`´]/g, "").replace(/[\u200b-\u200d\ufeff\u00ad]/g, "");
+/** The same on one line. */
+export const comparable = s => tidy(s).replace(/\s+/g, " ").trim();
 
 const english = a => [a.title, a.description, a.content].join("\n");
 const hindi = a => [a.title_hi, a.description_hi, a.content_hi].join("\n");
@@ -70,8 +63,9 @@ export function realDate(value) {
 }
 export const daysBetween = (from, to) => Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000);
 
-/** Ties an audit to the exact article text and facts it looked at. */
-export const contentSha = (raw, record) => crypto.createHash("sha256").update(raw).update(JSON.stringify(record?.facts || [])).digest("hex").slice(0, 16);
+/** Ties the comparison to the exact article text and evidence it looked at. */
+export const contentSha = (raw, record) => crypto.createHash("sha256").update(raw)
+  .update(JSON.stringify([record?.figures || [], record?.own || []])).digest("hex").slice(0, 16);
 
 // ------------------------------------------------------------------ duplicates
 const STOP = new Set(("a an the and or of for in on to with your you how what which is are vs best guide choose choosing right buying buy size sizes chart " +
@@ -195,38 +189,24 @@ export function articleProblems(a, { section, others = [], today = storeToday(),
 }
 
 // ------------------------------------------------------------------ the record
-/** Problems between an article and its record (.agents/state/articles/<slug>.json). */
-export function recordProblems(a, raw, record, { requireAudit = true } = {}) {
-  if (!record) return [`no record file ${recordFile(a.slug)} (start articles with scripts/agent/start.mjs)`];
+/**
+ * Problems between an article and its record (.agents/state/articles/<slug>.json), which
+ * scripts/agent/submit.mjs writes: for every figure, the page and the words around it.
+ */
+export function recordProblems(a, raw, record) {
+  if (!record) return [`no record file ${recordFile(a.slug)} (send articles with scripts/agent/submit.mjs)`];
+  if (record.check?.verdict !== "pass") return ["not compared with its source pages (scripts/agent/submit.mjs)"];
+  if (record.check.content_sha !== contentSha(raw, record)) return ["changed after it was compared with its source pages; send it again"];
   const out = [];
-  const facts = Array.isArray(record.facts) ? record.facts : [];
   const urls = new Set((a.sources || []).map(s => String(s?.url || "").trim()));
-  facts.forEach((f, i) => {
-    const n = `fact ${i + 1}`;
-    if (!String(f.claim || "").trim()) out.push(`${n} has no claim`);
-    if (OWN_SOURCES.includes(f.source)) return;
-    if (!urls.has(String(f.source || "").trim())) out.push(`${n}: its source is not in the article's sources (${String(f.source || "none").slice(0, 80)})`);
-    if (comparable(f.quote).length < 8) out.push(`${n}: no quote from the source`);
-    else {
-      const gap = numbersMissingFrom(f.claim, f.quote);
-      if (gap.length) out.push(`${n}: figures not in the quoted words: ${gap.join(", ")}`);
-    }
-  });
-  for (const u of urls) if (u && !facts.some(f => String(f.source || "").trim() === u)) out.push(`source ${u.slice(0, 80)} supports no fact; use it or remove it`);
-  const dates = [a.date, a.updated_date, ...(a.sources || []).map(s => s?.checked)].join(" ").replace(/-0?/g, " ");
-  const loose = numbersMissingFrom(english(a), facts.map(f => `${f.claim} ${f.quote || ""}`).join("\n") + "\n" + dates);
-  if (loose.length) out.push(`figures in the article with no fact behind them: ${loose.join(", ")}`);
-
-  if (requireAudit) {
-    const audit = record.audit;
-    if (audit?.verdict !== "pass") out.push("not passed by the auditor yet (scripts/agent/audit.mjs <slug> --pass)");
-    else if (audit.content_sha !== contentSha(raw, record)) out.push("changed after the audit; audit it again");
-    else {
-      const covered = new Set([...(audit.found || []), ...(audit.read_by_auditor || [])]);
-      const open = facts.map((f, i) => i + 1).filter(n => !OWN_SOURCES.includes(facts[n - 1].source) && !covered.has(n));
-      if (open.length) out.push(`facts not confirmed on their source page: ${open.join(", ")}`);
-    }
+  const figures = Array.isArray(record.figures) ? record.figures : [];
+  for (const f of figures) {
+    if (!urls.has(f.url)) out.push(`figure ${f.n} rests on a page that is not in the article's sources`);
+    if (numbersMissingFrom(String(f.n), f.words).length) out.push(`figure ${f.n} is not in the words kept for it`);
   }
+  const shown = `${figures.map(f => f.n).join("\n")}\n${(record.own || []).join("\n")}\n${String(a.date || "").replace(/-0?/g, " ")}`;
+  const loose = numbersMissingFrom(english(a), shown);
+  if (loose.length) out.push(`figures in the article that no page was found for: ${loose.join(", ")}`);
   return out;
 }
 

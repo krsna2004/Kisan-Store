@@ -4,10 +4,11 @@ name: Bot PR Check
 # Never pushes, never commits, and reads no secret values.
 #
 #   guard    file rules, article and evidence checks, throwaway build, content/SEO/CMS tests
-#   preview  opens the changed articles in a real browser and keeps the screenshots
+#   preview  opens pages in a real browser and keeps the screenshots; for design and code
+#            changes, not for bot/* articles, which cannot change a template
 #
-# The two run side by side. scripts/release-pr.mjs refuses to merge a bot/* pull request
-# unless both succeeded (REQUIRED_CHECKS in scripts/lib/bot-rules.mjs), so keep the names.
+# scripts/release-pr.mjs refuses to merge a bot/* pull request unless "guard" succeeded
+# (REQUIRED_CHECKS in scripts/lib/bot-rules.mjs), so keep the name.
 
 on:
   pull_request:
@@ -67,6 +68,7 @@ jobs:
         run: node scripts/ci/bot-guard.mjs --base "$BASE_REF" --head HEAD --branch "$HEAD_REF"
 
   preview:
+    if: ${{ !startsWith(github.head_ref, 'bot/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
