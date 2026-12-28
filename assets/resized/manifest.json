@@ -640,32 +640,60 @@
     ]
   },
   "assets/images/astawan/astawan-village-guide.jpg": {
-    "hash": "a2309c42f5c8dc4b",
+    "hash": "5d558ddd6bc10cfe",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/astawan-village-guide-a2309c42-320.webp"
+        "file": "assets/resized/astawan-village-guide-5d558ddd-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/astawan-village-guide-a2309c42-480.webp"
+        "file": "assets/resized/astawan-village-guide-5d558ddd-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/astawan-village-guide-a2309c42-640.webp"
+        "file": "assets/resized/astawan-village-guide-5d558ddd-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/astawan-village-guide-a2309c42-960.webp"
+        "file": "assets/resized/astawan-village-guide-5d558ddd-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/astawan-village-guide-a2309c42-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/astawan-village-guide-5d558ddd-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/astawan-village-guide-5d558ddd-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/astawan-village-guide-5d558ddd-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/astawan-village-guide-5d558ddd-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/astawan-village-guide-5d558ddd-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/astawan/bharatpur-weather-crop-advisory-dec-2026.jpg": {
     "hash": "7302d6638db34fab",
@@ -723,89 +751,229 @@
       ]
     }
   },
-  "assets/images/blog/20w-40-engine-oil-guide.jpg": {
-    "hash": "b55cd899216264eb",
+  "assets/images/astawan/mustard-sowing-delay-astawan-farmers.jpg": {
+    "hash": "2331f81d3781263b",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-320.webp"
+        "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-480.webp"
+        "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-640.webp"
+        "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-960.webp"
+        "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/20w-40-engine-oil-guide-b55cd899-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/mustard-sowing-delay-astawan-farmers-2331f81d-1200x675.webp"
+        }
+      ]
+    }
+  },
+  "assets/images/blog/20w-40-engine-oil-guide.jpg": {
+    "hash": "e7d4e56a48310e5b",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/20w-40-engine-oil-guide-e7d4e56a-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/blog/borewell-pipe-size-guide.jpg": {
-    "hash": "8a34e9f43a5ceb61",
+    "hash": "26c35825ecdd866c",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-320.webp"
+        "file": "assets/resized/borewell-pipe-size-guide-26c35825-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-480.webp"
+        "file": "assets/resized/borewell-pipe-size-guide-26c35825-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-640.webp"
+        "file": "assets/resized/borewell-pipe-size-guide-26c35825-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-960.webp"
+        "file": "assets/resized/borewell-pipe-size-guide-26c35825-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/borewell-pipe-size-guide-8a34e9f4-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/borewell-pipe-size-guide-26c35825-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/borewell-pipe-size-guide-26c35825-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/borewell-pipe-size-guide-26c35825-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/borewell-pipe-size-guide-26c35825-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/borewell-pipe-size-guide-26c35825-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/blog/borewell-water-quality-bharatpur.jpg": {
-    "hash": "727a9dc966f448d9",
+    "hash": "99d6c55f13559a55",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-320.webp"
+        "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-480.webp"
+        "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-640.webp"
+        "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-960.webp"
+        "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/borewell-water-quality-bharatpur-727a9dc9-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/borewell-water-quality-bharatpur-99d6c55f-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/blog/flushing-cistern-buying-guide.jpg": {
     "hash": "29b2b7dab5c7a243",
@@ -864,32 +1032,60 @@
     }
   },
   "assets/images/blog/increase-shower-water-pressure.jpg": {
-    "hash": "0236ffdf51f10a2b",
+    "hash": "3642f18736be84c6",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-320.webp"
+        "file": "assets/resized/increase-shower-water-pressure-3642f187-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-480.webp"
+        "file": "assets/resized/increase-shower-water-pressure-3642f187-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-640.webp"
+        "file": "assets/resized/increase-shower-water-pressure-3642f187-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-960.webp"
+        "file": "assets/resized/increase-shower-water-pressure-3642f187-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/increase-shower-water-pressure-0236ffdf-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/increase-shower-water-pressure-3642f187-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/increase-shower-water-pressure-3642f187-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/increase-shower-water-pressure-3642f187-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/increase-shower-water-pressure-3642f187-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/increase-shower-water-pressure-3642f187-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/blog/instant-adhesive-buying-guide.jpg": {
     "hash": "c19b056711499af9",
@@ -948,32 +1144,60 @@
     }
   },
   "assets/images/blog/screw-nut-bolt-size-guide.jpg": {
-    "hash": "1eee75f8f6128a8b",
+    "hash": "77754d02858a9b55",
     "generator": 5,
-    "width": 1600,
-    "height": 840,
+    "width": 1200,
+    "height": 675,
     "variants": [
       {
         "w": 320,
-        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-320.webp"
+        "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-320.webp"
       },
       {
         "w": 480,
-        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-480.webp"
+        "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-480.webp"
       },
       {
         "w": 640,
-        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-640.webp"
+        "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-640.webp"
       },
       {
         "w": 960,
-        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-960.webp"
+        "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-960.webp"
       },
       {
-        "w": 1600,
-        "file": "assets/resized/screw-nut-bolt-size-guide-1eee75f8-1600.webp"
+        "w": 1200,
+        "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-1200.webp"
       }
-    ]
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/screw-nut-bolt-size-guide-77754d02-1200x675.webp"
+        }
+      ]
+    }
   },
   "assets/images/blog/tractor-fuel-filter-guide.jpg": {
     "hash": "41016eb3f53917be",
