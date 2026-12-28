@@ -891,6 +891,62 @@
       }
     ]
   },
+  "assets/images/blog/instant-adhesive-buying-guide.jpg": {
+    "hash": "c19b056711499af9",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/blog/screw-nut-bolt-size-guide.jpg": {
     "hash": "1eee75f8f6128a8b",
     "generator": 5,
