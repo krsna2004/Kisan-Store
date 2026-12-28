@@ -5,7 +5,11 @@ export const BRAND = {
   redTop: "#c92a2a",
   red: "#b91c1c",
   gold: "#ffd43b",
-  ink: "#1d1d1f",
+  goldPill: "#facc15",
+  ink: "#141414",
+  dark: "#141414",
+  light: "#f8f9fa",
+  white: "#ffffff",
   muted: "#6e6e73",
   surface: "#f5f5f7",
   line: "#e3e3e8",
@@ -13,12 +17,13 @@ export const BRAND = {
 };
 
 /**
- * SVG fragment rendering the rounded asymmetric KH tile + "The Kisan Store" wordmark.
- * Total visual footprint: ~360px wide x 54px tall from (x, y).
+ * SVG fragment rendering the rounded asymmetric KH tile + single-line "The Kisan Store" wordmark.
+ * Matches the clean editorial thumbnail header (white wordmark on dark, brand red on light).
  */
-export function brandMarkSvg({ x = 72, y = 556, idPrefix = "ksMark" } = {}) {
+export function brandMarkSvg({ x = 64, y = 56, theme = "dark", idPrefix = "ksMark" } = {}) {
   const gradId = `${idPrefix}Grad`;
   const clipId = `${idPrefix}Clip`;
+  const wordColor = theme === "light" ? BRAND.red : BRAND.white;
   return `
   <defs>
     <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
@@ -35,7 +40,6 @@ export function brandMarkSvg({ x = 72, y = 556, idPrefix = "ksMark" } = {}) {
       <rect x="0" y="49" width="56" height="7" fill="${BRAND.gold}"/>
     </g>
     <text x="28" y="34" text-anchor="middle" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, Inter, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5">KH</text>
-    <text x="72" y="25" fill="${BRAND.ink}" font-family="Liberation Sans, DejaVu Sans, Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">The Kisan Store</text>
-    <text x="72" y="46" fill="${BRAND.muted}" font-family="Liberation Sans, DejaVu Sans, Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">HARDWARE &#183; SANITARY &#183; PIPES</text>
+    <text x="72" y="36" fill="${wordColor}" font-family="Liberation Sans, DejaVu Sans, Inter, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.3">The Kisan Store</text>
   </g>`;
 }

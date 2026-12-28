@@ -18,7 +18,10 @@ You get a category, and sometimes a topic. Do these five steps once, in order, a
 It opens the pages and prints their text. That is all you may write from. If it says NOT ENOUGH, give it other links from the same search. Two failed tries: take another topic, once. For a long PDF add `--find "word|other word"`.
 
 ## 3. Cover
-Make one picture now: photo-real, one clear subject, soft light studio background, portrait crop. No text, letters, numbers, logos, seals or real people. Save it as `.agents/tmp/desk/<slug>/cover.png`. The script adds the name and headline.
+Make one 16:9 picture (`AspectRatio: "16:9"`), sharp photo-real DSLR look, subject on the **right 55%** and clean empty space on the **left 45%** for text:
+- **Buying guides:** sharp studio product photo on clean off-white (`#f8f9fa`) with soft shadows.
+- **Astawan & schemes:** vivid real-world field or dark-lit photo, darker/open on the left.
+No text, numbers, logos, watermarks, seals or real people. Save as `.agents/tmp/desk/<slug>/cover.png`; the script adds the `KH` mark, headline and badge (`< 85 KB` 1200x675 JPEG).
 
 ## 4. Article
 Save `.agents/tmp/desk/<slug>/article.json` in one go:
