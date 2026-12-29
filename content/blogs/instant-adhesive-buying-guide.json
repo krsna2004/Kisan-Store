@@ -1,7 +1,6 @@
 {
   "title": "Instant Adhesive Guide: Uses, Types and Quick Fixes",
   "title_hi": "इंस्टेंट एडहेसिव गाइड: उपयोग, प्रकार और त्वरित मरम्मत",
-  "slug": "instant-adhesive-buying-guide",
   "category": "home-improvement",
   "description": "Learn how instant adhesive bonds wood, plastic, paper and metal in 5 seconds. Compare Fevikwik variants for quick home repairs.",
   "description_hi": "जानिए इंस्टेंट एडहेसिव कैसे लकड़ी, प्लास्टिक, कागज और धातु को 5 सेकंड में जोड़ता है। घरेलू मरम्मत के लिए फेविक्विक के प्रकार समझें।",
@@ -12,7 +11,7 @@
   "author": "the-kisan-store-desk",
   "date": "2026-12-28",
   "status": "Published",
-  "featured": false,
+  "featured": true,
   "tags": [
     "instant-adhesive",
     "super-glue",
@@ -26,13 +25,14 @@
   "related_products": [
     "astral-vega-quick-instant-adhesive"
   ],
-  "seo_title": "Instant Adhesive Guide: Uses, Types and Quick Fixes",
-  "meta_description": "Learn how instant adhesive bonds wood, plastic, paper and metal in 5 seconds. Compare Fevikwik variants for quick home repairs.",
   "sources": [
     {
       "name": "Pidilite Fevikwik - Instant Bonding Adhesive for Quick Fixes",
       "url": "https://www.pidilite.com/consumer-brands/fevikwik",
       "checked": "2026-12-28"
     }
-  ]
+  ],
+  "slug": "instant-adhesive-buying-guide",
+  "seo_title": "Instant Adhesive Guide: Uses, Types and Quick Fixes",
+  "meta_description": "Learn how instant adhesive bonds wood, plastic, paper and metal in 5 seconds. Compare Fevikwik variants for quick home repairs."
 }
