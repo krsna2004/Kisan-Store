@@ -863,6 +863,62 @@
       ]
     }
   },
+  "assets/images/blog/biroja-rosin-buying-guide.jpg": {
+    "hash": "591396db12504430",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/biroja-rosin-buying-guide-591396db-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/biroja-rosin-buying-guide-591396db-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/biroja-rosin-buying-guide-591396db-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/biroja-rosin-buying-guide-591396db-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/biroja-rosin-buying-guide-591396db-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/biroja-rosin-buying-guide-591396db-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/biroja-rosin-buying-guide-591396db-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/biroja-rosin-buying-guide-591396db-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/biroja-rosin-buying-guide-591396db-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/blog/borewell-pipe-size-guide.jpg": {
     "hash": "26c35825ecdd866c",
     "generator": 5,
