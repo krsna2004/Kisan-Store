@@ -96,9 +96,9 @@ function hindiTitleAndDesc(pair, staticMeta) {
   if (pair.kind === "article") {
     const artTitle = str(pair.data.title_hi);
     const desc = str(pair.data.description_hi) || markdownToPlainText(str(pair.data.content_hi));
-    const maxTitleBase = 65 - sep.length - name.length;
-    const base = artTitle.length > maxTitleBase && maxTitleBase > 20 ? artTitle.slice(0, maxTitleBase).trim() : artTitle;
-    return { title: `${base}${sep}${name}`, description: clip(desc) };
+    // The store name is added only when it fits; the article's own title is never cut.
+    const full = `${artTitle}${sep}${name}`;
+    return { title: full.length <= 65 ? full : artTitle, description: clip(desc) };
   }
   return { title: name, description: SETTINGS.description };
 }
