@@ -1467,6 +1467,58 @@
       }
     ]
   },
+  "assets/images/schemes/pm-kusum-component-b-solar-pump-scheme.jpg": {
+    "hash": "e85a545cd0d8c90a",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-960.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-kusum-component-b-solar-pump-scheme-e85a545c-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/schemes/pmay-g-rural-housing-scheme-guide.jpg": {
     "hash": "103574a259cea9a5",
     "generator": 5,
