@@ -1,0 +1,49 @@
+{
+  "slug": "pm-kusum-component-b-solar-pump-scheme",
+  "section": "schemes",
+  "category": "irrigation-solar-subsidies",
+  "date": "2026-12-30",
+  "figures": [
+    {
+      "n": "30",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "central financial assistance (cfa) of 30 per cent of the benchmark cost (fixed by mnre every year)"
+    },
+    {
+      "n": "40",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "the government of india has taken various policy measures to fulfil its commitment made in paris climate agreement in 2015 to have 40 per cent of installed power generation capacity from non-"
+    },
+    {
+      "n": "50",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "in north-eastern states, sikkim, himachal pradesh, uttarakhand, jammu & kashmir, ladakh, lakshadweep and a&n islands, higher cfa up to 50 per cent of the benchmark cost of the standalone solar pu"
+    },
+    {
+      "n": "19",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "government of india approved pm-kusum on february 19, 2019 with the objective of providing energy and water se"
+    },
+    {
+      "n": "2019",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "government of india approved pm-kusum on february 19, 2019 with the objective of providing energy and water securi"
+    },
+    {
+      "n": "35",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "pm-kusum scheme is one of largest initiatives of the world to provide clean energy to more than 35 lakh farmers by solarising their agriculture pump.the sch"
+    },
+    {
+      "n": "20",
+      "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=148576",
+      "words": "component b: installation of 20 lakh standalone solar powered agricultural pumps"
+    }
+  ],
+  "own": [],
+  "check": {
+    "verdict": "pass",
+    "date": "2026-12-30",
+    "content_sha": "2612b3168871f970"
+  }
+}
