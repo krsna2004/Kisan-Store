@@ -61,7 +61,7 @@ if (fs.existsSync(gscFile)) {
 
 const SEARCH = {
   blog: "Search once for what a buyer or user needs to know about it. Best pages: a manufacturer in India, BIS, a government or university page. One such page is enough, otherwise two pages from different sites.",
-  schemes: "Search once, only .gov.in and .nic.in pages count. www.myscheme.gov.in/schemes/… and www.pib.gov.in open most reliably. The scheme must be open now or announced.",
+  schemes: "Search once for the scheme owner's own pages (ministry, department, DIPR or PIB), dated in the last 6 months, and take two or more. Never myscheme.gov.in: its summaries fall behind. The scheme must be taking applications now.",
   astawan: "Search once for what is new for Bharatpur district and Kumher (weather, crops, mandi, notices). One official page is enough, otherwise two news sites."
 };
 console.log(`${category} (${section}), ${storeToday()}

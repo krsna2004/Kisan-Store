@@ -21,7 +21,7 @@ import { SECTIONS } from "../scripts/lib/articles.mjs";
 import { releaseProblems, articleUrls, autoProblems, checksRunning } from "../scripts/release-pr.mjs";
 import { dueToday, nextCategory } from "../scripts/agent/due.mjs";
 import { SCHEDULE, BOT_AUTHOR } from "../scripts/lib/bot-rules.mjs";
-import { sourceProblems, sourceKind, sourcesProblem, strangeNames } from "../scripts/lib/source-check.mjs";
+import { sourceProblems, sourceKind, sourcesProblem, strangeNames, schemeHolds, datesIn } from "../scripts/lib/source-check.mjs";
 import { htmlToText, mainText, excerpt, openPages, publicUrl } from "../scripts/agent/source.mjs";
 import { inspect } from "../scripts/agent/submit.mjs";
 import { sweep, pastDeadlines } from "../scripts/agent/sweep.mjs";
@@ -69,7 +69,7 @@ ok(comparable("“50 %  – ₹15,000”") === comparable('"50 % - ₹15000"'), 
 
 const figures = [{ n: "50", url: URL1, words: "assistance of 50% of cost" }, { n: "15000", url: URL1, words: "maximum rs. 15000 per farmer" }];
 const raw = JSON.stringify(article);
-const record = { figures, own: [], check: { verdict: "pass", content_sha: contentSha(raw, { figures, own: [] }) } };
+const record = { figures, own: [], hold: [], check: { verdict: "pass", content_sha: contentSha(raw, { figures, own: [] }) } };
 const signed = (art, r) => { const text = JSON.stringify(art), out = { ...record, ...r }; return recordProblems(art, text, { ...out, check: { verdict: "pass", content_sha: contentSha(text, out) } }); };
 ok(recordProblems(article, raw, record).length === 0, "a full record has no problems", recordProblems(article, raw, record).join("; "));
 has(recordProblems(article, raw, null), /no record file/, "an article without a record is caught");
@@ -120,6 +120,20 @@ has(sourceProblems({ ...yantra, content: "Always check the rubber gasket under t
 
 ok(sourceKind("https://rajkisan.rajasthan.gov.in/x") === "official" && sourceKind("https://www.astralpipes.com/x") === "maker" && sourceKind("https://en.wikipedia.org/wiki/X") === "refused" && sourceKind("https://fakegov.in/x") === "other" && sourceKind("https://notastralpipes.com/") === "other", "pages are sorted by who speaks");
 ok(sourcesProblem("schemes", ["https://a.gov.in/", "https://news.example.com/"]) && !sourcesProblem("schemes", ["https://a.gov.in/"]), "a scheme rests on official pages only");
+ok(/myscheme/.test(sourcesProblem("schemes", ["https://www.myscheme.gov.in/schemes/ky", "https://a.gov.in/"])), "myScheme is not a source for a scheme");
+{
+  ok(datesIn("Posted On: 9 JUL 2026. 17 दिसम्बर 2026, Dec 2, 2026 and 2026-01-15, 31/12/2026; 45 days, 31 February 2026").sort().join() === "2026-01-15,2026-07-09,2026-12-02,2026-12-17,2026-12-31", "dates are read in the shapes government pages use", datesIn("Posted On: 9 JUL 2026. 17 दिसम्बर 2026, Dec 2, 2026 and 2026-01-15, 31/12/2026").join());
+  const open = "Farmers can apply online until 31 March 2027.";
+  const pages = [{ url: "https://a.gov.in/", text: `17 December 2026\n${open}` }, { url: "https://b.gov.in/", text: "Updated 26-03-2021\nRates" }];
+  const holds = change => schemeHolds({ sources: pages.map(p => p.url), pages, openNow: open, today: TODAY, ...change });
+  const now = { today: "2026-12-26" };
+  ok(holds(now).length === 0, "two official pages, one recent, open by its own words: may publish", holds(now).join("; "));
+  has(holds({ ...now, sources: ["https://a.gov.in/"] }), /fewer than two/, "one page waits");
+  has(holds({ today: "2028-01-01" }), /last 180 days/, "old pages wait");
+  has(holds({ ...now, openNow: "" }), /applications are open/, "no sentence about applying waits");
+  has(holds({ ...now, openNow: "Farmers can apply online at any time they like." }), /applications are open/, "a sentence that is on no page waits");
+  has(holds({ ...now, pages: [{ url: "https://a.gov.in/", text: "17 December 2026\nApplications are closed for now." }, pages[1]], openNow: "Applications are closed for now." }), /applications are open/, "closed is not open");
+}
 ok(sourcesProblem("blog", ["https://one-shop.example.com/a", "https://one-shop.example.com/b"]) && !sourcesProblem("blog", ["https://one.example.com/", "https://two.example.org/"]) && !sourcesProblem("blog", ["https://www.jaquar.com/x"]), "one unknown shop is not enough for a guide");
 {
   const r = await openPages(["https://a.gov.in/", "https://www.quora.com/x", "https://b.gov.in/"], { read: async u => (u.includes("a.gov") ? { text: "Title\nBody" } : { problem: "HTTP 403" }) });
@@ -187,6 +201,8 @@ ok(articleUrls(good.files)[0] === "https://thekisanstore.in/blog/tap-guide/", "t
   has(auto({ rec: { check: { verdict: "fail" } } }), /not compared/, "an article that did not pass the comparison waits");
   has(auto({ rec: { figures: [figures[0]] } }), /no page was found for: 15000/, "a figure without evidence waits");
   has(auto({ art: { ...article, category: "store-news" } }), /subject for the owner/, "store news waits");
+  has(auto({ rec: { hold: ["it rests on fewer than two official pages"] } }), /waits for the owner: it rests/, "a held scheme waits");
+  has(auto({ rec: { hold: undefined } }), /does not say that a scheme may publish/, "a scheme with no verdict waits");
   has(auto({ art: { ...article, status: "Draft" } }), /not a finished/, "a draft waits");
   has(auto({ prChange: { headRefName: "claude/redesign" } }), /only article pull requests/, "code is never published automatically");
   has(auto({ prChange: { files: [{ path: file }, { path: "content/schemes/two.json" }] } }), /2 articles/, "two articles at once wait");
@@ -284,18 +300,21 @@ try {
   cached(URL1, "Drip kit scheme\nAssistance of 50% of cost, maximum Rs. 15,000 per farmer\nTwo papers are needed: land record and Jan Aadhaar.\n" + "Scheme details. ".repeat(20));
   cached(URL2, "Tap care\nA tap that drips after closing usually has a worn washer. Close the valve first, open the tap, then change the washer.\n" + "Care notes. ".repeat(30));
   cached(URL3, "Tap shop\n" + "Buy taps. ".repeat(40));
+  // A second official page, dated today, that says applications are open: without one a scheme waits.
+  const URL4 = "https://www.example.nic.in/release", OPEN = "Farmers can apply online on the portal now.";
+  cached(URL4, `Drip kit release\n${new Date().toISOString().slice(0, 10)}\n${OPEN}\n` + "Release notes. ".repeat(30));
   r = node("scripts/agent/source.mjs", "plumbing", "dripping-tap-washer-repair", URL3);
   ok(r.code === 2 && /NOT ENOUGH/.test(r.out), "one unknown shop page is not enough", r.out);
   r = node("scripts/agent/source.mjs", "irrigation-solar-subsidies", "drip-kit-subsidy-small-farms", "https://www.jaquar.com/en/tap-care");
   ok(r.code === 2 && /\.gov\.in/.test(r.out), "a scheme without an official page is refused", r.out);
 
   const slug = "drip-kit-subsidy-small-farms", slug2 = "dripping-tap-washer-repair";
-  r = node("scripts/agent/source.mjs", "irrigation-solar-subsidies", slug, URL1);
+  r = node("scripts/agent/source.mjs", "irrigation-solar-subsidies", slug, URL1, URL4);
   ok(r.code === 0 && /maximum Rs\. 15,000/.test(r.out), "the brief holds the page", r.out);
   ok(node("scripts/agent/source.mjs", "plumbing", slug2, URL2).code === 0, "the second brief is ready");
   const desk = s => path.join(site, ".agents/tmp/desk", s);
   const write = (s, draft) => fs.writeFileSync(path.join(desk(s), "article.json"), JSON.stringify(draft, null, 2));
-  const draft = { ...Object.fromEntries(["title", "title_hi", "content", "content_hi", "image_alt"].map(k => [k, article[k]])), description: "Small farms get half the cost of a drip kit, up to a limit. See who can apply.", description_hi: article.description_hi, cover: "Drip kit subsidy", tags: ["Drip"] };
+  const draft = { ...Object.fromEntries(["title", "title_hi", "content", "content_hi", "image_alt"].map(k => [k, article[k]])), description: "Small farms get half the cost of a drip kit, up to a limit. See who can apply.", description_hi: article.description_hi, cover: "Drip kit subsidy", tags: ["Drip"], open_now: OPEN };
   const draft2 = { title: "Dripping Tap: How to Change the Washer", title_hi: "टपकता नल: वॉशर कैसे बदलें", description: "A tap that drips after closing usually needs a new washer. Here is how to change it.", description_hi: "बंद करने पर भी नल टपके तो अक्सर वॉशर बदलना होता है।",
     content: "A tap that still drips when closed mostly needs a new washer.\n\n## How to change it\n\n- Shut the valve.\n- Open the tap and let the water out.\n- Put in the new washer.", content_hi: "बंद करने पर भी नल टपके तो ज़्यादातर नया वॉशर चाहिए।\n\n## कैसे बदलें\n\n- वाल्व बंद करें।\n- नल खोलकर पानी निकाल दें।\n- नया वॉशर लगाएँ।", image_alt: "A tap with a new washer beside it", cover: "Fix a dripping tap", tags: ["Tap"], related_products: ["valve", "no-such-product"] };
   write(slug, { ...draft, content_hi: article.content_hi.replace("15,000", "18,000") });
@@ -326,6 +345,8 @@ try {
   }
   const sent = JSON.parse(git(["show", `origin/${branch2}:content/blogs/${slug2}.json`], site));
   ok(sent.author === BOT_AUTHOR && sent.sources[0].url === URL2 && sent.sources[0].checked === day && sent.related_products.join() === "valve" && sent.seo_title.length <= 65, "the script fills in author, sources, links and search title", JSON.stringify(sent));
+  const verdict = JSON.parse(git(["show", `origin/${branch}:.agents/state/articles/${slug}.json`], site));
+  ok(Array.isArray(verdict.hold) && !verdict.hold.length, "a scheme with two official pages, one saying it is open, is not held", JSON.stringify(verdict.hold));
   // A change after sending goes on top of what was pushed.
   write(slug2, { ...draft2, description: draft2.description.replace("Here is", "This is") });
   r = node("scripts/agent/submit.mjs", slug2);

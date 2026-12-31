@@ -18,7 +18,7 @@ This file is loaded on every turn, so it holds only what every session needs. Th
 | Stream | Files | Sources |
 |---|---|---|
 | Buying guides | `content/blogs/` | One official or manufacturer page, or two other sites |
-| Government schemes | `content/schemes/` | Only `.gov.in`/`.nic.in`, each with `checked` date |
+| Government schemes | `content/schemes/` | Only `.gov.in`/`.nic.in`, not myScheme, each with `checked` date; one page, old pages or not shown open: waits for the owner |
 | Astawan updates | `content/astawan/` | One official page, or two news sites |
 
 - **Facts:** every figure and name in an automated article comes from its source pages, and English and Hindi say the same. `scripts/agent/submit.mjs` compares them; never weaken it to get past it, and add no reviewer, second research round or extra read-through.

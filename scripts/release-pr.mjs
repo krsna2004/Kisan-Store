@@ -84,6 +84,11 @@ export function autoProblems(pr, { read, isNew, live, today = storeToday() }) {
   if (!plan.categories.includes(a.category)) out.push(`"${a.category}" is a subject for the owner`);
   if (servedUntil(live, section, plan.everyDays, today)) out.push(`the schedule already has its ${section} article for ${plan.everyDays === 1 ? "today" : "this week"}`);
   out.push(...recordProblems(a, raw, record));
+  // What scripts/agent/submit.mjs found about a scheme's pages (schemeHolds).
+  if (section === "schemes") {
+    if (!Array.isArray(record?.hold)) out.push("its record does not say that a scheme may publish by itself");
+    else out.push(...record.hold.map(why => `a scheme like this waits for the owner: ${why}`));
+  }
   return out;
 }
 

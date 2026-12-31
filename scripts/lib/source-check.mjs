@@ -9,7 +9,7 @@
 // Used by scripts/agent/submit.mjs. What it cannot see: a wrong statement that holds no
 // figure and no name, and the same slip made in both languages with a figure that fits.
 import { isOfficialGovUrl } from "./articles.mjs";
-import { plain, numbersIn, numbersMissingFrom, hasNumber, tidy } from "./article-audit.mjs";
+import { plain, numbersIn, numbersMissingFrom, hasNumber, tidy, comparable, realDate, daysBetween } from "./article-audit.mjs";
 
 // ------------------------------------------------------------------ which pages count
 /** Makers, standards bodies and public institutes. One page from these is enough for a guide. */
@@ -24,6 +24,9 @@ taparia.com stanleytools.in jains.com netafimindia.com rainbird.com`.split(/\s+/
 /** Never a source: anyone can write there, or the page only sells. */
 const REFUSED = /(^|\.)(wikipedia\.org|wikihow\.com|quora\.com|reddit\.com|medium\.com|blogspot\.com|wordpress\.com|facebook\.com|instagram\.com|youtube\.com|x\.com|twitter\.com|pinterest\.[a-z.]+|linkedin\.com|scribd\.com|slideshare\.net|amazon\.(in|com)|flipkart\.com|indiamart\.com|justdial\.com|meesho\.com|alibaba\.com|thekisanstore\.in)$/i;
 
+/** Summaries that copy scheme rules and fall behind. Never a source for a scheme. */
+const SUMMARIES = /(^|\.)myscheme\.gov\.in$/;
+
 const hostOf = url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
 /** "official", "maker", "other" or "refused". */
 export function sourceKind(url) {
@@ -36,9 +39,56 @@ export function sourceKind(url) {
 /** Why these pages are not enough to write from; "" when they are. */
 export function sourcesProblem(section, urls) {
   const kinds = urls.map(sourceKind);
-  if (section === "schemes") return kinds.length && kinds.every(k => k === "official") ? "" : "a scheme rests only on .gov.in or .nic.in pages";
+  if (section === "schemes") {
+    if (urls.some(u => SUMMARIES.test(hostOf(u)))) return "myscheme.gov.in is a summary that falls behind; use the pages of the scheme's own ministry or department, PIB or DIPR";
+    return kinds.length && kinds.every(k => k === "official") ? "" : "a scheme rests only on .gov.in or .nic.in pages";
+  }
   if (kinds.some(k => k === "official" || k === "maker")) return "";
   return new Set(urls.filter((u, i) => kinds[i] === "other").map(hostOf)).size >= 2 ? "" : "one official or manufacturer page is needed, or two other pages from different sites";
+}
+
+// ------------------------------------------------------------------ schemes: may one publish by itself?
+// Scheme rules change and old government pages stay online. The figures of an old page agree
+// with that page, so the comparison below cannot catch it. These rules look at the pages.
+export const SCHEME_MAX_AGE_DAYS = 180;
+
+const MONTHS = ["jan|जनवरी", "feb|फरवरी", "mar|मार्च", "apr|अप्रैल", "may|मई", "jun|जून", "jul|जुलाई", "aug|अगस्त", "sep|सितंबर|सितम्बर", "oct|अक्टूबर|अक्तूबर", "nov|नवंबर|नवम्बर", "dec|दिसंबर|दिसम्बर"];
+const MONTH = `(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|${MONTHS.flatMap(m => m.split("|").slice(1)).join("|")})(?![a-z])\\.?`;
+const monthNumber = word => MONTHS.findIndex(m => m.split("|").some(x => (/[a-z]/.test(x) ? word.startsWith(x) : word === x))) + 1;
+const iso = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+/** Every full calendar date in a text, as YYYY-MM-DD. */
+export function datesIn(text) {
+  const s = tidy(text), out = [];
+  for (const [, y, m, d] of s.matchAll(/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/g)) out.push(iso(y, m, d));
+  for (const [, d, m, y] of s.matchAll(/(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)/g)) out.push(iso(y, m, d));
+  for (const [, d, m, y] of s.matchAll(new RegExp(`(?<!\\d)(\\d{1,2})(?:st|nd|rd|th)?[ -]+${MONTH}[, -]+(\\d{4})(?!\\d)`, "g"))) out.push(iso(y, monthNumber(m), d));
+  for (const [, m, d, y] of s.matchAll(new RegExp(`(?<![a-z])${MONTH} +(\\d{1,2})(?:st|nd|rd|th)?,? +(\\d{4})(?!\\d)`, "g"))) out.push(iso(y, monthNumber(m), d));
+  return [...new Set(out.filter(realDate))];
+}
+
+const APPLYING = /appl(?:y|ied|ication)|enrol|regist|आवेदन|पंजीकरण|बीमा/;
+const CLOSED = /closed|paused|stopped|no new|discontinued|बंद|समाप्त|स्थगित/;
+
+/**
+ * Why a scheme article must wait for the owner; empty means the schedule may publish it.
+ * sources: the article's source addresses. openNow: the page's own sentence that says
+ * applications are open, as the writer copied it.
+ */
+export function schemeHolds({ sources = [], pages = [], openNow = "", today }) {
+  const out = [];
+  const used = pages.filter(p => sources.includes(p.url));
+  if (new Set(used.map(p => p.url)).size < 2) out.push("it rests on fewer than two official pages");
+  // The newest date a page shows that is not in the future.
+  const recent = p => datesIn(p.text).some(d => d <= today && daysBetween(d, today) <= SCHEME_MAX_AGE_DAYS);
+  if (!used.some(recent)) out.push(`none of its pages shows a date from the last ${SCHEME_MAX_AGE_DAYS} days`);
+  const quote = comparable(openNow);
+  const page = quote.length >= 20 && APPLYING.test(quote) && !CLOSED.test(quote) && used.find(p => comparable(p.text).includes(quote));
+  const dates = datesIn(quote);
+  if (!page) out.push("no sentence from its pages says that applications are open");
+  else if (!recent(page)) out.push("the page that says applications are open is old or has no date");
+  else if (dates.length && dates.every(d => d < today)) out.push("every date in the sentence about applications has passed");
+  return out;
 }
 
 // ------------------------------------------------------------------ figures

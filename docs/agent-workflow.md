@@ -32,6 +32,15 @@ One buying guide and one government scheme a day and one Astawan article a week,
 - that stream has not had its article today (Astawan: in the last 7 days);
 - its record shows that it passed the comparison with its pages, and nothing changed since.
 
+A scheme also waits for the owner unless (`schemeHolds` in `scripts/lib/source-check.mjs`):
+
+- it rests on two or more official pages, and one shows a date from the last 180 days;
+- the writer copied a sentence from such a page that says applications are open (`open_now`).
+
+myScheme is refused as a scheme source. Added on 31 December 2026 after PMAY-G, PM-KUSUM, PM Vishwakarma and the farm
+machine subsidy went out with old rules from one page each. The script cannot tell what a sentence means, and a page
+that prints today's date looks fresh.
+
 Anything else stays open as a pull request for the owner and does not hold back the others. Four automated articles
 waiting from one week stop new writing.
 
