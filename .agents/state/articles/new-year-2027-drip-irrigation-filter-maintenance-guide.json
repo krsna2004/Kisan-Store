@@ -1,0 +1,46 @@
+{
+  "slug": "new-year-2027-drip-irrigation-filter-maintenance-guide",
+  "section": "blog",
+  "category": "borewell-irrigation",
+  "date": "2026-12-31",
+  "figures": [
+    {
+      "n": "0.3",
+      "url": "https://www.jains.com/irrigation/filter.htm",
+      "words": "essure difference between the inlet and outlet of a filter is an indicator that suggests whether filters need cleaning. if the pressure difference is more than 0.3 kg/cm2 (3 m of water; for screen and disc filter), it me"
+    },
+    {
+      "n": "2",
+      "url": "https://www.netafimindia.com/blog/maintenance-of-drip-irrigation-system-to-improve-agriculture-crop-yield/",
+      "words": "drip irrigation is a pressurized irrigation system. the normal operating pressure is 1 kg.cm2 at the lateral end) the farmer needs to check pressure at"
+    },
+    {
+      "n": "1",
+      "url": "https://www.netafimindia.com/blog/maintenance-of-drip-irrigation-system-to-improve-agriculture-crop-yield/",
+      "words": "drip irrigation is a pressurized irrigation system. the normal operating pressure is 1 kg.cm2 at the lateral end) the farmer needs to check press"
+    },
+    {
+      "n": "15",
+      "url": "https://www.netafimindia.com/blog/maintenance-of-drip-irrigation-system-to-improve-agriculture-crop-yield/",
+      "words": "farmers need to flush laterals/driplines regularly. (every 15 days)"
+    },
+    {
+      "n": "3",
+      "url": "https://www.jains.com/irrigation/filter.htm",
+      "words": "rence between the inlet and outlet of a filter is an indicator that suggests whether filters need cleaning. if the pressure difference is more than 0.3 kg/cm2 (3 m of water; for screen and disc filter), it means the filt"
+    },
+    {
+      "n": "150",
+      "url": "https://www.jains.com/irrigation/filter.htm",
+      "words": "coated inlet/outlet manifold with more than 150 micron deep blue coloured epoxy powder from both inside"
+    }
+  ],
+  "own": [
+    "New Year 2027 drip irrigation maintenance guide from The Kisan Store in Astawan, Kumher, Bharatpur, Rajasthan."
+  ],
+  "check": {
+    "verdict": "pass",
+    "date": "2026-12-31",
+    "content_sha": "7cc89fc552daae33"
+  }
+}
