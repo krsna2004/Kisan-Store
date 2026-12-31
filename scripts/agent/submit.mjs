@@ -17,8 +17,8 @@ import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { SECTIONS, isOfficialGovUrl } from "../lib/articles.mjs";
 import { storeToday } from "../lib/content.mjs";
-import { articleProblems, articlesHere, articlesOnOtherBranches, closest, contentSha, recordFile, MAX_SUBMISSIONS } from "../lib/article-audit.mjs";
-import { sourceProblems } from "../lib/source-check.mjs";
+import { articleProblems, articlesHere, articlesOnOtherBranches, closest, comparable, contentSha, recordFile, MAX_SUBMISSIONS } from "../lib/article-audit.mjs";
+import { sourceProblems, schemeHolds } from "../lib/source-check.mjs";
 import { pastDeadlines } from "./sweep.mjs";
 import { DESK } from "./source.mjs";
 
@@ -29,7 +29,9 @@ const list = v => (Array.isArray(v) ? v : []).map(x => String(x).trim()).filter(
 export function compose(draft, brief, { others = [], evidence = [] } = {}) {
   const { section, category, slug, pages } = brief;
   const t = k => String(draft[k] || "").trim();
-  const used = pages.filter(p => evidence.some(f => f.url === p.url));
+  // A page with a figure in the article, or with the sentence that says applications are open.
+  const open = section === "schemes" ? comparable(t("open_now")) : "";
+  const used = pages.filter(p => evidence.some(f => f.url === p.url) || (open.length >= 20 && comparable(p.text).includes(open)));
   const title = t("title"), seo = t("seo_title") || (title.length <= 45 ? `${title} | The Kisan Store` : title.length <= 65 ? title : title.slice(0, 66).replace(/[\s:,|-]+\S*$/, ""));
   return {
     title, title_hi: t("title_hi"), slug, category,
@@ -57,7 +59,8 @@ export function inspect(draft, brief, { others = [], known = "" } = {}) {
   const problems = [...first.problems, ...articleProblems(article, { section: brief.section, others, file })];
   const over = pastDeadlines(article.content, storeToday());
   if (over.length) problems.push(`a last date that is over: ${over.join(", ")}. Write about something still open`);
-  return { problems: [...new Set(problems)], article, file, figures: first.figures, own };
+  const hold = brief.section === "schemes" ? schemeHolds({ sources: article.sources.map(s => s.url), pages: brief.pages, openNow: draft.open_now, today: brief.date }) : [];
+  return { problems: [...new Set(problems)], article, file, figures: first.figures, own, hold };
 }
 
 function main() {
@@ -82,11 +85,11 @@ function main() {
   const cover = ["png", "jpg", "jpeg", "webp"].map(x => path.resolve(dir, `cover.${x}`)).find(f => fs.existsSync(f));
   const others = [...articlesHere(), ...articlesOnOtherBranches({ except: state.branch })].filter(o => o.slug !== slug || o.branch);
   const settings = fs.readFileSync("content/settings/business.json", "utf8") + fs.readdirSync("content/products").join(" ");
-  const { problems, article, file, figures, own } = inspect(draft, brief, { others, known: settings });
+  const { problems, article, file, figures, own, hold } = inspect(draft, brief, { others, known: settings });
   if (!cover) problems.push(`no picture: save it as ${dir}/cover.png, .jpg or .webp`);
   if (problems.length) refuse(problems);
 
-  const record = { slug, section: brief.section, category: brief.category, date: brief.date, figures, own };
+  const record = { slug, section: brief.section, category: brief.category, date: brief.date, figures, own, ...(brief.section === "schemes" ? { hold } : {}) };
   const raw = JSON.stringify(article, null, 2) + "\n";
   record.check = { verdict: "pass", date: storeToday(), content_sha: contentSha(raw, record) };
 
@@ -115,7 +118,7 @@ function main() {
       const head = git(["rev-parse", "HEAD"], tree);
       again("push", () => git(["push", "--quiet", "origin", `HEAD:refs/heads/${branch}`], tree));
       Object.assign(state, { branch, pushed: head }); save();
-      url = again("pull request", () => openPullRequest({ branch, brief, article, figures, own }));
+      url = again("pull request", () => openPullRequest({ branch, brief, article, figures, own, hold }));
     }
   } catch (e) {
     console.error(`The article is fine, but sending failed. Run the same command again.\n${e.message}`);
@@ -126,13 +129,14 @@ function main() {
   }
   if (failed) refuse(failed);
   if (url) console.log(`SENT ${url} (${article.title})`);
+  if (url && hold?.length) console.log(`WAITS FOR THE OWNER, do not change it to get past this: ${hold.join("; ")}`);
 }
 
-function openPullRequest({ branch, brief, article, figures, own }) {
+function openPullRequest({ branch, brief, article, figures, own, hold = [] }) {
   const gh = args => execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const cell = s => String(s).replace(/\|/g, "\\|").replace(/\s+/g, " ");
   const body = `${article.description}
-
+${hold.length ? `\n**Waits for the owner's yes:** ${hold.join("; ")}.\n` : ""}
 **Page:** \`${SECTIONS[brief.section].urlPrefix}${article.slug}/\`
 **Sources:** ${article.sources.map(s => `<${s.url}>`).join(", ")}
 

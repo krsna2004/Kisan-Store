@@ -29,10 +29,11 @@ Save `.agents/tmp/desk/<slug>/article.json` in one go:
 ```
 {"title": "", "title_hi": "", "description": "50 to 160 characters", "description_hi": "",
  "content": "Markdown", "content_hi": "", "image_alt": "one sentence: what the picture shows",
- "cover": "headline, up to 8 words", "tags": ["up to 6"], "related_products": [], "own": []}
+ "cover": "headline, up to 8 words", "tags": ["up to 6"], "related_products": [], "own": [], "open_now": ""}
 ```
 
 - **Only what the brief says.** Copy every figure and name exactly, never round, nothing from memory. Pages disagree or do not say: leave it out.
+- **Schemes:** two or more pages of the scheme's owner, dated this year, never myScheme. `open_now` is the page's exact sentence saying applications are open; if none does, leave it empty. The post then waits for the owner.
 - **Say who gets what.** In a scheme name exactly which farmers or businesses get which rate, the limits, papers, steps and last date, as the page has them. Keep a table's columns in the page's order. No date on the page: say that the page gives none.
 - The answer comes in the first paragraph. 450 to 800 words, `##` headings, short sentences, a table or list only for several items. No HTML, no links.
 - Your own words, except official conditions.
