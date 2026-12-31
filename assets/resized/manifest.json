@@ -1143,6 +1143,62 @@
       ]
     }
   },
+  "assets/images/blog/happy-new-year-2027-greetings-the-kisan-store.jpg": {
+    "hash": "230363c898d214ee",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/happy-new-year-2027-greetings-the-kisan-store-230363c8-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/blog/increase-shower-water-pressure.jpg": {
     "hash": "3642f18736be84c6",
     "generator": 5,
@@ -1251,6 +1307,230 @@
           "w": 1200,
           "h": 675,
           "file": "assets/resized/instant-adhesive-buying-guide-c19b0567-1200x675.webp"
+        }
+      ]
+    }
+  },
+  "assets/images/blog/new-year-2027-bathroom-tap-wall-mixer-guide.jpg": {
+    "hash": "85cd171fb2b98be6",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-bathroom-tap-wall-mixer-guide-85cd171f-1200x675.webp"
+        }
+      ]
+    }
+  },
+  "assets/images/blog/new-year-2027-drip-irrigation-filter-maintenance-guide.jpg": {
+    "hash": "77bbf0dd17a2e3e2",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-drip-irrigation-filter-maintenance-guide-77bbf0dd-1200x675.webp"
+        }
+      ]
+    }
+  },
+  "assets/images/blog/new-year-2027-home-waterproofing-damp-proofing-guide.jpg": {
+    "hash": "213815fbc48714ec",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-home-waterproofing-damp-proofing-guide-213815fb-1200x675.webp"
+        }
+      ]
+    }
+  },
+  "assets/images/blog/new-year-2027-tractor-winter-servicing-checklist.jpg": {
+    "hash": "0e09d989fee1b49e",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/new-year-2027-tractor-winter-servicing-checklist-0e09d989-1200x675.webp"
         }
       ]
     }
