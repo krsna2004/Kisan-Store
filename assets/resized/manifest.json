@@ -1575,6 +1575,62 @@
       ]
     }
   },
+  "assets/images/schemes/pm-vishwakarma-scheme-guide.jpg": {
+    "hash": "c1e2ad70918ac875",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-vishwakarma-scheme-guide-c1e2ad70-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/schemes/pmay-g-rural-housing-scheme-guide.jpg": {
     "hash": "103574a259cea9a5",
     "generator": 5,
