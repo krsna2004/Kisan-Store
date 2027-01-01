@@ -1859,6 +1859,62 @@
       }
     ]
   },
+  "assets/images/schemes/pm-kisan-samman-nidhi-guide.jpg": {
+    "hash": "eb56cf295cd07af5",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/pm-kisan-samman-nidhi-guide-eb56cf29-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/schemes/pm-kusum-component-b-solar-pump-scheme.jpg": {
     "hash": "e85a545cd0d8c90a",
     "generator": 5,
