@@ -695,6 +695,58 @@
       ]
     }
   },
+  "assets/images/astawan/bharatpur-rabi-crops-mandi-msp-rates.jpg": {
+    "hash": "76067166c0e5c244",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-960.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/bharatpur-rabi-crops-mandi-msp-rates-76067166-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/astawan/bharatpur-weather-crop-advisory-dec-2026.jpg": {
     "hash": "7302d6638db34fab",
     "generator": 5,
