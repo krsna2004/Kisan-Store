@@ -1759,6 +1759,62 @@
       ]
     }
   },
+  "assets/images/blog/water-hose-pipe-buying-guide.jpg": {
+    "hash": "fc955d3e04947271",
+    "generator": 5,
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "w": 320,
+        "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-320.webp"
+      },
+      {
+        "w": 480,
+        "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-480.webp"
+      },
+      {
+        "w": 640,
+        "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-640.webp"
+      },
+      {
+        "w": 960,
+        "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-960.webp"
+      },
+      {
+        "w": 1200,
+        "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-1200.webp"
+      }
+    ],
+    "picture": {
+      "width": 1200,
+      "height": 675,
+      "avif": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-640x360.avif"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-1200x675.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "h": 360,
+          "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-640x360.webp"
+        },
+        {
+          "w": 1200,
+          "h": 675,
+          "file": "assets/resized/water-hose-pipe-buying-guide-fc955d3e-1200x675.webp"
+        }
+      ]
+    }
+  },
   "assets/images/home-hardware-fasteners.jpg": {
     "hash": "4edeb7df772ef779",
     "generator": 5,
